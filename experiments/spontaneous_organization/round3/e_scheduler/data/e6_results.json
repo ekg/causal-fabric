@@ -1,0 +1,590 @@
+{
+  "baseline_separation": {
+    "W_site": {
+      "P_UE_equals_P_UH_per_word": true,
+      "TV_P_US_vs_P_UE": "7/36",
+      "actions": [
+        "a",
+        "b",
+        "c"
+      ],
+      "description": "uniform-site vs uniform-event ordering flip, fixed horizon 2",
+      "fixed_length": 2,
+      "forcing_conditional": {
+        "P_UE": {
+          "conditional_KL_equals_bound": true,
+          "forcing_KL_is_log2_inv_q": "3",
+          "q": "1/3"
+        },
+        "P_UH": {
+          "conditional_KL_equals_bound": true,
+          "forcing_KL_is_log2_inv_q": "3",
+          "q": "1/3"
+        },
+        "P_US": {
+          "conditional_KL_equals_bound": true,
+          "forcing_KL_is_log2_inv_q": "2",
+          "q": "1/2"
+        }
+      },
+      "goal_word_count": 3,
+      "legal_word_count": 9,
+      "n_sites": 2,
+      "q": {
+        "P_UE": "1/3",
+        "P_UH": "1/3",
+        "P_US": "1/2"
+      },
+      "q_order": "P_UE = P_UH < P_US (opposite of W_tri)"
+    },
+    "W_tri": {
+      "P_UE_is_state_feedback": true,
+      "P_US_is_state_feedback": true,
+      "TV": {
+        "P_UE_vs_P_UH": "2/15",
+        "P_UE_vs_P_US": "1/6",
+        "P_US_vs_P_UH": "3/20"
+      },
+      "UE_plan_sandwich": {
+        "I_sel_is_log2": "3/2",
+        "N_G": 3,
+        "N_eff": "2",
+        "b_min": 3,
+        "c_is_log2": "3",
+        "goal_products": [
+          3,
+          6,
+          6
+        ],
+        "sandwich_holds": true
+      },
+      "actions": [
+        "a",
+        "a'",
+        "b",
+        "b1",
+        "b2",
+        "c",
+        "c1",
+        "c2"
+      ],
+      "description": "three-site UE/US/UH separator, fixed horizon 2",
+      "deterministic_state_feedback_plan_a_a_prime": {
+        "P_UE": {
+          "KL_bits_approx": 1.584962500721156,
+          "KL_is_log2": "3",
+          "word_probability": "1/3"
+        },
+        "P_UH": {
+          "KL_bits_approx": 2.321928094887362,
+          "KL_is_log2": "5",
+          "word_probability": "1/5"
+        },
+        "P_US": {
+          "KL_bits_approx": 2.0,
+          "KL_is_log2": "4",
+          "word_probability": "1/4"
+        }
+      },
+      "fixed_length": 2,
+      "forcing_conditional": {
+        "P_UE": {
+          "conditional_KL_bits_approx": 0.5849625007211561,
+          "conditional_KL_equals_bound": true,
+          "forcing_KL_is_log2_inv_q": "3/2",
+          "q": "2/3"
+        },
+        "P_UH": {
+          "conditional_KL_bits_approx": 0.7369655941662061,
+          "conditional_KL_equals_bound": true,
+          "forcing_KL_is_log2_inv_q": "5/3",
+          "q": "3/5"
+        },
+        "P_US": {
+          "conditional_KL_bits_approx": 0.6780719051126378,
+          "conditional_KL_equals_bound": true,
+          "forcing_KL_is_log2_inv_q": "8/5",
+          "q": "5/8"
+        }
+      },
+      "goal_word_count": 3,
+      "goal_words": [
+        [
+          "a",
+          "a'"
+        ],
+        [
+          "b",
+          "b1"
+        ],
+        [
+          "c",
+          "c1"
+        ]
+      ],
+      "legal_word_count": 5,
+      "n_sites": 3,
+      "q": {
+        "P_UE": "2/3",
+        "P_UH": "3/5",
+        "P_US": "5/8"
+      },
+      "q_order": "P_US < P_UE < P_UH",
+      "word_weights": {
+        "a a'": {
+          "P_UE": "1/3",
+          "P_UH": "1/5",
+          "P_US": "1/4",
+          "goal": true
+        },
+        "b b1": {
+          "P_UE": "1/6",
+          "P_UH": "1/5",
+          "P_US": "1/4",
+          "goal": true
+        },
+        "b b2": {
+          "P_UE": "1/6",
+          "P_UH": "1/5",
+          "P_US": "1/4",
+          "goal": false
+        },
+        "c c1": {
+          "P_UE": "1/6",
+          "P_UH": "1/5",
+          "P_US": "1/8",
+          "goal": true
+        },
+        "c c2": {
+          "P_UE": "1/6",
+          "P_UH": "1/5",
+          "P_US": "1/8",
+          "goal": false
+        }
+      }
+    },
+    "ordering_counterexample": {
+      "W_site": "q_US=1/2 > q_UE=1/3",
+      "W_tri": "q_US=5/8 < q_UE=2/3",
+      "no_universal_site_vs_event_ordering": true
+    }
+  },
+  "control_tokens": {
+    "W_charge_L4_k2": {
+      "build_event_count_representation_relative": true,
+      "counterexample": "one event setting t:=L supplies the same 4 controlled steps as four +1 charge events; selection KL is unchanged",
+      "inc": {
+        "charge_events_in_goal_history": 4,
+        "charge_rule": "t:=t+1",
+        "controlled_steps_required": 4,
+        "description": "charge-inc ladder L=4, k=2",
+        "forcing_KL_bits_approx": 4.0,
+        "forcing_KL_is_log2": "16",
+        "goal_history_length": 9,
+        "goal_word": [
+          "charge",
+          "charge",
+          "charge",
+          "charge",
+          "start",
+          "good_0",
+          "good_1",
+          "good_2",
+          "good_3"
+        ],
+        "q": "1/16"
+      },
+      "same_state_alphabet_and_same_KL": true,
+      "set": {
+        "charge_events_in_goal_history": 1,
+        "charge_rule": "t:=L (one event)",
+        "controlled_steps_required": 4,
+        "description": "charge-set ladder L=4, k=2",
+        "forcing_KL_bits_approx": 4.0,
+        "forcing_KL_is_log2": "16",
+        "goal_history_length": 6,
+        "goal_word": [
+          "charge",
+          "start",
+          "good_0",
+          "good_1",
+          "good_2",
+          "good_3"
+        ],
+        "q": "1/16"
+      }
+    },
+    "ladders": {
+      "W_ladder_L3_k3": {
+        "L": 3,
+        "M_max_enabled_count": 3,
+        "controlled_steps": 3,
+        "description": "k=3 branch ladder length L=3, unique goal word",
+        "forcing_KL_bits_approx": 4.754887502163468,
+        "forcing_KL_is_log2": "27",
+        "goal_word_count": 1,
+        "k": 3,
+        "lower_bound_C_times_log2_M": "L*log2(k) = log2(1/q)",
+        "q": "1/27",
+        "terminal_history_count": 7,
+        "token_bound_tight": true
+      },
+      "W_ladder_L4_k2": {
+        "L": 4,
+        "M_max_enabled_count": 2,
+        "controlled_steps": 4,
+        "description": "k=2 branch ladder length L=4, unique goal word",
+        "forcing_KL_bits_approx": 4.0,
+        "forcing_KL_is_log2": "16",
+        "goal_word_count": 1,
+        "k": 2,
+        "lower_bound_C_times_log2_M": "L*log2(k) = log2(1/q)",
+        "q": "1/16",
+        "terminal_history_count": 5,
+        "token_bound_tight": true
+      }
+    }
+  },
+  "external_vs_internal": {
+    "W_depth": {
+      "P_UH_is_consistent_state_feedback": false,
+      "actions": [
+        "a",
+        "b",
+        "c"
+      ],
+      "description": "state 0 revisited across depths, fixed horizon 2",
+      "fixed_length": 2,
+      "n_sites": 1,
+      "q": {
+        "P_UE": "3/4",
+        "P_UH": "2/3",
+        "P_US": "3/4"
+      },
+      "state0_conditional": {
+        "P_UE_depth0": {
+          "a": "1/2",
+          "b": "1/2"
+        },
+        "P_UE_depth1_after_a": {
+          "a": "1/2",
+          "b": "1/2"
+        },
+        "P_UH_depth0": {
+          "a": "2/3",
+          "b": "1/3"
+        },
+        "P_UH_depth1_after_a": {
+          "a": "1/2",
+          "b": "1/2"
+        }
+      },
+      "state0_revisited_at_depth0_and_depth1": true,
+      "why": "state 0 requires kernel (2/3,1/3) at depth 0 and (1/2,1/2) at depth 1",
+      "word_weights": {
+        "a a": {
+          "P_UE": "1/4",
+          "P_UH": "1/3",
+          "P_US": "1/4",
+          "goal": false
+        },
+        "a b": {
+          "P_UE": "1/4",
+          "P_UH": "1/3",
+          "P_US": "1/4",
+          "goal": true
+        },
+        "b c": {
+          "P_UE": "1/2",
+          "P_UH": "1/3",
+          "P_US": "1/2",
+          "goal": true
+        }
+      }
+    },
+    "W_flag": {
+      "actions": [
+        "a1",
+        "a2",
+        "b1",
+        "b2",
+        "fail",
+        "rescue"
+      ],
+      "description": "first-event memory flag, fixed horizon 2",
+      "distinguishing_states_after_first_event": {
+        "a": 1,
+        "b": 2
+      },
+      "fixed_length": 2,
+      "internal_memory_advantage_over_W_raw_consistent_is_log2": "3",
+      "n_sites": 1,
+      "q": "3/4",
+      "same_uniform_word_law_as_W_raw_up_to_label_iso": true,
+      "state_feedback_doob": {
+        "KL_is_log2": "4/3",
+        "attains_lower_bound": true,
+        "goal_probability": "1",
+        "state_feedback_implementable": true
+      },
+      "word_weights": {
+        "a1 a2": {
+          "P_UE": "1/4",
+          "P_UH": "1/4",
+          "P_US": "1/4",
+          "goal": true
+        },
+        "a1 b2": {
+          "P_UE": "1/4",
+          "P_UH": "1/4",
+          "P_US": "1/4",
+          "goal": true
+        },
+        "b1 fail": {
+          "P_UE": "1/4",
+          "P_UH": "1/4",
+          "P_US": "1/4",
+          "goal": false
+        },
+        "b1 rescue": {
+          "P_UE": "1/4",
+          "P_UH": "1/4",
+          "P_US": "1/4",
+          "goal": true
+        }
+      }
+    },
+    "W_flag_build": {
+      "KL_same_as_W_flag": true,
+      "actions": [
+        "a1",
+        "a2",
+        "b1",
+        "b2",
+        "fail",
+        "mark",
+        "rescue"
+      ],
+      "description": "forced build event then first-event memory flag, fixed horizon 3",
+      "fixed_length": 3,
+      "forced_build_events_per_goal_history": 1,
+      "goal_path_event_count": 3,
+      "n_sites": 1,
+      "q": "3/4",
+      "state_feedback_doob_KL_is_log2": "4/3",
+      "word_weights": {
+        "mark a1 a2": {
+          "P_UE": "1/4",
+          "P_UH": "1/4",
+          "P_US": "1/4",
+          "goal": true
+        },
+        "mark a1 b2": {
+          "P_UE": "1/4",
+          "P_UH": "1/4",
+          "P_US": "1/4",
+          "goal": true
+        },
+        "mark b1 fail": {
+          "P_UE": "1/4",
+          "P_UH": "1/4",
+          "P_US": "1/4",
+          "goal": false
+        },
+        "mark b1 rescue": {
+          "P_UE": "1/4",
+          "P_UH": "1/4",
+          "P_US": "1/4",
+          "goal": true
+        }
+      }
+    },
+    "W_raw": {
+      "actions": [
+        "a",
+        "b"
+      ],
+      "consistent_state_feedback": {
+        "grid_goal_probabilities": {
+          "0": "0",
+          "1/2": "3/4",
+          "1/4": "7/16",
+          "2/3": "8/9",
+          "3/4": "15/16"
+        },
+        "min_forcing_KL_bits_approx": 2.0,
+        "min_forcing_KL_is_log2": "4",
+        "requires_r_equals_1": true,
+        "state_feedback_implementable": true
+      },
+      "description": "no internal memory, fixed horizon 2, path goal 'contains a'",
+      "external_history_conditional": {
+        "KL_is_log2": "4/3",
+        "attains_lower_bound": true,
+        "conditional_after_a": {
+          "a": "1/2",
+          "b": "1/2"
+        },
+        "conditional_after_b": {
+          "a": "1",
+          "b": "0"
+        },
+        "goal_probability": "1",
+        "state_feedback_implementable": false,
+        "why": "same state 0 after prefixes a and b but different kernels"
+      },
+      "fixed_length": 2,
+      "lower_bound_KL_is_log2": "4/3",
+      "n_sites": 1,
+      "q": "3/4",
+      "time_indexed_open_loop": {
+        "grid_goal_probabilities": {
+          "1,1/2": "1",
+          "1,1/4": "1",
+          "1/2,1": "1",
+          "2/3,1": "1"
+        },
+        "min_forcing_KL_bits_approx": 1.0,
+        "min_forcing_KL_is_log2": "2",
+        "state_feedback_implementable": false,
+        "why": "depends on step index, not on current state",
+        "witness_KL_is_log2": "2",
+        "witness_r1_r2": [
+          "1",
+          "1/2"
+        ]
+      },
+      "word_weights": {
+        "a a": {
+          "P_UE": "1/4",
+          "P_UH": "1/4",
+          "P_US": "1/4",
+          "goal": true
+        },
+        "a b": {
+          "P_UE": "1/4",
+          "P_UH": "1/4",
+          "P_US": "1/4",
+          "goal": true
+        },
+        "b a": {
+          "P_UE": "1/4",
+          "P_UH": "1/4",
+          "P_US": "1/4",
+          "goal": true
+        },
+        "b b": {
+          "P_UE": "1/4",
+          "P_UH": "1/4",
+          "P_US": "1/4",
+          "goal": false
+        }
+      }
+    },
+    "ladder_summary": {
+      "external_egress_KL_is_log2": [
+        "4/3",
+        "2",
+        "4"
+      ],
+      "interpretation": "log2(4/3) < 1 bit (time-indexed) < 2 bits (consistent state feedback)"
+    }
+  },
+  "schema": "spontaneous_organization_round3_E6_v1",
+  "scope": {
+    "exact_arithmetic": true,
+    "finite_models": true,
+    "novelty_claim": false,
+    "physical_lift": false
+  },
+  "structure_reuse": {
+    "counterexample": "one build event (cost <=1 bit) yields r bits of structural credit and r-1 net bits; per-build-event credit is unbounded in r",
+    "worlds": {
+      "1": {
+        "build_cost_is_log2": "2",
+        "credit_plan_is_log2": "2",
+        "credit_prob_is_log2": "2",
+        "deterministic_build_KL_is_log2": "2",
+        "doob_attains_lower_bound": true,
+        "doob_state_feedback_KL_is_log2_inv_q": "4/3",
+        "goal_word_count": 2,
+        "net_credit_bits_approx": 0.0,
+        "net_credit_is_log2": "1",
+        "q_UE": "3/4",
+        "q_UH": "2/3",
+        "q_US": "3/4",
+        "q_kappa_S": "1/2",
+        "r": 1,
+        "terminal_history_count": 3
+      },
+      "2": {
+        "build_cost_is_log2": "2",
+        "credit_plan_is_log2": "4",
+        "credit_prob_is_log2": "4",
+        "deterministic_build_KL_is_log2": "2",
+        "doob_attains_lower_bound": true,
+        "doob_state_feedback_KL_is_log2_inv_q": "8/5",
+        "goal_word_count": 2,
+        "net_credit_bits_approx": 1.0,
+        "net_credit_is_log2": "2",
+        "q_UE": "5/8",
+        "q_UH": "1/2",
+        "q_US": "5/8",
+        "q_kappa_S": "1/4",
+        "r": 2,
+        "terminal_history_count": 4
+      },
+      "3": {
+        "build_cost_is_log2": "2",
+        "credit_plan_is_log2": "8",
+        "credit_prob_is_log2": "8",
+        "deterministic_build_KL_is_log2": "2",
+        "doob_attains_lower_bound": true,
+        "doob_state_feedback_KL_is_log2_inv_q": "16/9",
+        "goal_word_count": 2,
+        "net_credit_bits_approx": 2.0,
+        "net_credit_is_log2": "4",
+        "q_UE": "9/16",
+        "q_UH": "2/5",
+        "q_US": "9/16",
+        "q_kappa_S": "1/8",
+        "r": 3,
+        "terminal_history_count": 5
+      },
+      "4": {
+        "build_cost_is_log2": "2",
+        "credit_plan_is_log2": "16",
+        "credit_prob_is_log2": "16",
+        "deterministic_build_KL_is_log2": "2",
+        "doob_attains_lower_bound": true,
+        "doob_state_feedback_KL_is_log2_inv_q": "32/17",
+        "goal_word_count": 2,
+        "net_credit_bits_approx": 3.0,
+        "net_credit_is_log2": "8",
+        "q_UE": "17/32",
+        "q_UH": "1/3",
+        "q_US": "17/32",
+        "q_kappa_S": "1/16",
+        "r": 4,
+        "terminal_history_count": 6
+      },
+      "5": {
+        "build_cost_is_log2": "2",
+        "credit_plan_is_log2": "32",
+        "credit_prob_is_log2": "32",
+        "deterministic_build_KL_is_log2": "2",
+        "doob_attains_lower_bound": true,
+        "doob_state_feedback_KL_is_log2_inv_q": "64/33",
+        "goal_word_count": 2,
+        "net_credit_bits_approx": 4.0,
+        "net_credit_is_log2": "16",
+        "q_UE": "33/64",
+        "q_UH": "2/7",
+        "q_US": "33/64",
+        "q_kappa_S": "1/32",
+        "r": 5,
+        "terminal_history_count": 7
+      }
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "errors": [],
+  "independent_methods": [
+    "own BFS distances and vertex-connectivity subset enumeration",
+    "own Bareiss determinant spanning-tree count (vs Matrix-Tree Fraction code)",
+    "own exhaustive subgraph frontier enumeration (vs Bitmask enumeration)",
+    "own tuple-state endogenous BFS and per-state repair BFS (vs bitmask BFS + monotone DP)",
+    "own product-BFS trace equivalence (vs b6_core observation_equivalence)",
+    "own exact Fraction Gaussian solve with exact residual assertion"
+  ],
+  "n_caught": 12,
+  "n_checks": 250,
+  "n_errors": 0,
+  "n_ok": 250,
+  "n_tamper": 12,
+  "ok": true,
+  "tamper_probes": [
+    {
+      "caught": true,
+      "example_failed": [
+        "diameter:star8"
+      ],
+      "n_failed_checks": 1,
+      "probe": "star8 diameter 2->3"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "frontier_by_edges:grid2x4",
+        "frontier_monotone:grid2x4",
+        "frontier_witness:grid2x4:8"
+      ],
+      "n_failed_checks": 3,
+      "probe": "grid2x4 frontier e=8 4->9"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "kappa_ge:cube_Q3:3"
+      ],
+      "n_failed_checks": 1,
+      "probe": "cube kappa>=3 12->13"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "endo_min_formation:path6",
+        "endo_identity_2n_minus_2:path6"
+      ],
+      "n_failed_checks": 2,
+      "probe": "path6 mini formation 10->9"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "endo_goal_states_at_min:K3,3",
+        "endo_goal_equals_tau:K3,3"
+      ],
+      "n_failed_checks": 2,
+      "probe": "K3,3 goal states 81->80"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "repair_single_kill:K3,3"
+      ],
+      "n_failed_checks": 1,
+      "probe": "K3,3 single kill cost 1->2"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "direct_relay_equivalent"
+      ],
+      "n_failed_checks": 1,
+      "probe": "direct/relay equivalence flip"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "direct_relay_relation_size"
+      ],
+      "n_failed_checks": 1,
+      "probe": "direct/relay relation size 6->5"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "exact_E:15:1/10"
+      ],
+      "n_failed_checks": 1,
+      "probe": "stochastic E_15 1/10 -> 1/1"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "saturation_strict_increasing:1/10"
+      ],
+      "n_failed_checks": 1,
+      "probe": "saturation strict-increase flip"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "same_realized_path:complete8"
+      ],
+      "n_failed_checks": 1,
+      "probe": "complete8 supplied diameter 1->2"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "kappa:wagner_M8"
+      ],
+      "n_failed_checks": 1,
+      "probe": "wagner kappa 3->2"
+    }
+  ]
+}

@@ -1,0 +1,6371 @@
+{
+ "T3_calibration": {
+  "H_class_sizes": [
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   6
+  ],
+  "J_ambient_char_holds": true,
+  "J_class_sizes": [
+   3,
+   6,
+   18
+  ],
+  "J_matches_rank_partition": true,
+  "L_ambient_char_holds": true,
+  "L_class_sizes": [
+   1,
+   1,
+   1,
+   6,
+   6,
+   6,
+   6
+  ],
+  "L_matches_image_partition": true,
+  "R_ambient_char_holds": true,
+  "R_class_sizes": [
+   3,
+   6,
+   6,
+   6,
+   6
+  ],
+  "R_matches_kernel_partition": true,
+  "is_aperiodic": false,
+  "is_group": false,
+  "is_regular": true,
+  "maximal_subgroup_order_distribution": {
+   "1": 3,
+   "2": 6,
+   "6": 1
+  },
+  "maximal_subgroup_orders": [
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   6
+  ],
+  "min_rank": 1,
+  "num_H_classes": 13,
+  "num_J_classes": 3,
+  "num_L_classes": 7,
+  "num_R_classes": 5,
+  "num_elements": 27,
+  "num_idempotents": 10,
+  "num_min_rank_constants": 3,
+  "rank_class_sizes_J": [
+   3,
+   6,
+   18
+  ],
+  "rank_spectrum": {
+   "1": 3,
+   "2": 18,
+   "3": 6
+  },
+  "synchronizing_total": true,
+  "synchronizing_with_nontrivial_maximal_subgroups": true
+ },
+ "convention": "partial transformations on finite X; postfix composition (x.(fg) = (x.f).g); -1 = undefined/disabled; empty word = identity",
+ "counterexample_index": [
+  {
+   "claim_refuted": "maximal persistence (all words defined / unique fixed point) implies organization or generativity",
+   "id": "C1",
+   "witness": "sing: |M|=1, only identity; crystal settle is idempotent constant rank 1; both persist trivially with no new roles",
+   "world": "sing/crystal"
+  },
+  {
+   "claim_refuted": "non-collapsing / periodic persistence implies generativity",
+   "id": "C2",
+   "witness": "osc C2 and c3 C3 are groups (no collapse word) but every orbit is a fixed finite cycle; no strict role chain",
+   "world": "osc/c3"
+  },
+  {
+   "claim_refuted": "unrestricted reachability/control implies sustained organization",
+   "id": "C3",
+   "witness": "noise: from any state any singleton {i} reachable in one event, yet every nonempty word is a constant total map (all distinctions destroyed)",
+   "world": "noise"
+  },
+  {
+   "claim_refuted": "rank one (or minimal rank) identifies extinction/collapse",
+   "id": "C4",
+   "witness": "org3 grow1grow2 has rank 1 with domain {4} (growth witness 4->7); noise resets have rank 1 with domain {0,1,2} (total collapse). Rank-1 domain sizes: org3 all 1; noise all 3",
+   "world": "org3 vs noise"
+  },
+  {
+   "claim_refuted": "merge immunity (no collapse word) implies trap immunity / persistence",
+   "id": "C5",
+   "witness": "org3 all elements partial injective, no collapse word on V={6,7} or {4,5,6,7}; yet erase0 sends V to closed trap Z={0,1,2,3} from which seed 0 cannot be restored",
+   "world": "org3"
+  },
+  {
+   "claim_refuted": "existential per-state repair implies a uniform repair word or coarse-observation policy",
+   "id": "C6",
+   "witness": "V={6,7}, damage {decay1,decay2}: outcomes {4,5,6}; all individually repairable, no uniform word; obs b0 only fails; obs b0,b1 succeeds (grow1 on {4,5}, identity on {6})",
+   "world": "org3"
+  },
+  {
+   "claim_refuted": "an event-graph cycle is a reversible/oscillatory group component",
+   "id": "C7",
+   "witness": "org3 has 2-cycle 4 --grow1--> 6 --decay1--> 4, yet M is aperiodic (all maximal subgroups trivial, element periods all 1)",
+   "world": "org3"
+  },
+  {
+   "claim_refuted": "syntactic/observer-recoverable invariants determine realized semigroup structure, or vice versa",
+   "id": "C8",
+   "witness": "hide_c2: syntactic monoid of visible readout has size 2 and is aperiodic while realized M has two C2 maximal subgroups; obs_direct vs obs_hidden have identical minimal DFA/syntactic monoid and traces but realized monoid sizes 2 vs 3 and accept distance 1 vs 2",
+   "world": "hide_c2 and obs_direct/obs_hidden"
+  },
+  {
+   "claim_refuted": "effective word distance is an invariant of the realized transformation semigroup",
+   "id": "C9",
+   "witness": "same C3 transformation set and Green structure; d(0,2)=2 with generator {r} and 1 with {r,s=r^2}",
+   "world": "c3 vs c3_red"
+  },
+  {
+   "claim_refuted": "unbounded cumulative organization in a fixed finite world",
+   "id": "C10",
+   "witness": "max strict role chain 2 in org3 (3 sites), 3 in org4 (4 sites); orbit bounds finite; every element has idempotent power",
+   "world": "org3/org4"
+  },
+  {
+   "claim_refuted": "synchronizing implies group-free / aperiodic, and group-free implies non-synchronizing",
+   "id": "C11",
+   "witness": "T3 is synchronizing (3 constant maps, min ideal rank 1) and contains maximal subgroups S2 (six) and S3; noise is synchronizing and aperiodic; inc is aperiodic and non-synchronizing",
+   "world": "full_T3"
+  },
+  {
+   "claim_refuted": "ambient T_n kernel/image/rank characterisations of Green's relations hold in arbitrary subsemigroups",
+   "id": "C12",
+   "witness": "org3: L matches image partition, but J has 5 classes at rank 1 and 5 at rank 2 (15 J classes overall), so J != rank layers; R has 33 classes over only 13 domains",
+   "world": "org3"
+  },
+  {
+   "claim_refuted": "a single algebraic element distinguishes a static crystal from distinction collapse",
+   "id": "C13",
+   "witness": "settle=(0,0) is both the unique fixed role 0 (V={0} invariant) and the word that merges state 1 into 0 (rank-1 total constant); verdict depends on declared role predicate V",
+   "world": "crystal"
+  }
+ ],
+ "foundation": "Transformation Semigroup Foundation (TSF), Round 3 H4",
+ "geometry_layer": {
+  "c3_vs_c3_redundant": {
+   "green_summary_equal": true,
+   "monoid_size": 3,
+   "same_transformation_set": true,
+   "shortest_word_c3_for_r2": [
+    "r",
+    "r"
+   ],
+   "shortest_word_c3_red_for_r2": [
+    "s"
+   ],
+   "state_distance_0_to_2_c3": 2,
+   "state_distance_0_to_2_c3_red": 1
+  },
+  "hide_c2": {
+   "behavior_classes": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "minimal_dfa": {
+    "accept": [
+     1
+    ],
+    "is_aperiodic": true,
+    "is_group": false,
+    "is_regular": true,
+    "maximal_subgroup_orders": [
+     1,
+     1
+    ],
+    "monoid_size": 2,
+    "nstates_minimal": 2,
+    "num_H_classes": 2,
+    "num_J_classes": 2,
+    "rank_spectrum": {
+     "1": 1,
+     "2": 1
+    },
+    "start": 0,
+    "transitions": {
+     "0:flip": 0,
+     "0:on": 1,
+     "1:flip": 1,
+     "1:on": 1
+    }
+   },
+   "observer_syntactic_is_aperiodic": true,
+   "realized_is_aperiodic": false,
+   "realized_is_regular": true,
+   "realized_maximal_subgroup_orders": [
+    2,
+    2
+   ],
+   "realized_monoid_size": 4,
+   "realized_rank_spectrum": {
+    "2": 2,
+    "4": 2
+   }
+  },
+  "obs_direct_vs_hidden": {
+   "behavior_classes_direct": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "behavior_classes_hidden": [
+    [
+     0
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "distance_to_accept_direct": 1,
+   "distance_to_accept_hidden": 2,
+   "minimal_dfa_direct": {
+    "accept": [
+     1
+    ],
+    "is_aperiodic": true,
+    "is_group": false,
+    "is_regular": true,
+    "maximal_subgroup_orders": [
+     1,
+     1
+    ],
+    "monoid_size": 2,
+    "nstates_minimal": 2,
+    "num_H_classes": 2,
+    "num_J_classes": 2,
+    "rank_spectrum": {
+     "1": 1,
+     "2": 1
+    },
+    "start": 0,
+    "transitions": {
+     "0:a": 1,
+     "1:a": 1
+    }
+   },
+   "minimal_dfa_hidden": {
+    "accept": [
+     1
+    ],
+    "is_aperiodic": true,
+    "is_group": false,
+    "is_regular": true,
+    "maximal_subgroup_orders": [
+     1,
+     1
+    ],
+    "monoid_size": 2,
+    "nstates_minimal": 2,
+    "num_H_classes": 2,
+    "num_J_classes": 2,
+    "rank_spectrum": {
+     "1": 1,
+     "2": 1
+    },
+    "start": 0,
+    "transitions": {
+     "0:a": 1,
+     "1:a": 1
+    }
+   },
+   "realized_monoid_size_direct": 2,
+   "realized_monoid_size_hidden": 3,
+   "realized_rank_spectrum_direct": {
+    "1": 1,
+    "2": 1
+   },
+   "realized_rank_spectrum_hidden": {
+    "1": 1,
+    "2": 1,
+    "3": 1
+   },
+   "syntactic_monoid_equal": true,
+   "trace_equivalence_up_to_length_6": {
+    "bound": 6,
+    "equivalent": true
+   }
+  }
+ },
+ "org_study": {
+  "collapse_vs_traps": {
+   "collapse_checks": {
+    "crystal_all_states": {
+     "S": [
+      0,
+      1
+     ],
+     "collapse_elements_count": 1,
+     "collapse_rank1_domain_sizes": [
+      2
+     ],
+     "min_image_size_on_S": 1,
+     "num_elements_defined_on_S": 2
+    },
+    "noise_all_states": {
+     "S": [
+      0,
+      1,
+      2
+     ],
+     "collapse_elements_count": 3,
+     "collapse_rank1_domain_sizes": [
+      3
+     ],
+     "min_image_size_on_S": 1,
+     "num_elements_defined_on_S": 4
+    },
+    "org3_V_110_111": {
+     "S": [
+      6,
+      7
+     ],
+     "collapse_elements_count": 0,
+     "collapse_rank1_domain_sizes": [],
+     "min_image_size_on_S": 2,
+     "num_elements_defined_on_S": 7
+    },
+    "org3_safe_V_110_111": {
+     "S": [
+      6,
+      7
+     ],
+     "collapse_elements_count": 0,
+     "collapse_rank1_domain_sizes": [],
+     "min_image_size_on_S": 2,
+     "num_elements_defined_on_S": 4
+    },
+    "org3_seed1_states": {
+     "S": [
+      4,
+      5,
+      6,
+      7
+     ],
+     "collapse_elements_count": 0,
+     "collapse_rank1_domain_sizes": [],
+     "min_image_size_on_S": 4,
+     "num_elements_defined_on_S": 2
+    }
+   },
+   "traps": {
+    "org3_Z_b0_zero": {
+     "closure_under_all_events": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "erase0_from_initial": 0,
+     "forward_closed": true,
+     "reachable_from_initial_4": true,
+     "seed1_forward_closed": false,
+     "seed1_reachable_from_4": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "shortest_word_to_erase0_outcome": [
+      "erase0"
+     ],
+     "states": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "org3_safe_Z_b0_zero": {
+     "Z_reachable_from_4": false,
+     "closure_under_all_events": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "forward_closed": true,
+     "reachable_from_initial_4": [
+      4,
+      5,
+      6,
+      7
+     ],
+     "seed1_forward_closed": true,
+     "states": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "org4_seed1_forward_closed": false,
+    "org4_shortest_chain_distances": {
+     "12": 1,
+     "14": 2,
+     "15": 3,
+     "8": 0
+    }
+   }
+  },
+  "event_cycle_vs_aperiodicity": {
+   "c3_element_periods": {
+    "1": 1,
+    "3": 2
+   },
+   "c3_event_cycle": null,
+   "interpretation": "event-graph 2-cycle exists in aperiodic org3 (all maximal subgroups trivial); aperiodicity concerns repeated words, not edges",
+   "org3_aperiodic": true,
+   "org3_element_periods": {
+    "1": 47
+   },
+   "org3_event_cycle": {
+    "a": "grow1",
+    "b": "decay1",
+    "x": 4,
+    "y": 6
+   }
+  },
+  "fixed_law_boundary": {
+   "element_periods_by_world": {
+    "c3": {
+     "1": 1,
+     "3": 2
+    },
+    "full_T3": {
+     "1": 16,
+     "2": 9,
+     "3": 2
+    },
+    "noise": {
+     "1": 4
+    },
+    "org3": {
+     "1": 47
+    },
+    "org4": {
+     "1": 189
+    },
+    "osc": {
+     "1": 1,
+     "2": 1
+    }
+   },
+   "orbit_bounds_by_world": {
+    "c3": {
+     "max_period": 3,
+     "max_preperiod": 0
+    },
+    "full_T3": {
+     "max_period": 3,
+     "max_preperiod": 2
+    },
+    "noise": {
+     "max_period": 1,
+     "max_preperiod": 1
+    },
+    "org3": {
+     "max_period": 1,
+     "max_preperiod": 2
+    },
+    "org4": {
+     "max_period": 1,
+     "max_preperiod": 2
+    },
+    "osc": {
+     "max_period": 2,
+     "max_preperiod": 0
+    }
+   },
+   "statement": "for every finite world, every element has an ultimately periodic action on every state and an idempotent power; cumulative role chains are finite (<= |P| for role poset P)"
+  },
+  "frame_extension": {
+   "embedding": "s -> 2*s (appending inactive site 3)",
+   "grow3_enabled_at_1110_state_14": true,
+   "grow3_output": 15,
+   "old_events_restrict_correctly": true,
+   "org3_chain": {
+    "chain": [
+     4,
+     6,
+     7
+    ],
+    "length_edges": 2,
+    "reachable_from_start": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "role_supports": [
+     [
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1,
+      2
+     ]
+    ],
+    "start": 4,
+    "steps": [
+     {
+      "distance": 1,
+      "from": 4,
+      "to": 6,
+      "word": [
+       "grow1"
+      ]
+     },
+     {
+      "distance": 1,
+      "from": 6,
+      "to": 7,
+      "word": [
+       "grow2"
+      ]
+     }
+    ]
+   },
+   "org3_max_role_chain": 2,
+   "org3_monoid_size": 47,
+   "org3_safe_chain": {
+    "chain": [
+     4,
+     6,
+     7
+    ],
+    "length_edges": 2,
+    "reachable_from_start": [
+     4,
+     5,
+     6,
+     7
+    ],
+    "role_supports": [
+     [
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1,
+      2
+     ]
+    ],
+    "start": 4,
+    "steps": [
+     {
+      "distance": 1,
+      "from": 4,
+      "to": 6,
+      "word": [
+       "grow1"
+      ]
+     },
+     {
+      "distance": 1,
+      "from": 6,
+      "to": 7,
+      "word": [
+       "grow2"
+      ]
+     }
+    ]
+   },
+   "org4_chain": {
+    "chain": [
+     8,
+     12,
+     14,
+     15
+    ],
+    "length_edges": 3,
+    "reachable_from_start": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "role_supports": [
+     [
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    "start": 8,
+    "steps": [
+     {
+      "distance": 1,
+      "from": 8,
+      "to": 12,
+      "word": [
+       "grow1"
+      ]
+     },
+     {
+      "distance": 1,
+      "from": 12,
+      "to": 14,
+      "word": [
+       "grow2"
+      ]
+     },
+     {
+      "distance": 1,
+      "from": 14,
+      "to": 15,
+      "word": [
+       "grow3"
+      ]
+     }
+    ]
+   },
+   "org4_max_role_chain": 3,
+   "org4_monoid_size": 189
+  },
+  "monoid_sizes": {
+   "org3": 47,
+   "org3_safe": 25,
+   "org4": 189
+  },
+  "org3_green": {
+   "J_ambient_char_holds": false,
+   "J_class_sizes": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    4,
+    4,
+    4,
+    4,
+    4,
+    16
+   ],
+   "J_matches_rank_partition": false,
+   "L_ambient_char_holds": true,
+   "L_class_sizes": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "L_matches_image_partition": true,
+   "R_ambient_char_holds": false,
+   "R_class_sizes": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    4,
+    4,
+    4,
+    4
+   ],
+   "R_matches_kernel_partition": false,
+   "maximal_subgroup_orders": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "num_H": 47,
+   "num_J": 15,
+   "num_L": 19,
+   "num_R": 33,
+   "num_idempotents": 8
+  },
+  "rank1_ambiguity": {
+   "c3": {
+    "num_rank1_elements": 0,
+    "rank1_domain_size_distribution": {}
+   },
+   "crystal": {
+    "num_rank1_elements": 1,
+    "rank1_domain_size_distribution": {
+     "2": 1
+    }
+   },
+   "full_T3": {
+    "num_rank1_elements": 3,
+    "rank1_domain_size_distribution": {
+     "3": 3
+    }
+   },
+   "inc": {
+    "num_rank1_elements": 0,
+    "rank1_domain_size_distribution": {}
+   },
+   "noise": {
+    "num_rank1_elements": 3,
+    "rank1_domain_size_distribution": {
+     "3": 3
+    }
+   },
+   "org3": {
+    "num_rank1_elements": 32,
+    "rank1_domain_size_distribution": {
+     "1": 32
+    }
+   },
+   "org3_growth_witness": {
+    "domain": [
+     4
+    ],
+    "element": [
+     -1,
+     -1,
+     -1,
+     -1,
+     7,
+     -1,
+     -1,
+     -1
+    ],
+    "image": [
+     7
+    ],
+    "is_partial_injective": true,
+    "is_total": false,
+    "maps_initial_4_to_7": true,
+    "rank": 1,
+    "word": [
+     "grow1",
+     "grow2"
+    ]
+   },
+   "org3_safe": {
+    "num_rank1_elements": 16,
+    "rank1_domain_size_distribution": {
+     "1": 16
+    }
+   },
+   "osc": {
+    "num_rank1_elements": 0,
+    "rank1_domain_size_distribution": {}
+   }
+  },
+  "repair_ladder": {
+   "expected_ladder": {
+    "seed_uniform": true,
+    "single_uniform": true,
+    "two_mode_obs": {
+     "b0_b1": true,
+     "b0_b2": false,
+     "b0_only": false,
+     "b1_b2": true,
+     "full_state": true,
+     "no_observation": false
+    },
+    "two_mode_per_state": true,
+    "two_mode_uniform": false
+   },
+   "seed_role_damage_decay1": {
+    "V": [
+     4,
+     5,
+     6,
+     7
+    ],
+    "damage_family": [
+     [
+      "decay1"
+     ]
+    ],
+    "damage_pairs": [
+     {
+      "damage": "decay1",
+      "outcome": 4,
+      "source": 6
+     },
+     {
+      "damage": "decay1",
+      "outcome": 5,
+      "source": 7
+     }
+    ],
+    "num_repairs_for_outcome": {
+     "4": 7,
+     "5": 8
+    },
+    "observation_feedback": [
+     {
+      "classes": {
+       "0": [
+        4,
+        5
+       ]
+      },
+      "observation": "no_observation",
+      "policy": {
+       "0": []
+      },
+      "possible": true
+     },
+     {
+      "classes": {
+       "1": [
+        4,
+        5
+       ]
+      },
+      "observation": "b0_only",
+      "policy": {
+       "1": []
+      },
+      "possible": true
+     },
+     {
+      "classes": {
+       "(1, 0)": [
+        4,
+        5
+       ]
+      },
+      "observation": "b0_b1",
+      "policy": {
+       "(1, 0)": []
+      },
+      "possible": true
+     },
+     {
+      "classes": {
+       "(1, 0)": [
+        4
+       ],
+       "(1, 1)": [
+        5
+       ]
+      },
+      "observation": "b0_b2",
+      "policy": {
+       "(1, 0)": [],
+       "(1, 1)": []
+      },
+      "possible": true
+     },
+     {
+      "classes": {
+       "(0, 0)": [
+        4
+       ],
+       "(0, 1)": [
+        5
+       ]
+      },
+      "observation": "b1_b2",
+      "policy": {
+       "(0, 0)": [],
+       "(0, 1)": []
+      },
+      "possible": true
+     },
+     {
+      "classes": {
+       "4": [
+        4
+       ],
+       "5": [
+        5
+       ]
+      },
+      "observation": "full_state",
+      "policy": {
+       "4": [],
+       "5": []
+      },
+      "possible": true
+     }
+    ],
+    "outcomes": [
+     4,
+     5
+    ],
+    "per_state_exists": true,
+    "per_state_repairable": {
+     "4": true,
+     "5": true
+    },
+    "repairs_for_outcome": {
+     "4": [
+      [],
+      [
+       "grow1"
+      ],
+      [
+       "grow1",
+       "decay1"
+      ],
+      [
+       "grow1",
+       "grow2"
+      ],
+      [
+       "grow1",
+       "grow2",
+       "decay1"
+      ],
+      [
+       "grow1",
+       "grow2",
+       "decay2"
+      ],
+      [
+       "grow1",
+       "grow2",
+       "decay1",
+       "decay2"
+      ]
+     ],
+     "5": [
+      [],
+      [
+       "decay2"
+      ],
+      [
+       "grow1"
+      ],
+      [
+       "grow1",
+       "decay1"
+      ],
+      [
+       "grow1",
+       "decay2"
+      ],
+      [
+       "grow1",
+       "decay1",
+       "decay2"
+      ],
+      [
+       "grow1",
+       "decay2",
+       "grow2"
+      ],
+      [
+       "grow1",
+       "decay2",
+       "grow2",
+       "decay1"
+      ]
+     ]
+    },
+    "uniform_exists": true,
+    "uniform_repairs": [
+     [],
+     [
+      "grow1"
+     ],
+     [
+      "grow1",
+      "decay1"
+     ]
+    ]
+   },
+   "setup": {
+    "V": [
+     6,
+     7
+    ],
+    "V_meaning": "states 110,111: sites 0 and 1 active"
+   },
+   "single_damage_decay1": {
+    "V": [
+     6,
+     7
+    ],
+    "damage_family": [
+     [
+      "decay1"
+     ]
+    ],
+    "damage_pairs": [
+     {
+      "damage": "decay1",
+      "outcome": 4,
+      "source": 6
+     },
+     {
+      "damage": "decay1",
+      "outcome": 5,
+      "source": 7
+     }
+    ],
+    "num_repairs_for_outcome": {
+     "4": 3,
+     "5": 3
+    },
+    "observation_feedback": [
+     {
+      "classes": {
+       "0": [
+        4,
+        5
+       ]
+      },
+      "observation": "no_observation",
+      "policy": {
+       "0": [
+        "grow1"
+       ]
+      },
+      "possible": true
+     },
+     {
+      "classes": {
+       "1": [
+        4,
+        5
+       ]
+      },
+      "observation": "b0_only",
+      "policy": {
+       "1": [
+        "grow1"
+       ]
+      },
+      "possible": true
+     },
+     {
+      "classes": {
+       "(1, 0)": [
+        4,
+        5
+       ]
+      },
+      "observation": "b0_b1",
+      "policy": {
+       "(1, 0)": [
+        "grow1"
+       ]
+      },
+      "possible": true
+     },
+     {
+      "classes": {
+       "(1, 0)": [
+        4
+       ],
+       "(1, 1)": [
+        5
+       ]
+      },
+      "observation": "b0_b2",
+      "policy": {
+       "(1, 0)": [
+        "grow1"
+       ],
+       "(1, 1)": [
+        "grow1"
+       ]
+      },
+      "possible": true
+     },
+     {
+      "classes": {
+       "(0, 0)": [
+        4
+       ],
+       "(0, 1)": [
+        5
+       ]
+      },
+      "observation": "b1_b2",
+      "policy": {
+       "(0, 0)": [
+        "grow1"
+       ],
+       "(0, 1)": [
+        "grow1"
+       ]
+      },
+      "possible": true
+     },
+     {
+      "classes": {
+       "4": [
+        4
+       ],
+       "5": [
+        5
+       ]
+      },
+      "observation": "full_state",
+      "policy": {
+       "4": [
+        "grow1"
+       ],
+       "5": [
+        "grow1"
+       ]
+      },
+      "possible": true
+     }
+    ],
+    "outcomes": [
+     4,
+     5
+    ],
+    "per_state_exists": true,
+    "per_state_repairable": {
+     "4": true,
+     "5": true
+    },
+    "repairs_for_outcome": {
+     "4": [
+      [
+       "grow1"
+      ],
+      [
+       "grow1",
+       "grow2"
+      ],
+      [
+       "grow1",
+       "grow2",
+       "decay2"
+      ]
+     ],
+     "5": [
+      [
+       "grow1"
+      ],
+      [
+       "grow1",
+       "decay2"
+      ],
+      [
+       "grow1",
+       "decay2",
+       "grow2"
+      ]
+     ]
+    },
+    "uniform_exists": true,
+    "uniform_repairs": [
+     [
+      "grow1"
+     ]
+    ]
+   },
+   "two_mode_damage_decay1_decay2": {
+    "V": [
+     6,
+     7
+    ],
+    "damage_family": [
+     [
+      "decay1"
+     ],
+     [
+      "decay2"
+     ]
+    ],
+    "damage_pairs": [
+     {
+      "damage": "decay1",
+      "outcome": 4,
+      "source": 6
+     },
+     {
+      "damage": "decay1",
+      "outcome": 5,
+      "source": 7
+     },
+     {
+      "damage": "decay2",
+      "outcome": 6,
+      "source": 7
+     }
+    ],
+    "num_repairs_for_outcome": {
+     "4": 3,
+     "5": 3,
+     "6": 4
+    },
+    "observation_feedback": [
+     {
+      "classes": {
+       "0": [
+        4,
+        5,
+        6
+       ]
+      },
+      "observation": "no_observation",
+      "policy": {
+       "0": null
+      },
+      "possible": false
+     },
+     {
+      "classes": {
+       "1": [
+        4,
+        5,
+        6
+       ]
+      },
+      "observation": "b0_only",
+      "policy": {
+       "1": null
+      },
+      "possible": false
+     },
+     {
+      "classes": {
+       "(1, 0)": [
+        4,
+        5
+       ],
+       "(1, 1)": [
+        6
+       ]
+      },
+      "observation": "b0_b1",
+      "policy": {
+       "(1, 0)": [
+        "grow1"
+       ],
+       "(1, 1)": []
+      },
+      "possible": true
+     },
+     {
+      "classes": {
+       "(1, 0)": [
+        4,
+        6
+       ],
+       "(1, 1)": [
+        5
+       ]
+      },
+      "observation": "b0_b2",
+      "policy": {
+       "(1, 0)": null,
+       "(1, 1)": [
+        "grow1"
+       ]
+      },
+      "possible": false
+     },
+     {
+      "classes": {
+       "(0, 0)": [
+        4
+       ],
+       "(0, 1)": [
+        5
+       ],
+       "(1, 0)": [
+        6
+       ]
+      },
+      "observation": "b1_b2",
+      "policy": {
+       "(0, 0)": [
+        "grow1"
+       ],
+       "(0, 1)": [
+        "grow1"
+       ],
+       "(1, 0)": []
+      },
+      "possible": true
+     },
+     {
+      "classes": {
+       "4": [
+        4
+       ],
+       "5": [
+        5
+       ],
+       "6": [
+        6
+       ]
+      },
+      "observation": "full_state",
+      "policy": {
+       "4": [
+        "grow1"
+       ],
+       "5": [
+        "grow1"
+       ],
+       "6": []
+      },
+      "possible": true
+     }
+    ],
+    "outcomes": [
+     4,
+     5,
+     6
+    ],
+    "per_state_exists": true,
+    "per_state_repairable": {
+     "4": true,
+     "5": true,
+     "6": true
+    },
+    "repairs_for_outcome": {
+     "4": [
+      [
+       "grow1"
+      ],
+      [
+       "grow1",
+       "grow2"
+      ],
+      [
+       "grow1",
+       "grow2",
+       "decay2"
+      ]
+     ],
+     "5": [
+      [
+       "grow1"
+      ],
+      [
+       "grow1",
+       "decay2"
+      ],
+      [
+       "grow1",
+       "decay2",
+       "grow2"
+      ]
+     ],
+     "6": [
+      [],
+      [
+       "grow2"
+      ],
+      [
+       "decay1",
+       "grow1"
+      ],
+      [
+       "grow2",
+       "decay2"
+      ]
+     ]
+    },
+    "uniform_exists": false,
+    "uniform_repairs": []
+   }
+  }
+ },
+ "summary_counts": {
+  "monoid_sizes": {
+   "c3": 3,
+   "c3_red": 3,
+   "crystal": 2,
+   "full_T3": 27,
+   "hide_c2": 4,
+   "inc": 2,
+   "noise": 4,
+   "obs_direct": 2,
+   "obs_hidden": 3,
+   "org3": 47,
+   "org3_safe": 25,
+   "org4": 189,
+   "osc": 2,
+   "sing": 1
+  },
+  "num_worlds": 14,
+  "org3_J_classes": 15,
+  "org3_L_classes": 19,
+  "org3_R_classes": 33,
+  "org3_aperiodic": true,
+  "org3_partial_injective": true,
+  "org4_J_classes": 33,
+  "org4_aperiodic": true
+ },
+ "sync_aperiodic_table": {
+  "grouped": {
+   "sync=False,aperiodic=False": [
+    "osc",
+    "c3",
+    "c3_red"
+   ],
+   "sync=False,aperiodic=True": [
+    "inc"
+   ],
+   "sync=True,aperiodic=False": [
+    "full_T3"
+   ],
+   "sync=True,aperiodic=True": [
+    "sing",
+    "crystal",
+    "noise"
+   ]
+  },
+  "worlds": {
+   "c3": {
+    "aperiodic": false,
+    "is_group": true,
+    "is_regular": true,
+    "maximal_subgroup_orders": [
+     3
+    ],
+    "num_elements": 3,
+    "rank_spectrum": {
+     "3": 3
+    },
+    "synchronizing_total": false
+   },
+   "c3_red": {
+    "aperiodic": false,
+    "is_group": true,
+    "is_regular": true,
+    "maximal_subgroup_orders": [
+     3
+    ],
+    "num_elements": 3,
+    "rank_spectrum": {
+     "3": 3
+    },
+    "synchronizing_total": false
+   },
+   "crystal": {
+    "aperiodic": true,
+    "is_group": false,
+    "is_regular": true,
+    "maximal_subgroup_orders": [
+     1,
+     1
+    ],
+    "num_elements": 2,
+    "rank_spectrum": {
+     "1": 1,
+     "2": 1
+    },
+    "synchronizing_total": true
+   },
+   "full_T3": {
+    "aperiodic": false,
+    "is_group": false,
+    "is_regular": true,
+    "maximal_subgroup_orders": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     6
+    ],
+    "num_elements": 27,
+    "rank_spectrum": {
+     "1": 3,
+     "2": 18,
+     "3": 6
+    },
+    "synchronizing_total": true
+   },
+   "inc": {
+    "aperiodic": true,
+    "is_group": false,
+    "is_regular": true,
+    "maximal_subgroup_orders": [
+     1,
+     1
+    ],
+    "num_elements": 2,
+    "rank_spectrum": {
+     "2": 1,
+     "3": 1
+    },
+    "synchronizing_total": false
+   },
+   "noise": {
+    "aperiodic": true,
+    "is_group": false,
+    "is_regular": true,
+    "maximal_subgroup_orders": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "num_elements": 4,
+    "rank_spectrum": {
+     "1": 3,
+     "3": 1
+    },
+    "synchronizing_total": true
+   },
+   "osc": {
+    "aperiodic": false,
+    "is_group": true,
+    "is_regular": true,
+    "maximal_subgroup_orders": [
+     2
+    ],
+    "num_elements": 2,
+    "rank_spectrum": {
+     "2": 2
+    },
+    "synchronizing_total": false
+   },
+   "sing": {
+    "aperiodic": true,
+    "is_group": true,
+    "is_regular": true,
+    "maximal_subgroup_orders": [
+     1
+    ],
+    "num_elements": 1,
+    "rank_spectrum": {
+     "1": 1
+    },
+    "synchronizing_total": true
+   }
+  }
+ },
+ "worlds": {
+  "c3": {
+   "alphabet": [
+    "r"
+   ],
+   "description": "3-cycle group C3, single generator presentation",
+   "elements_ordered": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     1,
+     2,
+     0
+    ],
+    [
+     2,
+     0,
+     1
+    ]
+   ],
+   "green_partitions": {
+    "D": [
+     [
+      0,
+      1,
+      2
+     ]
+    ],
+    "H": [
+     [
+      0,
+      1,
+      2
+     ]
+    ],
+    "J": [
+     [
+      0,
+      1,
+      2
+     ]
+    ],
+    "L": [
+     [
+      0,
+      1,
+      2
+     ]
+    ],
+    "R": [
+     [
+      0,
+      1,
+      2
+     ]
+    ]
+   },
+   "idempotent_indices": [
+    0
+   ],
+   "initial": 0,
+   "monoid": {
+    "D_equals_J": true,
+    "H_class_sizes": [
+     3
+    ],
+    "J_ambient_char_holds": true,
+    "J_class_sizes": [
+     3
+    ],
+    "J_matches_rank_partition": true,
+    "L_ambient_char_holds": true,
+    "L_class_sizes": [
+     3
+    ],
+    "L_matches_image_partition": true,
+    "R_ambient_char_holds": true,
+    "R_class_sizes": [
+     3
+    ],
+    "R_matches_kernel_partition": true,
+    "all_partial_injective": true,
+    "element_periods": {
+     "1": 1,
+     "3": 2
+    },
+    "is_aperiodic_by_subgroups": false,
+    "is_aperiodic_direct": false,
+    "is_group": true,
+    "is_regular": true,
+    "maximal_subgroup_orders": [
+     3
+    ],
+    "maximal_subgroups_valid": true,
+    "min_rank": 3,
+    "min_rank_layer_is_ideal": true,
+    "min_rank_layer_is_single_J_class": true,
+    "num_D_classes": 1,
+    "num_H_classes": 1,
+    "num_J_classes": 1,
+    "num_L_classes": 1,
+    "num_R_classes": 1,
+    "num_elements": 3,
+    "num_idempotents": 1,
+    "num_min_rank": 3,
+    "num_units": 3,
+    "rank_spectrum": {
+     "3": 3
+    }
+   },
+   "n_states": 3,
+   "name": "c3",
+   "num_total_constant_elements": 0,
+   "obs": [
+    0,
+    1,
+    2
+   ],
+   "orbit_bounds": {
+    "max_period": 3,
+    "max_preperiod": 0
+   },
+   "rank1_domain_size_distribution": {},
+   "shortest_word_lengths": {
+    "0": 1,
+    "1": 1,
+    "2": 1
+   },
+   "state_distances_from_initial": {
+    "0": 0,
+    "1": 1,
+    "2": 2
+   },
+   "synchronizing_total": false
+  },
+  "c3_red": {
+   "alphabet": [
+    "r",
+    "s"
+   ],
+   "description": "same C3 transformation set, redundant generator s=r^2",
+   "elements_ordered": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     1,
+     2,
+     0
+    ],
+    [
+     2,
+     0,
+     1
+    ]
+   ],
+   "green_partitions": {
+    "D": [
+     [
+      0,
+      1,
+      2
+     ]
+    ],
+    "H": [
+     [
+      0,
+      1,
+      2
+     ]
+    ],
+    "J": [
+     [
+      0,
+      1,
+      2
+     ]
+    ],
+    "L": [
+     [
+      0,
+      1,
+      2
+     ]
+    ],
+    "R": [
+     [
+      0,
+      1,
+      2
+     ]
+    ]
+   },
+   "idempotent_indices": [
+    0
+   ],
+   "initial": 0,
+   "monoid": {
+    "D_equals_J": true,
+    "H_class_sizes": [
+     3
+    ],
+    "J_ambient_char_holds": true,
+    "J_class_sizes": [
+     3
+    ],
+    "J_matches_rank_partition": true,
+    "L_ambient_char_holds": true,
+    "L_class_sizes": [
+     3
+    ],
+    "L_matches_image_partition": true,
+    "R_ambient_char_holds": true,
+    "R_class_sizes": [
+     3
+    ],
+    "R_matches_kernel_partition": true,
+    "all_partial_injective": true,
+    "element_periods": {
+     "1": 1,
+     "3": 2
+    },
+    "is_aperiodic_by_subgroups": false,
+    "is_aperiodic_direct": false,
+    "is_group": true,
+    "is_regular": true,
+    "maximal_subgroup_orders": [
+     3
+    ],
+    "maximal_subgroups_valid": true,
+    "min_rank": 3,
+    "min_rank_layer_is_ideal": true,
+    "min_rank_layer_is_single_J_class": true,
+    "num_D_classes": 1,
+    "num_H_classes": 1,
+    "num_J_classes": 1,
+    "num_L_classes": 1,
+    "num_R_classes": 1,
+    "num_elements": 3,
+    "num_idempotents": 1,
+    "num_min_rank": 3,
+    "num_units": 3,
+    "rank_spectrum": {
+     "3": 3
+    }
+   },
+   "n_states": 3,
+   "name": "c3_red",
+   "num_total_constant_elements": 0,
+   "obs": [
+    0,
+    1,
+    2
+   ],
+   "orbit_bounds": {
+    "max_period": 3,
+    "max_preperiod": 0
+   },
+   "rank1_domain_size_distribution": {},
+   "shortest_word_lengths": {
+    "0": 1,
+    "1": 2
+   },
+   "state_distances_from_initial": {
+    "0": 0,
+    "1": 1,
+    "2": 1
+   },
+   "synchronizing_total": false
+  },
+  "crystal": {
+   "alphabet": [
+    "settle"
+   ],
+   "description": "static absorbing crystal 0; settle merges 1 into 0",
+   "elements_ordered": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "green_partitions": {
+    "D": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "H": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "J": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "L": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "R": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ]
+   },
+   "idempotent_indices": [
+    0,
+    1
+   ],
+   "initial": 0,
+   "monoid": {
+    "D_equals_J": true,
+    "H_class_sizes": [
+     1,
+     1
+    ],
+    "J_ambient_char_holds": true,
+    "J_class_sizes": [
+     1,
+     1
+    ],
+    "J_matches_rank_partition": true,
+    "L_ambient_char_holds": true,
+    "L_class_sizes": [
+     1,
+     1
+    ],
+    "L_matches_image_partition": true,
+    "R_ambient_char_holds": true,
+    "R_class_sizes": [
+     1,
+     1
+    ],
+    "R_matches_kernel_partition": true,
+    "all_partial_injective": false,
+    "element_periods": {
+     "1": 2
+    },
+    "is_aperiodic_by_subgroups": true,
+    "is_aperiodic_direct": true,
+    "is_group": false,
+    "is_regular": true,
+    "maximal_subgroup_orders": [
+     1,
+     1
+    ],
+    "maximal_subgroups_valid": true,
+    "min_rank": 1,
+    "min_rank_layer_is_ideal": true,
+    "min_rank_layer_is_single_J_class": true,
+    "num_D_classes": 2,
+    "num_H_classes": 2,
+    "num_J_classes": 2,
+    "num_L_classes": 2,
+    "num_R_classes": 2,
+    "num_elements": 2,
+    "num_idempotents": 2,
+    "num_min_rank": 1,
+    "num_units": 1,
+    "rank_spectrum": {
+     "1": 1,
+     "2": 1
+    }
+   },
+   "n_states": 2,
+   "name": "crystal",
+   "num_total_constant_elements": 1,
+   "obs": [
+    0,
+    1
+   ],
+   "orbit_bounds": {
+    "max_period": 1,
+    "max_preperiod": 1
+   },
+   "rank1_domain_size_distribution": {
+    "2": 1
+   },
+   "shortest_word_lengths": {
+    "0": 1,
+    "1": 1
+   },
+   "state_distances_from_initial": {
+    "0": 0
+   },
+   "synchronizing_total": true
+  },
+  "full_T3": {
+   "alphabet": [
+    "map000",
+    "map001",
+    "map002",
+    "map010",
+    "map011",
+    "map012",
+    "map020",
+    "map021",
+    "map022",
+    "map100",
+    "map101",
+    "map102",
+    "map110",
+    "map111",
+    "map112",
+    "map120",
+    "map121",
+    "map122",
+    "map200",
+    "map201",
+    "map202",
+    "map210",
+    "map211",
+    "map212",
+    "map220",
+    "map221",
+    "map222"
+   ],
+   "description": "full transformation monoid T_3 (27 total maps as events)",
+   "elements_ordered": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     2
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     2,
+     0
+    ],
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     2,
+     2
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     2
+    ],
+    [
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     2
+    ],
+    [
+     1,
+     2,
+     0
+    ],
+    [
+     1,
+     2,
+     1
+    ],
+    [
+     1,
+     2,
+     2
+    ],
+    [
+     2,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     1
+    ],
+    [
+     2,
+     0,
+     2
+    ],
+    [
+     2,
+     1,
+     0
+    ],
+    [
+     2,
+     1,
+     1
+    ],
+    [
+     2,
+     1,
+     2
+    ],
+    [
+     2,
+     2,
+     0
+    ],
+    [
+     2,
+     2,
+     1
+    ],
+    [
+     2,
+     2,
+     2
+    ]
+   ],
+   "green_partitions": {
+    "D": [
+     [
+      0,
+      13,
+      26
+     ],
+     [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      9,
+      10,
+      12,
+      14,
+      16,
+      17,
+      18,
+      20,
+      22,
+      23,
+      24,
+      25
+     ],
+     [
+      5,
+      7,
+      11,
+      15,
+      19,
+      21
+     ]
+    ],
+    "H": [
+     [
+      0
+     ],
+     [
+      1,
+      12
+     ],
+     [
+      2,
+      24
+     ],
+     [
+      3,
+      10
+     ],
+     [
+      4,
+      9
+     ],
+     [
+      5,
+      7,
+      11,
+      15,
+      19,
+      21
+     ],
+     [
+      6,
+      20
+     ],
+     [
+      8,
+      18
+     ],
+     [
+      13
+     ],
+     [
+      14,
+      25
+     ],
+     [
+      16,
+      23
+     ],
+     [
+      17,
+      22
+     ],
+     [
+      26
+     ]
+    ],
+    "J": [
+     [
+      0,
+      13,
+      26
+     ],
+     [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      9,
+      10,
+      12,
+      14,
+      16,
+      17,
+      18,
+      20,
+      22,
+      23,
+      24,
+      25
+     ],
+     [
+      5,
+      7,
+      11,
+      15,
+      19,
+      21
+     ]
+    ],
+    "L": [
+     [
+      0
+     ],
+     [
+      1,
+      3,
+      4,
+      9,
+      10,
+      12
+     ],
+     [
+      2,
+      6,
+      8,
+      18,
+      20,
+      24
+     ],
+     [
+      5,
+      7,
+      11,
+      15,
+      19,
+      21
+     ],
+     [
+      13
+     ],
+     [
+      14,
+      16,
+      17,
+      22,
+      23,
+      25
+     ],
+     [
+      26
+     ]
+    ],
+    "R": [
+     [
+      0,
+      13,
+      26
+     ],
+     [
+      1,
+      2,
+      12,
+      14,
+      24,
+      25
+     ],
+     [
+      3,
+      6,
+      10,
+      16,
+      20,
+      23
+     ],
+     [
+      4,
+      8,
+      9,
+      17,
+      18,
+      22
+     ],
+     [
+      5,
+      7,
+      11,
+      15,
+      19,
+      21
+     ]
+    ]
+   },
+   "idempotent_indices": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    13,
+    14,
+    23,
+    26
+   ],
+   "initial": 0,
+   "monoid": {
+    "D_equals_J": true,
+    "H_class_sizes": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     6
+    ],
+    "J_ambient_char_holds": true,
+    "J_class_sizes": [
+     3,
+     6,
+     18
+    ],
+    "J_matches_rank_partition": true,
+    "L_ambient_char_holds": true,
+    "L_class_sizes": [
+     1,
+     1,
+     1,
+     6,
+     6,
+     6,
+     6
+    ],
+    "L_matches_image_partition": true,
+    "R_ambient_char_holds": true,
+    "R_class_sizes": [
+     3,
+     6,
+     6,
+     6,
+     6
+    ],
+    "R_matches_kernel_partition": true,
+    "all_partial_injective": false,
+    "element_periods": {
+     "1": 16,
+     "2": 9,
+     "3": 2
+    },
+    "is_aperiodic_by_subgroups": false,
+    "is_aperiodic_direct": false,
+    "is_group": false,
+    "is_regular": true,
+    "maximal_subgroup_orders": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     6
+    ],
+    "maximal_subgroups_valid": true,
+    "min_rank": 1,
+    "min_rank_layer_is_ideal": true,
+    "min_rank_layer_is_single_J_class": true,
+    "num_D_classes": 3,
+    "num_H_classes": 13,
+    "num_J_classes": 3,
+    "num_L_classes": 7,
+    "num_R_classes": 5,
+    "num_elements": 27,
+    "num_idempotents": 10,
+    "num_min_rank": 3,
+    "num_units": 6,
+    "rank_spectrum": {
+     "1": 3,
+     "2": 18,
+     "3": 6
+    }
+   },
+   "n_states": 3,
+   "name": "full_T3",
+   "num_total_constant_elements": 3,
+   "obs": [
+    0,
+    1,
+    2
+   ],
+   "orbit_bounds": {
+    "max_period": 3,
+    "max_preperiod": 2
+   },
+   "rank1_domain_size_distribution": {
+    "3": 3
+   },
+   "shortest_word_lengths": {
+    "0": 1,
+    "1": 26
+   },
+   "state_distances_from_initial": {
+    "0": 0,
+    "1": 1,
+    "2": 1
+   },
+   "synchronizing_total": true
+  },
+  "hide_c2": {
+   "alphabet": [
+    "on",
+    "flip"
+   ],
+   "behavior_classes": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "description": "visible latch 'on' plus unobserved C2 toggle 'flip'",
+   "elements_ordered": [
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     1,
+     0,
+     3,
+     2
+    ],
+    [
+     2,
+     3,
+     2,
+     3
+    ],
+    [
+     3,
+     2,
+     3,
+     2
+    ]
+   ],
+   "green_partitions": {
+    "D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "H": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "J": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "L": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "R": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ]
+   },
+   "idempotent_indices": [
+    0,
+    2
+   ],
+   "initial": 0,
+   "minimal_dfa": {
+    "accept": [
+     1
+    ],
+    "is_aperiodic": true,
+    "is_group": false,
+    "is_regular": true,
+    "maximal_subgroup_orders": [
+     1,
+     1
+    ],
+    "monoid_size": 2,
+    "nstates_minimal": 2,
+    "num_H_classes": 2,
+    "num_J_classes": 2,
+    "rank_spectrum": {
+     "1": 1,
+     "2": 1
+    },
+    "start": 0,
+    "transitions": {
+     "0:flip": 0,
+     "0:on": 1,
+     "1:flip": 1,
+     "1:on": 1
+    }
+   },
+   "monoid": {
+    "D_equals_J": true,
+    "H_class_sizes": [
+     2,
+     2
+    ],
+    "J_ambient_char_holds": true,
+    "J_class_sizes": [
+     2,
+     2
+    ],
+    "J_matches_rank_partition": true,
+    "L_ambient_char_holds": true,
+    "L_class_sizes": [
+     2,
+     2
+    ],
+    "L_matches_image_partition": true,
+    "R_ambient_char_holds": true,
+    "R_class_sizes": [
+     2,
+     2
+    ],
+    "R_matches_kernel_partition": true,
+    "all_partial_injective": false,
+    "element_periods": {
+     "1": 2,
+     "2": 2
+    },
+    "is_aperiodic_by_subgroups": false,
+    "is_aperiodic_direct": false,
+    "is_group": false,
+    "is_regular": true,
+    "maximal_subgroup_orders": [
+     2,
+     2
+    ],
+    "maximal_subgroups_valid": true,
+    "min_rank": 2,
+    "min_rank_layer_is_ideal": true,
+    "min_rank_layer_is_single_J_class": true,
+    "num_D_classes": 2,
+    "num_H_classes": 2,
+    "num_J_classes": 2,
+    "num_L_classes": 2,
+    "num_R_classes": 2,
+    "num_elements": 4,
+    "num_idempotents": 2,
+    "num_min_rank": 2,
+    "num_units": 2,
+    "rank_spectrum": {
+     "2": 2,
+     "4": 2
+    }
+   },
+   "n_states": 4,
+   "name": "hide_c2",
+   "num_total_constant_elements": 0,
+   "obs": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "orbit_bounds": {
+    "max_period": 2,
+    "max_preperiod": 1
+   },
+   "rank1_domain_size_distribution": {},
+   "shortest_word_lengths": {
+    "0": 1,
+    "1": 2,
+    "2": 1
+   },
+   "state_distances_from_initial": {
+    "0": 0,
+    "1": 1,
+    "2": 1,
+    "3": 2
+   },
+   "synchronizing_total": false
+  },
+  "inc": {
+   "alphabet": [
+    "inc"
+   ],
+   "description": "idempotent rank-2 increasing map; aperiodic non-synchronizing",
+   "elements_ordered": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     1,
+     1,
+     2
+    ]
+   ],
+   "green_partitions": {
+    "D": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "H": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "J": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "L": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "R": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ]
+   },
+   "idempotent_indices": [
+    0,
+    1
+   ],
+   "initial": 0,
+   "monoid": {
+    "D_equals_J": true,
+    "H_class_sizes": [
+     1,
+     1
+    ],
+    "J_ambient_char_holds": true,
+    "J_class_sizes": [
+     1,
+     1
+    ],
+    "J_matches_rank_partition": true,
+    "L_ambient_char_holds": true,
+    "L_class_sizes": [
+     1,
+     1
+    ],
+    "L_matches_image_partition": true,
+    "R_ambient_char_holds": true,
+    "R_class_sizes": [
+     1,
+     1
+    ],
+    "R_matches_kernel_partition": true,
+    "all_partial_injective": false,
+    "element_periods": {
+     "1": 2
+    },
+    "is_aperiodic_by_subgroups": true,
+    "is_aperiodic_direct": true,
+    "is_group": false,
+    "is_regular": true,
+    "maximal_subgroup_orders": [
+     1,
+     1
+    ],
+    "maximal_subgroups_valid": true,
+    "min_rank": 2,
+    "min_rank_layer_is_ideal": true,
+    "min_rank_layer_is_single_J_class": true,
+    "num_D_classes": 2,
+    "num_H_classes": 2,
+    "num_J_classes": 2,
+    "num_L_classes": 2,
+    "num_R_classes": 2,
+    "num_elements": 2,
+    "num_idempotents": 2,
+    "num_min_rank": 1,
+    "num_units": 1,
+    "rank_spectrum": {
+     "2": 1,
+     "3": 1
+    }
+   },
+   "n_states": 3,
+   "name": "inc",
+   "num_total_constant_elements": 0,
+   "obs": [
+    0,
+    1,
+    2
+   ],
+   "orbit_bounds": {
+    "max_period": 1,
+    "max_preperiod": 1
+   },
+   "rank1_domain_size_distribution": {},
+   "shortest_word_lengths": {
+    "0": 1,
+    "1": 1
+   },
+   "state_distances_from_initial": {
+    "0": 0,
+    "1": 1
+   },
+   "synchronizing_total": false
+  },
+  "noise": {
+   "alphabet": [
+    "reset0",
+    "reset1",
+    "reset2"
+   ],
+   "description": "three total reset events; every nonempty word is constant",
+   "elements_ordered": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     2,
+     2,
+     2
+    ]
+   ],
+   "green_partitions": {
+    "D": [
+     [
+      0,
+      2,
+      3
+     ],
+     [
+      1
+     ]
+    ],
+    "H": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ]
+    ],
+    "J": [
+     [
+      0,
+      2,
+      3
+     ],
+     [
+      1
+     ]
+    ],
+    "L": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ]
+    ],
+    "R": [
+     [
+      0,
+      2,
+      3
+     ],
+     [
+      1
+     ]
+    ]
+   },
+   "idempotent_indices": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "initial": 0,
+   "monoid": {
+    "D_equals_J": true,
+    "H_class_sizes": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "J_ambient_char_holds": true,
+    "J_class_sizes": [
+     1,
+     3
+    ],
+    "J_matches_rank_partition": true,
+    "L_ambient_char_holds": true,
+    "L_class_sizes": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "L_matches_image_partition": true,
+    "R_ambient_char_holds": true,
+    "R_class_sizes": [
+     1,
+     3
+    ],
+    "R_matches_kernel_partition": true,
+    "all_partial_injective": false,
+    "element_periods": {
+     "1": 4
+    },
+    "is_aperiodic_by_subgroups": true,
+    "is_aperiodic_direct": true,
+    "is_group": false,
+    "is_regular": true,
+    "maximal_subgroup_orders": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "maximal_subgroups_valid": true,
+    "min_rank": 1,
+    "min_rank_layer_is_ideal": true,
+    "min_rank_layer_is_single_J_class": true,
+    "num_D_classes": 2,
+    "num_H_classes": 4,
+    "num_J_classes": 2,
+    "num_L_classes": 4,
+    "num_R_classes": 2,
+    "num_elements": 4,
+    "num_idempotents": 4,
+    "num_min_rank": 3,
+    "num_units": 1,
+    "rank_spectrum": {
+     "1": 3,
+     "3": 1
+    }
+   },
+   "n_states": 3,
+   "name": "noise",
+   "num_total_constant_elements": 3,
+   "obs": [
+    0,
+    1,
+    2
+   ],
+   "orbit_bounds": {
+    "max_period": 1,
+    "max_preperiod": 1
+   },
+   "rank1_domain_size_distribution": {
+    "3": 3
+   },
+   "shortest_word_lengths": {
+    "0": 1,
+    "1": 3
+   },
+   "state_distances_from_initial": {
+    "0": 0,
+    "1": 1,
+    "2": 1
+   },
+   "synchronizing_total": true
+  },
+  "obs_direct": {
+   "alphabet": [
+    "a"
+   ],
+   "behavior_classes": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "description": "direct realization: obs 0 --a--> 1 (accept)",
+   "elements_ordered": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "green_partitions": {
+    "D": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "H": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "J": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "L": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "R": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ]
+   },
+   "idempotent_indices": [
+    0,
+    1
+   ],
+   "initial": 0,
+   "minimal_dfa": {
+    "accept": [
+     1
+    ],
+    "is_aperiodic": true,
+    "is_group": false,
+    "is_regular": true,
+    "maximal_subgroup_orders": [
+     1,
+     1
+    ],
+    "monoid_size": 2,
+    "nstates_minimal": 2,
+    "num_H_classes": 2,
+    "num_J_classes": 2,
+    "rank_spectrum": {
+     "1": 1,
+     "2": 1
+    },
+    "start": 0,
+    "transitions": {
+     "0:a": 1,
+     "1:a": 1
+    }
+   },
+   "monoid": {
+    "D_equals_J": true,
+    "H_class_sizes": [
+     1,
+     1
+    ],
+    "J_ambient_char_holds": true,
+    "J_class_sizes": [
+     1,
+     1
+    ],
+    "J_matches_rank_partition": true,
+    "L_ambient_char_holds": true,
+    "L_class_sizes": [
+     1,
+     1
+    ],
+    "L_matches_image_partition": true,
+    "R_ambient_char_holds": true,
+    "R_class_sizes": [
+     1,
+     1
+    ],
+    "R_matches_kernel_partition": true,
+    "all_partial_injective": false,
+    "element_periods": {
+     "1": 2
+    },
+    "is_aperiodic_by_subgroups": true,
+    "is_aperiodic_direct": true,
+    "is_group": false,
+    "is_regular": true,
+    "maximal_subgroup_orders": [
+     1,
+     1
+    ],
+    "maximal_subgroups_valid": true,
+    "min_rank": 1,
+    "min_rank_layer_is_ideal": true,
+    "min_rank_layer_is_single_J_class": true,
+    "num_D_classes": 2,
+    "num_H_classes": 2,
+    "num_J_classes": 2,
+    "num_L_classes": 2,
+    "num_R_classes": 2,
+    "num_elements": 2,
+    "num_idempotents": 2,
+    "num_min_rank": 1,
+    "num_units": 1,
+    "rank_spectrum": {
+     "1": 1,
+     "2": 1
+    }
+   },
+   "n_states": 2,
+   "name": "obs_direct",
+   "num_total_constant_elements": 1,
+   "obs": [
+    0,
+    1
+   ],
+   "orbit_bounds": {
+    "max_period": 1,
+    "max_preperiod": 1
+   },
+   "rank1_domain_size_distribution": {
+    "2": 1
+   },
+   "shortest_word_lengths": {
+    "0": 1,
+    "1": 1
+   },
+   "state_distances_from_initial": {
+    "0": 0,
+    "1": 1
+   },
+   "synchronizing_total": true
+  },
+  "obs_hidden": {
+   "alphabet": [
+    "a"
+   ],
+   "behavior_classes": [
+    [
+     0
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "description": "hidden relay: 0 --a--> h(obs 1) --a--> 1(obs 1); same observed traces",
+   "elements_ordered": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     1,
+     2,
+     2
+    ],
+    [
+     2,
+     2,
+     2
+    ]
+   ],
+   "green_partitions": {
+    "D": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ]
+    ],
+    "H": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ]
+    ],
+    "J": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ]
+    ],
+    "L": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ]
+    ],
+    "R": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ]
+    ]
+   },
+   "idempotent_indices": [
+    0,
+    2
+   ],
+   "initial": 0,
+   "minimal_dfa": {
+    "accept": [
+     1
+    ],
+    "is_aperiodic": true,
+    "is_group": false,
+    "is_regular": true,
+    "maximal_subgroup_orders": [
+     1,
+     1
+    ],
+    "monoid_size": 2,
+    "nstates_minimal": 2,
+    "num_H_classes": 2,
+    "num_J_classes": 2,
+    "rank_spectrum": {
+     "1": 1,
+     "2": 1
+    },
+    "start": 0,
+    "transitions": {
+     "0:a": 1,
+     "1:a": 1
+    }
+   },
+   "monoid": {
+    "D_equals_J": true,
+    "H_class_sizes": [
+     1,
+     1,
+     1
+    ],
+    "J_ambient_char_holds": true,
+    "J_class_sizes": [
+     1,
+     1,
+     1
+    ],
+    "J_matches_rank_partition": true,
+    "L_ambient_char_holds": true,
+    "L_class_sizes": [
+     1,
+     1,
+     1
+    ],
+    "L_matches_image_partition": true,
+    "R_ambient_char_holds": true,
+    "R_class_sizes": [
+     1,
+     1,
+     1
+    ],
+    "R_matches_kernel_partition": true,
+    "all_partial_injective": false,
+    "element_periods": {
+     "1": 3
+    },
+    "is_aperiodic_by_subgroups": true,
+    "is_aperiodic_direct": true,
+    "is_group": false,
+    "is_regular": false,
+    "maximal_subgroup_orders": [
+     1,
+     1
+    ],
+    "maximal_subgroups_valid": true,
+    "min_rank": 1,
+    "min_rank_layer_is_ideal": true,
+    "min_rank_layer_is_single_J_class": true,
+    "num_D_classes": 3,
+    "num_H_classes": 3,
+    "num_J_classes": 3,
+    "num_L_classes": 3,
+    "num_R_classes": 3,
+    "num_elements": 3,
+    "num_idempotents": 2,
+    "num_min_rank": 1,
+    "num_units": 1,
+    "rank_spectrum": {
+     "1": 1,
+     "2": 1,
+     "3": 1
+    }
+   },
+   "n_states": 3,
+   "name": "obs_hidden",
+   "num_total_constant_elements": 1,
+   "obs": [
+    0,
+    1,
+    1
+   ],
+   "orbit_bounds": {
+    "max_period": 1,
+    "max_preperiod": 2
+   },
+   "rank1_domain_size_distribution": {
+    "3": 1
+   },
+   "shortest_word_lengths": {
+    "0": 1,
+    "1": 1,
+    "2": 1
+   },
+   "state_distances_from_initial": {
+    "0": 0,
+    "1": 1,
+    "2": 2
+   },
+   "synchronizing_total": true
+  },
+  "org3": {
+   "alphabet": [
+    "grow1",
+    "grow2",
+    "decay1",
+    "decay2",
+    "erase0"
+   ],
+   "description": "3-site binary local-event scaffold world with erase0 trap channel",
+   "elements_ordered": [
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     0
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     2
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     3
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     4
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     5
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     6
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     7
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     0,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     0,
+     1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     2,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     2,
+     3
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     3,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     4,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     4,
+     5
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     5,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     6,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     6,
+     7
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     7,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     0,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     0,
+     -1,
+     2
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     2,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     3,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     4,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     5,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     6,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     7,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     0,
+     1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     2,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     2,
+     3,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     3,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     4,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     4,
+     5,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     5,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     6,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     6,
+     7,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     7,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     -1,
+     4
+    ],
+    [
+     -1,
+     -1,
+     0,
+     1,
+     -1,
+     -1,
+     4,
+     5
+    ],
+    [
+     -1,
+     0,
+     -1,
+     2,
+     -1,
+     4,
+     -1,
+     6
+    ],
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   ],
+   "green_partitions": {
+    "D": [
+     [
+      0
+     ],
+     [
+      1,
+      9,
+      21,
+      30
+     ],
+     [
+      2,
+      11,
+      23,
+      33
+     ],
+     [
+      3,
+      12,
+      24,
+      34
+     ],
+     [
+      4,
+      14,
+      25,
+      36
+     ],
+     [
+      5,
+      6,
+      7,
+      8,
+      15,
+      17,
+      18,
+      20,
+      26,
+      27,
+      28,
+      29,
+      37,
+      39,
+      40,
+      42
+     ],
+     [
+      10,
+      31
+     ],
+     [
+      13,
+      35
+     ],
+     [
+      16,
+      19,
+      38,
+      41
+     ],
+     [
+      22
+     ],
+     [
+      32
+     ],
+     [
+      43
+     ],
+     [
+      44
+     ],
+     [
+      45
+     ],
+     [
+      46
+     ]
+    ],
+    "H": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ],
+     [
+      4
+     ],
+     [
+      5
+     ],
+     [
+      6
+     ],
+     [
+      7
+     ],
+     [
+      8
+     ],
+     [
+      9
+     ],
+     [
+      10
+     ],
+     [
+      11
+     ],
+     [
+      12
+     ],
+     [
+      13
+     ],
+     [
+      14
+     ],
+     [
+      15
+     ],
+     [
+      16
+     ],
+     [
+      17
+     ],
+     [
+      18
+     ],
+     [
+      19
+     ],
+     [
+      20
+     ],
+     [
+      21
+     ],
+     [
+      22
+     ],
+     [
+      23
+     ],
+     [
+      24
+     ],
+     [
+      25
+     ],
+     [
+      26
+     ],
+     [
+      27
+     ],
+     [
+      28
+     ],
+     [
+      29
+     ],
+     [
+      30
+     ],
+     [
+      31
+     ],
+     [
+      32
+     ],
+     [
+      33
+     ],
+     [
+      34
+     ],
+     [
+      35
+     ],
+     [
+      36
+     ],
+     [
+      37
+     ],
+     [
+      38
+     ],
+     [
+      39
+     ],
+     [
+      40
+     ],
+     [
+      41
+     ],
+     [
+      42
+     ],
+     [
+      43
+     ],
+     [
+      44
+     ],
+     [
+      45
+     ],
+     [
+      46
+     ]
+    ],
+    "J": [
+     [
+      0
+     ],
+     [
+      1,
+      9,
+      21,
+      30
+     ],
+     [
+      2,
+      11,
+      23,
+      33
+     ],
+     [
+      3,
+      12,
+      24,
+      34
+     ],
+     [
+      4,
+      14,
+      25,
+      36
+     ],
+     [
+      5,
+      6,
+      7,
+      8,
+      15,
+      17,
+      18,
+      20,
+      26,
+      27,
+      28,
+      29,
+      37,
+      39,
+      40,
+      42
+     ],
+     [
+      10,
+      31
+     ],
+     [
+      13,
+      35
+     ],
+     [
+      16,
+      19,
+      38,
+      41
+     ],
+     [
+      22
+     ],
+     [
+      32
+     ],
+     [
+      43
+     ],
+     [
+      44
+     ],
+     [
+      45
+     ],
+     [
+      46
+     ]
+    ],
+    "L": [
+     [
+      0
+     ],
+     [
+      1,
+      9,
+      21,
+      30
+     ],
+     [
+      2,
+      11,
+      23,
+      33
+     ],
+     [
+      3,
+      12,
+      24,
+      34
+     ],
+     [
+      4,
+      14,
+      25,
+      36
+     ],
+     [
+      5,
+      15,
+      26,
+      37
+     ],
+     [
+      6,
+      17,
+      27,
+      39
+     ],
+     [
+      7,
+      18,
+      28,
+      40
+     ],
+     [
+      8,
+      20,
+      29,
+      42
+     ],
+     [
+      10,
+      31
+     ],
+     [
+      13,
+      35
+     ],
+     [
+      16,
+      38
+     ],
+     [
+      19,
+      41
+     ],
+     [
+      22
+     ],
+     [
+      32
+     ],
+     [
+      43
+     ],
+     [
+      44
+     ],
+     [
+      45
+     ],
+     [
+      46
+     ]
+    ],
+    "R": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ],
+     [
+      4
+     ],
+     [
+      5,
+      6,
+      7,
+      8
+     ],
+     [
+      9
+     ],
+     [
+      10
+     ],
+     [
+      11
+     ],
+     [
+      12
+     ],
+     [
+      13
+     ],
+     [
+      14
+     ],
+     [
+      15,
+      17,
+      18,
+      20
+     ],
+     [
+      16,
+      19
+     ],
+     [
+      21
+     ],
+     [
+      22
+     ],
+     [
+      23
+     ],
+     [
+      24
+     ],
+     [
+      25
+     ],
+     [
+      26,
+      27,
+      28,
+      29
+     ],
+     [
+      30
+     ],
+     [
+      31
+     ],
+     [
+      32
+     ],
+     [
+      33
+     ],
+     [
+      34
+     ],
+     [
+      35
+     ],
+     [
+      36
+     ],
+     [
+      37,
+      39,
+      40,
+      42
+     ],
+     [
+      38,
+      41
+     ],
+     [
+      43
+     ],
+     [
+      44
+     ],
+     [
+      45
+     ],
+     [
+      46
+     ]
+    ]
+   },
+   "idempotent_indices": [
+    0,
+    8,
+    18,
+    19,
+    27,
+    37,
+    38,
+    46
+   ],
+   "initial": 4,
+   "monoid": {
+    "D_equals_J": true,
+    "H_class_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "J_ambient_char_holds": false,
+    "J_class_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     4,
+     4,
+     4,
+     4,
+     4,
+     16
+    ],
+    "J_matches_rank_partition": false,
+    "L_ambient_char_holds": true,
+    "L_class_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "L_matches_image_partition": true,
+    "R_ambient_char_holds": false,
+    "R_class_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     4,
+     4,
+     4,
+     4
+    ],
+    "R_matches_kernel_partition": false,
+    "all_partial_injective": true,
+    "element_periods": {
+     "1": 47
+    },
+    "is_aperiodic_by_subgroups": true,
+    "is_aperiodic_direct": true,
+    "is_group": false,
+    "is_regular": false,
+    "maximal_subgroup_orders": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "maximal_subgroups_valid": true,
+    "min_rank": 0,
+    "min_rank_layer_is_ideal": true,
+    "min_rank_layer_is_single_J_class": true,
+    "num_D_classes": 15,
+    "num_H_classes": 47,
+    "num_J_classes": 15,
+    "num_L_classes": 19,
+    "num_R_classes": 33,
+    "num_elements": 47,
+    "num_idempotents": 8,
+    "num_min_rank": 1,
+    "num_units": 1,
+    "rank_spectrum": {
+     "0": 1,
+     "1": 32,
+     "2": 10,
+     "4": 3,
+     "8": 1
+    }
+   },
+   "n_states": 8,
+   "name": "org3",
+   "num_total_constant_elements": 0,
+   "obs": null,
+   "orbit_bounds": {
+    "max_period": 1,
+    "max_preperiod": 2
+   },
+   "rank1_domain_size_distribution": {
+    "1": 32
+   },
+   "role_chain": {
+    "chain": [
+     4,
+     6,
+     7
+    ],
+    "length_edges": 2,
+    "reachable_from_start": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "role_supports": [
+     [
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1,
+      2
+     ]
+    ],
+    "start": 4,
+    "steps": [
+     {
+      "distance": 1,
+      "from": 4,
+      "to": 6,
+      "word": [
+       "grow1"
+      ]
+     },
+     {
+      "distance": 1,
+      "from": 6,
+      "to": 7,
+      "word": [
+       "grow2"
+      ]
+     }
+    ]
+   },
+   "role_support": [
+    [],
+    [
+     2
+    ],
+    [
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     0
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     2
+    ]
+   ],
+   "shortest_word_lengths": {
+    "0": 1,
+    "1": 5,
+    "2": 13,
+    "3": 16,
+    "4": 10,
+    "5": 2
+   },
+   "state_distances_from_initial": {
+    "0": 1,
+    "1": 4,
+    "2": 2,
+    "3": 3,
+    "4": 0,
+    "5": 3,
+    "6": 1,
+    "7": 2
+   },
+   "synchronizing_total": false
+  },
+  "org3_safe": {
+   "alphabet": [
+    "grow1",
+    "grow2",
+    "decay1",
+    "decay2"
+   ],
+   "description": "3-site binary local-event scaffold world without erase0 (seed protected)",
+   "elements_ordered": [
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     4
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     5
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     6
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     7
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     4,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     4,
+     5
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     5,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     6,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     6,
+     7
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     7,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     4,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     5,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     6,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     7,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     4,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     4,
+     5,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     5,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     6,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     6,
+     7,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     -1,
+     7,
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     -1,
+     0,
+     -1,
+     -1,
+     -1,
+     4
+    ],
+    [
+     -1,
+     -1,
+     0,
+     1,
+     -1,
+     -1,
+     4,
+     5
+    ],
+    [
+     -1,
+     0,
+     -1,
+     2,
+     -1,
+     4,
+     -1,
+     6
+    ],
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   ],
+   "green_partitions": {
+    "D": [
+     [
+      0
+     ],
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      17,
+      18,
+      20
+     ],
+     [
+      6,
+      9,
+      16,
+      19
+     ],
+     [
+      21
+     ],
+     [
+      22
+     ],
+     [
+      23
+     ],
+     [
+      24
+     ]
+    ],
+    "H": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ],
+     [
+      4
+     ],
+     [
+      5
+     ],
+     [
+      6
+     ],
+     [
+      7
+     ],
+     [
+      8
+     ],
+     [
+      9
+     ],
+     [
+      10
+     ],
+     [
+      11
+     ],
+     [
+      12
+     ],
+     [
+      13
+     ],
+     [
+      14
+     ],
+     [
+      15
+     ],
+     [
+      16
+     ],
+     [
+      17
+     ],
+     [
+      18
+     ],
+     [
+      19
+     ],
+     [
+      20
+     ],
+     [
+      21
+     ],
+     [
+      22
+     ],
+     [
+      23
+     ],
+     [
+      24
+     ]
+    ],
+    "J": [
+     [
+      0
+     ],
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      17,
+      18,
+      20
+     ],
+     [
+      6,
+      9,
+      16,
+      19
+     ],
+     [
+      21
+     ],
+     [
+      22
+     ],
+     [
+      23
+     ],
+     [
+      24
+     ]
+    ],
+    "L": [
+     [
+      0
+     ],
+     [
+      1,
+      5,
+      11,
+      15
+     ],
+     [
+      2,
+      7,
+      12,
+      17
+     ],
+     [
+      3,
+      8,
+      13,
+      18
+     ],
+     [
+      4,
+      10,
+      14,
+      20
+     ],
+     [
+      6,
+      16
+     ],
+     [
+      9,
+      19
+     ],
+     [
+      21
+     ],
+     [
+      22
+     ],
+     [
+      23
+     ],
+     [
+      24
+     ]
+    ],
+    "R": [
+     [
+      0
+     ],
+     [
+      1,
+      2,
+      3,
+      4
+     ],
+     [
+      5,
+      7,
+      8,
+      10
+     ],
+     [
+      6,
+      9
+     ],
+     [
+      11,
+      12,
+      13,
+      14
+     ],
+     [
+      15,
+      17,
+      18,
+      20
+     ],
+     [
+      16,
+      19
+     ],
+     [
+      21
+     ],
+     [
+      22
+     ],
+     [
+      23
+     ],
+     [
+      24
+     ]
+    ]
+   },
+   "idempotent_indices": [
+    0,
+    4,
+    8,
+    9,
+    12,
+    15,
+    16,
+    24
+   ],
+   "initial": 4,
+   "monoid": {
+    "D_equals_J": true,
+    "H_class_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "J_ambient_char_holds": false,
+    "J_class_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     4,
+     16
+    ],
+    "J_matches_rank_partition": false,
+    "L_ambient_char_holds": true,
+    "L_class_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     4,
+     4,
+     4,
+     4
+    ],
+    "L_matches_image_partition": true,
+    "R_ambient_char_holds": true,
+    "R_class_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     4,
+     4,
+     4,
+     4
+    ],
+    "R_matches_kernel_partition": true,
+    "all_partial_injective": true,
+    "element_periods": {
+     "1": 25
+    },
+    "is_aperiodic_by_subgroups": true,
+    "is_aperiodic_direct": true,
+    "is_group": false,
+    "is_regular": false,
+    "maximal_subgroup_orders": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "maximal_subgroups_valid": true,
+    "min_rank": 0,
+    "min_rank_layer_is_ideal": true,
+    "min_rank_layer_is_single_J_class": true,
+    "num_D_classes": 7,
+    "num_H_classes": 25,
+    "num_J_classes": 7,
+    "num_L_classes": 11,
+    "num_R_classes": 11,
+    "num_elements": 25,
+    "num_idempotents": 8,
+    "num_min_rank": 1,
+    "num_units": 1,
+    "rank_spectrum": {
+     "0": 1,
+     "1": 16,
+     "2": 5,
+     "4": 2,
+     "8": 1
+    }
+   },
+   "n_states": 8,
+   "name": "org3_safe",
+   "num_total_constant_elements": 0,
+   "obs": null,
+   "orbit_bounds": {
+    "max_period": 1,
+    "max_preperiod": 2
+   },
+   "rank1_domain_size_distribution": {
+    "1": 16
+   },
+   "role_chain": {
+    "chain": [
+     4,
+     6,
+     7
+    ],
+    "length_edges": 2,
+    "reachable_from_start": [
+     4,
+     5,
+     6,
+     7
+    ],
+    "role_supports": [
+     [
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1,
+      2
+     ]
+    ],
+    "start": 4,
+    "steps": [
+     {
+      "distance": 1,
+      "from": 4,
+      "to": 6,
+      "word": [
+       "grow1"
+      ]
+     },
+     {
+      "distance": 1,
+      "from": 6,
+      "to": 7,
+      "word": [
+       "grow2"
+      ]
+     }
+    ]
+   },
+   "role_support": [
+    [],
+    [
+     2
+    ],
+    [
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     0
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     2
+    ]
+   ],
+   "shortest_word_lengths": {
+    "0": 1,
+    "1": 4,
+    "2": 9,
+    "3": 8,
+    "4": 3
+   },
+   "state_distances_from_initial": {
+    "4": 0,
+    "5": 3,
+    "6": 1,
+    "7": 2
+   },
+   "synchronizing_total": false
+  },
+  "org4": {
+   "alphabet": [
+    "grow1",
+    "grow2",
+    "grow3",
+    "decay1",
+    "decay2",
+    "decay3",
+    "erase0"
+   ],
+   "description": "4-site binary local-event scaffold world with erase0 trap channel",
+   "initial": 8,
+   "monoid": {
+    "D_equals_J": true,
+    "H_class_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "J_ambient_char_holds": false,
+    "J_class_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     16,
+     64
+    ],
+    "J_matches_rank_partition": false,
+    "L_ambient_char_holds": true,
+    "L_class_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8
+    ],
+    "L_matches_image_partition": true,
+    "R_ambient_char_holds": false,
+    "R_class_sizes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     4,
+     4,
+     4,
+     4,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8
+    ],
+    "R_matches_kernel_partition": false,
+    "all_partial_injective": true,
+    "element_periods": {
+     "1": 189
+    },
+    "is_aperiodic_by_subgroups": true,
+    "is_aperiodic_direct": true,
+    "is_group": false,
+    "is_regular": false,
+    "maximal_subgroup_orders": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "maximal_subgroups_valid": true,
+    "min_rank": 0,
+    "min_rank_layer_is_ideal": true,
+    "min_rank_layer_is_single_J_class": true,
+    "num_D_classes": 33,
+    "num_H_classes": 189,
+    "num_J_classes": 33,
+    "num_L_classes": 45,
+    "num_R_classes": 117,
+    "num_elements": 189,
+    "num_idempotents": 16,
+    "num_min_rank": 1,
+    "num_units": 1,
+    "rank_spectrum": {
+     "0": 1,
+     "1": 128,
+     "2": 42,
+     "4": 13,
+     "8": 4,
+     "16": 1
+    }
+   },
+   "n_states": 16,
+   "name": "org4",
+   "num_total_constant_elements": 0,
+   "obs": null,
+   "orbit_bounds": {
+    "max_period": 1,
+    "max_preperiod": 2
+   },
+   "rank1_domain_size_distribution": {
+    "1": 128
+   },
+   "role_chain": {
+    "chain": [
+     8,
+     12,
+     14,
+     15
+    ],
+    "length_edges": 3,
+    "reachable_from_start": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "role_supports": [
+     [
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    "start": 8,
+    "steps": [
+     {
+      "distance": 1,
+      "from": 8,
+      "to": 12,
+      "word": [
+       "grow1"
+      ]
+     },
+     {
+      "distance": 1,
+      "from": 12,
+      "to": 14,
+      "word": [
+       "grow2"
+      ]
+     },
+     {
+      "distance": 1,
+      "from": 14,
+      "to": 15,
+      "word": [
+       "grow3"
+      ]
+     }
+    ]
+   },
+   "role_support": [
+    [],
+    [
+     3
+    ],
+    [
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     0
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     2,
+     3
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     3
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2,
+     3
+    ]
+   ],
+   "shortest_word_lengths": {
+    "0": 1,
+    "1": 7,
+    "2": 25,
+    "3": 48,
+    "4": 56,
+    "5": 37,
+    "6": 13,
+    "7": 2
+   },
+   "state_distances_from_initial": {
+    "0": 1,
+    "1": 6,
+    "10": 3,
+    "11": 4,
+    "12": 1,
+    "13": 4,
+    "14": 2,
+    "15": 3,
+    "2": 4,
+    "3": 5,
+    "4": 2,
+    "5": 5,
+    "6": 3,
+    "7": 4,
+    "8": 0,
+    "9": 5
+   },
+   "synchronizing_total": false
+  },
+  "osc": {
+   "alphabet": [
+    "tog"
+   ],
+   "description": "2-state periodic oscillator (group C2)",
+   "elements_ordered": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "green_partitions": {
+    "D": [
+     [
+      0,
+      1
+     ]
+    ],
+    "H": [
+     [
+      0,
+      1
+     ]
+    ],
+    "J": [
+     [
+      0,
+      1
+     ]
+    ],
+    "L": [
+     [
+      0,
+      1
+     ]
+    ],
+    "R": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "idempotent_indices": [
+    0
+   ],
+   "initial": 0,
+   "monoid": {
+    "D_equals_J": true,
+    "H_class_sizes": [
+     2
+    ],
+    "J_ambient_char_holds": true,
+    "J_class_sizes": [
+     2
+    ],
+    "J_matches_rank_partition": true,
+    "L_ambient_char_holds": true,
+    "L_class_sizes": [
+     2
+    ],
+    "L_matches_image_partition": true,
+    "R_ambient_char_holds": true,
+    "R_class_sizes": [
+     2
+    ],
+    "R_matches_kernel_partition": true,
+    "all_partial_injective": true,
+    "element_periods": {
+     "1": 1,
+     "2": 1
+    },
+    "is_aperiodic_by_subgroups": false,
+    "is_aperiodic_direct": false,
+    "is_group": true,
+    "is_regular": true,
+    "maximal_subgroup_orders": [
+     2
+    ],
+    "maximal_subgroups_valid": true,
+    "min_rank": 2,
+    "min_rank_layer_is_ideal": true,
+    "min_rank_layer_is_single_J_class": true,
+    "num_D_classes": 1,
+    "num_H_classes": 1,
+    "num_J_classes": 1,
+    "num_L_classes": 1,
+    "num_R_classes": 1,
+    "num_elements": 2,
+    "num_idempotents": 1,
+    "num_min_rank": 2,
+    "num_units": 2,
+    "rank_spectrum": {
+     "2": 2
+    }
+   },
+   "n_states": 2,
+   "name": "osc",
+   "num_total_constant_elements": 0,
+   "obs": [
+    0,
+    1
+   ],
+   "orbit_bounds": {
+    "max_period": 2,
+    "max_preperiod": 0
+   },
+   "rank1_domain_size_distribution": {},
+   "shortest_word_lengths": {
+    "0": 1,
+    "1": 1
+   },
+   "state_distances_from_initial": {
+    "0": 0,
+    "1": 1
+   },
+   "synchronizing_total": false
+  },
+  "sing": {
+   "alphabet": [
+    "stay"
+   ],
+   "description": "single-state static control; maximal trivial persistence",
+   "elements_ordered": [
+    [
+     0
+    ]
+   ],
+   "green_partitions": {
+    "D": [
+     [
+      0
+     ]
+    ],
+    "H": [
+     [
+      0
+     ]
+    ],
+    "J": [
+     [
+      0
+     ]
+    ],
+    "L": [
+     [
+      0
+     ]
+    ],
+    "R": [
+     [
+      0
+     ]
+    ]
+   },
+   "idempotent_indices": [
+    0
+   ],
+   "initial": 0,
+   "monoid": {
+    "D_equals_J": true,
+    "H_class_sizes": [
+     1
+    ],
+    "J_ambient_char_holds": true,
+    "J_class_sizes": [
+     1
+    ],
+    "J_matches_rank_partition": true,
+    "L_ambient_char_holds": true,
+    "L_class_sizes": [
+     1
+    ],
+    "L_matches_image_partition": true,
+    "R_ambient_char_holds": true,
+    "R_class_sizes": [
+     1
+    ],
+    "R_matches_kernel_partition": true,
+    "all_partial_injective": true,
+    "element_periods": {
+     "1": 1
+    },
+    "is_aperiodic_by_subgroups": true,
+    "is_aperiodic_direct": true,
+    "is_group": true,
+    "is_regular": true,
+    "maximal_subgroup_orders": [
+     1
+    ],
+    "maximal_subgroups_valid": true,
+    "min_rank": 1,
+    "min_rank_layer_is_ideal": true,
+    "min_rank_layer_is_single_J_class": true,
+    "num_D_classes": 1,
+    "num_H_classes": 1,
+    "num_J_classes": 1,
+    "num_L_classes": 1,
+    "num_R_classes": 1,
+    "num_elements": 1,
+    "num_idempotents": 1,
+    "num_min_rank": 1,
+    "num_units": 1,
+    "rank_spectrum": {
+     "1": 1
+    }
+   },
+   "n_states": 1,
+   "name": "sing",
+   "num_total_constant_elements": 1,
+   "obs": [
+    0
+   ],
+   "orbit_bounds": {
+    "max_period": 1,
+    "max_preperiod": 0
+   },
+   "rank1_domain_size_distribution": {
+    "1": 1
+   },
+   "shortest_word_lengths": {
+    "0": 1
+   },
+   "state_distances_from_initial": {
+    "0": 0
+   },
+   "synchronizing_total": true
+  }
+ }
+}

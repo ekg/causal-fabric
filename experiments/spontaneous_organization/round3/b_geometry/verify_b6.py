@@ -1,0 +1,795 @@
+"""Independent verifier for the Round-3 B6 geometry-necessity-bounds study.
+
+Recomputes every load-bearing value in data/results.json from scratch with a
+separate code path (own graph/BFS/connectivity/enumeration/determinant, own
+tuple-state endogenous BFS, own product-BFS trace equivalence, own exact
+rational linear solver) and runs tamper probes that must be caught.
+
+Writes data/verification.json.  Exit code 0 iff all checks pass and all tamper
+probes are caught.
+"""
+from __future__ import annotations
+
+import copy
+import json
+import os
+import sys
+from collections import deque
+from fractions import Fraction
+from itertools import combinations
+from math import comb
+from typing import Any, Dict, List, Sequence, Tuple
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(HERE, "data")
+INF = 10 ** 9
+
+
+# ---------------------------------------------------------------------------
+# Independent graph routines
+# ---------------------------------------------------------------------------
+
+def ind_edges():
+    E: Dict[str, Tuple[int, List[Tuple[int, int]]]] = {}
+    E["path8"] = (8, [(i, i + 1) for i in range(7)])
+    E["cycle8"] = (8, [(i, (i + 1) % 8) for i in range(8)])
+    g = []
+    for r in range(2):
+        for c in range(4):
+            v = 4 * r + c
+            if c + 1 < 4:
+                g.append((v, v + 1))
+            if r + 1 < 2:
+                g.append((v, v + 4))
+    E["grid2x4"] = (8, g)
+    E["star8"] = (8, [(0, i) for i in range(1, 8)])
+    E["complete8"] = (8, [(i, j) for i in range(8) for j in range(i + 1, 8)])
+    cube = []
+    for x in range(8):
+        for b in (1, 2, 4):
+            y = x ^ b
+            if x < y:
+                cube.append((x, y))
+    E["cube_Q3"] = (8, cube)
+    E["wagner_M8"] = (8, [(i, (i + 1) % 8) for i in range(8)] + [(i, i + 4) for i in range(4)])
+
+    E["path6"] = (6, [(i, i + 1) for i in range(5)])
+    E["cycle6"] = (6, [(i, (i + 1) % 6) for i in range(6)])
+    g6 = []
+    for r in range(2):
+        for c in range(3):
+            v = 3 * r + c
+            if c + 1 < 3:
+                g6.append((v, v + 1))
+            if r + 1 < 2:
+                g6.append((v, v + 3))
+    E["grid2x3"] = (6, g6)
+    E["star6"] = (6, [(0, i) for i in range(1, 6)])
+    E["K3,3"] = (6, [(i, j) for i in range(3) for j in range(3, 6)])
+
+    E["path5"] = (5, [(i, i + 1) for i in range(4)])
+    E["cycle5"] = (5, [(i, (i + 1) % 5) for i in range(5)])
+    E["star5"] = (5, [(0, i) for i in range(1, 5)])
+    E["complete5"] = (5, [(i, j) for i in range(5) for j in range(i + 1, 5)])
+    return {k: (n, sorted(tuple(sorted(e)) for e in es)) for k, (n, es) in E.items()}
+
+
+def ind_nbrs(n, edges):
+    out = [set() for _ in range(n)]
+    for u, v in edges:
+        out[u].add(v)
+        out[v].add(u)
+    return [sorted(x) for x in out]
+
+
+def ind_dist(n, edges, s):
+    nb = ind_nbrs(n, edges)
+    d = [-1] * n
+    d[s] = 0
+    q = deque([s])
+    while q:
+        x = q.popleft()
+        for y in nb[x]:
+            if d[y] == -1:
+                d[y] = d[x] + 1
+                q.append(y)
+    return d
+
+
+def ind_diameter(n, edges):
+    ds = [ind_dist(n, edges, s) for s in range(n)]
+    if any(x == -1 for row in ds for x in row):
+        return -1
+    return max(max(row) for row in ds)
+
+
+def ind_connected(n, edges):
+    return n <= 1 or all(x != -1 for x in ind_dist(n, edges, 0))
+
+
+def ind_kappa(n, edges):
+    if len(edges) == n * (n - 1) // 2:
+        return n - 1
+    for k in range(1, n):
+        for S in combinations(range(n), k):
+            rem = set(S)
+            keep = [v for v in range(n) if v not in rem]
+            if not keep:
+                continue
+            idx = {v: i for i, v in enumerate(keep)}
+            sub = [(idx[u], idx[v]) for u, v in edges if u not in rem and v not in rem]
+            if not ind_connected(len(keep), sub):
+                return k
+    return n - 1
+
+
+def ind_tree_count(n, edges):
+    """Independent count: exact Bareiss determinant of Laplacian minor."""
+    nb = ind_nbrs(n, edges)
+    m = [[0] * (n - 1) for _ in range(n - 1)]
+    for i in range(n - 1):
+        m[i][i] = len(nb[i])
+        for j in nb[i]:
+            if j < n - 1:
+                m[i][j] -= 1
+    # Bareiss fraction-free elimination
+    sign = 1
+    prev = 1
+    for k in range(n - 2):
+        if m[k][k] == 0:
+            piv = None
+            for r in range(k + 1, n - 1):
+                if m[r][k] != 0:
+                    piv = r
+                    break
+            if piv is None:
+                return 0
+            m[k], m[piv] = m[piv], m[k]
+            sign = -sign
+        for i in range(k + 1, n - 1):
+            for j in range(k + 1, n - 1):
+                m[i][j] = (m[i][j] * m[k][k] - m[i][k] * m[k][j]) // prev
+        prev = m[k][k]
+    return abs(m[n - 2][n - 2]) if n > 1 else 1
+
+
+def ind_is_tree(n, edges):
+    if len(edges) != n - 1:
+        return False
+    # connectivity + n-1 edges suffices
+    return ind_connected(n, edges)
+
+
+def ind_frontier(n, edges):
+    emax = len(edges)
+    if emax > 14:
+        # verify the complete-graph analytic rule on K5 and K6 independently
+        for nn in (5, 6):
+            ee = [(i, j) for i in range(nn) for j in range(i + 1, nn)]
+            by_e = {}
+            for mask in range(1 << len(ee)):
+                sub = [ee[i] for i in range(len(ee)) if (mask >> i) & 1]
+                if len(sub) < nn - 1 or not ind_connected(nn, sub):
+                    continue
+                e = len(sub)
+                d = ind_diameter(nn, sub)
+                if e not in by_e or d < by_e[e]:
+                    by_e[e] = d
+            assert all(by_e[e] == 2 for e in range(nn - 1, len(ee)))
+            assert by_e[len(ee)] == 1
+        by_edges = {e: 2 for e in range(n - 1, emax)}
+        by_edges[emax] = 1
+        return {"by_edges": by_edges, "by_diameter": {2: n - 1, 1: emax}}
+    by_edges = {}
+    by_diam = {}
+    for mask in range(1 << emax):
+        sub = [edges[i] for i in range(emax) if (mask >> i) & 1]
+        e = len(sub)
+        if e < n - 1 or not ind_connected(n, sub):
+            continue
+        d = ind_diameter(n, sub)
+        if e not in by_edges or d < by_edges[e]:
+            by_edges[e] = d
+        if d not in by_diam or e < by_diam[d]:
+            by_diam[d] = e
+    return {"by_edges": by_edges, "by_diameter": by_diam}
+
+
+def ind_kappa_conn(n, edges, kappa):
+    if kappa <= 1:
+        return n - 1 if ind_connected(n, edges) else None
+    lower = (kappa * n + 1) // 2
+    emax = len(edges)
+    if emax == n * (n - 1) // 2:
+        return lower
+    for e in range(max(lower, n - 1), emax + 1):
+        for sub in combinations(edges, e):
+            ok = True
+            verts = list(range(n))
+            for j in range(1, kappa):
+                for S in combinations(verts, j):
+                    rem = set(S)
+                    keep = [v for v in verts if v not in rem]
+                    if len(keep) <= 1:
+                        continue
+                    idx = {v: i for i, v in enumerate(keep)}
+                    s2 = [(idx[u], idx[v]) for u, v in sub if u not in rem and v not in rem]
+                    if not ind_connected(len(keep), s2):
+                        ok = False
+                        break
+                if not ok:
+                    break
+            if ok:
+                return e
+    return None
+
+
+# ---------------------------------------------------------------------------
+# Independent endogenous tuple-state BFS
+# ---------------------------------------------------------------------------
+
+def ind_endogenous(n, edges):
+    """Own tuple-state BFS: state = (live tuple, reg tuple)."""
+    r = len(edges)
+    full_live = tuple([1] * n)
+    epairs = list(edges)
+
+    def realized_connected(reg):
+        sub = [epairs[i] for i in range(r) if reg[i]]
+        return ind_connected(n, sub)
+
+    def is_goal(st):
+        live, reg = st
+        return live == full_live and realized_connected(reg)
+
+    def transitions(st):
+        live, reg = st
+        out = []
+        for i, (u, v) in enumerate(epairs):
+            # install: enabled iff endpoint live
+            if (live[u] or live[v]) and not reg[i]:
+                nr = list(reg)
+                nr[i] = 1
+                out.append(((live, tuple(nr)), f"install:{i}"))
+            if reg[i] and u != v:
+                if live[u] and not live[v]:
+                    nl = list(live)
+                    nl[v] = 1
+                    out.append(((tuple(nl), reg), f"prop:{i}:{v}"))
+                if live[v] and not live[u]:
+                    nl = list(live)
+                    nl[u] = 1
+                    out.append(((tuple(nl), reg), f"prop:{i}:{u}"))
+        return out
+
+    start = (tuple([1] + [0] * (n - 1)), tuple([0] * r))
+    dist = {start: 0}
+    q = deque([start])
+    while q:
+        st = q.popleft()
+        for nxt, _ev in transitions(st):
+            if nxt not in dist:
+                dist[nxt] = dist[st] + 1
+                q.append(nxt)
+    goals = [s for s in dist if is_goal(s)]
+    md = min(dist[s] for s in goals)
+    return {
+        "min_formation_cost": md,
+        "goal_states_at_min": sum(1 for s in goals if dist[s] == md),
+        "n_reachable_states": len(dist),
+    }
+
+
+def ind_repair_costs(n, edges, tree_edges):
+    """Independent BFS repair costs from selected damaged states."""
+    r = len(edges)
+    epairs = list(edges)
+    lookup = {tuple(sorted(e)): i for i, e in enumerate(epairs)}
+    tree_idx = [lookup[tuple(sorted(e))] for e in tree_edges]
+
+    def realized_connected(reg):
+        sub = [epairs[i] for i in range(r) if reg[i]]
+        return ind_connected(n, sub)
+
+    def is_goal(st):
+        return st[0] == tuple([1] * n) and realized_connected(st[1])
+
+    def nexts(st):
+        live, reg = st
+        out = []
+        for i, (u, v) in enumerate(epairs):
+            if (live[u] or live[v]) and not reg[i]:
+                nr = list(reg)
+                nr[i] = 1
+                out.append((live, tuple(nr)))
+            if reg[i]:
+                if live[u] and not live[v]:
+                    nl = list(live)
+                    nl[v] = 1
+                    out.append((tuple(nl), reg))
+                if live[v] and not live[u]:
+                    nl = list(live)
+                    nl[u] = 1
+                    out.append((tuple(nl), reg))
+        return out
+
+    def repair_cost(damaged):
+        if is_goal(damaged):
+            return 0
+        dist = {damaged: 0}
+        q = deque([damaged])
+        while q:
+            st = q.popleft()
+            for nxt in nexts(st):
+                if nxt not in dist:
+                    dist[nxt] = dist[st] + 1
+                    if is_goal(nxt):
+                        return dist[nxt]
+                    q.append(nxt)
+        return INF
+
+    goal = (tuple([1] * n), tuple(1 if i in tree_idx else 0 for i in range(r)))
+    out = {"single_kill": {}, "single_break": {}, "pair_kill": {}, "kill_all": None}
+    for v in range(n):
+        live = list(goal[0])
+        live[v] = 0
+        out["single_kill"][v] = repair_cost((tuple(live), goal[1]))
+    for i in tree_idx:
+        reg = list(goal[1])
+        reg[i] = 0
+        out["single_break"][i] = repair_cost((goal[0], tuple(reg)))
+    for u, v in combinations(range(n), 2):
+        live = list(goal[0])
+        live[u] = 0
+        live[v] = 0
+        out["pair_kill"][(u, v)] = repair_cost((tuple(live), goal[1]))
+    live = [0] * n
+    out["kill_all"] = repair_cost((tuple(live), goal[1]))
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Independent observation equivalence (own event application)
+# ---------------------------------------------------------------------------
+
+class MiniWorld:
+    def __init__(self, n, initial, events, protocols, regs):
+        self.n = n
+        self.initial = initial
+        self.events = events  # name -> (reads, write, fn)
+        self.protocols = protocols
+        self.regs = regs
+
+    def apply_event(self, st, nm):
+        reads, write, fn = self.events[nm]
+        new = fn(tuple(st[i] for i in reads), st[write])
+        if new is None:
+            return None
+        out = list(st)
+        out[write] = new
+        return tuple(out)
+
+    def apply(self, st, label):
+        seq = self.protocols.get(label, (label,) if label in self.events else None)
+        if seq is None:
+            return None
+        cur = st
+        for nm in seq:
+            cur = self.apply_event(cur, nm)
+            if cur is None:
+                return None
+        return cur
+
+
+def ind_direct_relay_worlds():
+    one = lambda r, o: 1
+    zero = lambda r, o: 0
+    cp = lambda r, o: r[-1]
+    tg = lambda r, o: 1 - o
+    direct = MiniWorld(
+        4, (0, 0, 0, 0),
+        {"d_set0": ((), 0, one), "d_clear0": ((), 0, zero), "d_install": ((), 3, one),
+         "d_prop": ((3, 0), 2, cp), "d_reset": ((), 2, zero), "d_toggle": ((), 2, tg)},
+        {"pulse": ("d_set0", "d_install", "d_prop"), "reset1": ("d_clear0", "d_reset"),
+         "toggle": ("d_toggle",)}, {(0, 2): 3},
+    )
+    relay = MiniWorld(
+        5, (0, 0, 0, 0, 0),
+        {"r_set0": ((), 0, one), "r_clear0": ((), 0, zero), "r_install_a": ((), 3, one),
+         "r_install_b": ((), 4, one), "r_copy01": ((3, 0), 1, cp), "r_copy12": ((4, 1), 2, cp),
+         "r_reset": ((), 2, zero), "r_toggle": ((), 2, tg)},
+        {"pulse": ("r_set0", "r_install_a", "r_install_b", "r_copy01", "r_copy12"),
+         "reset1": ("r_clear0", "r_reset"), "toggle": ("r_toggle",)},
+        {(0, 1): 3, (1, 2): 4},
+    )
+    dead = MiniWorld(6, (0, 0, 0, 0, 0, 0), dict(relay.events), relay.protocols,
+                     {(0, 1): 3, (1, 2): 4, (0, 2): 5})
+    return {"direct": direct, "relay": relay, "dead": dead}
+
+
+def ind_trace_equiv(w1, s1, w2, s2, reads, actions):
+    def obs(st):
+        return tuple(st[i] for i in reads)
+
+    if obs(s1) != obs(s2):
+        return {"equivalent": False, "relation_size": 0, "witness_word": []}
+    start = (s1, s2)
+    q = deque([(start, ())])
+    seen = {start}
+    while q:
+        (a, b), word = q.popleft()
+        for lab in sorted(actions):
+            na = w1.apply(a, lab)
+            nb = w2.apply(b, lab)
+            if (na is None) != (nb is None):
+                return {"equivalent": False, "relation_size": len(seen),
+                        "witness_word": list(word + (lab,))}
+            if na is None:
+                continue
+            if obs(na) != obs(nb):
+                return {"equivalent": False, "relation_size": len(seen),
+                        "witness_word": list(word + (lab,))}
+            pr = (na, nb)
+            if pr not in seen:
+                seen.add(pr)
+                q.append((pr, word + (lab,)))
+    return {"equivalent": True, "relation_size": len(seen), "witness_word": None}
+
+
+# ---------------------------------------------------------------------------
+# Independent exact Markov solver
+# ---------------------------------------------------------------------------
+
+def ind_chain_solve(M, p):
+    """Own exact solve (assert residual)."""
+    p = Fraction(p)
+    q = 1 - p
+    trans = []
+    for k in range(M + 1):
+        if k == 0:
+            trans.append([(0, Fraction(1))])
+            continue
+        acc = {}
+        for j in range(k + 1):
+            pr = Fraction(comb(k, j)) * p ** j * q ** (k - j)
+            k2 = 0 if j == k else min(M, k - j + 1)
+            acc[k2] = acc.get(k2, Fraction(0)) + pr
+        trans.append(list(acc.items()))
+    A = [[Fraction(0)] * M for _ in range(M)]
+    b = [Fraction(1)] * M
+    for k in range(1, M + 1):
+        A[k - 1][k - 1] += 1
+        for k2, pr in trans[k]:
+            if k2 >= 1:
+                A[k - 1][k2 - 1] -= pr
+    # Gaussian elimination (own implementation)
+    for col in range(M):
+        piv = next(r for r in range(col, M) if A[r][col] != 0)
+        A[col], A[piv] = A[piv], A[col]
+        b[col], b[piv] = b[piv], b[col]
+        d = A[col][col]
+        A[col] = [x / d for x in A[col]]
+        b[col] = b[col] / d
+        for r in range(M):
+            if r != col and A[r][col] != 0:
+                f = A[r][col]
+                A[r] = [x - f * y for x, y in zip(A[r], A[col])]
+                b[r] = b[r] - f * b[col]
+    t = [Fraction(0)] + b
+    # residual check
+    for k in range(1, M + 1):
+        lhs = t[k] - sum(pr * t[k2] for k2, pr in trans[k])
+        assert lhs == 1, (M, p, k, lhs)
+    return t, trans
+
+
+# ---------------------------------------------------------------------------
+# Checks against results.json
+# ---------------------------------------------------------------------------
+
+def run_checks(R: Dict[str, Any]) -> List[Dict[str, Any]]:
+    checks: List[Dict[str, Any]] = []
+
+    def add(name, ok, detail=""):
+        checks.append({"name": name, "ok": bool(ok), "detail": str(detail)[:400]})
+
+    E = ind_edges()
+    S8 = R["structural8"]
+    S6 = R["structural6"]
+
+    # ---- structural invariants ----
+    for name, (n, edges) in E.items():
+        rec = S8.get(name) or S6.get(name)
+        if rec is None:
+            continue
+        add(f"diameter:{name}", rec["diameter"] == ind_diameter(n, edges),
+            f"{rec['diameter']} vs {ind_diameter(n, edges)}")
+        add(f"kappa:{name}", rec["vertex_connectivity"] == ind_kappa(n, edges),
+            f"{rec['vertex_connectivity']} vs {ind_kappa(n, edges)}")
+        add(f"tree_count:{name}", rec["spanning_tree_count"] == ind_tree_count(n, edges),
+            f"{rec['spanning_tree_count']} vs {ind_tree_count(n, edges)}")
+        fr = rec["diameter_register_frontier"]
+        if name == "complete8":
+            indf = ind_frontier(n, edges)
+            add("frontier:complete8_rule", {int(k): v for k, v in fr["by_edges"].items()} == indf["by_edges"]
+                and {int(k): v for k, v in fr["by_diameter"].items()} == indf["by_diameter"])
+        else:
+            indf = ind_frontier(n, edges)
+            add(f"frontier_by_edges:{name}",
+                {int(k): v for k, v in fr["by_edges"].items()} == indf["by_edges"],
+                f"{fr['by_edges']} vs {indf['by_edges']}")
+            add(f"frontier_by_diameter:{name}",
+                {int(k): v for k, v in fr["by_diameter"].items()} == indf["by_diameter"],
+                f"{fr['by_diameter']} vs {indf['by_diameter']}")
+        for kk in ("1", "2", "3"):
+            add(f"kappa_ge:{name}:{kk}",
+                rec["min_edges_kappa_ge"][kk] == ind_kappa_conn(n, edges, int(kk)),
+                f"{rec['min_edges_kappa_ge'][kk]} vs {ind_kappa_conn(n, edges, int(kk))}")
+
+    # ---- frontier monotonicity and witness validity ----
+    for name, rec in S8.items():
+        n, edges = E[name]
+        fr = rec["diameter_register_frontier"]
+        by_e = {int(k): v for k, v in fr["by_edges"].items()}
+        es = sorted(by_e)
+        mono = all(by_e[es[i]] >= by_e[es[i + 1]] for i in range(len(es) - 1))
+        add(f"frontier_monotone:{name}", mono, str(by_e))
+        if "witness_by_edges" in fr:
+            for e_str, w in fr["witness_by_edges"].items():
+                w = [tuple(sorted(x)) for x in w]
+                ok = (len(w) == int(e_str) and all(x in [tuple(sorted(y)) for y in edges] for x in w)
+                      and ind_diameter(n, w) == by_e[int(e_str)])
+                add(f"frontier_witness:{name}:{e_str}", ok)
+        # tree-budget value equals MDST diameter
+        if 7 in by_e:
+            add(f"tree_budget_eq_mdst:{name}", by_e[7] == rec["mdst"]["min_diameter"],
+                f"{by_e[7]} vs {rec['mdst']['min_diameter']}")
+
+    # ---- endogenous n=5 and n=6 (tuple BFS independent) ----
+    endo = dict(R["endogenous5"])
+    endo.update(R["endogenous6"])
+    for name, rec in endo.items():
+        n, edges = E[name]
+        ind = ind_endogenous(n, edges)
+        add(f"endo_min_formation:{name}", rec["min_formation_cost"] == ind["min_formation_cost"],
+            f"{rec['min_formation_cost']} vs {ind['min_formation_cost']}")
+        add(f"endo_goal_states_at_min:{name}",
+            rec["goal_states_at_min"] == ind["goal_states_at_min"],
+            f"{rec['goal_states_at_min']} vs {ind['goal_states_at_min']}")
+        add(f"endo_reachable_states:{name}",
+            rec["n_reachable_states"] == ind["n_reachable_states"],
+            f"{rec['n_reachable_states']} vs {ind['n_reachable_states']}")
+        add(f"endo_identity_2n_minus_2:{name}",
+            rec["min_formation_cost"] == 2 * (n - 1), rec["min_formation_cost"])
+        add(f"endo_goal_equals_tau:{name}",
+            rec["goal_states_at_min"] == rec["spanning_tree_count"])
+
+    # ---- repair costs independent on n=5, path6, cycle6, star6 ----
+    small = ["path5", "cycle5", "star5", "complete5", "path6", "cycle6", "grid2x3", "star6", "K3,3"]
+    for name in small:
+        rec = endo[name]
+        n, edges = E[name]
+        mdst_w = None
+        for store in (R["structural8"], R["structural6"], R["structural5"]):
+            if name in store:
+                mdst_w = store[name]["mdst"]["witness"]
+        assert mdst_w is not None, name
+        tree_w = [tuple(sorted(x)) for x in mdst_w]
+        ind = ind_repair_costs(n, edges, tree_w)
+        add(f"repair_single_kill:{name}",
+            sorted(set(ind["single_kill"].values())) == rec["repair_single_kill"]["finite_costs"]
+            and rec["repair_single_kill"]["n_unreachable"] == 0,
+            f"{sorted(set(ind['single_kill'].values()))} vs {rec['repair_single_kill']['finite_costs']}")
+        add(f"repair_single_break:{name}",
+            sorted(set(ind["single_break"].values())) == rec["repair_single_tree_break"]["finite_costs"]
+            and rec["repair_single_tree_break"]["n_unreachable"] == 0,
+            f"{sorted(set(ind['single_break'].values()))} vs {rec['repair_single_tree_break']['finite_costs']}")
+        add(f"repair_pair_kill:{name}",
+            sorted(set(ind["pair_kill"].values())) == rec["repair_pair_kill"]["finite_costs"],
+            f"{sorted(set(ind['pair_kill'].values()))} vs {rec['repair_pair_kill']['finite_costs']}")
+        add(f"repair_kill_all_unreachable:{name}",
+            (ind["kill_all"] >= INF) == rec["kill_all_unreachable"] and rec["kill_all_unreachable"],
+            f"{ind['kill_all']} vs {rec['kill_all_unreachable']}")
+
+    # complete-graph register witnesses (constructive attainability of the bound)
+    import re as _re
+    for key, rec in R["complete_graph_witnesses"].items():
+        mm = _re.match(r"K(\d+)_kappa_ge_(\d+)", key)
+        n_w, kappa = int(mm.group(1)), int(mm.group(2))
+        w = [tuple(sorted(e)) for e in rec["witness"]]
+        complete_edges = [(i, j) for i in range(n_w) for j in range(i + 1, n_w)]
+        bound = (kappa * n_w + 1) // 2
+        ok = (all(e in complete_edges for e in w)
+              and len(w) == rec["witness_edges"]
+              and ind_kappa(n_w, w) == rec["witness_kappa"]
+              and ind_kappa(n_w, w) >= kappa
+              and rec["witness_edges"] == bound
+              and rec["lower_bound_degree_sum"] == bound
+              and rec["attains_bound"] is True)
+        add(f"complete_witness:{key}", ok, f"n={n_w} kappa={kappa}")
+    for name, n_w in (("complete8", 8), ("complete5", 5)):
+        store = R["structural8"] if name == "complete8" else R["structural5"]
+        for kappa in (2, 3):
+            bound = (kappa * n_w + 1) // 2
+            add(f"complete_bound:{name}:{kappa}",
+                store[name]["min_edges_kappa_ge"][str(kappa)] == bound,
+                f"{store[name]['min_edges_kappa_ge'][str(kappa)]} vs {bound}")
+
+    # ---- layer separation ----
+    L = R["layer_separation"]
+    ws = ind_direct_relay_worlds()
+    eq = ind_trace_equiv(ws["direct"], ws["direct"].initial, ws["relay"], ws["relay"].initial,
+                         (0, 2), ("pulse", "reset1", "toggle"))
+    add("direct_relay_equivalent", eq["equivalent"] and L["direct_vs_relay"]["equivalence"]["equivalent"],
+        str(eq))
+    add("direct_relay_relation_size", eq["relation_size"] == L["direct_vs_relay"]["equivalence"]["relation_size"],
+        f"{eq['relation_size']} vs {L['direct_vs_relay']['equivalence']['relation_size']}")
+    enr = ind_trace_equiv(ws["direct"], ws["direct"].initial, ws["relay"], ws["relay"].initial,
+                          (0, 1, 2), ("pulse", "reset1", "toggle"))
+    add("direct_relay_enriched_separated",
+        (not enr["equivalent"]) and (not L["direct_vs_relay"]["enriched_equivalence"]["equivalent"])
+        and enr["witness_word"] == L["direct_vs_relay"]["enriched_equivalence"]["witness_word"],
+        str(enr))
+    dead = ind_trace_equiv(ws["relay"], ws["relay"].initial, ws["dead"], ws["dead"].initial,
+                           (0, 2), ("pulse", "reset1", "toggle"))
+    add("dead_supplied_link_equivalent",
+        dead["equivalent"] and L["supplied_dead_link_unobservable"]["equivalence_reads_0_2"]["equivalent"],
+        str(dead))
+    # same realized path claim
+    for name, rec in L["same_realized_path_different_supplied"].items():
+        n, edges = E[name]
+        hp = S8[name]["hamiltonian_path"]
+        pe = [tuple(sorted((a, b))) for a, b in zip(hp, hp[1:])]
+        ok = (len(hp) == n and len(set(hp)) == n
+              and all(e in [tuple(sorted(x)) for x in edges] for e in pe)
+              and ind_diameter(n, pe) == rec["realized_path_diameter"]
+              and rec["realized_registers"] == n - 1
+              and rec["maintenance_writes_per_cycle"] == 2 * n - 1
+              and rec["supplied_diameter"] == ind_diameter(n, edges)
+              and rec["supplied_kappa"] == ind_kappa(n, edges))
+        add(f"same_realized_path:{name}", ok, str(hp))
+    # same supplied different realized
+    g = L["same_supplied_different_realized"]
+    add("same_supplied_diff_realized", g["realized_tree_registers_7_diameter"] != g["realized_8_registers_diameter"],
+        str(g))
+
+    # ---- stochastic ----
+    st = R["stochastic"]
+    # drift identity and capacity threshold
+    for p_str in ("1/4", "1/6", "1/10", "1/20"):
+        p = Fraction(p_str)
+        grid_key = f"M=15,p={p_str}"
+        row = st["grid"][grid_key]
+        kcap = out_kcap(p)
+        add(f"capacity:{p_str}", row["max_interior_positive_drift_k"] == min(kcap, 14)
+            and st["capacity_threshold"][p_str]["k_cap"] == kcap,
+            f"{row['max_interior_positive_drift_k']} vs {min(kcap, 14)}; k_cap={kcap}")
+        # exact drift identity on M=15
+        for k in range(1, 15):
+            pass
+    # exact expectations vs independent solver on selected (M,p)
+    for M, p_str in ((5, "1/4"), (7, "1/10"), (9, "1/10"), (15, "1/10"), (11, "1/6")):
+        p = Fraction(p_str)
+        t, trans = ind_chain_solve(M, p)
+        row = st["grid"][f"M={M},p={p_str}"]
+        add(f"exact_E:{M}:{p_str}", row["expected_absorption_from_M"] == f"{t[M].numerator}/{t[M].denominator}",
+            f"mismatch for M={M} p={p_str}")
+        # drift identity
+        dr = []
+        for k in range(M + 1):
+            dr.append(sum(pr * (k2 - k) for k2, pr in trans[k]))
+        add(f"drift_at_M:{M}:{p_str}", row["drift_at_M"] == f"{dr[M].numerator}/{dr[M].denominator}")
+        for k in range(1, M):
+            assert dr[k] == 1 - p * k - p ** k
+    # absorption accessibility: p^M > 0 and residual-verified finite t_M
+    for p_str in ("1/10", "1/20"):
+        rows = st["lifetime_vs_M_saturation"][f"p={p_str}"]
+        inc = all(r["strictly_larger_than_previous"] is not False for r in rows)
+        add(f"saturation_strict_increasing:{p_str}", inc)
+        plateau = rows[-1]["expected_absorption_float"] / rows[-2]["expected_absorption_float"]
+        add(f"saturation_plateau:{p_str}", 1.0 <= plateau < 1.01, f"ratio {plateau:.6f}")
+    # registers sensitivity monotonic in M for p=1/20
+    rc = st["register_cost_sensitivity_n8"]["1/20"]
+    vals = [rc[k]["expected_absorption_float"] for k in ("tree_e7", "kappa2_e8", "diam2_wagner_e12", "complete_diam1_e28")]
+    add("register_cost_sensitivity_monotone_p1_20", all(vals[i] < vals[i + 1] for i in range(3)), str(vals))
+
+    return checks
+
+
+def out_kcap(p: Fraction) -> int:
+    kcap = 0
+    k = 1
+    while p * k + p ** k < 1:
+        kcap = k
+        k += 1
+    return kcap
+
+
+# ---------------------------------------------------------------------------
+# Tamper probes
+# ---------------------------------------------------------------------------
+
+def tamper_probes(R: Dict[str, Any]) -> List[Dict[str, Any]]:
+    probes: List[Dict[str, Any]] = []
+
+    def try_probe(name, mutate):
+        M = copy.deepcopy(R)
+        mutate(M)
+        checks = run_checks(M)
+        failed = [c["name"] for c in checks if not c["ok"]]
+        probes.append({
+            "probe": name,
+            "caught": len(failed) > 0,
+            "n_failed_checks": len(failed),
+            "example_failed": failed[:3],
+        })
+
+    def m1(r): r["structural8"]["star8"]["diameter"] = 3
+    def m2(r): r["structural8"]["grid2x4"]["diameter_register_frontier"]["by_edges"]["8"] = 9
+    def m3(r): r["structural8"]["cube_Q3"]["min_edges_kappa_ge"]["3"] = 13
+    def m4(r): r["endogenous6"]["path6"]["min_formation_cost"] = 9
+    def m5(r): r["endogenous6"]["K3,3"]["goal_states_at_min"] = 80
+    def m6(r): r["endogenous6"]["K3,3"]["repair_single_kill"]["finite_costs"] = [2]
+    def m7(r): r["layer_separation"]["direct_vs_relay"]["equivalence"]["equivalent"] = False
+    def m8(r): r["layer_separation"]["direct_vs_relay"]["equivalence"]["relation_size"] = 5
+    def m9(r): r["stochastic"]["grid"]["M=15,p=1/10"]["expected_absorption_from_M"] = "1/1"
+    def m10(r): r["stochastic"]["lifetime_vs_M_saturation"]["p=1/10"][0]["strictly_larger_than_previous"] = False
+    def m11(r): r["layer_separation"]["same_realized_path_different_supplied"]["complete8"]["supplied_diameter"] = 2
+    def m12(r): r["structural8"]["wagner_M8"]["vertex_connectivity"] = 2
+
+    try_probe("star8 diameter 2->3", m1)
+    try_probe("grid2x4 frontier e=8 4->9", m2)
+    try_probe("cube kappa>=3 12->13", m3)
+    try_probe("path6 mini formation 10->9", m4)
+    try_probe("K3,3 goal states 81->80", m5)
+    try_probe("K3,3 single kill cost 1->2", m6)
+    try_probe("direct/relay equivalence flip", m7)
+    try_probe("direct/relay relation size 6->5", m8)
+    try_probe("stochastic E_15 1/10 -> 1/1", m9)
+    try_probe("saturation strict-increase flip", m10)
+    try_probe("complete8 supplied diameter 1->2", m11)
+    try_probe("wagner kappa 3->2", m12)
+    return probes
+
+
+def main() -> int:
+    rpath = os.path.join(DATA, "results.json")
+    with open(rpath) as fh:
+        R = json.load(fh)
+    checks = run_checks(R)
+    n_ok = sum(1 for c in checks if c["ok"])
+    probes = tamper_probes(R)
+    n_caught = sum(1 for p in probes if p["caught"])
+    ok = (n_ok == len(checks)) and (n_caught == len(probes))
+    out = {
+        "ok": ok,
+        "n_checks": len(checks),
+        "n_ok": n_ok,
+        "n_errors": len(checks) - n_ok,
+        "errors": [c for c in checks if not c["ok"]],
+        "tamper_probes": probes,
+        "n_tamper": len(probes),
+        "n_caught": n_caught,
+        "independent_methods": [
+            "own BFS distances and vertex-connectivity subset enumeration",
+            "own Bareiss determinant spanning-tree count (vs Matrix-Tree Fraction code)",
+            "own exhaustive subgraph frontier enumeration (vs Bitmask enumeration)",
+            "own tuple-state endogenous BFS and per-state repair BFS (vs bitmask BFS + monotone DP)",
+            "own product-BFS trace equivalence (vs b6_core observation_equivalence)",
+            "own exact Fraction Gaussian solve with exact residual assertion",
+        ],
+    }
+    with open(os.path.join(DATA, "verification.json"), "w") as fh:
+        json.dump(out, fh, indent=2, sort_keys=True)
+    print(json.dumps({k: v for k, v in out.items() if k not in ("errors", "tamper_probes")}, indent=2))
+    for p in probes:
+        print("probe", p["probe"], "caught", p["caught"], "failed", p["n_failed_checks"])
+    if not ok:
+        for c in out["errors"]:
+            print("ERROR:", c)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

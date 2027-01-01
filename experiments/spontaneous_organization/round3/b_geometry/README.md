@@ -1,0 +1,75 @@
+# Round 3 B6 — Geometry necessity bounds under local resource constraints
+
+*Round 3 Program B, worker B6. Governing vision: `DIRECTION.md`.*
+*Note: `notes/spontaneous_organization/round3/B6_geometry_necessity_bounds.md`.*
+
+Self-contained exact finite calibration lane. Standard library only. No
+clock, metric, lattice, dimension, curvature, quantum, gravity, agency or
+evolutionary-selection claim is made; all graphs are declared potential
+adjacency specializations and all values are finite exact integers or exact
+rationals.
+
+## What is here
+
+| file | role |
+|---|---|
+| `b6_core.py` | graph constructors and exact invariants; spanning trees; realized-subgraph diameter/register frontier; k-vertex-connectivity register minima; endogenous one-site-write link-register world (exact BFS + monotone-DP repair table); direct/relay observation worlds with exact product-BFS trace equivalence; exact rational maintenance chain and linear solver |
+| `b6_study.py` | runs S1–S5 and writes `data/results.json` |
+| `verify_b6.py` | independent recomputation (own BFS/Bareiss determinant/subgraph enumeration/tuple-state endogenous BFS/own product BFS/own Fraction solve with residual assertions) and 12 tamper probes; writes `data/verification.json` |
+| `test_b6.py` | 8 pytest contract tests |
+| `data/results.json` | exact results |
+| `data/verification.json` | verifier output |
+
+## Reproduction (from this directory)
+
+```
+python3 b6_study.py
+python3 verify_b6.py
+python3 -m pytest -q test_b6.py
+```
+
+## Exact headline results
+
+- **Endogenous formation identity.** From one live seed, reaching all `n`
+  live signal sites with a connected *realized* register graph costs exactly
+  `2(n-1)` one-site writes in every connected supplied world; the number of
+  optimal goal states equals the number of spanning trees `tau(G)` (exact BFS:
+  n=5/6 worlds; e.g. path6 1, cycle6 6, grid2x3 15, K3,3 81, complete5 125).
+- **Maintenance identity.** With a register per supplied edge, a full-reset
+  maintenance cycle costs exactly `n + e` writes for a realized graph of `e`
+  registers; minimum `e = n-1` gives `2n-1` writes (15 at n=8), attained in
+  every connected world. Shape (diameter, degree, connectivity, boundary) is
+  idle.
+- **Writable-damage idleness.** From a spanning-tree realization: single kill
+  = 1, single register break = 1, pair kill = 2, break all tree registers =
+  `n-1`; killing all sites is unreachable (no live enabler). Identical across
+  path/cycle/grid/star/K3,3/complete (n=5/6).
+- **Exact diameter/register frontier (n=8).** Realized subgraphs `H <= G`:
+  path8 cannot beat diam 7; cycle8 7->4 costs 8 registers; grid2x4 5->4 costs
+  8; cube_Q3 5->4->3 costs 8 then 9; wagner_M8 4->3->2 costs 9 then all 12;
+  star8 diam 2 at 7; complete8 diam 2 at 7 and diam 1 only at 28. Bounded-degree
+  geometric worlds cannot reach diameter 2 at any budget (Moore bound).
+- **Fault tolerance.** `k` blocked sites require realized `kappa(H) >= k+1`;
+  exact minima (n=8): `kappa>=2` costs 8 registers in cycle/grid/cube/Wagner/
+  complete, impossible in path/star; `kappa>=3` costs all 12 in cube/Wagner or
+  12 in complete8, impossible in cycle/grid/path/star.
+- **Layer separation.** Same supplied -> different realized (grid2x4 7 vs 8
+  registers, diam 5 vs 4). Same realized P8 (7 registers, 15 writes/cycle) in
+  6 of 7 n=8 worlds (supplied diam 7,4,4,1,3,2; kappa 1,2,2,7,3,3). Direct vs
+  relay worlds are trace-equivalent for all finite words at reads {0,2} with
+  actions {pulse,reset1,toggle} (relation size 6) but need 1 vs 2 registers, 3
+  vs 5 raw events per pulse, internal distance 1 vs 2, 4 vs 5 maintenance
+  writes. An extra supplied-but-unwritable link is unobservable (relation 6).
+- **Maintenance capacity (exact chain).** Interior drift `D(k)=1-pk-p^k`
+  (`1<=k<M`), `D(M)=1-pM-p^M-(1-p)^M`; capacity `k_cap(p)=max{k:pk+p^k<1}`
+  (3,5,9,19 for p=1/4,1/6,1/10,1/20); absorption a.s. with finite exact
+  expected time for every finite M; lifetimes depend only on `M=n+e`, strictly
+  increasing in M but saturating above capacity (p=1/10: E_15=872,209 vs
+  E_36=876,714).
+
+## Scope limits
+
+All claims are exact only for the declared finite worlds, event family,
+damage models and declared chain. No asymptotic/infinite-site claim, no
+independent blinded discovery claim, no priority claim. Physical/quantum/
+gravity lifts remain conditional and unclaimed.

@@ -1,0 +1,220 @@
+"""Contract tests for the Round-3 B6 geometry necessity bounds lane.
+
+Run from this directory:  python3 -m pytest -q test_b6.py
+"""
+from __future__ import annotations
+
+import json
+import os
+from fractions import Fraction
+
+import pytest
+
+import b6_core as C
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def test_graph_world_invariants():
+    expected = {
+        "path8": (7, 1),
+        "cycle8": (4, 2),
+        "grid2x4": (4, 2),
+        "star8": (2, 1),
+        "complete8": (1, 7),
+        "cube_Q3": (3, 3),
+        "wagner_M8": (2, 3),
+    }
+    for name, (n, edges) in C.world_specs8().items():
+        assert C.diameter(n, edges) == expected[name][0], name
+        assert C.vertex_connectivity(n, edges) == expected[name][1], name
+
+
+def test_frontier_monotonicity_and_witnesses():
+    for name, (n, edges) in C.world_specs8().items():
+        fr = C.diameter_register_frontier(n, edges)
+        by_e = {int(k): v for k, v in fr["by_edges"].items()}
+        es = sorted(by_e)
+        # more realized registers can never force a larger minimum diameter
+        assert all(by_e[es[i]] >= by_e[es[i + 1]] for i in range(len(es) - 1)), name
+        by_d_le = {int(k): v for k, v in fr.get("by_diameter_le", {}).items()}
+        ds = sorted(by_d_le)
+        assert all(by_d_le[ds[i]] >= by_d_le[ds[i + 1]] for i in range(len(ds) - 1)), name
+        if "witness_by_edges" in fr:
+            for e_str, w in fr["witness_by_edges"].items():
+                w = [tuple(sorted(x)) for x in w]
+                assert len(w) == int(e_str)
+                assert all(x in [tuple(sorted(y)) for y in edges] for x in w)
+                assert C.diameter(n, w) == by_e[int(e_str)]
+    # a bounded-degree geometric world can never realize diameter 2
+    for name in ("path8", "cycle8", "grid2x4", "cube_Q3"):
+        fr = C.diameter_register_frontier(*C.world_specs8()[name])
+        assert 2 not in {int(k) for k in fr["by_diameter"]}, name
+
+
+def test_kappa_register_lower_bound():
+    for name, (n, edges) in C.world_specs8().items():
+        for kappa in (2, 3):
+            val = C.min_edges_for_vertex_connectivity(n, edges, kappa)
+            if val is not None:
+                assert val >= (kappa * n + 1) // 2 - 1  # ceil(kappa*n/2) tolerates int floor
+                assert val >= -(-(kappa * n) // 2)
+        if C.vertex_connectivity(n, edges) < 2:
+            assert C.min_edges_for_vertex_connectivity(n, edges, 2) is None, name
+    assert C.min_edges_for_vertex_connectivity(8, C.world_specs8()["complete8"][1], 2) == 8
+    assert C.min_edges_for_vertex_connectivity(8, C.world_specs8()["complete8"][1], 3) == 12
+    assert C.min_edges_for_vertex_connectivity(6, C.world_specs6()["cycle6"][1], 2) == 6
+    assert C.min_edges_for_vertex_connectivity(6, C.world_specs6()["path6"][1], 2) is None
+    # constructive complete-graph witnesses attain the degree-sum bound
+    cyc8 = [(i, (i + 1) % 8) for i in range(8)]
+    wag = cyc8 + [(i, i + 4) for i in range(4)]
+    assert C.vertex_connectivity(8, cyc8) == 2 and len(cyc8) == 8
+    assert C.vertex_connectivity(8, wag) == 3 and len(wag) == 12
+    complete6 = [(i, j) for i in range(6) for j in range(i + 1, 6)]
+    assert C.min_edges_for_vertex_connectivity(6, complete6, 2) == 6
+    assert C.min_edges_for_vertex_connectivity(6, complete6, 3) == 9
+    k33 = C.world_specs6()["K3,3"][1]
+    assert C.vertex_connectivity(6, k33) == 3 and len(k33) == 9
+
+
+def test_endogenous_formation_identity():
+    for specs in (C.world_specs6(), C.world_specs5()):
+        for name, (n, edges) in specs.items():
+            w = C.EndogenousWorld(name, n, edges)
+            b = w.bfs_from_initial()
+            assert b["min_formation_cost"] == 2 * (n - 1), name
+            assert b["n_goal_states_at_min"] == C.spanning_tree_count(n, edges), name
+            word = b["witness_word"]
+            assert sum(1 for e in word if e.startswith("install:")) == n - 1
+            assert sum(1 for e in word if e.startswith("prop:")) == n - 1
+            # replay the witness
+            st = (1, 0)
+            for ev in word:
+                st = w.apply(st, ev)
+                assert st is not None
+            assert w.is_goal(st)
+
+
+def test_repair_invariance_and_loss_boundary():
+    INF = 10 ** 9
+    for specs in (C.world_specs6(), C.world_specs5()):
+        for name, (n, edges) in specs.items():
+            w = C.EndogenousWorld(name, n, edges)
+            mdst = C.min_diameter_spanning_tree(n, edges)
+            goal = w.canonical_goal(mdst["witness"])
+            tab = w.repair_cost_table()
+            assert tab[goal] == 0
+            # single kill: exactly 1 event, any world, any site
+            for v in range(n):
+                assert tab[w.apply(goal, f"kill:{v}")] == 1, name
+            # break a realized tree register: exactly 1 event
+            tree_idx = [i for i in range(w.r) if (goal[1] >> i) & 1]
+            assert len(tree_idx) == n - 1
+            for i in tree_idx:
+                assert tab[w.apply(goal, f"break:{i}")] == 1, name
+            # break all realized registers: need n-1 reinstalls
+            st = goal
+            for i in tree_idx:
+                st = w.apply(st, f"break:{i}")
+            assert tab[st] == n - 1, name
+            # kill all: no live enabler, unreachable
+            st = goal
+            for v in range(n):
+                st = w.apply(st, f"kill:{v}")
+            assert tab[st] >= INF and not w.is_goal(st), name
+
+
+def test_layer_separation():
+    ws = C.build_direct_relay_worlds()
+    D, R = ws["direct"], ws["relay"]
+    eq = C.observation_equivalence(D, D.initial, R, R.initial, (0, 2),
+                                   ("pulse", "reset1", "toggle"))
+    assert eq["equivalent"] is True
+    assert eq["relation_size"] == 6
+    enr = C.observation_equivalence(D, D.initial, R, R.initial, (0, 1, 2),
+                                    ("pulse", "reset1", "toggle"))
+    assert enr["equivalent"] is False
+    assert enr["witness_word"] == ["pulse"]
+    # resource differences across the observer-equivalent pair
+    assert len(D.link_registers) == 1 and len(R.link_registers) == 2
+    assert C.action_cost(D, "pulse") == 3 and C.action_cost(R, "pulse") == 5
+    # same realized path geometry in six supplied worlds with distinct diameters
+    struct8 = {}
+    for name, (n, edges) in C.world_specs8().items():
+        hp = None
+        # reuse the study's Hamiltonian-path helper via direct search
+        nbrs = C.adjacency(n, edges)
+        for start in range(n):
+            path = [start]
+            used = {start}
+
+            def rec(x):
+                if len(path) == n:
+                    return True
+                for y in nbrs[x]:
+                    if y not in used:
+                        used.add(y)
+                        path.append(y)
+                        if rec(y):
+                            return True
+                        path.pop()
+                        used.remove(y)
+                return False
+
+            if rec(start):
+                hp = tuple(path)
+                break
+        if hp is not None:
+            struct8[name] = (C.diameter(n, edges), C.vertex_connectivity(n, edges))
+    assert set(struct8) == {"path8", "cycle8", "grid2x4", "complete8", "cube_Q3", "wagner_M8"}
+    assert len({v[0] for v in struct8.values()}) == 5  # supplied diameters 7,4,4,1,3,2
+
+
+def test_stochastic_chain_exact():
+    p = Fraction(1, 10)
+    M = 15
+    trans = C.chain_transitions(M, p)
+    for k in range(1, M):
+        pr = sum(pr for k2, pr in trans[k])
+        assert pr == 1
+    t = C.expected_absorption_times(M, p)
+    assert t[0] == 0
+    assert all(x > 0 for x in t[1:])
+    # exact drift identity
+    dr = C.expected_drift(M, p)
+    for k in range(1, M):
+        assert dr[k] == 1 - p * k - p ** k
+    assert dr[M] == 1 - p * M - p ** M - (1 - p) ** M
+    # k_cap(p) exact: largest k with p*k + p**k < 1
+    kcap = 0
+    while p * (kcap + 1) + p ** (kcap + 1) < 1:
+        kcap += 1
+    assert kcap == 9
+    # lifetimes strictly increasing in M but saturating above capacity
+    e15 = C.expected_absorption_times(15, p)[15]
+    e19 = C.expected_absorption_times(19, p)[19]
+    e21 = C.expected_absorption_times(21, p)[21]
+    assert e15 < e19 < e21
+    assert float(e21) / float(e19) - 1 < 1e-4  # plateau above capacity
+
+
+def test_results_and_verification_consistency():
+    rpath = os.path.join(HERE, "data", "results.json")
+    vpath = os.path.join(HERE, "data", "verification.json")
+    with open(rpath) as fh:
+        R = json.load(fh)
+    with open(vpath) as fh:
+        V = json.load(fh)
+    assert V["ok"] is True
+    assert V["n_errors"] == 0
+    assert V["n_caught"] == V["n_tamper"]
+    h = R["headline"]
+    assert h["formation_identity"]["n6_min_formation"] == {
+        "K3,3": 10, "cycle6": 10, "grid2x3": 10, "path6": 10, "star6": 10}
+    assert h["geometry_idle_writable_damage"]["n6_single_kill_costs"] == {
+        k: [1] for k in h["geometry_idle_writable_damage"]["n6_single_kill_costs"]}
+    assert h["diameter_register_frontier_brief"]["wagner_M8"]["min_registers_diameter_le_2"] == 12
+    assert h["diameter_register_frontier_brief"]["grid2x4"]["min_registers_diameter_le_2"] is None
+    assert h["fault_tolerance_registers"]["complete8"]["min_edges_kappa_ge_3"] == 12
+    assert h["layer_separation_brief"]["direct_vs_relay_equivalent"] is True
+    assert h["layer_separation_brief"]["direct_vs_relay_relation_size"] == 6

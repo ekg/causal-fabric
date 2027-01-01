@@ -1,0 +1,4433 @@
+{
+  "finite_horizon": {
+    "complete_vs_star_hub_ranking": {
+      "4": {
+        "complete_extinct": "7/16",
+        "complete_hit": "773/3600",
+        "star_extinct_higher": false,
+        "star_hit_higher": true,
+        "star_hub_extinct": "7/16",
+        "star_hub_hit": "619/2800"
+      },
+      "5": {
+        "complete_extinct": "353/640",
+        "complete_hit": "791/3600",
+        "star_extinct_higher": true,
+        "star_hit_higher": true,
+        "star_hub_extinct": "361/640",
+        "star_hub_hit": "271/1200"
+      },
+      "6": {
+        "complete_extinct": "353/640",
+        "complete_hit": "1131721/4536000",
+        "star_extinct_higher": true,
+        "star_hit_higher": true,
+        "star_hub_extinct": "361/640",
+        "star_hub_hit": "918079/3528000"
+      },
+      "9": {
+        "complete_extinct": "900390997/1354752000",
+        "complete_hit": "11349837181129001/41232934334592000",
+        "star_extinct_higher": true,
+        "star_hit_higher": true,
+        "star_hub_extinct": "49797877/69120000",
+        "star_hub_hit": "306406242143/1066867200000"
+      }
+    },
+    "hit_by_vs_in_goal_at": {
+      "complete_seed0": {
+        "h6_hit_by": "1131721/4536000",
+        "h6_in_goal_at": "2580187/42336000",
+        "h9_hit_by": "11349837181129001/41232934334592000",
+        "h9_in_goal_at": "7872493241960536391/326564839929968640000"
+      },
+      "ring_seed0": {
+        "h6_hit_by": "33827/132300",
+        "h6_in_goal_at": "7699/127008",
+        "h9_hit_by": "223076227009/829870272000",
+        "h9_in_goal_at": "21751099251601/1109008454400000"
+      },
+      "star_seed0": {
+        "h6_hit_by": "918079/3528000",
+        "h6_in_goal_at": "7696681/105840000",
+        "h9_hit_by": "306406242143/1066867200000",
+        "h9_in_goal_at": "25788007220659/980184240000000"
+      }
+    },
+    "interpretation": "exact finite-budget survival/organization rankings depend on seed, topology, observable (ever-hit vs in-goal-at-horizon) and budget; C4/C5 closed-collective laws agree through h=6 and separate at h=7, whereas P4/P5 endpoint laws still agree through h=7",
+    "n4_L2_closed_collective_horizons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9
+    ],
+    "n4_L2_cycle_core_entries": {
+      "complete_seed0": {
+        "L": 2,
+        "action_kind": "all",
+        "goal": "cycle_core",
+        "horizons": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "min_events_to_goal": 5,
+        "n": 4,
+        "pair_count": 6,
+        "rows": [
+          {
+            "horizon": 5,
+            "p_extinct_by_h": "353/640",
+            "p_hit_goal_by_h": "7/1800",
+            "p_in_goal_at_h": "7/1800",
+            "p_nonzero_at_h": "287/640",
+            "support_size": 221
+          },
+          {
+            "horizon": 6,
+            "p_extinct_by_h": "353/640",
+            "p_hit_goal_by_h": "13/2520",
+            "p_in_goal_at_h": "113/50400",
+            "p_nonzero_at_h": "287/640",
+            "support_size": 514
+          },
+          {
+            "horizon": 7,
+            "p_extinct_by_h": "66511/107520",
+            "p_hit_goal_by_h": "5685853/648648000",
+            "p_in_goal_at_h": "264629/58968000",
+            "p_nonzero_at_h": "41009/107520",
+            "support_size": 1158
+          },
+          {
+            "horizon": 8,
+            "p_extinct_by_h": "66511/107520",
+            "p_hit_goal_by_h": "144848609/13621608000",
+            "p_in_goal_at_h": "177604439/54486432000",
+            "p_nonzero_at_h": "41009/107520",
+            "support_size": 2307
+          }
+        ],
+        "seed": 0,
+        "topology": "complete"
+      },
+      "ring_seed0": {
+        "L": 2,
+        "action_kind": "all",
+        "goal": "cycle_core",
+        "horizons": [
+          7,
+          8,
+          9
+        ],
+        "min_events_to_goal": 7,
+        "n": 4,
+        "pair_count": 4,
+        "rows": [
+          {
+            "horizon": 7,
+            "p_extinct_by_h": "3191/4320",
+            "p_hit_goal_by_h": "17/113400",
+            "p_in_goal_at_h": "17/113400",
+            "p_nonzero_at_h": "1129/4320",
+            "support_size": 237
+          },
+          {
+            "horizon": 8,
+            "p_extinct_by_h": "3191/4320",
+            "p_hit_goal_by_h": "1/3240",
+            "p_in_goal_at_h": "71/340200",
+            "p_nonzero_at_h": "1129/4320",
+            "support_size": 367
+          },
+          {
+            "horizon": 9,
+            "p_extinct_by_h": "3063487/3888000",
+            "p_hit_goal_by_h": "2840363/5239080000",
+            "p_in_goal_at_h": "1668563/5239080000",
+            "p_nonzero_at_h": "824513/3888000",
+            "support_size": 525
+          }
+        ],
+        "seed": 0,
+        "topology": "ring"
+      }
+    },
+    "n4_L2_entries": {
+      "complete_seed0": {
+        "L": 2,
+        "action_kind": "all",
+        "goal": "closed_collective",
+        "horizons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        "min_events_to_goal": 2,
+        "n": 4,
+        "pair_count": 6,
+        "rows": [
+          {
+            "horizon": 1,
+            "p_extinct_by_h": "1/4",
+            "p_hit_goal_by_h": "0",
+            "p_in_goal_at_h": "0",
+            "p_nonzero_at_h": "3/4",
+            "support_size": 4
+          },
+          {
+            "horizon": 2,
+            "p_extinct_by_h": "1/4",
+            "p_hit_goal_by_h": "3/20",
+            "p_in_goal_at_h": "3/20",
+            "p_nonzero_at_h": "3/4",
+            "support_size": 11
+          },
+          {
+            "horizon": 3,
+            "p_extinct_by_h": "7/16",
+            "p_hit_goal_by_h": "3/20",
+            "p_in_goal_at_h": "3/160",
+            "p_nonzero_at_h": "9/16",
+            "support_size": 38
+          },
+          {
+            "horizon": 4,
+            "p_extinct_by_h": "7/16",
+            "p_hit_goal_by_h": "773/3600",
+            "p_in_goal_at_h": "923/10080",
+            "p_nonzero_at_h": "9/16",
+            "support_size": 130
+          },
+          {
+            "horizon": 5,
+            "p_extinct_by_h": "353/640",
+            "p_hit_goal_by_h": "791/3600",
+            "p_in_goal_at_h": "10243/403200",
+            "p_nonzero_at_h": "287/640",
+            "support_size": 352
+          },
+          {
+            "horizon": 6,
+            "p_extinct_by_h": "353/640",
+            "p_hit_goal_by_h": "1131721/4536000",
+            "p_in_goal_at_h": "2580187/42336000",
+            "p_nonzero_at_h": "287/640",
+            "support_size": 802
+          },
+          {
+            "horizon": 7,
+            "p_extinct_by_h": "66511/107520",
+            "p_hit_goal_by_h": "694221461/2724321600",
+            "p_in_goal_at_h": "32964852839/1307674368000",
+            "p_nonzero_at_h": "41009/107520",
+            "support_size": 1622
+          },
+          {
+            "horizon": 9,
+            "p_extinct_by_h": "900390997/1354752000",
+            "p_hit_goal_by_h": "11349837181129001/41232934334592000",
+            "p_in_goal_at_h": "7872493241960536391/326564839929968640000",
+            "p_nonzero_at_h": "454361003/1354752000",
+            "support_size": 4374
+          }
+        ],
+        "seed": 0,
+        "topology": "complete"
+      },
+      "path_seed0": {
+        "L": 2,
+        "action_kind": "all",
+        "goal": "closed_collective",
+        "horizons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        "min_events_to_goal": 2,
+        "n": 4,
+        "pair_count": 3,
+        "rows": [
+          {
+            "horizon": 1,
+            "p_extinct_by_h": "1/2",
+            "p_hit_goal_by_h": "0",
+            "p_in_goal_at_h": "0",
+            "p_nonzero_at_h": "1/2",
+            "support_size": 2
+          },
+          {
+            "horizon": 2,
+            "p_extinct_by_h": "1/2",
+            "p_hit_goal_by_h": "1/6",
+            "p_in_goal_at_h": "1/6",
+            "p_nonzero_at_h": "1/2",
+            "support_size": 4
+          },
+          {
+            "horizon": 3,
+            "p_extinct_by_h": "3/4",
+            "p_hit_goal_by_h": "1/6",
+            "p_in_goal_at_h": "1/30",
+            "p_nonzero_at_h": "1/4",
+            "support_size": 7
+          },
+          {
+            "horizon": 4,
+            "p_extinct_by_h": "3/4",
+            "p_hit_goal_by_h": "7/36",
+            "p_in_goal_at_h": "1/15",
+            "p_nonzero_at_h": "1/4",
+            "support_size": 14
+          },
+          {
+            "horizon": 5,
+            "p_extinct_by_h": "179/216",
+            "p_hit_goal_by_h": "7/36",
+            "p_in_goal_at_h": "173/7200",
+            "p_nonzero_at_h": "37/216",
+            "support_size": 21
+          },
+          {
+            "horizon": 6,
+            "p_extinct_by_h": "179/216",
+            "p_hit_goal_by_h": "43/216",
+            "p_in_goal_at_h": "8639/226800",
+            "p_nonzero_at_h": "37/216",
+            "support_size": 39
+          },
+          {
+            "horizon": 7,
+            "p_extinct_by_h": "569/648",
+            "p_hit_goal_by_h": "43/216",
+            "p_in_goal_at_h": "463333/28224000",
+            "p_nonzero_at_h": "79/648",
+            "support_size": 65
+          },
+          {
+            "horizon": 9,
+            "p_extinct_by_h": "283339/311040",
+            "p_hit_goal_by_h": "259/1296",
+            "p_in_goal_at_h": "220329219961/19203609600000",
+            "p_nonzero_at_h": "27701/311040",
+            "support_size": 153
+          }
+        ],
+        "seed": 0,
+        "topology": "path"
+      },
+      "path_seed1": {
+        "L": 2,
+        "action_kind": "all",
+        "goal": "closed_collective",
+        "horizons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        "min_events_to_goal": 2,
+        "n": 4,
+        "pair_count": 3,
+        "rows": [
+          {
+            "horizon": 1,
+            "p_extinct_by_h": "1/3",
+            "p_hit_goal_by_h": "0",
+            "p_in_goal_at_h": "0",
+            "p_nonzero_at_h": "2/3",
+            "support_size": 3
+          },
+          {
+            "horizon": 2,
+            "p_extinct_by_h": "1/3",
+            "p_hit_goal_by_h": "1/6",
+            "p_in_goal_at_h": "1/6",
+            "p_nonzero_at_h": "2/3",
+            "support_size": 7
+          },
+          {
+            "horizon": 3,
+            "p_extinct_by_h": "5/9",
+            "p_hit_goal_by_h": "1/6",
+            "p_in_goal_at_h": "11/360",
+            "p_nonzero_at_h": "4/9",
+            "support_size": 17
+          },
+          {
+            "horizon": 4,
+            "p_extinct_by_h": "5/9",
+            "p_hit_goal_by_h": "73/315",
+            "p_in_goal_at_h": "103/1008",
+            "p_nonzero_at_h": "4/9",
+            "support_size": 37
+          },
+          {
+            "horizon": 5,
+            "p_extinct_by_h": "293/432",
+            "p_hit_goal_by_h": "53/225",
+            "p_in_goal_at_h": "2027/60480",
+            "p_nonzero_at_h": "139/432",
+            "support_size": 68
+          },
+          {
+            "horizon": 6,
+            "p_extinct_by_h": "293/432",
+            "p_hit_goal_by_h": "78271/302400",
+            "p_in_goal_at_h": "68713/1058400",
+            "p_nonzero_at_h": "139/432",
+            "support_size": 120
+          },
+          {
+            "horizon": 7,
+            "p_extinct_by_h": "6521/8640",
+            "p_hit_goal_by_h": "1975867/7560000",
+            "p_in_goal_at_h": "486818999/17781120000",
+            "p_nonzero_at_h": "2119/8640",
+            "support_size": 188
+          },
+          {
+            "horizon": 9,
+            "p_extinct_by_h": "503927/622080",
+            "p_hit_goal_by_h": "242066900573/889056000000",
+            "p_in_goal_at_h": "66582017078099/3136589568000000",
+            "p_nonzero_at_h": "118153/622080",
+            "support_size": 343
+          }
+        ],
+        "seed": 1,
+        "topology": "path"
+      },
+      "ring_seed0": {
+        "L": 2,
+        "action_kind": "all",
+        "goal": "closed_collective",
+        "horizons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        "min_events_to_goal": 2,
+        "n": 4,
+        "pair_count": 4,
+        "rows": [
+          {
+            "horizon": 1,
+            "p_extinct_by_h": "1/3",
+            "p_hit_goal_by_h": "0",
+            "p_in_goal_at_h": "0",
+            "p_nonzero_at_h": "2/3",
+            "support_size": 3
+          },
+          {
+            "horizon": 2,
+            "p_extinct_by_h": "1/3",
+            "p_hit_goal_by_h": "1/6",
+            "p_in_goal_at_h": "1/6",
+            "p_nonzero_at_h": "2/3",
+            "support_size": 7
+          },
+          {
+            "horizon": 3,
+            "p_extinct_by_h": "5/9",
+            "p_hit_goal_by_h": "1/6",
+            "p_in_goal_at_h": "1/36",
+            "p_nonzero_at_h": "4/9",
+            "support_size": 18
+          },
+          {
+            "horizon": 4,
+            "p_extinct_by_h": "5/9",
+            "p_hit_goal_by_h": "29/126",
+            "p_in_goal_at_h": "83/840",
+            "p_nonzero_at_h": "4/9",
+            "support_size": 44
+          },
+          {
+            "horizon": 5,
+            "p_extinct_by_h": "145/216",
+            "p_hit_goal_by_h": "7/30",
+            "p_in_goal_at_h": "1349/45360",
+            "p_nonzero_at_h": "71/216",
+            "support_size": 95
+          },
+          {
+            "horizon": 6,
+            "p_extinct_by_h": "145/216",
+            "p_hit_goal_by_h": "33827/132300",
+            "p_in_goal_at_h": "7699/127008",
+            "p_nonzero_at_h": "71/216",
+            "support_size": 204
+          },
+          {
+            "horizon": 7,
+            "p_extinct_by_h": "3191/4320",
+            "p_hit_goal_by_h": "1126589/4365900",
+            "p_in_goal_at_h": "582493/23814000",
+            "p_nonzero_at_h": "1129/4320",
+            "support_size": 385
+          },
+          {
+            "horizon": 9,
+            "p_extinct_by_h": "3063487/3888000",
+            "p_hit_goal_by_h": "223076227009/829870272000",
+            "p_in_goal_at_h": "21751099251601/1109008454400000",
+            "p_nonzero_at_h": "824513/3888000",
+            "support_size": 839
+          }
+        ],
+        "seed": 0,
+        "topology": "ring"
+      },
+      "star_seed0": {
+        "L": 2,
+        "action_kind": "all",
+        "goal": "closed_collective",
+        "horizons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        "min_events_to_goal": 2,
+        "n": 4,
+        "pair_count": 3,
+        "rows": [
+          {
+            "horizon": 1,
+            "p_extinct_by_h": "1/4",
+            "p_hit_goal_by_h": "0",
+            "p_in_goal_at_h": "0",
+            "p_nonzero_at_h": "3/4",
+            "support_size": 4
+          },
+          {
+            "horizon": 2,
+            "p_extinct_by_h": "1/4",
+            "p_hit_goal_by_h": "3/20",
+            "p_in_goal_at_h": "3/20",
+            "p_nonzero_at_h": "3/4",
+            "support_size": 11
+          },
+          {
+            "horizon": 3,
+            "p_extinct_by_h": "7/16",
+            "p_hit_goal_by_h": "3/20",
+            "p_in_goal_at_h": "1/40",
+            "p_nonzero_at_h": "9/16",
+            "support_size": 32
+          },
+          {
+            "horizon": 4,
+            "p_extinct_by_h": "7/16",
+            "p_hit_goal_by_h": "619/2800",
+            "p_in_goal_at_h": "871/8400",
+            "p_nonzero_at_h": "9/16",
+            "support_size": 73
+          },
+          {
+            "horizon": 5,
+            "p_extinct_by_h": "361/640",
+            "p_hit_goal_by_h": "271/1200",
+            "p_in_goal_at_h": "8117/252000",
+            "p_nonzero_at_h": "279/640",
+            "support_size": 127
+          },
+          {
+            "horizon": 6,
+            "p_extinct_by_h": "361/640",
+            "p_hit_goal_by_h": "918079/3528000",
+            "p_in_goal_at_h": "7696681/105840000",
+            "p_nonzero_at_h": "279/640",
+            "support_size": 196
+          },
+          {
+            "horizon": 7,
+            "p_extinct_by_h": "12539/19200",
+            "p_hit_goal_by_h": "280739/1058400",
+            "p_in_goal_at_h": "678959291/22226400000",
+            "p_nonzero_at_h": "6661/19200",
+            "support_size": 266
+          },
+          {
+            "horizon": 9,
+            "p_extinct_by_h": "49797877/69120000",
+            "p_hit_goal_by_h": "306406242143/1066867200000",
+            "p_in_goal_at_h": "25788007220659/980184240000000",
+            "p_nonzero_at_h": "19322123/69120000",
+            "support_size": 372
+          }
+        ],
+        "seed": 0,
+        "topology": "star"
+      },
+      "star_seed1": {
+        "L": 2,
+        "action_kind": "all",
+        "goal": "closed_collective",
+        "horizons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        "min_events_to_goal": 2,
+        "n": 4,
+        "pair_count": 3,
+        "rows": [
+          {
+            "horizon": 1,
+            "p_extinct_by_h": "1/2",
+            "p_hit_goal_by_h": "0",
+            "p_in_goal_at_h": "0",
+            "p_nonzero_at_h": "1/2",
+            "support_size": 2
+          },
+          {
+            "horizon": 2,
+            "p_extinct_by_h": "1/2",
+            "p_hit_goal_by_h": "1/6",
+            "p_in_goal_at_h": "1/6",
+            "p_nonzero_at_h": "1/2",
+            "support_size": 4
+          },
+          {
+            "horizon": 3,
+            "p_extinct_by_h": "3/4",
+            "p_hit_goal_by_h": "1/6",
+            "p_in_goal_at_h": "1/36",
+            "p_nonzero_at_h": "1/4",
+            "support_size": 8
+          },
+          {
+            "horizon": 4,
+            "p_extinct_by_h": "3/4",
+            "p_hit_goal_by_h": "7/36",
+            "p_in_goal_at_h": "121/1890",
+            "p_nonzero_at_h": "1/4",
+            "support_size": 20
+          },
+          {
+            "horizon": 5,
+            "p_extinct_by_h": "157/192",
+            "p_hit_goal_by_h": "7/36",
+            "p_in_goal_at_h": "2341/113400",
+            "p_nonzero_at_h": "35/192",
+            "support_size": 38
+          },
+          {
+            "horizon": 6,
+            "p_extinct_by_h": "157/192",
+            "p_hit_goal_by_h": "43/216",
+            "p_in_goal_at_h": "3259531/95256000",
+            "p_nonzero_at_h": "35/192",
+            "support_size": 71
+          },
+          {
+            "horizon": 7,
+            "p_extinct_by_h": "29611/34560",
+            "p_hit_goal_by_h": "43/216",
+            "p_in_goal_at_h": "297534161/20003760000",
+            "p_nonzero_at_h": "4949/34560",
+            "support_size": 108
+          },
+          {
+            "horizon": 9,
+            "p_extinct_by_h": "55101157/62208000",
+            "p_hit_goal_by_h": "259/1296",
+            "p_in_goal_at_h": "40389947289631/3528663264000000",
+            "p_nonzero_at_h": "7106843/62208000",
+            "support_size": 180
+          }
+        ],
+        "seed": 1,
+        "topology": "star"
+      },
+      "two_pairs_seed0": {
+        "L": 2,
+        "action_kind": "all",
+        "goal": "closed_collective",
+        "horizons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        "min_events_to_goal": 2,
+        "n": 4,
+        "pair_count": 2,
+        "rows": [
+          {
+            "horizon": 1,
+            "p_extinct_by_h": "1/2",
+            "p_hit_goal_by_h": "0",
+            "p_in_goal_at_h": "0",
+            "p_nonzero_at_h": "1/2",
+            "support_size": 2
+          },
+          {
+            "horizon": 2,
+            "p_extinct_by_h": "1/2",
+            "p_hit_goal_by_h": "1/6",
+            "p_in_goal_at_h": "1/6",
+            "p_nonzero_at_h": "1/2",
+            "support_size": 4
+          },
+          {
+            "horizon": 3,
+            "p_extinct_by_h": "3/4",
+            "p_hit_goal_by_h": "1/6",
+            "p_in_goal_at_h": "1/24",
+            "p_nonzero_at_h": "1/4",
+            "support_size": 6
+          },
+          {
+            "horizon": 4,
+            "p_extinct_by_h": "3/4",
+            "p_hit_goal_by_h": "7/36",
+            "p_in_goal_at_h": "5/72",
+            "p_nonzero_at_h": "1/4",
+            "support_size": 9
+          },
+          {
+            "horizon": 5,
+            "p_extinct_by_h": "41/48",
+            "p_hit_goal_by_h": "7/36",
+            "p_in_goal_at_h": "23/864",
+            "p_nonzero_at_h": "7/48",
+            "support_size": 8
+          },
+          {
+            "horizon": 6,
+            "p_extinct_by_h": "41/48",
+            "p_hit_goal_by_h": "43/216",
+            "p_in_goal_at_h": "103/2592",
+            "p_nonzero_at_h": "7/48",
+            "support_size": 10
+          },
+          {
+            "horizon": 7,
+            "p_extinct_by_h": "529/576",
+            "p_hit_goal_by_h": "43/216",
+            "p_in_goal_at_h": "493/31104",
+            "p_nonzero_at_h": "47/576",
+            "support_size": 8
+          },
+          {
+            "horizon": 9,
+            "p_extinct_by_h": "19787/20736",
+            "p_hit_goal_by_h": "259/1296",
+            "p_in_goal_at_h": "10079/1119744",
+            "p_nonzero_at_h": "949/20736",
+            "support_size": 8
+          }
+        ],
+        "seed": 0,
+        "topology": "two_pairs"
+      }
+    },
+    "n5_L2_entries": {
+      "path_seed0": {
+        "L": 2,
+        "action_kind": "all",
+        "goal": "closed_collective",
+        "horizons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "min_events_to_goal": 2,
+        "n": 5,
+        "pair_count": 4,
+        "rows": [
+          {
+            "horizon": 1,
+            "p_extinct_by_h": "1/2",
+            "p_hit_goal_by_h": "0",
+            "p_in_goal_at_h": "0",
+            "p_nonzero_at_h": "1/2",
+            "support_size": 2
+          },
+          {
+            "horizon": 2,
+            "p_extinct_by_h": "1/2",
+            "p_hit_goal_by_h": "1/6",
+            "p_in_goal_at_h": "1/6",
+            "p_nonzero_at_h": "1/2",
+            "support_size": 4
+          },
+          {
+            "horizon": 3,
+            "p_extinct_by_h": "3/4",
+            "p_hit_goal_by_h": "1/6",
+            "p_in_goal_at_h": "1/30",
+            "p_nonzero_at_h": "1/4",
+            "support_size": 7
+          },
+          {
+            "horizon": 4,
+            "p_extinct_by_h": "3/4",
+            "p_hit_goal_by_h": "7/36",
+            "p_in_goal_at_h": "1/15",
+            "p_nonzero_at_h": "1/4",
+            "support_size": 14
+          },
+          {
+            "horizon": 5,
+            "p_extinct_by_h": "179/216",
+            "p_hit_goal_by_h": "7/36",
+            "p_in_goal_at_h": "173/7200",
+            "p_nonzero_at_h": "37/216",
+            "support_size": 21
+          },
+          {
+            "horizon": 6,
+            "p_extinct_by_h": "179/216",
+            "p_hit_goal_by_h": "43/216",
+            "p_in_goal_at_h": "8639/226800",
+            "p_nonzero_at_h": "37/216",
+            "support_size": 39
+          },
+          {
+            "horizon": 7,
+            "p_extinct_by_h": "569/648",
+            "p_hit_goal_by_h": "43/216",
+            "p_in_goal_at_h": "15288029/931392000",
+            "p_nonzero_at_h": "79/648",
+            "support_size": 66
+          }
+        ],
+        "seed": 0,
+        "topology": "path"
+      },
+      "ring_seed0": {
+        "L": 2,
+        "action_kind": "all",
+        "goal": "closed_collective",
+        "horizons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "min_events_to_goal": 2,
+        "n": 5,
+        "pair_count": 5,
+        "rows": [
+          {
+            "horizon": 1,
+            "p_extinct_by_h": "1/3",
+            "p_hit_goal_by_h": "0",
+            "p_in_goal_at_h": "0",
+            "p_nonzero_at_h": "2/3",
+            "support_size": 3
+          },
+          {
+            "horizon": 2,
+            "p_extinct_by_h": "1/3",
+            "p_hit_goal_by_h": "1/6",
+            "p_in_goal_at_h": "1/6",
+            "p_nonzero_at_h": "2/3",
+            "support_size": 7
+          },
+          {
+            "horizon": 3,
+            "p_extinct_by_h": "5/9",
+            "p_hit_goal_by_h": "1/6",
+            "p_in_goal_at_h": "1/36",
+            "p_nonzero_at_h": "4/9",
+            "support_size": 18
+          },
+          {
+            "horizon": 4,
+            "p_extinct_by_h": "5/9",
+            "p_hit_goal_by_h": "29/126",
+            "p_in_goal_at_h": "83/840",
+            "p_nonzero_at_h": "4/9",
+            "support_size": 44
+          },
+          {
+            "horizon": 5,
+            "p_extinct_by_h": "145/216",
+            "p_hit_goal_by_h": "7/30",
+            "p_in_goal_at_h": "1349/45360",
+            "p_nonzero_at_h": "71/216",
+            "support_size": 95
+          },
+          {
+            "horizon": 6,
+            "p_extinct_by_h": "145/216",
+            "p_hit_goal_by_h": "33827/132300",
+            "p_in_goal_at_h": "7699/127008",
+            "p_nonzero_at_h": "71/216",
+            "support_size": 204
+          },
+          {
+            "horizon": 7,
+            "p_extinct_by_h": "3191/4320",
+            "p_hit_goal_by_h": "1024/3969",
+            "p_in_goal_at_h": "462353/19051200",
+            "p_nonzero_at_h": "1129/4320",
+            "support_size": 427
+          }
+        ],
+        "seed": 0,
+        "topology": "ring"
+      },
+      "star_seed0": {
+        "L": 2,
+        "action_kind": "all",
+        "goal": "closed_collective",
+        "horizons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "min_events_to_goal": 2,
+        "n": 5,
+        "pair_count": 4,
+        "rows": [
+          {
+            "horizon": 1,
+            "p_extinct_by_h": "1/5",
+            "p_hit_goal_by_h": "0",
+            "p_in_goal_at_h": "0",
+            "p_nonzero_at_h": "4/5",
+            "support_size": 5
+          },
+          {
+            "horizon": 2,
+            "p_extinct_by_h": "1/5",
+            "p_hit_goal_by_h": "2/15",
+            "p_in_goal_at_h": "2/15",
+            "p_nonzero_at_h": "4/5",
+            "support_size": 16
+          },
+          {
+            "horizon": 3,
+            "p_extinct_by_h": "9/25",
+            "p_hit_goal_by_h": "2/15",
+            "p_in_goal_at_h": "2/105",
+            "p_nonzero_at_h": "16/25",
+            "support_size": 55
+          },
+          {
+            "horizon": 4,
+            "p_extinct_by_h": "9/25",
+            "p_hit_goal_by_h": "313/1575",
+            "p_in_goal_at_h": "97/1050",
+            "p_nonzero_at_h": "16/25",
+            "support_size": 146
+          },
+          {
+            "horizon": 5,
+            "p_extinct_by_h": "179/375",
+            "p_hit_goal_by_h": "2236/11025",
+            "p_in_goal_at_h": "1117/44100",
+            "p_nonzero_at_h": "196/375",
+            "support_size": 297
+          },
+          {
+            "horizon": 6,
+            "p_extinct_by_h": "179/375",
+            "p_hit_goal_by_h": "1260289/5292000",
+            "p_in_goal_at_h": "2085617/31752000",
+            "p_nonzero_at_h": "196/375",
+            "support_size": 522
+          },
+          {
+            "horizon": 7,
+            "p_extinct_by_h": "14807/26250",
+            "p_hit_goal_by_h": "94673359/388962000",
+            "p_in_goal_at_h": "1748736161/68457312000",
+            "p_nonzero_at_h": "11443/26250",
+            "support_size": 818
+          }
+        ],
+        "seed": 0,
+        "topology": "star"
+      },
+      "star_seed1": {
+        "L": 2,
+        "action_kind": "all",
+        "goal": "closed_collective",
+        "horizons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "min_events_to_goal": 2,
+        "n": 5,
+        "pair_count": 4,
+        "rows": [
+          {
+            "horizon": 1,
+            "p_extinct_by_h": "1/2",
+            "p_hit_goal_by_h": "0",
+            "p_in_goal_at_h": "0",
+            "p_nonzero_at_h": "1/2",
+            "support_size": 2
+          },
+          {
+            "horizon": 2,
+            "p_extinct_by_h": "1/2",
+            "p_hit_goal_by_h": "1/6",
+            "p_in_goal_at_h": "1/6",
+            "p_nonzero_at_h": "1/2",
+            "support_size": 4
+          },
+          {
+            "horizon": 3,
+            "p_extinct_by_h": "3/4",
+            "p_hit_goal_by_h": "1/6",
+            "p_in_goal_at_h": "1/42",
+            "p_nonzero_at_h": "1/4",
+            "support_size": 9
+          },
+          {
+            "horizon": 4,
+            "p_extinct_by_h": "3/4",
+            "p_hit_goal_by_h": "7/36",
+            "p_in_goal_at_h": "31/504",
+            "p_nonzero_at_h": "1/4",
+            "support_size": 27
+          },
+          {
+            "horizon": 5,
+            "p_extinct_by_h": "487/600",
+            "p_hit_goal_by_h": "7/36",
+            "p_in_goal_at_h": "41/2352",
+            "p_nonzero_at_h": "113/600",
+            "support_size": 63
+          },
+          {
+            "horizon": 6,
+            "p_extinct_by_h": "487/600",
+            "p_hit_goal_by_h": "43/216",
+            "p_in_goal_at_h": "766763/25401600",
+            "p_nonzero_at_h": "113/600",
+            "support_size": 137
+          },
+          {
+            "horizon": 7,
+            "p_extinct_by_h": "106363/126000",
+            "p_hit_goal_by_h": "43/216",
+            "p_in_goal_at_h": "41419033/3353011200",
+            "p_nonzero_at_h": "19637/126000",
+            "support_size": 251
+          }
+        ],
+        "seed": 1,
+        "topology": "star"
+      }
+    },
+    "seed_dependence": {
+      "path_endpoint_vs_interior": {
+        "h1_extinct_endpoint": "1/2",
+        "h1_extinct_interior": "1/3",
+        "h6_hit_endpoint": "43/216",
+        "h6_hit_interior": "78271/302400"
+      },
+      "star_hub_vs_leaf": {
+        "h1_extinct_hub": "1/4",
+        "h1_extinct_leaf": "1/2",
+        "h6_hit_hub": "918079/3528000",
+        "h6_hit_leaf": "43/216"
+      }
+    },
+    "size_locality_checks": {
+      "path": {
+        "first_difference_horizon_by_observable": {
+          "p_extinct_by_h": null,
+          "p_hit_goal_by_h": null,
+          "p_in_goal_at_h": 7
+        },
+        "n4_vs_n5_identical_by_horizon": [
+          {
+            "horizon": 1,
+            "p_extinct_by_h": true,
+            "p_hit_goal_by_h": true,
+            "p_in_goal_at_h": true
+          },
+          {
+            "horizon": 2,
+            "p_extinct_by_h": true,
+            "p_hit_goal_by_h": true,
+            "p_in_goal_at_h": true
+          },
+          {
+            "horizon": 3,
+            "p_extinct_by_h": true,
+            "p_hit_goal_by_h": true,
+            "p_in_goal_at_h": true
+          },
+          {
+            "horizon": 4,
+            "p_extinct_by_h": true,
+            "p_hit_goal_by_h": true,
+            "p_in_goal_at_h": true
+          },
+          {
+            "horizon": 5,
+            "p_extinct_by_h": true,
+            "p_hit_goal_by_h": true,
+            "p_in_goal_at_h": true
+          },
+          {
+            "horizon": 6,
+            "p_extinct_by_h": true,
+            "p_hit_goal_by_h": true,
+            "p_in_goal_at_h": true
+          },
+          {
+            "horizon": 7,
+            "p_extinct_by_h": true,
+            "p_hit_goal_by_h": true,
+            "p_in_goal_at_h": false
+          }
+        ]
+      },
+      "ring": {
+        "first_difference_horizon_by_observable": {
+          "p_extinct_by_h": null,
+          "p_hit_goal_by_h": 7,
+          "p_in_goal_at_h": 7
+        },
+        "n4_vs_n5_identical_by_horizon": [
+          {
+            "horizon": 1,
+            "p_extinct_by_h": true,
+            "p_hit_goal_by_h": true,
+            "p_in_goal_at_h": true
+          },
+          {
+            "horizon": 2,
+            "p_extinct_by_h": true,
+            "p_hit_goal_by_h": true,
+            "p_in_goal_at_h": true
+          },
+          {
+            "horizon": 3,
+            "p_extinct_by_h": true,
+            "p_hit_goal_by_h": true,
+            "p_in_goal_at_h": true
+          },
+          {
+            "horizon": 4,
+            "p_extinct_by_h": true,
+            "p_hit_goal_by_h": true,
+            "p_in_goal_at_h": true
+          },
+          {
+            "horizon": 5,
+            "p_extinct_by_h": true,
+            "p_hit_goal_by_h": true,
+            "p_in_goal_at_h": true
+          },
+          {
+            "horizon": 6,
+            "p_extinct_by_h": true,
+            "p_hit_goal_by_h": true,
+            "p_in_goal_at_h": true
+          },
+          {
+            "horizon": 7,
+            "p_extinct_by_h": true,
+            "p_hit_goal_by_h": false,
+            "p_in_goal_at_h": false
+          }
+        ]
+      }
+    }
+  },
+  "model": {
+    "budget": "number of applied local events (integer cost; no clock or metric)",
+    "events": [
+      "decay_node_i: a_i=1 -> 0",
+      "decay_edge_p: ell_p>0 -> ell_p-1",
+      "grow_p: ell_p=0 and exactly one endpoint active -> ell_p=1",
+      "conduct_i_to_j: a_i=1, a_j=0, ell_ij>0 -> a_j=1",
+      "renew_p: both endpoints active and 0<ell_p<L -> ell_p=L"
+    ],
+    "locality": "every event reads declared sites and writes exactly one site",
+    "name": "finite_budget_symmetric_self_maintenance_fabric",
+    "predicates": {
+      "closed_collective": "collective with no positive boundary or orphan edges",
+      "collective": ">=2 active nodes connected by positive interior edges",
+      "cycle_core": "closed collective; every active node has interior degree >=2",
+      "saturated_closed_collective": "closed collective; every positive edge register == L",
+      "saturated_cycle_core": "cycle core; every positive edge register == L"
+    },
+    "quench_conventions": {
+      "quenched_edge_damage": "permanently remove one or more pairs from the potential graph, then restrict the organized state to remaining sites",
+      "quenched_node_damage": "permanently remove a node and all incident pairs, then restrict the organized state to remaining nodes/edges",
+      "quenched_topology_disorder": "fix a potential subgraph once before the run: each base pair is retained independently with probability p and then held fixed",
+      "transient_damage": "apply one local decay event to an active site; all rules remain available, so the same site can be renewed/regrown"
+    },
+    "scope": "exact small finite worlds only; no infinite-horizon theorem, no asymptotic critical exponent, no physical/quantum/gravity/agency claim",
+    "state_layout": "n node activity sites a_i in {0,1}; one lifetime register ell_p in {0,...,L} for each supplied potential pair p",
+    "stochastic_measure": "uniform enabled-event selection: at every nonterminal state each enabled event has exact probability 1/#enabled; the all-zero state has no enabled event and is absorbing"
+  },
+  "orientation": {
+    "advance_boundary": "exact finite-budget catalog with robust/fragile classifications and explicit counterexamples; no asymptotic threshold or physical lift",
+    "alternatives": "results may depend on seed, full-graph vs quenched realization, transient vs permanent damage, observable (ever-hit vs occupancy) and finite horizon; all are separated explicitly",
+    "anti_checklist": "state/check counts are scaffolding; the load-bearing content is exact reachability/budget and exact finite-horizon probabilities",
+    "governing_direction": "DIRECTION.md",
+    "question": "Which self-maintenance persistence/extinction properties survive changes of potential topology and fixed (quenched) topology damage under exact small finite event budgets, and which are fragile?"
+  },
+  "program": "Round 3 F7 topology and quenched-disorder robustness (f_asymptotic/disorder)",
+  "quench_damage": {
+    "damage_finite_horizon": {
+      "C4_full_quenched_edge_01": {
+        "cycle_core": [
+          {
+            "horizon": 1,
+            "p_extinct_by_h": "0",
+            "p_hit_goal_by_h": "0",
+            "p_in_goal_at_h": "0",
+            "support_size": 7
+          },
+          {
+            "horizon": 2,
+            "p_extinct_by_h": "0",
+            "p_hit_goal_by_h": "0",
+            "p_in_goal_at_h": "0",
+            "support_size": 25
+          },
+          {
+            "horizon": 3,
+            "p_extinct_by_h": "0",
+            "p_hit_goal_by_h": "0",
+            "p_in_goal_at_h": "0",
+            "support_size": 60
+          }
+        ]
+      },
+      "C4_full_transient_edge_decay_01": {
+        "saturated_cycle_core": [
+          {
+            "horizon": 1,
+            "p_extinct_by_h": "0",
+            "p_hit_goal_by_h": "1/9",
+            "p_in_goal_at_h": "1/9",
+            "support_size": 9
+          },
+          {
+            "horizon": 2,
+            "p_extinct_by_h": "0",
+            "p_hit_goal_by_h": "1/9",
+            "p_in_goal_at_h": "0",
+            "support_size": 45
+          },
+          {
+            "horizon": 3,
+            "p_extinct_by_h": "0",
+            "p_hit_goal_by_h": "488/3645",
+            "p_in_goal_at_h": "301/7290",
+            "support_size": 141
+          }
+        ]
+      },
+      "K4_triangle_quenched_edge_01": {
+        "cycle_core": [
+          {
+            "horizon": 2,
+            "p_extinct_by_h": "0",
+            "p_hit_goal_by_h": "0",
+            "p_in_goal_at_h": "0",
+            "support_size": 34
+          },
+          {
+            "horizon": 3,
+            "p_extinct_by_h": "0",
+            "p_hit_goal_by_h": "1/180",
+            "p_in_goal_at_h": "1/180",
+            "support_size": 100
+          },
+          {
+            "horizon": 4,
+            "p_extinct_by_h": "0",
+            "p_hit_goal_by_h": "43/3960",
+            "p_in_goal_at_h": "149/19800",
+            "support_size": 234
+          },
+          {
+            "horizon": 5,
+            "p_extinct_by_h": "0",
+            "p_hit_goal_by_h": "1350997/81648000",
+            "p_in_goal_at_h": "91385533/9879408000",
+            "support_size": 475
+          }
+        ],
+        "saturated_cycle_core": [
+          {
+            "horizon": 4,
+            "p_extinct_by_h": "0",
+            "p_hit_goal_by_h": "0",
+            "p_in_goal_at_h": "0",
+            "support_size": 228
+          },
+          {
+            "horizon": 5,
+            "p_extinct_by_h": "0",
+            "p_hit_goal_by_h": "1/8100",
+            "p_in_goal_at_h": "1/8100",
+            "support_size": 432
+          },
+          {
+            "horizon": 6,
+            "p_extinct_by_h": "0",
+            "p_hit_goal_by_h": "1/8100",
+            "p_in_goal_at_h": "0",
+            "support_size": 717
+          }
+        ]
+      },
+      "K4_triangle_transient_edge_decay_01": {
+        "cycle_core": [
+          {
+            "horizon": 1,
+            "p_extinct_by_h": "0",
+            "p_hit_goal_by_h": "1",
+            "p_in_goal_at_h": "3/10",
+            "support_size": 10
+          },
+          {
+            "horizon": 2,
+            "p_extinct_by_h": "0",
+            "p_hit_goal_by_h": "1",
+            "p_in_goal_at_h": "889/4950",
+            "support_size": 50
+          },
+          {
+            "horizon": 3,
+            "p_extinct_by_h": "0",
+            "p_hit_goal_by_h": "1",
+            "p_in_goal_at_h": "4969/44550",
+            "support_size": 168
+          }
+        ],
+        "saturated_cycle_core": [
+          {
+            "horizon": 1,
+            "p_extinct_by_h": "0",
+            "p_hit_goal_by_h": "1/10",
+            "p_in_goal_at_h": "1/10",
+            "support_size": 10
+          },
+          {
+            "horizon": 2,
+            "p_extinct_by_h": "0",
+            "p_hit_goal_by_h": "1/10",
+            "p_in_goal_at_h": "0",
+            "support_size": 57
+          },
+          {
+            "horizon": 3,
+            "p_extinct_by_h": "0",
+            "p_hit_goal_by_h": "1943/16500",
+            "p_in_goal_at_h": "4727/148500",
+            "support_size": 209
+          }
+        ]
+      },
+      "star_hub_quenched_node_0": {
+        "closed_collective": [
+          {
+            "horizon": 1,
+            "p_extinct_by_h": "1",
+            "p_hit_goal_by_h": "0",
+            "p_in_goal_at_h": "0",
+            "support_size": 1
+          },
+          {
+            "horizon": 2,
+            "p_extinct_by_h": "1",
+            "p_hit_goal_by_h": "0",
+            "p_in_goal_at_h": "0",
+            "support_size": 1
+          }
+        ]
+      },
+      "star_leaf_quenched_node_1": {
+        "closed_collective": [
+          {
+            "horizon": 1,
+            "p_extinct_by_h": "1/3",
+            "p_hit_goal_by_h": "0",
+            "p_in_goal_at_h": "0",
+            "support_size": 3
+          },
+          {
+            "horizon": 2,
+            "p_extinct_by_h": "1/3",
+            "p_hit_goal_by_h": "1/6",
+            "p_in_goal_at_h": "1/6",
+            "support_size": 7
+          },
+          {
+            "horizon": 3,
+            "p_extinct_by_h": "5/9",
+            "p_hit_goal_by_h": "1/6",
+            "p_in_goal_at_h": "1/30",
+            "support_size": 16
+          }
+        ]
+      }
+    },
+    "interpretation": "one-event transient saturated repair on both K4 and C4 does not imply quenched robustness: permanent same-edge removal leaves C4 cycle-core unreachable at any budget while K4 reroutes with exact budget 3 (cycle core) / 5 (saturated); star hub loss destroys even closed-collective reachability while leaf loss recovers in 2 events",
+    "scenarios": {
+      "C4_full_saturated_cycle": {
+        "formation": {
+          "goal_reachable": true,
+          "min_events": 11,
+          "search_exhausted": false,
+          "states_explored": 116,
+          "witness": [
+            "grow_01",
+            "conduct_0_to_1",
+            "grow_03",
+            "conduct_0_to_3",
+            "grow_12",
+            "grow_23",
+            "conduct_1_to_2",
+            "renew_01",
+            "renew_03",
+            "renew_12",
+            "renew_23"
+          ]
+        },
+        "organization": {
+          "active_nodes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "boundary_edges": [],
+          "closed_collective": true,
+          "collective": true,
+          "cycle_core": true,
+          "edge_lifetimes": {
+            "01": 2,
+            "03": 2,
+            "12": 2,
+            "23": 2
+          },
+          "interior_edges": [
+            "01",
+            "03",
+            "12",
+            "23"
+          ],
+          "orphan_edges": [],
+          "rank": 12,
+          "saturated_closed_collective": true,
+          "saturated_cycle_core": true,
+          "state": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "quenched_edge_01_removal": {
+          "damaged_summary": {
+            "active_nodes": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "boundary_edges": [],
+            "closed_collective": true,
+            "collective": true,
+            "cycle_core": false,
+            "edge_lifetimes": {
+              "03": 2,
+              "12": 2,
+              "23": 2
+            },
+            "interior_edges": [
+              "03",
+              "12",
+              "23"
+            ],
+            "orphan_edges": [],
+            "rank": 10,
+            "saturated_closed_collective": true,
+            "saturated_cycle_core": false,
+            "state": [
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              2
+            ]
+          },
+          "min_to_closed_collective": 0,
+          "min_to_cycle_core": null,
+          "min_to_cycle_core_search_exhausted": true,
+          "min_to_cycle_core_states_explored": 432,
+          "min_to_saturated_closed_collective": 0
+        },
+        "quenched_node_0_removal": {
+          "damaged_summary": {
+            "active_nodes": [
+              1,
+              2,
+              3
+            ],
+            "boundary_edges": [],
+            "closed_collective": true,
+            "collective": true,
+            "cycle_core": false,
+            "edge_lifetimes": {
+              "12": 2,
+              "23": 2
+            },
+            "interior_edges": [
+              "12",
+              "23"
+            ],
+            "orphan_edges": [],
+            "rank": 7,
+            "saturated_closed_collective": true,
+            "saturated_cycle_core": false,
+            "state": [
+              0,
+              1,
+              1,
+              1,
+              2,
+              2
+            ]
+          },
+          "min_to_closed_collective": 0,
+          "min_to_cycle_core": null,
+          "min_to_cycle_core_search_exhausted": true,
+          "min_to_cycle_core_states_explored": 72
+        },
+        "transient_edge_decay_01": {
+          "damaged_summary": {
+            "active_nodes": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "boundary_edges": [],
+            "closed_collective": true,
+            "collective": true,
+            "cycle_core": true,
+            "edge_lifetimes": {
+              "01": 1,
+              "03": 2,
+              "12": 2,
+              "23": 2
+            },
+            "interior_edges": [
+              "01",
+              "03",
+              "12",
+              "23"
+            ],
+            "orphan_edges": [],
+            "rank": 11,
+            "saturated_closed_collective": false,
+            "saturated_cycle_core": false,
+            "state": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              2
+            ]
+          },
+          "min_to_cycle_core": 0,
+          "min_to_saturated_cycle_core": 1,
+          "min_to_saturated_cycle_core_witness": [
+            "renew_01"
+          ]
+        }
+      },
+      "K4_triangle_saturated_cycle": {
+        "formation": {
+          "goal_reachable": true,
+          "min_events": 8,
+          "search_exhausted": false,
+          "states_explored": 559,
+          "witness": [
+            "grow_01",
+            "conduct_0_to_1",
+            "grow_02",
+            "grow_12",
+            "conduct_0_to_2",
+            "renew_01",
+            "renew_02",
+            "renew_12"
+          ]
+        },
+        "organization": {
+          "active_nodes": [
+            0,
+            1,
+            2
+          ],
+          "boundary_edges": [],
+          "closed_collective": true,
+          "collective": true,
+          "cycle_core": true,
+          "edge_lifetimes": {
+            "01": 2,
+            "02": 2,
+            "03": 0,
+            "12": 2,
+            "13": 0,
+            "23": 0
+          },
+          "interior_edges": [
+            "01",
+            "02",
+            "12"
+          ],
+          "orphan_edges": [],
+          "rank": 9,
+          "saturated_closed_collective": true,
+          "saturated_cycle_core": true,
+          "state": [
+            1,
+            1,
+            1,
+            0,
+            2,
+            2,
+            0,
+            2,
+            0,
+            0
+          ]
+        },
+        "quenched_edge_01_removal": {
+          "damaged_summary": {
+            "active_nodes": [
+              0,
+              1,
+              2
+            ],
+            "boundary_edges": [],
+            "closed_collective": true,
+            "collective": true,
+            "cycle_core": false,
+            "edge_lifetimes": {
+              "02": 2,
+              "03": 0,
+              "12": 2,
+              "13": 0,
+              "23": 0
+            },
+            "interior_edges": [
+              "02",
+              "12"
+            ],
+            "orphan_edges": [],
+            "rank": 7,
+            "saturated_closed_collective": true,
+            "saturated_cycle_core": false,
+            "state": [
+              1,
+              1,
+              1,
+              0,
+              2,
+              0,
+              2,
+              0,
+              0
+            ]
+          },
+          "min_to_closed_collective": 0,
+          "min_to_cycle_core": 3,
+          "min_to_cycle_core_witness": [
+            "grow_03",
+            "grow_13",
+            "conduct_0_to_3"
+          ],
+          "min_to_saturated_cycle_core": 5,
+          "min_to_saturated_cycle_core_witness": [
+            "grow_03",
+            "grow_13",
+            "conduct_0_to_3",
+            "renew_03",
+            "renew_13"
+          ]
+        },
+        "quenched_node_0_removal": {
+          "damaged_summary": {
+            "active_nodes": [
+              1,
+              2
+            ],
+            "boundary_edges": [],
+            "closed_collective": true,
+            "collective": true,
+            "cycle_core": false,
+            "edge_lifetimes": {
+              "12": 2,
+              "13": 0,
+              "23": 0
+            },
+            "interior_edges": [
+              "12"
+            ],
+            "orphan_edges": [],
+            "rank": 4,
+            "saturated_closed_collective": true,
+            "saturated_cycle_core": false,
+            "state": [
+              0,
+              1,
+              1,
+              0,
+              2,
+              0,
+              0
+            ]
+          },
+          "min_to_closed_collective": 0,
+          "min_to_cycle_core": 3,
+          "min_to_cycle_core_witness": [
+            "grow_13",
+            "grow_23",
+            "conduct_1_to_3"
+          ],
+          "min_to_saturated_cycle_core": 5,
+          "min_to_saturated_cycle_core_witness": [
+            "grow_13",
+            "grow_23",
+            "conduct_1_to_3",
+            "renew_13",
+            "renew_23"
+          ]
+        },
+        "transient_edge_decay_01": {
+          "damaged_summary": {
+            "active_nodes": [
+              0,
+              1,
+              2
+            ],
+            "boundary_edges": [],
+            "closed_collective": true,
+            "collective": true,
+            "cycle_core": true,
+            "edge_lifetimes": {
+              "01": 1,
+              "02": 2,
+              "03": 0,
+              "12": 2,
+              "13": 0,
+              "23": 0
+            },
+            "interior_edges": [
+              "01",
+              "02",
+              "12"
+            ],
+            "orphan_edges": [],
+            "rank": 8,
+            "saturated_closed_collective": false,
+            "saturated_cycle_core": false,
+            "state": [
+              1,
+              1,
+              1,
+              0,
+              1,
+              2,
+              0,
+              2,
+              0,
+              0
+            ]
+          },
+          "min_to_cycle_core": 0,
+          "min_to_cycle_core_witness": [],
+          "min_to_saturated_cycle_core": 1,
+          "min_to_saturated_cycle_core_witness": [
+            "renew_01"
+          ]
+        }
+      },
+      "Star_pair_organization": {
+        "formation": {
+          "goal_reachable": true,
+          "min_events": 3,
+          "search_exhausted": false,
+          "states_explored": 13,
+          "witness": [
+            "grow_01",
+            "conduct_0_to_1",
+            "renew_01"
+          ]
+        },
+        "organization": {
+          "active_nodes": [
+            0,
+            1
+          ],
+          "boundary_edges": [],
+          "closed_collective": true,
+          "collective": true,
+          "cycle_core": false,
+          "edge_lifetimes": {
+            "01": 2,
+            "02": 0,
+            "03": 0
+          },
+          "interior_edges": [
+            "01"
+          ],
+          "orphan_edges": [],
+          "rank": 4,
+          "saturated_closed_collective": true,
+          "saturated_cycle_core": false,
+          "state": [
+            1,
+            1,
+            0,
+            0,
+            2,
+            0,
+            0
+          ]
+        },
+        "quenched_hub_node_0_removal": {
+          "damaged_summary": {
+            "active_nodes": [
+              1
+            ],
+            "boundary_edges": [],
+            "closed_collective": false,
+            "collective": false,
+            "cycle_core": false,
+            "edge_lifetimes": {},
+            "interior_edges": [],
+            "orphan_edges": [],
+            "rank": 1,
+            "saturated_closed_collective": false,
+            "saturated_cycle_core": false,
+            "state": [
+              0,
+              1,
+              0,
+              0
+            ]
+          },
+          "min_to_closed_collective": null,
+          "search_exhausted": true,
+          "states_explored": 2
+        },
+        "quenched_leaf_node_1_removal": {
+          "damaged_summary": {
+            "active_nodes": [
+              0
+            ],
+            "boundary_edges": [],
+            "closed_collective": false,
+            "collective": false,
+            "cycle_core": false,
+            "edge_lifetimes": {
+              "02": 0,
+              "03": 0
+            },
+            "interior_edges": [],
+            "orphan_edges": [],
+            "rank": 1,
+            "saturated_closed_collective": false,
+            "saturated_cycle_core": false,
+            "state": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "min_to_closed_collective": 2,
+          "min_to_closed_collective_witness": [
+            "grow_02",
+            "conduct_0_to_2"
+          ],
+          "min_to_saturated_closed_collective": 3,
+          "min_to_saturated_closed_collective_witness": [
+            "grow_02",
+            "conduct_0_to_2",
+            "renew_02"
+          ]
+        },
+        "transient_edge_decay_01": {
+          "damaged_summary": {
+            "active_nodes": [
+              0,
+              1
+            ],
+            "boundary_edges": [],
+            "closed_collective": true,
+            "collective": true,
+            "cycle_core": false,
+            "edge_lifetimes": {
+              "01": 1,
+              "02": 0,
+              "03": 0
+            },
+            "interior_edges": [
+              "01"
+            ],
+            "orphan_edges": [],
+            "rank": 3,
+            "saturated_closed_collective": false,
+            "saturated_cycle_core": false,
+            "state": [
+              1,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ]
+          },
+          "min_to_saturated_closed_collective": 1,
+          "min_to_saturated_closed_collective_witness": [
+            "renew_01"
+          ]
+        }
+      }
+    },
+    "summary": {
+      "quenched_edge_removal_cycle_core": {
+        "C4_full_unreachable": true,
+        "K4_triangle_recover": 3,
+        "K4_triangle_recover_saturated": 5
+      },
+      "quenched_node_removal_closed_collective": {
+        "C4_full_cycle_core_lost_closed_collective_kept": true,
+        "K4_triangle_cycle_core_recover": 3,
+        "star_hub_unreachable": true,
+        "star_leaf_recover": 2
+      },
+      "transient_saturated_cycle_repair": {
+        "C4_full": 1,
+        "K4_triangle": 1
+      }
+    }
+  },
+  "quenched_disorder": {
+    "full_graph_vs_quenched": {
+      "C4_cycle_core": {
+        "full_graph_budget": 7,
+        "quenched_success": "1/16",
+        "quenched_success_count": 1,
+        "realizations_matching_full_budget_7": 1
+      },
+      "K4_cycle_core": {
+        "conditional_mean_successful_budget": "143/25",
+        "full_graph_budget": 5,
+        "quenched_failure_probability": "39/64",
+        "quenched_success": "25/64",
+        "quenched_success_count": 25,
+        "realizations_matching_full_budget_5": 19
+      },
+      "closed_collective_quenched_success": {
+        "complete_seed0": "7/8",
+        "path_seed0": "1/2",
+        "ring_seed0": "3/4",
+        "star_hub_seed0": "7/8",
+        "star_leaf_seed1": "1/2",
+        "two_pairs_seed0": "1/2"
+      }
+    },
+    "interpretation": "quenched subgraph census separates robust closed-collective reachability (7/8 K4; 3/4 C4; 7/8 star hub; 1/2 path endpoint) from fragile cycle-core reachability (25/64 K4; 1/16 C4; 0 trees), and neither full-graph K4 budget 5 nor full-graph C4 budget 7 describes a typical quenched realization",
+    "keep_probability": "1/2",
+    "scans": {
+      "complete_seed0_closed_collective": {
+        "L": 2,
+        "budget_histogram": {
+          "2": 56,
+          "unreachable": 8
+        },
+        "budget_probabilities": {
+          "2": "7/8",
+          "unreachable": "1/8"
+        },
+        "by_missing_edge_count": {
+          "0": {
+            "budget_histogram": {
+              "2": 1
+            },
+            "success_count": 1,
+            "success_probability": "1",
+            "total": 1
+          },
+          "1": {
+            "budget_histogram": {
+              "2": 6
+            },
+            "success_count": 6,
+            "success_probability": "1",
+            "total": 6
+          },
+          "2": {
+            "budget_histogram": {
+              "2": 15
+            },
+            "success_count": 15,
+            "success_probability": "1",
+            "total": 15
+          },
+          "3": {
+            "budget_histogram": {
+              "2": 19,
+              "unreachable": 1
+            },
+            "success_count": 19,
+            "success_probability": "19/20",
+            "total": 20
+          },
+          "4": {
+            "budget_histogram": {
+              "2": 12,
+              "unreachable": 3
+            },
+            "success_count": 12,
+            "success_probability": "4/5",
+            "total": 15
+          },
+          "5": {
+            "budget_histogram": {
+              "2": 3,
+              "unreachable": 3
+            },
+            "success_count": 3,
+            "success_probability": "1/2",
+            "total": 6
+          },
+          "6": {
+            "budget_histogram": {
+              "unreachable": 1
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 1
+          }
+        },
+        "conditional_mean_successful_budget": "2",
+        "examples": {
+          "2": {
+            "kept_pairs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "min_events": 2,
+            "removed_pairs": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "search_exhausted": false,
+            "states_explored": 4,
+            "witness": [
+              "grow_01",
+              "conduct_0_to_1"
+            ]
+          },
+          "unreachable": {
+            "kept_pairs": [],
+            "min_events": null,
+            "removed_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "search_exhausted": true,
+            "states_explored": 2,
+            "witness": null
+          }
+        },
+        "failure_count": 8,
+        "failure_probability": "1/8",
+        "goal": "closed_collective",
+        "n": 4,
+        "seed": 0,
+        "success_count": 56,
+        "success_probability": "7/8",
+        "topology": "complete",
+        "total_realizations": 64
+      },
+      "complete_seed0_cycle_core": {
+        "L": 2,
+        "budget_histogram": {
+          "5": 19,
+          "7": 3,
+          "9": 3,
+          "unreachable": 39
+        },
+        "budget_probabilities": {
+          "5": "19/64",
+          "7": "3/64",
+          "9": "3/64",
+          "unreachable": "39/64"
+        },
+        "by_missing_edge_count": {
+          "0": {
+            "budget_histogram": {
+              "5": 1
+            },
+            "success_count": 1,
+            "success_probability": "1",
+            "total": 1
+          },
+          "1": {
+            "budget_histogram": {
+              "5": 6
+            },
+            "success_count": 6,
+            "success_probability": "1",
+            "total": 6
+          },
+          "2": {
+            "budget_histogram": {
+              "5": 9,
+              "7": 3,
+              "9": 3
+            },
+            "success_count": 15,
+            "success_probability": "1",
+            "total": 15
+          },
+          "3": {
+            "budget_histogram": {
+              "5": 3,
+              "unreachable": 17
+            },
+            "success_count": 3,
+            "success_probability": "3/20",
+            "total": 20
+          },
+          "4": {
+            "budget_histogram": {
+              "unreachable": 15
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 15
+          },
+          "5": {
+            "budget_histogram": {
+              "unreachable": 6
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 6
+          },
+          "6": {
+            "budget_histogram": {
+              "unreachable": 1
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 1
+          }
+        },
+        "conditional_mean_successful_budget": "143/25",
+        "examples": {
+          "5": {
+            "kept_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "min_events": 5,
+            "removed_pairs": [
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "search_exhausted": false,
+            "states_explored": 59,
+            "witness": [
+              "grow_01",
+              "conduct_0_to_1",
+              "grow_02",
+              "grow_12",
+              "conduct_0_to_2"
+            ]
+          },
+          "7": {
+            "kept_pairs": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            "min_events": 7,
+            "removed_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "search_exhausted": false,
+            "states_explored": 257,
+            "witness": [
+              "grow_02",
+              "conduct_0_to_2",
+              "grow_03",
+              "conduct_0_to_3",
+              "grow_12",
+              "grow_13",
+              "conduct_2_to_1"
+            ]
+          },
+          "9": {
+            "kept_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "min_events": 9,
+            "removed_pairs": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ]
+            ],
+            "search_exhausted": false,
+            "states_explored": 472,
+            "witness": [
+              "grow_01",
+              "conduct_0_to_1",
+              "decay_edge_01",
+              "decay_node_0",
+              "grow_12",
+              "conduct_1_to_2",
+              "grow_13",
+              "grow_23",
+              "conduct_1_to_3"
+            ]
+          },
+          "unreachable": {
+            "kept_pairs": [],
+            "min_events": null,
+            "removed_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "search_exhausted": true,
+            "states_explored": 2,
+            "witness": null
+          }
+        },
+        "failure_count": 39,
+        "failure_probability": "39/64",
+        "goal": "cycle_core",
+        "n": 4,
+        "seed": 0,
+        "success_count": 25,
+        "success_probability": "25/64",
+        "topology": "complete",
+        "total_realizations": 64
+      },
+      "complete_seed0_saturated_cycle_core": {
+        "L": 2,
+        "budget_histogram": {
+          "11": 3,
+          "12": 3,
+          "8": 19,
+          "unreachable": 39
+        },
+        "budget_probabilities": {
+          "11": "3/64",
+          "12": "3/64",
+          "8": "19/64",
+          "unreachable": "39/64"
+        },
+        "by_missing_edge_count": {
+          "0": {
+            "budget_histogram": {
+              "8": 1
+            },
+            "success_count": 1,
+            "success_probability": "1",
+            "total": 1
+          },
+          "1": {
+            "budget_histogram": {
+              "8": 6
+            },
+            "success_count": 6,
+            "success_probability": "1",
+            "total": 6
+          },
+          "2": {
+            "budget_histogram": {
+              "11": 3,
+              "12": 3,
+              "8": 9
+            },
+            "success_count": 15,
+            "success_probability": "1",
+            "total": 15
+          },
+          "3": {
+            "budget_histogram": {
+              "8": 3,
+              "unreachable": 17
+            },
+            "success_count": 3,
+            "success_probability": "3/20",
+            "total": 20
+          },
+          "4": {
+            "budget_histogram": {
+              "unreachable": 15
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 15
+          },
+          "5": {
+            "budget_histogram": {
+              "unreachable": 6
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 6
+          },
+          "6": {
+            "budget_histogram": {
+              "unreachable": 1
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 1
+          }
+        },
+        "conditional_mean_successful_budget": "221/25",
+        "examples": {
+          "11": {
+            "kept_pairs": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            "min_events": 11,
+            "removed_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "search_exhausted": false,
+            "states_explored": 1114,
+            "witness": [
+              "grow_02",
+              "conduct_0_to_2",
+              "grow_03",
+              "conduct_0_to_3",
+              "grow_12",
+              "grow_13",
+              "conduct_2_to_1",
+              "renew_02",
+              "renew_03",
+              "renew_12",
+              "renew_13"
+            ]
+          },
+          "12": {
+            "kept_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "min_events": 12,
+            "removed_pairs": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ]
+            ],
+            "search_exhausted": false,
+            "states_explored": 1125,
+            "witness": [
+              "grow_01",
+              "conduct_0_to_1",
+              "decay_edge_01",
+              "decay_node_0",
+              "grow_12",
+              "conduct_1_to_2",
+              "grow_13",
+              "grow_23",
+              "conduct_1_to_3",
+              "renew_12",
+              "renew_13",
+              "renew_23"
+            ]
+          },
+          "8": {
+            "kept_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "min_events": 8,
+            "removed_pairs": [
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "search_exhausted": false,
+            "states_explored": 179,
+            "witness": [
+              "grow_01",
+              "conduct_0_to_1",
+              "grow_02",
+              "grow_12",
+              "conduct_0_to_2",
+              "renew_01",
+              "renew_02",
+              "renew_12"
+            ]
+          },
+          "unreachable": {
+            "kept_pairs": [],
+            "min_events": null,
+            "removed_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "search_exhausted": true,
+            "states_explored": 2,
+            "witness": null
+          }
+        },
+        "failure_count": 39,
+        "failure_probability": "39/64",
+        "goal": "saturated_cycle_core",
+        "n": 4,
+        "seed": 0,
+        "success_count": 25,
+        "success_probability": "25/64",
+        "topology": "complete",
+        "total_realizations": 64
+      },
+      "path_seed0_closed_collective": {
+        "L": 2,
+        "budget_histogram": {
+          "2": 4,
+          "unreachable": 4
+        },
+        "budget_probabilities": {
+          "2": "1/2",
+          "unreachable": "1/2"
+        },
+        "by_missing_edge_count": {
+          "0": {
+            "budget_histogram": {
+              "2": 1
+            },
+            "success_count": 1,
+            "success_probability": "1",
+            "total": 1
+          },
+          "1": {
+            "budget_histogram": {
+              "2": 2,
+              "unreachable": 1
+            },
+            "success_count": 2,
+            "success_probability": "2/3",
+            "total": 3
+          },
+          "2": {
+            "budget_histogram": {
+              "2": 1,
+              "unreachable": 2
+            },
+            "success_count": 1,
+            "success_probability": "1/3",
+            "total": 3
+          },
+          "3": {
+            "budget_histogram": {
+              "unreachable": 1
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 1
+          }
+        },
+        "conditional_mean_successful_budget": "2",
+        "examples": {
+          "2": {
+            "kept_pairs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "min_events": 2,
+            "removed_pairs": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "search_exhausted": false,
+            "states_explored": 4,
+            "witness": [
+              "grow_01",
+              "conduct_0_to_1"
+            ]
+          },
+          "unreachable": {
+            "kept_pairs": [],
+            "min_events": null,
+            "removed_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "search_exhausted": true,
+            "states_explored": 2,
+            "witness": null
+          }
+        },
+        "failure_count": 4,
+        "failure_probability": "1/2",
+        "goal": "closed_collective",
+        "n": 4,
+        "seed": 0,
+        "success_count": 4,
+        "success_probability": "1/2",
+        "topology": "path",
+        "total_realizations": 8
+      },
+      "path_seed0_cycle_core": {
+        "L": 2,
+        "budget_histogram": {
+          "unreachable": 8
+        },
+        "budget_probabilities": {
+          "unreachable": "1"
+        },
+        "by_missing_edge_count": {
+          "0": {
+            "budget_histogram": {
+              "unreachable": 1
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 1
+          },
+          "1": {
+            "budget_histogram": {
+              "unreachable": 3
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 3
+          },
+          "2": {
+            "budget_histogram": {
+              "unreachable": 3
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 3
+          },
+          "3": {
+            "budget_histogram": {
+              "unreachable": 1
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 1
+          }
+        },
+        "conditional_mean_successful_budget": null,
+        "examples": {
+          "unreachable": {
+            "kept_pairs": [],
+            "min_events": null,
+            "removed_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "search_exhausted": true,
+            "states_explored": 2,
+            "witness": null
+          }
+        },
+        "failure_count": 8,
+        "failure_probability": "1",
+        "goal": "cycle_core",
+        "n": 4,
+        "seed": 0,
+        "success_count": 0,
+        "success_probability": "0",
+        "topology": "path",
+        "total_realizations": 8
+      },
+      "ring_seed0_closed_collective": {
+        "L": 2,
+        "budget_histogram": {
+          "2": 12,
+          "unreachable": 4
+        },
+        "budget_probabilities": {
+          "2": "3/4",
+          "unreachable": "1/4"
+        },
+        "by_missing_edge_count": {
+          "0": {
+            "budget_histogram": {
+              "2": 1
+            },
+            "success_count": 1,
+            "success_probability": "1",
+            "total": 1
+          },
+          "1": {
+            "budget_histogram": {
+              "2": 4
+            },
+            "success_count": 4,
+            "success_probability": "1",
+            "total": 4
+          },
+          "2": {
+            "budget_histogram": {
+              "2": 5,
+              "unreachable": 1
+            },
+            "success_count": 5,
+            "success_probability": "5/6",
+            "total": 6
+          },
+          "3": {
+            "budget_histogram": {
+              "2": 2,
+              "unreachable": 2
+            },
+            "success_count": 2,
+            "success_probability": "1/2",
+            "total": 4
+          },
+          "4": {
+            "budget_histogram": {
+              "unreachable": 1
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 1
+          }
+        },
+        "conditional_mean_successful_budget": "2",
+        "examples": {
+          "2": {
+            "kept_pairs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "min_events": 2,
+            "removed_pairs": [
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "search_exhausted": false,
+            "states_explored": 4,
+            "witness": [
+              "grow_01",
+              "conduct_0_to_1"
+            ]
+          },
+          "unreachable": {
+            "kept_pairs": [],
+            "min_events": null,
+            "removed_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "search_exhausted": true,
+            "states_explored": 2,
+            "witness": null
+          }
+        },
+        "failure_count": 4,
+        "failure_probability": "1/4",
+        "goal": "closed_collective",
+        "n": 4,
+        "seed": 0,
+        "success_count": 12,
+        "success_probability": "3/4",
+        "topology": "ring",
+        "total_realizations": 16
+      },
+      "ring_seed0_cycle_core": {
+        "L": 2,
+        "budget_histogram": {
+          "7": 1,
+          "unreachable": 15
+        },
+        "budget_probabilities": {
+          "7": "1/16",
+          "unreachable": "15/16"
+        },
+        "by_missing_edge_count": {
+          "0": {
+            "budget_histogram": {
+              "7": 1
+            },
+            "success_count": 1,
+            "success_probability": "1",
+            "total": 1
+          },
+          "1": {
+            "budget_histogram": {
+              "unreachable": 4
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 4
+          },
+          "2": {
+            "budget_histogram": {
+              "unreachable": 6
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 6
+          },
+          "3": {
+            "budget_histogram": {
+              "unreachable": 4
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 4
+          },
+          "4": {
+            "budget_histogram": {
+              "unreachable": 1
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 1
+          }
+        },
+        "conditional_mean_successful_budget": "7",
+        "examples": {
+          "7": {
+            "kept_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "min_events": 7,
+            "removed_pairs": [],
+            "search_exhausted": false,
+            "states_explored": 257,
+            "witness": [
+              "grow_01",
+              "conduct_0_to_1",
+              "grow_03",
+              "conduct_0_to_3",
+              "grow_12",
+              "grow_23",
+              "conduct_1_to_2"
+            ]
+          },
+          "unreachable": {
+            "kept_pairs": [],
+            "min_events": null,
+            "removed_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "search_exhausted": true,
+            "states_explored": 2,
+            "witness": null
+          }
+        },
+        "failure_count": 15,
+        "failure_probability": "15/16",
+        "goal": "cycle_core",
+        "n": 4,
+        "seed": 0,
+        "success_count": 1,
+        "success_probability": "1/16",
+        "topology": "ring",
+        "total_realizations": 16
+      },
+      "star_seed0_closed_collective": {
+        "L": 2,
+        "budget_histogram": {
+          "2": 7,
+          "unreachable": 1
+        },
+        "budget_probabilities": {
+          "2": "7/8",
+          "unreachable": "1/8"
+        },
+        "by_missing_edge_count": {
+          "0": {
+            "budget_histogram": {
+              "2": 1
+            },
+            "success_count": 1,
+            "success_probability": "1",
+            "total": 1
+          },
+          "1": {
+            "budget_histogram": {
+              "2": 3
+            },
+            "success_count": 3,
+            "success_probability": "1",
+            "total": 3
+          },
+          "2": {
+            "budget_histogram": {
+              "2": 3
+            },
+            "success_count": 3,
+            "success_probability": "1",
+            "total": 3
+          },
+          "3": {
+            "budget_histogram": {
+              "unreachable": 1
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 1
+          }
+        },
+        "conditional_mean_successful_budget": "2",
+        "examples": {
+          "2": {
+            "kept_pairs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "min_events": 2,
+            "removed_pairs": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ]
+            ],
+            "search_exhausted": false,
+            "states_explored": 4,
+            "witness": [
+              "grow_01",
+              "conduct_0_to_1"
+            ]
+          },
+          "unreachable": {
+            "kept_pairs": [],
+            "min_events": null,
+            "removed_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ]
+            ],
+            "search_exhausted": true,
+            "states_explored": 2,
+            "witness": null
+          }
+        },
+        "failure_count": 1,
+        "failure_probability": "1/8",
+        "goal": "closed_collective",
+        "n": 4,
+        "seed": 0,
+        "success_count": 7,
+        "success_probability": "7/8",
+        "topology": "star",
+        "total_realizations": 8
+      },
+      "star_seed0_cycle_core": {
+        "L": 2,
+        "budget_histogram": {
+          "unreachable": 8
+        },
+        "budget_probabilities": {
+          "unreachable": "1"
+        },
+        "by_missing_edge_count": {
+          "0": {
+            "budget_histogram": {
+              "unreachable": 1
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 1
+          },
+          "1": {
+            "budget_histogram": {
+              "unreachable": 3
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 3
+          },
+          "2": {
+            "budget_histogram": {
+              "unreachable": 3
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 3
+          },
+          "3": {
+            "budget_histogram": {
+              "unreachable": 1
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 1
+          }
+        },
+        "conditional_mean_successful_budget": null,
+        "examples": {
+          "unreachable": {
+            "kept_pairs": [],
+            "min_events": null,
+            "removed_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ]
+            ],
+            "search_exhausted": true,
+            "states_explored": 2,
+            "witness": null
+          }
+        },
+        "failure_count": 8,
+        "failure_probability": "1",
+        "goal": "cycle_core",
+        "n": 4,
+        "seed": 0,
+        "success_count": 0,
+        "success_probability": "0",
+        "topology": "star",
+        "total_realizations": 8
+      },
+      "star_seed1_closed_collective": {
+        "L": 2,
+        "budget_histogram": {
+          "2": 4,
+          "unreachable": 4
+        },
+        "budget_probabilities": {
+          "2": "1/2",
+          "unreachable": "1/2"
+        },
+        "by_missing_edge_count": {
+          "0": {
+            "budget_histogram": {
+              "2": 1
+            },
+            "success_count": 1,
+            "success_probability": "1",
+            "total": 1
+          },
+          "1": {
+            "budget_histogram": {
+              "2": 2,
+              "unreachable": 1
+            },
+            "success_count": 2,
+            "success_probability": "2/3",
+            "total": 3
+          },
+          "2": {
+            "budget_histogram": {
+              "2": 1,
+              "unreachable": 2
+            },
+            "success_count": 1,
+            "success_probability": "1/3",
+            "total": 3
+          },
+          "3": {
+            "budget_histogram": {
+              "unreachable": 1
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 1
+          }
+        },
+        "conditional_mean_successful_budget": "2",
+        "examples": {
+          "2": {
+            "kept_pairs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "min_events": 2,
+            "removed_pairs": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ]
+            ],
+            "search_exhausted": false,
+            "states_explored": 4,
+            "witness": [
+              "grow_01",
+              "conduct_1_to_0"
+            ]
+          },
+          "unreachable": {
+            "kept_pairs": [],
+            "min_events": null,
+            "removed_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ]
+            ],
+            "search_exhausted": true,
+            "states_explored": 2,
+            "witness": null
+          }
+        },
+        "failure_count": 4,
+        "failure_probability": "1/2",
+        "goal": "closed_collective",
+        "n": 4,
+        "seed": 1,
+        "success_count": 4,
+        "success_probability": "1/2",
+        "topology": "star",
+        "total_realizations": 8
+      },
+      "star_seed1_cycle_core": {
+        "L": 2,
+        "budget_histogram": {
+          "unreachable": 8
+        },
+        "budget_probabilities": {
+          "unreachable": "1"
+        },
+        "by_missing_edge_count": {
+          "0": {
+            "budget_histogram": {
+              "unreachable": 1
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 1
+          },
+          "1": {
+            "budget_histogram": {
+              "unreachable": 3
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 3
+          },
+          "2": {
+            "budget_histogram": {
+              "unreachable": 3
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 3
+          },
+          "3": {
+            "budget_histogram": {
+              "unreachable": 1
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 1
+          }
+        },
+        "conditional_mean_successful_budget": null,
+        "examples": {
+          "unreachable": {
+            "kept_pairs": [],
+            "min_events": null,
+            "removed_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ]
+            ],
+            "search_exhausted": true,
+            "states_explored": 2,
+            "witness": null
+          }
+        },
+        "failure_count": 8,
+        "failure_probability": "1",
+        "goal": "cycle_core",
+        "n": 4,
+        "seed": 1,
+        "success_count": 0,
+        "success_probability": "0",
+        "topology": "star",
+        "total_realizations": 8
+      },
+      "two_pairs_seed0_closed_collective": {
+        "L": 2,
+        "budget_histogram": {
+          "2": 2,
+          "unreachable": 2
+        },
+        "budget_probabilities": {
+          "2": "1/2",
+          "unreachable": "1/2"
+        },
+        "by_missing_edge_count": {
+          "0": {
+            "budget_histogram": {
+              "2": 1
+            },
+            "success_count": 1,
+            "success_probability": "1",
+            "total": 1
+          },
+          "1": {
+            "budget_histogram": {
+              "2": 1,
+              "unreachable": 1
+            },
+            "success_count": 1,
+            "success_probability": "1/2",
+            "total": 2
+          },
+          "2": {
+            "budget_histogram": {
+              "unreachable": 1
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 1
+          }
+        },
+        "conditional_mean_successful_budget": "2",
+        "examples": {
+          "2": {
+            "kept_pairs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "min_events": 2,
+            "removed_pairs": [
+              [
+                2,
+                3
+              ]
+            ],
+            "search_exhausted": false,
+            "states_explored": 4,
+            "witness": [
+              "grow_01",
+              "conduct_0_to_1"
+            ]
+          },
+          "unreachable": {
+            "kept_pairs": [],
+            "min_events": null,
+            "removed_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "search_exhausted": true,
+            "states_explored": 2,
+            "witness": null
+          }
+        },
+        "failure_count": 2,
+        "failure_probability": "1/2",
+        "goal": "closed_collective",
+        "n": 4,
+        "seed": 0,
+        "success_count": 2,
+        "success_probability": "1/2",
+        "topology": "two_pairs",
+        "total_realizations": 4
+      },
+      "two_pairs_seed0_cycle_core": {
+        "L": 2,
+        "budget_histogram": {
+          "unreachable": 4
+        },
+        "budget_probabilities": {
+          "unreachable": "1"
+        },
+        "by_missing_edge_count": {
+          "0": {
+            "budget_histogram": {
+              "unreachable": 1
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 1
+          },
+          "1": {
+            "budget_histogram": {
+              "unreachable": 2
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 2
+          },
+          "2": {
+            "budget_histogram": {
+              "unreachable": 1
+            },
+            "success_count": 0,
+            "success_probability": "0",
+            "total": 1
+          }
+        },
+        "conditional_mean_successful_budget": null,
+        "examples": {
+          "unreachable": {
+            "kept_pairs": [],
+            "min_events": null,
+            "removed_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "search_exhausted": true,
+            "states_explored": 2,
+            "witness": null
+          }
+        },
+        "failure_count": 4,
+        "failure_probability": "1",
+        "goal": "cycle_core",
+        "n": 4,
+        "seed": 0,
+        "success_count": 0,
+        "success_probability": "0",
+        "topology": "two_pairs",
+        "total_realizations": 4
+      }
+    }
+  },
+  "schema": "spontaneous_organization_round3_f7_topology_disorder_robustness_v1",
+  "synthesis": {
+    "counterexamples_to_single_topology_claims": [
+      {
+        "claim": "cycle-core formation budget is a property of the local rules",
+        "counterexample": "K4 budget 5 vs C4 7 vs tree/disconnected unreachable"
+      },
+      {
+        "claim": "one-event transient repair of a saturated cycle implies resistance to quenched single-edge damage",
+        "counterexample": "C4 saturated cycle transient repair 1; quenched edge 01 leaves cycle_core unreachable at any budget; K4 recovers in 3/5"
+      },
+      {
+        "claim": "adding potential pairs always improves finite-budget persistence",
+        "counterexample": "star hub seed (3 pairs) has higher closed-collective hit than complete K4 (6 pairs) at h6 and h9, yet also higher extinction probability at h6; hit and survival rank differently"
+      },
+      {
+        "claim": "a single seed represents all seeds",
+        "counterexample": "path endpoint vs interior (h1 ext 1/2 vs 1/3); star hub vs leaf (h1 ext 1/4 vs 1/2); K4/C4 seed-invariance is symmetry, not rule-invariance"
+      },
+      {
+        "claim": "full-graph or annealed budget describes quenched disorder",
+        "counterexample": "K4 cycle-core full budget 5 vs quenched 25/64 success (only 19/64 at budget 5, 39/64 fail); C4 full 7 vs quenched 1/16"
+      },
+      {
+        "claim": "finite-budget laws identify the potential graph",
+        "counterexample": "C4 and C5 closed-collective laws coincide through h6 (first difference h7); P4/P5 coincide through h7"
+      }
+    ],
+    "fragile_properties": [
+      {
+        "evidence": "K4 5 (saturated 8); C4 7 (saturated 11); C5 9; P4/P5/S4/S5/2K2 unreachable (exhaustive BFS)",
+        "id": "F1",
+        "property": "cycle-core existence and formation budget are topology-dependent"
+      },
+      {
+        "evidence": "K4 cycle-core full budget 5 but quenched 25/64 success, 19/64 at budget 5, 39/64 fail; C4 cycle-core full 7 but quenched 1/16",
+        "id": "F2",
+        "property": "quenched topology disorder breaks full-graph budget conclusions"
+      },
+      {
+        "evidence": "C4 saturated cycle: transient saturated repair 1 event, quenched edge removal cycle-core unreachable; K4 same-edge quench cycle 3 / saturated 5; star hub quench closed reachable None vs star leaf 2",
+        "id": "F3",
+        "property": "transient repair robustness does not imply quenched damage robustness"
+      },
+      {
+        "evidence": "path endpoint ext h1 1/2 vs interior 1/3; star hub 1/4 vs leaf 1/2; C4 vs C5 closed laws equal through h6, differ at h7; P4 vs P5 equal through h7",
+        "id": "F4",
+        "property": "seed positions and graph size matter at finite budgets"
+      },
+      {
+        "evidence": "h6 star hub hit 918079/3528000 > K4 1131721/4536000 and star ext 361/640 > K4 353/640; K4 h6 hit vs in-goal-at differ (1131721/4536000 vs 2580187/42336000)",
+        "id": "F5",
+        "property": "no single scalar persistence/connectivity ranking across topologies or observables"
+      }
+    ],
+    "robust_properties": [
+      {
+        "evidence": "n4 main table K4/C4/P4/S4/2K2 and n5 C5/P5/S5 all min_events=2; saturated=3",
+        "id": "R1",
+        "property": "closed-collective formation budget 2 (saturated 3) on every tested topology with an incident pair"
+      },
+      {
+        "evidence": "complete h1 1/4 -> h9 900390997/1354752000; ring h1 1/3 -> h9 3063487/3888000; all rows satisfy 0<=p<=1 with decay rank R decreasing by 1 under each decay event",
+        "id": "R2",
+        "property": "all-zero extinction is the unique absorbing state and exact finite-budget extinction probabilities rise with budget"
+      },
+      {
+        "evidence": "quenched scans: K4 56/64 all budget 2; C4 12/16 all budget 2; star hub 7/8 all budget 2",
+        "id": "R3",
+        "property": "conditional on the single seed having at least one remaining incident pair, closed_collective is quenched-reachable at budget 2"
+      }
+    ],
+    "scope_warning": "robust/fragile statements apply only to the declared finite model, L=2, n=4/5, uniform enabled-event measure and listed budgets; they are not asymptotic threshold, physical topology or universal law claims"
+  },
+  "topology_formation": {
+    "interpretation": "closed-collective formation is budget-2 on every tested topology with a pair incident to the seed; cycle-core existence/budget is topology-dependent (K4 5, C4 7, C5 9, trees/disconnected none)",
+    "main_n4_L2_seed0_constructive": {
+      "complete": {
+        "closed_collective": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "closed_collective",
+          "goal_reachable": true,
+          "min_events": 2,
+          "n": 4,
+          "pair_count": 6,
+          "search_exhausted": false,
+          "seed": 0,
+          "states_explored": 5,
+          "topology": "complete",
+          "witness": [
+            "grow_01",
+            "conduct_0_to_1"
+          ]
+        },
+        "collective": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "collective",
+          "goal_reachable": true,
+          "min_events": 2,
+          "n": 4,
+          "pair_count": 6,
+          "search_exhausted": false,
+          "seed": 0,
+          "states_explored": 5,
+          "topology": "complete",
+          "witness": [
+            "grow_01",
+            "conduct_0_to_1"
+          ]
+        },
+        "cycle_core": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "cycle_core",
+          "goal_reachable": true,
+          "min_events": 5,
+          "n": 4,
+          "pair_count": 6,
+          "search_exhausted": false,
+          "seed": 0,
+          "states_explored": 75,
+          "topology": "complete",
+          "witness": [
+            "grow_01",
+            "conduct_0_to_1",
+            "grow_02",
+            "grow_12",
+            "conduct_0_to_2"
+          ]
+        },
+        "saturated_closed_collective": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "saturated_closed_collective",
+          "goal_reachable": true,
+          "min_events": 3,
+          "n": 4,
+          "pair_count": 6,
+          "search_exhausted": false,
+          "seed": 0,
+          "states_explored": 15,
+          "topology": "complete",
+          "witness": [
+            "grow_01",
+            "conduct_0_to_1",
+            "renew_01"
+          ]
+        },
+        "saturated_cycle_core": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "saturated_cycle_core",
+          "goal_reachable": true,
+          "min_events": 8,
+          "n": 4,
+          "pair_count": 6,
+          "search_exhausted": false,
+          "seed": 0,
+          "states_explored": 559,
+          "topology": "complete",
+          "witness": [
+            "grow_01",
+            "conduct_0_to_1",
+            "grow_02",
+            "grow_12",
+            "conduct_0_to_2",
+            "renew_01",
+            "renew_02",
+            "renew_12"
+          ]
+        }
+      },
+      "path": {
+        "closed_collective": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "closed_collective",
+          "goal_reachable": true,
+          "min_events": 2,
+          "n": 4,
+          "pair_count": 3,
+          "search_exhausted": false,
+          "seed": 0,
+          "states_explored": 3,
+          "topology": "path",
+          "witness": [
+            "grow_01",
+            "conduct_0_to_1"
+          ]
+        },
+        "collective": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "collective",
+          "goal_reachable": true,
+          "min_events": 2,
+          "n": 4,
+          "pair_count": 3,
+          "search_exhausted": false,
+          "seed": 0,
+          "states_explored": 3,
+          "topology": "path",
+          "witness": [
+            "grow_01",
+            "conduct_0_to_1"
+          ]
+        },
+        "cycle_core": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "cycle_core",
+          "goal_reachable": false,
+          "min_events": null,
+          "n": 4,
+          "pair_count": 3,
+          "search_exhausted": true,
+          "seed": 0,
+          "states_explored": 22,
+          "topology": "path",
+          "witness": null
+        },
+        "saturated_closed_collective": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "saturated_closed_collective",
+          "goal_reachable": true,
+          "min_events": 3,
+          "n": 4,
+          "pair_count": 3,
+          "search_exhausted": false,
+          "seed": 0,
+          "states_explored": 5,
+          "topology": "path",
+          "witness": [
+            "grow_01",
+            "conduct_0_to_1",
+            "renew_01"
+          ]
+        },
+        "saturated_cycle_core": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "saturated_cycle_core",
+          "goal_reachable": false,
+          "min_events": null,
+          "n": 4,
+          "pair_count": 3,
+          "search_exhausted": true,
+          "seed": 0,
+          "states_explored": 22,
+          "topology": "path",
+          "witness": null
+        }
+      },
+      "ring": {
+        "closed_collective": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "closed_collective",
+          "goal_reachable": true,
+          "min_events": 2,
+          "n": 4,
+          "pair_count": 4,
+          "search_exhausted": false,
+          "seed": 0,
+          "states_explored": 4,
+          "topology": "ring",
+          "witness": [
+            "grow_01",
+            "conduct_0_to_1"
+          ]
+        },
+        "collective": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "collective",
+          "goal_reachable": true,
+          "min_events": 2,
+          "n": 4,
+          "pair_count": 4,
+          "search_exhausted": false,
+          "seed": 0,
+          "states_explored": 4,
+          "topology": "ring",
+          "witness": [
+            "grow_01",
+            "conduct_0_to_1"
+          ]
+        },
+        "cycle_core": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "cycle_core",
+          "goal_reachable": true,
+          "min_events": 7,
+          "n": 4,
+          "pair_count": 4,
+          "search_exhausted": false,
+          "seed": 0,
+          "states_explored": 61,
+          "topology": "ring",
+          "witness": [
+            "grow_01",
+            "conduct_0_to_1",
+            "grow_03",
+            "conduct_0_to_3",
+            "grow_12",
+            "grow_23",
+            "conduct_1_to_2"
+          ]
+        },
+        "saturated_closed_collective": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "saturated_closed_collective",
+          "goal_reachable": true,
+          "min_events": 3,
+          "n": 4,
+          "pair_count": 4,
+          "search_exhausted": false,
+          "seed": 0,
+          "states_explored": 9,
+          "topology": "ring",
+          "witness": [
+            "grow_01",
+            "conduct_0_to_1",
+            "renew_01"
+          ]
+        },
+        "saturated_cycle_core": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "saturated_cycle_core",
+          "goal_reachable": true,
+          "min_events": 11,
+          "n": 4,
+          "pair_count": 4,
+          "search_exhausted": false,
+          "seed": 0,
+          "states_explored": 116,
+          "topology": "ring",
+          "witness": [
+            "grow_01",
+            "conduct_0_to_1",
+            "grow_03",
+            "conduct_0_to_3",
+            "grow_12",
+            "grow_23",
+            "conduct_1_to_2",
+            "renew_01",
+            "renew_03",
+            "renew_12",
+            "renew_23"
+          ]
+        }
+      },
+      "star": {
+        "closed_collective": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "closed_collective",
+          "goal_reachable": true,
+          "min_events": 2,
+          "n": 4,
+          "pair_count": 3,
+          "search_exhausted": false,
+          "seed": 0,
+          "states_explored": 5,
+          "topology": "star",
+          "witness": [
+            "grow_01",
+            "conduct_0_to_1"
+          ]
+        },
+        "collective": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "collective",
+          "goal_reachable": true,
+          "min_events": 2,
+          "n": 4,
+          "pair_count": 3,
+          "search_exhausted": false,
+          "seed": 0,
+          "states_explored": 5,
+          "topology": "star",
+          "witness": [
+            "grow_01",
+            "conduct_0_to_1"
+          ]
+        },
+        "cycle_core": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "cycle_core",
+          "goal_reachable": false,
+          "min_events": null,
+          "n": 4,
+          "pair_count": 3,
+          "search_exhausted": true,
+          "seed": 0,
+          "states_explored": 64,
+          "topology": "star",
+          "witness": null
+        },
+        "saturated_closed_collective": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "saturated_closed_collective",
+          "goal_reachable": true,
+          "min_events": 3,
+          "n": 4,
+          "pair_count": 3,
+          "search_exhausted": false,
+          "seed": 0,
+          "states_explored": 13,
+          "topology": "star",
+          "witness": [
+            "grow_01",
+            "conduct_0_to_1",
+            "renew_01"
+          ]
+        },
+        "saturated_cycle_core": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "saturated_cycle_core",
+          "goal_reachable": false,
+          "min_events": null,
+          "n": 4,
+          "pair_count": 3,
+          "search_exhausted": true,
+          "seed": 0,
+          "states_explored": 64,
+          "topology": "star",
+          "witness": null
+        }
+      },
+      "two_pairs": {
+        "closed_collective": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "closed_collective",
+          "goal_reachable": true,
+          "min_events": 2,
+          "n": 4,
+          "pair_count": 2,
+          "search_exhausted": false,
+          "seed": 0,
+          "states_explored": 3,
+          "topology": "two_pairs",
+          "witness": [
+            "grow_01",
+            "conduct_0_to_1"
+          ]
+        },
+        "collective": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "collective",
+          "goal_reachable": true,
+          "min_events": 2,
+          "n": 4,
+          "pair_count": 2,
+          "search_exhausted": false,
+          "seed": 0,
+          "states_explored": 3,
+          "topology": "two_pairs",
+          "witness": [
+            "grow_01",
+            "conduct_0_to_1"
+          ]
+        },
+        "cycle_core": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "cycle_core",
+          "goal_reachable": false,
+          "min_events": null,
+          "n": 4,
+          "pair_count": 2,
+          "search_exhausted": true,
+          "seed": 0,
+          "states_explored": 4,
+          "topology": "two_pairs",
+          "witness": null
+        },
+        "saturated_closed_collective": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "saturated_closed_collective",
+          "goal_reachable": true,
+          "min_events": 3,
+          "n": 4,
+          "pair_count": 2,
+          "search_exhausted": false,
+          "seed": 0,
+          "states_explored": 4,
+          "topology": "two_pairs",
+          "witness": [
+            "grow_01",
+            "conduct_0_to_1",
+            "renew_01"
+          ]
+        },
+        "saturated_cycle_core": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "saturated_cycle_core",
+          "goal_reachable": false,
+          "min_events": null,
+          "n": 4,
+          "pair_count": 2,
+          "search_exhausted": true,
+          "seed": 0,
+          "states_explored": 4,
+          "topology": "two_pairs",
+          "witness": null
+        }
+      }
+    },
+    "n4_all_action_cross_check": {
+      "complete": {
+        "closed_collective": 2,
+        "collective": 2,
+        "cycle_core": 5,
+        "saturated_closed_collective": 3,
+        "saturated_cycle_core": 8
+      },
+      "path": {
+        "closed_collective": 2,
+        "collective": 2,
+        "cycle_core": null,
+        "saturated_closed_collective": 3,
+        "saturated_cycle_core": null
+      },
+      "ring": {
+        "closed_collective": 2,
+        "collective": 2,
+        "cycle_core": 7,
+        "saturated_closed_collective": 3,
+        "saturated_cycle_core": 11
+      },
+      "star": {
+        "closed_collective": 2,
+        "collective": 2,
+        "cycle_core": null,
+        "saturated_closed_collective": 3,
+        "saturated_cycle_core": null
+      },
+      "two_pairs": {
+        "closed_collective": 2,
+        "collective": 2,
+        "cycle_core": null,
+        "saturated_closed_collective": 3,
+        "saturated_cycle_core": null
+      }
+    },
+    "n4_seed_profiles": {
+      "complete": {
+        "0": {
+          "closed_collective": 2,
+          "cycle_core": 5
+        },
+        "1": {
+          "closed_collective": 2,
+          "cycle_core": 5
+        },
+        "2": {
+          "closed_collective": 2,
+          "cycle_core": 5
+        },
+        "3": {
+          "closed_collective": 2,
+          "cycle_core": 5
+        }
+      },
+      "path": {
+        "0": {
+          "closed_collective": 2,
+          "cycle_core": null
+        },
+        "1": {
+          "closed_collective": 2,
+          "cycle_core": null
+        },
+        "2": {
+          "closed_collective": 2,
+          "cycle_core": null
+        },
+        "3": {
+          "closed_collective": 2,
+          "cycle_core": null
+        }
+      },
+      "ring": {
+        "0": {
+          "closed_collective": 2,
+          "cycle_core": 7
+        },
+        "1": {
+          "closed_collective": 2,
+          "cycle_core": 7
+        },
+        "2": {
+          "closed_collective": 2,
+          "cycle_core": 7
+        },
+        "3": {
+          "closed_collective": 2,
+          "cycle_core": 7
+        }
+      },
+      "star": {
+        "0": {
+          "closed_collective": 2,
+          "cycle_core": null
+        },
+        "1": {
+          "closed_collective": 2,
+          "cycle_core": null
+        },
+        "2": {
+          "closed_collective": 2,
+          "cycle_core": null
+        },
+        "3": {
+          "closed_collective": 2,
+          "cycle_core": null
+        }
+      },
+      "two_pairs": {
+        "0": {
+          "closed_collective": 2,
+          "cycle_core": null
+        },
+        "1": {
+          "closed_collective": 2,
+          "cycle_core": null
+        },
+        "2": {
+          "closed_collective": 2,
+          "cycle_core": null
+        },
+        "3": {
+          "closed_collective": 2,
+          "cycle_core": null
+        }
+      }
+    },
+    "n5_L2_seed0_constructive": {
+      "path": {
+        "closed_collective": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "closed_collective",
+          "goal_reachable": true,
+          "min_events": 2,
+          "n": 5,
+          "pair_count": 4,
+          "search_exhausted": false,
+          "seed": 0,
+          "states_explored": 3,
+          "topology": "path",
+          "witness": [
+            "grow_01",
+            "conduct_0_to_1"
+          ]
+        },
+        "cycle_core": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "cycle_core",
+          "goal_reachable": false,
+          "min_events": null,
+          "n": 5,
+          "pair_count": 4,
+          "search_exhausted": true,
+          "seed": 0,
+          "states_explored": 46,
+          "topology": "path",
+          "witness": null
+        },
+        "saturated_cycle_core": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "saturated_cycle_core",
+          "goal_reachable": false,
+          "min_events": null,
+          "n": 5,
+          "pair_count": 4,
+          "search_exhausted": true,
+          "seed": 0,
+          "states_explored": 46,
+          "topology": "path",
+          "witness": null
+        }
+      },
+      "ring": {
+        "closed_collective": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "closed_collective",
+          "goal_reachable": true,
+          "min_events": 2,
+          "n": 5,
+          "pair_count": 5,
+          "search_exhausted": false,
+          "seed": 0,
+          "states_explored": 4,
+          "topology": "ring",
+          "witness": [
+            "grow_01",
+            "conduct_0_to_1"
+          ]
+        },
+        "cycle_core": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "cycle_core",
+          "goal_reachable": true,
+          "min_events": 9,
+          "n": 5,
+          "pair_count": 5,
+          "search_exhausted": false,
+          "seed": 0,
+          "states_explored": 142,
+          "topology": "ring",
+          "witness": [
+            "grow_01",
+            "conduct_0_to_1",
+            "grow_04",
+            "conduct_0_to_4",
+            "grow_12",
+            "conduct_1_to_2",
+            "grow_23",
+            "grow_34",
+            "conduct_2_to_3"
+          ]
+        },
+        "saturated_cycle_core": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "saturated_cycle_core",
+          "goal_reachable": true,
+          "min_events": 14,
+          "n": 5,
+          "pair_count": 5,
+          "search_exhausted": false,
+          "seed": 0,
+          "states_explored": 308,
+          "topology": "ring",
+          "witness": [
+            "grow_01",
+            "conduct_0_to_1",
+            "grow_04",
+            "conduct_0_to_4",
+            "grow_12",
+            "conduct_1_to_2",
+            "grow_23",
+            "grow_34",
+            "conduct_2_to_3",
+            "renew_01",
+            "renew_04",
+            "renew_12",
+            "renew_23",
+            "renew_34"
+          ]
+        }
+      },
+      "star": {
+        "closed_collective": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "closed_collective",
+          "goal_reachable": true,
+          "min_events": 2,
+          "n": 5,
+          "pair_count": 4,
+          "search_exhausted": false,
+          "seed": 0,
+          "states_explored": 6,
+          "topology": "star",
+          "witness": [
+            "grow_01",
+            "conduct_0_to_1"
+          ]
+        },
+        "cycle_core": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "cycle_core",
+          "goal_reachable": false,
+          "min_events": null,
+          "n": 5,
+          "pair_count": 4,
+          "search_exhausted": true,
+          "seed": 0,
+          "states_explored": 256,
+          "topology": "star",
+          "witness": null
+        },
+        "saturated_cycle_core": {
+          "L": 2,
+          "action_kind": "constructive",
+          "goal": "saturated_cycle_core",
+          "goal_reachable": false,
+          "min_events": null,
+          "n": 5,
+          "pair_count": 4,
+          "search_exhausted": true,
+          "seed": 0,
+          "states_explored": 256,
+          "topology": "star",
+          "witness": null
+        }
+      }
+    }
+  }
+}

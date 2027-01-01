@@ -1,0 +1,1089 @@
+{
+  "scope": {
+    "program": "Round 3 Program F, lane F5",
+    "task": "phase diagram / survival transitions for active-connectivity maintenance dynamic networks",
+    "assumptions": [
+      "complete-graph interaction index on N labelled sites (declared finite-index specialization, not a metric/lattice/geometric claim)",
+      "linear budding M_L: bud=(ordered parent active, target inactive), site-disjoint matching, active count A=a+b; rates exact in event time",
+      "mean-field ODE is candidate N->infinity density closure, not a proved infinite-volume theorem",
+      "near-empty branching approximation is the 2-type linearization (U unpaired active, B bud parent); asymptotically exact only in N->infinity with O(1) active sites",
+      "all finite-N chains have (0,0) absorbing and absorb a.s.; finite-N thresholds are metastability/crossover predictions",
+      "no global clock, metric, spatial dimension, physical/quantum/gravity or evolutionary-selection claim"
+    ]
+  },
+  "model_linear_budding": {
+    "name": "M_L active-empty bud maintenance",
+    "lumped_state": "(a,b): unpaired active a, buds b; A=a+b; a+2b<=N",
+    "events": {
+      "baseline_free": [
+        "(a+1,b)",
+        "lam*A*(N-a-2b)/N"
+      ],
+      "baseline_bud_target": [
+        "(a+2,b-1)",
+        "lam*A*b/N"
+      ],
+      "bud_formation": [
+        "(a-1,b+1)",
+        "beta*a*(N-a-2b)/N"
+      ],
+      "bud_activation": [
+        "(a+2,b-1)",
+        "gamma*b"
+      ],
+      "bud_dissociation": [
+        "(a+1,b-1)",
+        "omega*b"
+      ],
+      "bud_parent_death": [
+        "(a,b-1)",
+        "delta_B*b"
+      ],
+      "unpaired_death": [
+        "(a-1,b)",
+        "delta_A*a"
+      ]
+    },
+    "feedback_degree": "bud formation total rate is linear in a near empty; quadratic x^2 terms absent"
+  },
+  "symbolic_analysis": {
+    "linear_budding_symbolic": {
+      "ode": {
+        "dx": "-beta*x*(-x - 2*z + 1) - dA*x + 2*lam*z*(x + z) + lam*(x + z)*(-x - 2*z + 1) + z*(2*gamma + omega)",
+        "dz": "beta*x*(-x - 2*z + 1) - lam*z*(x + z) - z*(dB + gamma + omega)"
+      },
+      "empty_jacobian": [
+        [
+          "-beta - dA + lam",
+          "2*gamma + lam + omega"
+        ],
+        [
+          "beta",
+          "-dB - gamma - omega"
+        ]
+      ],
+      "det_factored": "beta*dB - beta*gamma - beta*lam + dA*dB + dA*gamma + dA*omega - dB*lam - gamma*lam - lam*omega",
+      "threshold_lam_star": "(beta*(dB - gamma) + dA*(dB + gamma + omega))/(beta + dB + gamma + omega)",
+      "threshold_derivation": "det(J0)=-(beta+q)*(lam-th); q=gamma+omega+delta_B",
+      "trace_at_threshold": "-(beta**2 + beta*dA + beta*dB + 3*beta*gamma + 2*beta*omega + dB**2 + 2*dB*gamma + 2*dB*omega + gamma**2 + 2*gamma*omega + omega**2)/(beta + dB + gamma + omega)",
+      "trace_at_threshold_strictly_negative_proof_identity": "-beta**2 - beta*dA - beta*(2*gamma + omega) - beta*(dB + gamma + omega) - (dB + gamma + omega)**2",
+      "threshold_shift_vs_delta_A": "-beta*(dA - dB + gamma)/(beta + dB + gamma + omega)",
+      "threshold_shift_sign": "sign(delta_B - delta_A - gamma) for beta>0",
+      "d_threshold_d_beta": "-(dA - dB + gamma)*(dB + gamma + omega)/(beta + dB + gamma + omega)**2",
+      "d_threshold_d_beta_sign": "same sign as (delta_B - delta_A - gamma)",
+      "threshold_numerator": "beta*dB - beta*gamma + dA*dB + dA*gamma + dA*omega",
+      "threshold_le_zero_condition": "beta*(gamma-delta_B) >= delta_A*(delta_B+gamma+omega) (numerator <= 0)",
+      "branching_matrix_M": [
+        [
+          "-beta - dA + lam",
+          "2*gamma + lam + omega"
+        ],
+        [
+          "beta",
+          "-dB - gamma - omega"
+        ]
+      ],
+      "branching_det_identity": "beta*dB - beta*gamma - beta*lam + dA*dB + dA*gamma + dA*omega - dB*lam - gamma*lam - lam*omega",
+      "branching_supercritical_criterion": "spectral_abscissa(M)>0; at lam=th the zero eigenvalue crosses with trace<0",
+      "neutral_line_delta_B_eq_delta_A_plus_gamma": "0",
+      "formal_capacity_m_linearization": {
+        "threshold": "(beta*m*(dB - gamma) + dA*(dB + gamma + omega))/(beta*m + dB + gamma + omega)",
+        "scope": "linearized mean-field substitution beta->m*beta near empty; full nonlinear capacity-m process not lumped by (a,b)",
+        "limit_m_to_infinity": "dB - gamma"
+      }
+    },
+    "quadratic_pairing_recap_F2": {
+      "empty_jacobian_dimensionless": [
+        [
+          "(dA2*lamR - dA2)/dA2",
+          "(2*dA2*deltaR + 2*dA2*lamR + 2*dA2*omegaR)/dA2"
+        ],
+        [
+          "0",
+          "(-2*dA2*deltaR - dA2*omegaR)/dA2"
+        ]
+      ],
+      "det_factored": "-(2*deltaR + omegaR)*(lamR - 1)",
+      "trace_factored": "-2*deltaR + lamR - omegaR - 1",
+      "invasion_threshold": "lambda=1 for all beta,omega,delta_D (unchanged by quadratic pairing)",
+      "neutral_delta_D_eq_delta_A_total_active_drift": "-dA2*(x2 + 2*y2) + lam2*(x2 + 2*y2)*(-x2 - 2*y2 + 1)",
+      "saddle_node_symbolic_identities_verified": true,
+      "tricritical_condition": "lambda=1, kappa=1-delta"
+    }
+  },
+  "parameter_studies": {
+    "neutral_fixed_cp_beta_positive": {
+      "role": "exact neutral control: delta_B=delta_A, gamma=omega=0; total active count is fixed CP",
+      "params": {
+        "lam": 0.8,
+        "beta": 10.0,
+        "gamma": 0.0,
+        "omega": 0.0,
+        "delta_A": 1.0,
+        "delta_B": 1.0
+      },
+      "params_exact": {
+        "lam": "4/5",
+        "beta": "10",
+        "gamma": "0",
+        "omega": "0",
+        "delta_A": "1",
+        "delta_B": "1"
+      },
+      "lambda_star_exact": "1",
+      "lambda_star_float": 1.0,
+      "delta_A": "1",
+      "threshold_shift_exact": "0",
+      "threshold_regime": "neutral",
+      "branching_matrix_exact": [
+        [
+          "-51/5",
+          "4/5"
+        ],
+        [
+          "10",
+          "-1"
+        ]
+      ],
+      "branching_det_exact": "11/5",
+      "branching_trace_exact": "-56/5",
+      "empty_state_stable": true,
+      "empty_state_trace_det": [
+        -11.2,
+        2.2
+      ],
+      "ode_equilibria_diagnostic": [],
+      "exact_finite_N_table": {
+        "6": {
+          "E1_exact": "45436/30375",
+          "E1_float": 1.495835390946502,
+          "E1_decimal_digits": 5,
+          "fixed_cp_E1_exact": "45436/30375",
+          "fixed_cp_E1_float": 1.495835390946502,
+          "ratio_over_fixed_cp": 1.0
+        },
+        "8": {
+          "E1_exact": "1564283/1000000",
+          "E1_float": 1.564283,
+          "E1_decimal_digits": 7,
+          "fixed_cp_E1_exact": "1564283/1000000",
+          "fixed_cp_E1_float": 1.564283,
+          "ratio_over_fixed_cp": 1.0
+        },
+        "10": {
+          "E1_exact": "6156750558706/3814697265625",
+          "E1_float": 1.6139552184614256,
+          "E1_decimal_digits": 13,
+          "fixed_cp_E1_exact": "6156750558706/3814697265625",
+          "fixed_cp_E1_float": 1.6139552184614256,
+          "ratio_over_fixed_cp": 1.0
+        },
+        "12": {
+          "E1_exact": "21171468098/12814453125",
+          "E1_float": 1.6521554132260325,
+          "E1_decimal_digits": 11,
+          "fixed_cp_E1_exact": "21171468098/12814453125",
+          "fixed_cp_E1_float": 1.6521554132260325,
+          "ratio_over_fixed_cp": 1.0
+        },
+        "14": {
+          "E1_exact": "7960735261622032136/4730908711279296875",
+          "E1_float": 1.6827074347560915,
+          "E1_decimal_digits": 19,
+          "fixed_cp_E1_exact": "7960735261622032136/4730908711279296875",
+          "fixed_cp_E1_float": 1.6827074347560915,
+          "ratio_over_fixed_cp": 1.0
+        },
+        "16": {
+          "E1_exact": "3497670071775367/2048000000000000",
+          "E1_float": 1.707846714734066,
+          "E1_decimal_digits": 16,
+          "fixed_cp_E1_exact": "3497670071775367/2048000000000000",
+          "fixed_cp_E1_float": 1.707846714734066,
+          "ratio_over_fixed_cp": 1.0
+        },
+        "local_log_slope_N14_to_N16": 0.00741464066375741
+      },
+      "exact_finite_N_summary": {
+        "E1_float_N6": 1.495835390946502,
+        "E1_float_N16": 1.707846714734066,
+        "fixed_cp_E1_float_N16": 1.707846714734066,
+        "ratio_N16": 1.0,
+        "local_log_slope_N14_to_N16": 0.00741464066375741
+      },
+      "control": {
+        "params_exact": {
+          "lam": "4/5",
+          "beta": "10",
+          "gamma": "0",
+          "omega": "0",
+          "delta_A": "1",
+          "delta_B": "1"
+        },
+        "total_active_A": "a+b",
+        "identity": "E[(a,b)] = fixed_CP_E[A]/delta_A for all states",
+        "all_exact_equal": true,
+        "checks": [
+          {
+            "N": 6,
+            "states_checked": 16,
+            "mismatches": 0
+          },
+          {
+            "N": 8,
+            "states_checked": 25,
+            "mismatches": 0
+          },
+          {
+            "N": 10,
+            "states_checked": 36,
+            "mismatches": 0
+          }
+        ]
+      },
+      "control_equal": true
+    },
+    "neutral_line_gamma_positive": {
+      "role": "exact neutral invasion threshold under delta_B=delta_A+gamma; above threshold static CP and bud model both survive in mean field",
+      "params": {
+        "lam": 1.5,
+        "beta": 10.0,
+        "gamma": 2.0,
+        "omega": 1.0,
+        "delta_A": 1.0,
+        "delta_B": 3.0
+      },
+      "params_exact": {
+        "lam": "3/2",
+        "beta": "10",
+        "gamma": "2",
+        "omega": "1",
+        "delta_A": "1",
+        "delta_B": "3"
+      },
+      "lambda_star_exact": "1",
+      "lambda_star_float": 1.0,
+      "delta_A": "1",
+      "threshold_shift_exact": "0",
+      "threshold_regime": "neutral",
+      "branching_matrix_exact": [
+        [
+          "-19/2",
+          "13/2"
+        ],
+        [
+          "10",
+          "-6"
+        ]
+      ],
+      "branching_det_exact": "-8",
+      "branching_trace_exact": "-31/2",
+      "empty_state_stable": false,
+      "empty_state_trace_det": [
+        -15.5,
+        -8.0
+      ],
+      "ode_equilibria_diagnostic": [
+        {
+          "A": 0.33333333333333337,
+          "x": 0.18538781989832004,
+          "z": 0.14794551343501333,
+          "trace": -14.041089030358833,
+          "det": 6.770546455653484,
+          "eigenvalues_real": [
+            -0.5000001487969357,
+            -13.541088881561897
+          ],
+          "eigenvalues_imag": [
+            0.0,
+            0.0
+          ],
+          "stable": true
+        }
+      ],
+      "exact_finite_N_table": {
+        "6": {
+          "E1_exact": "142951662346907465795/112684846874073253632",
+          "E1_float": 1.268597032453332,
+          "E1_decimal_digits": 21,
+          "fixed_cp_E1_exact": "1835/768",
+          "fixed_cp_E1_float": 2.3893229166666665,
+          "ratio_over_fixed_cp": 0.5309441530921848
+        },
+        "8": {
+          "E1_exact": "602400499096338827105383239533617049445631/430451296976040122730674166502914829320192",
+          "E1_float": 1.3994626182526517,
+          "E1_decimal_digits": 42,
+          "fixed_cp_E1_exact": "380627849/134217728",
+          "fixed_cp_E1_float": 2.8358984664082527,
+          "ratio_over_fixed_cp": 0.4934812140947738
+        },
+        "10": {
+          "E1_exact": "8976477835096464726720192090457879553236740142187097460298161351/5888604653675984750345842251603037654447423076933387528000000000",
+          "E1_float": 1.5243811332270139,
+          "E1_decimal_digits": 64,
+          "fixed_cp_E1_exact": "26293496111/8000000000",
+          "fixed_cp_E1_float": 3.286687013875,
+          "ratio_over_fixed_cp": 0.4638047756880173
+        },
+        "12": {
+          "E1_exact": "2307966394455878988526577146818528794151391114536085349745729457586143396437913283603/1401992002511322410840288093810316654679882175974604357947902145977334010330499514368",
+          "E1_float": 1.646205106963326,
+          "E1_decimal_digits": 85,
+          "fixed_cp_E1_exact": "1512213109/402653184",
+          "fixed_cp_E1_float": 3.755621882776419,
+          "ratio_over_fixed_cp": 0.4383308965455105
+        },
+        "14": {
+          "E1_exact": "4018625436705547152907157448736136415943525358613460297836386722185064454207335705322691287912573108303892918625077811587962775398058247/2274419993623115321709586266747604682041668290992145716615267551707744862252669653125606935763904959411928929194953035545941450944118784",
+          "E1_float": 1.766879225460879,
+          "E1_decimal_digits": 136,
+          "fixed_cp_E1_exact": "54009762653567747/12699436372066304",
+          "fixed_cp_E1_float": 4.252925962318114,
+          "ratio_over_fixed_cp": 0.41545026673773033
+        },
+        "16": {
+          "E1_exact": "527043275834947465130318033842295837940318909066779473307746878873608445475212640873179605915959437818831837121813328453129770091983368330893705125414207519238793771144969716482265513/279182417999733437862402137758389185549033552573452733205260394497412035558909966621822289334122959368684196762251126773020635600199603965464125492556178999382333713260202880376242176",
+          "E1_float": 1.8878096966530704,
+          "E1_decimal_digits": 183,
+          "fixed_cp_E1_exact": "1412990761053931826233/295147905179352825856",
+          "fixed_cp_E1_float": 4.7873989151144345,
+          "ratio_over_fixed_cp": 0.39432888926239507
+        },
+        "local_log_slope_N14_to_N16": 0.033101212713804395
+      },
+      "exact_finite_N_summary": {
+        "E1_float_N6": 1.268597032453332,
+        "E1_float_N16": 1.8878096966530704,
+        "fixed_cp_E1_float_N16": 4.7873989151144345,
+        "ratio_N16": 0.39432888926239507,
+        "local_log_slope_N14_to_N16": 0.033101212713804395
+      }
+    },
+    "zero_baseline_survival": {
+      "role": "linear feedback with lambda*= -17/8 <= 0: mean-field positive equilibrium with zero baseline infection",
+      "params": {
+        "lam": 0.0,
+        "beta": 10.0,
+        "gamma": 5.0,
+        "omega": 0.0,
+        "delta_A": 1.0,
+        "delta_B": 1.0
+      },
+      "params_exact": {
+        "lam": "0",
+        "beta": "10",
+        "gamma": "5",
+        "omega": "0",
+        "delta_A": "1",
+        "delta_B": "1"
+      },
+      "lambda_star_exact": "-17/8",
+      "lambda_star_float": -2.125,
+      "delta_A": "1",
+      "threshold_shift_exact": "-25/8",
+      "threshold_regime": "zero_or_negative",
+      "branching_matrix_exact": [
+        [
+          "-11",
+          "10"
+        ],
+        [
+          "10",
+          "-6"
+        ]
+      ],
+      "branching_det_exact": "-34",
+      "branching_trace_exact": "-17",
+      "empty_state_stable": false,
+      "empty_state_trace_det": [
+        -17.0,
+        -34.0
+      ],
+      "ode_equilibria_diagnostic": [
+        {
+          "A": 0.7083333333333334,
+          "x": 0.5666666666666667,
+          "z": 0.14166666666666666,
+          "trace": -14.166665670556355,
+          "det": 34.00000400634481,
+          "eigenvalues_real": [
+            -3.0616913732647877,
+            -11.104974297291566
+          ],
+          "eigenvalues_imag": [
+            0.0,
+            0.0
+          ],
+          "stable": true
+        }
+      ],
+      "exact_equilibrium": {
+        "x": "17/30",
+        "z": "17/120",
+        "A": "17/24",
+        "ode_dx_exact": "0",
+        "ode_dz_exact": "0",
+        "jacobian_trace_exact": "-85/6",
+        "jacobian_det_exact": "34",
+        "stable_exact_2x2_criterion": true
+      },
+      "exact_finite_N_table": {
+        "6": {
+          "E1_exact": "27681653430439/1771482818064",
+          "E1_float": 15.62626131519099,
+          "E1_decimal_digits": 14,
+          "fixed_cp_E1_exact": "1",
+          "fixed_cp_E1_float": 1.0,
+          "ratio_over_fixed_cp": 15.62626131519099
+        },
+        "8": {
+          "E1_exact": "1027974163720421702419999/24630331727642868297474",
+          "E1_float": 41.73610713357612,
+          "E1_decimal_digits": 25,
+          "fixed_cp_E1_exact": "1",
+          "fixed_cp_E1_float": 1.0,
+          "ratio_over_fixed_cp": 41.73610713357612
+        },
+        "10": {
+          "E1_exact": "1435966203439481202536398298/12522745514688178361972339",
+          "E1_float": 114.66864049542552,
+          "E1_decimal_digits": 28,
+          "fixed_cp_E1_exact": "1",
+          "fixed_cp_E1_float": 1.0,
+          "ratio_over_fixed_cp": 114.66864049542552
+        },
+        "12": {
+          "E1_exact": "449597146974595790788227656297201037410637778653339524682149/1393660714421091607078055456175979205486310861838437252724",
+          "E1_float": 322.6015789369169,
+          "E1_decimal_digits": 60,
+          "fixed_cp_E1_exact": "1",
+          "fixed_cp_E1_float": 1.0,
+          "ratio_over_fixed_cp": 322.6015789369169
+        },
+        "14": {
+          "E1_exact": "2379665536996916844610603843300056902488331106475664462065581059879206220611435351145709391/2576041350832305502508634939169888347165048405435404502814139275672339939695008975620716",
+          "E1_float": 923.7683767102804,
+          "E1_decimal_digits": 91,
+          "fixed_cp_E1_exact": "1",
+          "fixed_cp_E1_float": 1.0,
+          "ratio_over_fixed_cp": 923.7683767102804
+        },
+        "16": {
+          "E1_exact": "1404753371782348854867377640997336622318125012155411773224960424017420358176771626287836364957857885877570753195649135906591/524229207171698482109148246734272596461782316223206399629983099498584123008505271302523530518704455063500872209816786216",
+          "E1_float": 2679.6549153779906,
+          "E1_decimal_digits": 124,
+          "fixed_cp_E1_exact": "1",
+          "fixed_cp_E1_float": 1.0,
+          "ratio_over_fixed_cp": 2679.6549153779906
+        },
+        "local_log_slope_N14_to_N16": 0.5324909683169965
+      },
+      "exact_finite_N_summary": {
+        "E1_float_N6": 15.62626131519099,
+        "E1_float_N16": 2679.6549153779906,
+        "fixed_cp_E1_float_N16": 1.0,
+        "ratio_N16": 2679.6549153779906,
+        "local_log_slope_N14_to_N16": 0.5324909683169965
+      }
+    },
+    "subcritical_baseline_survival": {
+      "role": "static CP lambda=4/5 is subcritical (bounded lifetimes); bud feedback lambda*=-17/8 is supercritical",
+      "params": {
+        "lam": 0.8,
+        "beta": 10.0,
+        "gamma": 5.0,
+        "omega": 0.0,
+        "delta_A": 1.0,
+        "delta_B": 1.0
+      },
+      "params_exact": {
+        "lam": "4/5",
+        "beta": "10",
+        "gamma": "5",
+        "omega": "0",
+        "delta_A": "1",
+        "delta_B": "1"
+      },
+      "lambda_star_exact": "-17/8",
+      "lambda_star_float": -2.125,
+      "delta_A": "1",
+      "threshold_shift_exact": "-25/8",
+      "threshold_regime": "zero_or_negative",
+      "branching_matrix_exact": [
+        [
+          "-51/5",
+          "54/5"
+        ],
+        [
+          "10",
+          "-6"
+        ]
+      ],
+      "branching_det_exact": "-234/5",
+      "branching_trace_exact": "-81/5",
+      "empty_state_stable": false,
+      "empty_state_trace_det": [
+        -16.2,
+        -46.8
+      ],
+      "ode_equilibria_diagnostic": [
+        {
+          "A": 0.752964844358188,
+          "x": 0.6321332814895644,
+          "z": 0.12083156286862358,
+          "trace": -15.590483531946475,
+          "det": 45.70714599114018,
+          "eigenvalues_real": [
+            -3.914694356285608,
+            -11.675789175660867
+          ],
+          "eigenvalues_imag": [
+            0.0,
+            0.0
+          ],
+          "stable": true
+        }
+      ],
+      "exact_finite_N_table": {
+        "6": {
+          "E1_exact": "100395600251693456406469/3810646325521544127750",
+          "E1_float": 26.346081917731585,
+          "E1_decimal_digits": 24,
+          "fixed_cp_E1_exact": "45436/30375",
+          "fixed_cp_E1_float": 1.495835390946502,
+          "ratio_over_fixed_cp": 17.61295532729767
+        },
+        "8": {
+          "E1_exact": "12849527163936333795762778823854726508641/140291355477192880945480588750302000000",
+          "E1_float": 91.59172438123086,
+          "E1_decimal_digits": 41,
+          "fixed_cp_E1_exact": "1564283/1000000",
+          "fixed_cp_E1_float": 1.564283,
+          "ratio_over_fixed_cp": 58.551888872557505
+        },
+        "10": {
+          "E1_exact": "133641727105065746733709965434252286536398828101730457204355171958999219/405288659529613525771252100774745054119793817446528578182220458984375",
+          "E1_float": 329.7445511062982,
+          "E1_decimal_digits": 72,
+          "fixed_cp_E1_exact": "6156750558706/3814697265625",
+          "fixed_cp_E1_float": 1.6139552184614256,
+          "ratio_over_fixed_cp": 204.3083645286279
+        },
+        "12": {
+          "E1_exact": "4674447622633878011070300208300956180015003852068549958192634362494847824994692838607840247686/3841123512649582992227224263067513543685378269312341674560007498229957989755255154935546875",
+          "E1_float": 1216.9480120178362,
+          "E1_decimal_digits": 94,
+          "fixed_cp_E1_exact": "21171468098/12814453125",
+          "fixed_cp_E1_float": 1.6521554132260325,
+          "ratio_over_fixed_cp": 736.5820444467743
+        },
+        "14": {
+          "E1_exact": "3513327505639427832090924960019442933248515459819198361106382864558367370752222123998559023703310211662586931720617052788648291983995768824403845320477/768992910026167263170841104026603955154856360837335102411606271995652757684260793191096130893117675177570692802023597450079838257394708460644531250",
+          "E1_float": 4568.738488785126,
+          "E1_decimal_digits": 151,
+          "fixed_cp_E1_exact": "7960735261622032136/4730908711279296875",
+          "fixed_cp_E1_float": 1.6827074347560915,
+          "ratio_over_fixed_cp": 2715.111607887657
+        },
+        "16": {
+          "E1_exact": "54700354206225759823635407322181956116342920288438981056142939451004657101140798602284044011009307151526389680577326611959704687552036388812328480170126793365991010857341450834850199/3150588016299203676691991059550834525595816065616003432361669755600226195446501346831985998160972132130974569814336045518398183900471375651397056157022531473057842304000000000000",
+          "E1_float": 17361.950824176245,
+          "E1_decimal_digits": 182,
+          "fixed_cp_E1_exact": "3497670071775367/2048000000000000",
+          "fixed_cp_E1_float": 1.707846714734066,
+          "ratio_over_fixed_cp": 10165.988946425867
+        },
+        "local_log_slope_N14_to_N16": 0.6675219763124769
+      },
+      "exact_finite_N_summary": {
+        "E1_float_N6": 26.346081917731585,
+        "E1_float_N16": 17361.950824176245,
+        "fixed_cp_E1_float_N16": 1.707846714734066,
+        "ratio_N16": 10165.988946425867,
+        "local_log_slope_N14_to_N16": 0.6675219763124769
+      }
+    },
+    "protection_only_lowers_threshold": {
+      "role": "protection-only buds (gamma=0, delta_B<delta_A): exact lambda*=11/21 < 1 without transmission",
+      "params": {
+        "lam": 0.8,
+        "beta": 10.0,
+        "gamma": 0.0,
+        "omega": 0.0,
+        "delta_A": 1.0,
+        "delta_B": 0.5
+      },
+      "params_exact": {
+        "lam": "4/5",
+        "beta": "10",
+        "gamma": "0",
+        "omega": "0",
+        "delta_A": "1",
+        "delta_B": "1/2"
+      },
+      "lambda_star_exact": "11/21",
+      "lambda_star_float": 0.5238095238095238,
+      "delta_A": "1",
+      "threshold_shift_exact": "-10/21",
+      "threshold_regime": "lowered",
+      "branching_matrix_exact": [
+        [
+          "-51/5",
+          "4/5"
+        ],
+        [
+          "10",
+          "-1/2"
+        ]
+      ],
+      "branching_det_exact": "-29/10",
+      "branching_trace_exact": "-107/10",
+      "empty_state_stable": false,
+      "empty_state_trace_det": [
+        -10.7,
+        -2.9
+      ],
+      "ode_equilibria_diagnostic": [
+        {
+          "A": 0.28938633482094706,
+          "x": 0.03964067964280624,
+          "z": 0.24974565517814082,
+          "trace": -6.399613260155146,
+          "det": 1.797229121309489,
+          "eigenvalues_real": [
+            -6.105238327533031,
+            -0.29437493262211456
+          ],
+          "eigenvalues_imag": [
+            0.0,
+            0.0
+          ],
+          "stable": true
+        }
+      ],
+      "exact_finite_N_table": {
+        "6": {
+          "E1_exact": "138162885295618456909/35409495971938014000",
+          "E1_float": 3.9018596990228946,
+          "E1_decimal_digits": 21,
+          "fixed_cp_E1_exact": "45436/30375",
+          "fixed_cp_E1_float": 1.495835390946502,
+          "ratio_over_fixed_cp": 2.6084820045298973
+        },
+        "8": {
+          "E1_exact": "31862782364365408427888512499882102/6810367410579919145410683936265625",
+          "E1_float": 4.678570250830596,
+          "E1_decimal_digits": 35,
+          "fixed_cp_E1_exact": "1564283/1000000",
+          "fixed_cp_E1_float": 1.564283,
+          "ratio_over_fixed_cp": 2.990872016655935
+        },
+        "10": {
+          "E1_exact": "698287493068978411406060187482631661940317232210139974463855448102001/128251725160268591179664798544493203682589595918599767192840576171875",
+          "E1_float": 5.444663548941504,
+          "E1_decimal_digits": 69,
+          "fixed_cp_E1_exact": "6156750558706/3814697265625",
+          "fixed_cp_E1_float": 1.6139552184614256,
+          "ratio_over_fixed_cp": 3.373491089877866
+        },
+        "12": {
+          "E1_exact": "12891186802862167062632894755370608517764073053356965268850800557934564098693266/2070521301711280651238384877303539555482559969484719651837311081645782805078125",
+          "E1_float": 6.226058525554716,
+          "E1_decimal_digits": 80,
+          "fixed_cp_E1_exact": "21171468098/12814453125",
+          "fixed_cp_E1_float": 1.6521554132260325,
+          "ratio_over_fixed_cp": 3.7684460406770004
+        },
+        "14": {
+          "E1_exact": "5280876722791844134778719675777910868278726596729476705610196337622993944322928615956672922537714394679662592814208520622346463358987438704914686/750062070152098113451954966147055804064035010120059266270114187912402517717503289374100932662547672023096898708601421018109532545018931005859375",
+          "E1_float": 7.040586283373834,
+          "E1_decimal_digits": 145,
+          "fixed_cp_E1_exact": "7960735261622032136/4730908711279296875",
+          "fixed_cp_E1_float": 1.6827074347560915,
+          "ratio_over_fixed_cp": 4.1840822343513135
+        },
+        "16": {
+          "E1_exact": "16885369850173219239154103208103226247419410070500835519694432402221817713972502017562845162154394541070074887421497009941663389771088201780818697681992391559013/2136720199199434098117377074692806011293040489886775669862378132384539675890731306582035441309850164549563960412692147742436327921187725274490267426712500000000",
+          "E1_float": 7.902471206337483,
+          "E1_decimal_digits": 161,
+          "fixed_cp_E1_exact": "3497670071775367/2048000000000000",
+          "fixed_cp_E1_float": 1.707846714734066,
+          "ratio_over_fixed_cp": 4.62715484836003
+        },
+        "local_log_slope_N14_to_N16": 0.05774203794792376
+      },
+      "exact_finite_N_summary": {
+        "E1_float_N6": 3.9018596990228946,
+        "E1_float_N16": 7.902471206337483,
+        "fixed_cp_E1_float_N16": 1.707846714734066,
+        "ratio_N16": 4.62715484836003,
+        "local_log_slope_N14_to_N16": 0.05774203794792376
+      }
+    },
+    "harmful_feedback_raises_threshold": {
+      "role": "harmful feedback delta_B>delta_A+gamma: exact lambda*=23/8 > 1=delta_A; lambda=2 is static-CP supercritical but bud-model empty state is stable",
+      "params": {
+        "lam": 2.0,
+        "beta": 10.0,
+        "gamma": 1.0,
+        "omega": 0.0,
+        "delta_A": 1.0,
+        "delta_B": 5.0
+      },
+      "params_exact": {
+        "lam": "2",
+        "beta": "10",
+        "gamma": "1",
+        "omega": "0",
+        "delta_A": "1",
+        "delta_B": "5"
+      },
+      "lambda_star_exact": "23/8",
+      "lambda_star_float": 2.875,
+      "delta_A": "1",
+      "threshold_shift_exact": "15/8",
+      "threshold_regime": "raised",
+      "branching_matrix_exact": [
+        [
+          "-9",
+          "4"
+        ],
+        [
+          "10",
+          "-6"
+        ]
+      ],
+      "branching_det_exact": "14",
+      "branching_trace_exact": "-15",
+      "empty_state_stable": true,
+      "empty_state_trace_det": [
+        -15.0,
+        14.0
+      ],
+      "ode_equilibria_diagnostic": [],
+      "exact_finite_N_table": {
+        "6": {
+          "E1_exact": "262264708904755/489395666832012",
+          "E1_float": 0.5358950368368891,
+          "E1_decimal_digits": 15,
+          "fixed_cp_E1_exact": "1705/486",
+          "fixed_cp_E1_float": 3.5082304526748973,
+          "ratio_over_fixed_cp": 0.15275365859397544
+        },
+        "8": {
+          "E1_exact": "32545019174424057250638450930773/61813187810547605506288607637504",
+          "E1_float": 0.5265060794821308,
+          "E1_decimal_digits": 32,
+          "fixed_cp_E1_exact": "39739/8192",
+          "fixed_cp_E1_float": 4.8509521484375,
+          "ratio_over_fixed_cp": 0.10853664669764251
+        },
+        "10": {
+          "E1_exact": "43939383290181635669892997298712915169452431489113/84193277557674526019152258957482899623740146484375",
+          "E1_float": 0.5218870741797889,
+          "E1_decimal_digits": 50,
+          "fixed_cp_E1_exact": "25809151/3906250",
+          "fixed_cp_E1_float": 6.607142656,
+          "ratio_over_fixed_cp": 0.07898831633457451
+        },
+        "12": {
+          "E1_exact": "22056753699719708421273196430628850772088704025084737043200301830867/42467440784025289220534852580777136099133153900047445067972879125484",
+          "E1_float": 0.5193803368536551,
+          "E1_decimal_digits": 68,
+          "fixed_cp_E1_exact": "235147/26244",
+          "fixed_cp_E1_float": 8.960028959000152,
+          "ratio_over_fixed_cp": 0.057966368103302725
+        },
+        "14": {
+          "E1_exact": "41424399842816804204213271350286952333915425379690973176676005288593719974100213078002135001564503877061966667/79979082898428471349441522352730570060431485995841922138788624436464929092820145382798133649226510503922429862",
+          "E1_float": 0.5179404206900547,
+          "E1_decimal_digits": 110,
+          "fixed_cp_E1_exact": "2356719399749/193778020814",
+          "fixed_cp_E1_float": 12.161954125907414,
+          "ratio_over_fixed_cp": 0.04258694082612409
+        },
+        "16": {
+          "E1_exact": "778206701541527379860964042852375577289947803148629006351928037768612982291308506817805535029266988793371041624243715354155187626976501034776174853/1504979733735836338530198689975184586460656529477379212895932113248606866441160813829521733930186788744665006571586474268046034513533744938993319936",
+          "E1_float": 0.5170878278937164,
+          "E1_decimal_digits": 147,
+          "fixed_cp_E1_exact": "4554031695467/274877906944",
+          "fixed_cp_E1_float": 16.567470794932888,
+          "ratio_over_fixed_cp": 0.03121102999329664
+        },
+        "local_log_slope_N14_to_N16": -0.0008237388596358808
+      },
+      "exact_finite_N_summary": {
+        "E1_float_N6": 0.5358950368368891,
+        "E1_float_N16": 0.5170878278937164,
+        "fixed_cp_E1_float_N16": 16.567470794932888,
+        "ratio_N16": 0.03121102999329664,
+        "local_log_slope_N14_to_N16": -0.0008237388596358808
+      }
+    }
+  },
+  "structural_checks": {
+    "neutral_control": {
+      "params_exact": {
+        "lam": "4/5",
+        "beta": "10",
+        "gamma": "0",
+        "omega": "0",
+        "delta_A": "1",
+        "delta_B": "1"
+      },
+      "total_active_A": "a+b",
+      "identity": "E[(a,b)] = fixed_CP_E[A]/delta_A for all states",
+      "all_exact_equal": true,
+      "checks": [
+        {
+          "N": 6,
+          "states_checked": 16,
+          "mismatches": 0
+        },
+        {
+          "N": 8,
+          "states_checked": 25,
+          "mismatches": 0
+        },
+        {
+          "N": 10,
+          "states_checked": 36,
+          "mismatches": 0
+        }
+      ]
+    },
+    "beta_zero_reduction": {
+      "params_exact": {
+        "lam": "4/5",
+        "beta": "0",
+        "gamma": "5",
+        "omega": "1",
+        "delta_A": "1",
+        "delta_B": "1/2"
+      },
+      "N": 6,
+      "checked_states": [
+        "0,0",
+        "1,0",
+        "2,0",
+        "3,0",
+        "4,0",
+        "5,0",
+        "6,0"
+      ],
+      "mismatches": [],
+      "all_exact_equal": true
+    },
+    "micro_verification": {
+      "params_exact": {
+        "lam": "4/5",
+        "beta": "10",
+        "gamma": "5",
+        "omega": "1",
+        "delta_A": "1",
+        "delta_B": "1"
+      },
+      "lumpability_checks": [
+        {
+          "N": 4,
+          "micro_state_count": 76,
+          "lump_state_count": 9,
+          "covers_all_lumped_states": true,
+          "lumpable": true,
+          "max_rate_mismatch": "0",
+          "mismatch_examples": []
+        },
+        {
+          "N": 5,
+          "micro_state_count": 312,
+          "lump_state_count": 12,
+          "covers_all_lumped_states": true,
+          "lumpable": true,
+          "max_rate_mismatch": "0",
+          "mismatch_examples": []
+        },
+        {
+          "N": 6,
+          "micro_state_count": 1384,
+          "lump_state_count": 16,
+          "covers_all_lumped_states": true,
+          "lumpable": true,
+          "max_rate_mismatch": "0",
+          "mismatch_examples": []
+        }
+      ],
+      "micro_exact_E1_N4": {
+        "micro_state": "one unpaired active at site 0, no buds",
+        "micro_E_exact": "151649217664/21654907625",
+        "lumped_E_exact": "151649217664/21654907625",
+        "equal": true
+      }
+    },
+    "drift_identity": {
+      "params_exact": {
+        "lam": "4/5",
+        "beta": "10",
+        "gamma": "5",
+        "omega": "1",
+        "delta_A": "1",
+        "delta_B": "1"
+      },
+      "N_checked": [
+        5,
+        6
+      ],
+      "states_checked": 28,
+      "max_abs_difference": "0",
+      "exact_equality": true
+    },
+    "absorption": {
+      "assertion": "every lumped state reaches absorbing (0,0) for N=4,5,6 and positive rates",
+      "by_N": {
+        "4": true,
+        "5": true,
+        "6": true
+      },
+      "all_pass": true
+    },
+    "linear_equilibrium_uniqueness_scan": {
+      "scope": "diagnostic floating-point grid scan only; not a uniqueness proof",
+      "grid": {
+        "beta": [
+          1.0,
+          5.0,
+          10.0
+        ],
+        "gamma": [
+          0.0,
+          1.0,
+          5.0
+        ],
+        "omega": [
+          0.0,
+          1.0
+        ],
+        "delta_B": [
+          0.25,
+          0.5,
+          1.0,
+          2.0,
+          5.0
+        ],
+        "lam": [
+          0.1,
+          0.5,
+          0.8,
+          1.0,
+          1.5,
+          2.0,
+          3.0
+        ],
+        "delta_A": 1.0
+      },
+      "combos_evaluated": 546,
+      "combos_with_positive_equilibrium": 393,
+      "max_admissible_positive_equilibria": 1,
+      "multiplicity_examples": []
+    }
+  },
+  "counterexamples": [
+    {
+      "id": "CE1_quadratic_feedback_threshold_invariant",
+      "claim_refuted": "any active-connectivity feedback lowers the linear invasion threshold",
+      "exact_statement": "Round-2 F2 pairing drift has J0 upper triangular with eigenvalues lambda-1 and -(omega+2*delta_D); threshold lambda=1 for all beta, omega>=0, delta_D>=0.",
+      "source": "symbolic_analysis.quadratic_pairing_recap_F2"
+    },
+    {
+      "id": "CE2_zero_baseline_positive_equilibrium",
+      "claim_refuted": "zero baseline infection implies extinction in the mean-field closure",
+      "exact_statement": "lam=0, beta=10, gamma=5, omega=0, delta_A=delta_B=1 has lambda*=-17/8 and exact positive equilibrium x=17/30, z=17/120, A=17/24 with stable exact Jacobian trace=-85/6, det=34.",
+      "exact_values": {
+        "x": "17/30",
+        "z": "17/120",
+        "A": "17/24",
+        "ode_dx_exact": "0",
+        "ode_dz_exact": "0",
+        "jacobian_trace_exact": "-85/6",
+        "jacobian_det_exact": "34",
+        "stable_exact_2x2_criterion": true
+      },
+      "finite_N_evidence": {
+        "E1_float_N6": 15.62626131519099,
+        "E1_float_N16": 2679.6549153779906,
+        "fixed_cp_E1_float_N16": 1.0,
+        "ratio_N16": 2679.6549153779906,
+        "local_log_slope_N14_to_N16": 0.5324909683169965
+      }
+    },
+    {
+      "id": "CE3_feedback_raises_threshold_and_suppresses_static_supercritical",
+      "claim_refuted": "connectivity feedback is always beneficial for survival",
+      "exact_statement": "delta_B=5 > delta_A+gamma=2 gives lambda*=23/8=2.875 > delta_A=1. At lam=2 the bud-model empty state is stable (trace=-15, det=14) and the cubic has no admissible positive root, while fixed CP at c=2 is supercritical.",
+      "exact_values": {
+        "lambda_star": "23/8",
+        "empty_trace_det": [
+          -15.0,
+          14.0
+        ],
+        "finite_N_E1_float": {
+          "6": 0.5358950368368891,
+          "10": 0.5218870741797889,
+          "16": 0.5170878278937164
+        },
+        "fixed_cp_E1_float": {
+          "6": 3.5082304526748973,
+          "10": 6.607142656,
+          "16": 16.567470794932888
+        }
+      }
+    },
+    {
+      "id": "CE4_neutral_lines",
+      "claim_refuted": "any nonzero feedback necessarily changes the threshold",
+      "exact_statement": "lambda*=delta_A iff delta_B=delta_A+gamma (all beta>0, omega>=0); additionally delta_B=delta_A and gamma=omega=0 gives exact fixed-CP law for total active count A=a+b for all beta.",
+      "checks": {
+        "neutral_fixed_cp_all_exact_equal": true,
+        "neutral_line_gamma_positive_lambda_star": "1"
+      }
+    },
+    {
+      "id": "CE5_no_finite_N_sharp_transition",
+      "claim_refuted": "mean-field bistability or threshold is a sharp finite-N phase transition",
+      "exact_statement": "For positive delta_A,delta_B, (0,0) is the unique absorbing state and is reached from every lumped state for N=4,5,6; all exact absorption times are finite rationals. Mean-field thresholds predict metastable lifetime regimes only.",
+      "absorption_all_pass": true
+    }
+  ],
+  "literature": [
+    {
+      "source": "Gross, Dommar D'Lima & Blasius (2006), Epidemic dynamics on an adaptive network, Phys. Rev. Lett. 96:208701; arXiv:q-bio/0512037v2",
+      "read_status": "full HTML read (arXiv HTML v2)",
+      "used_for": "adaptive rewiring SIS: Eq. (1) p*=w/[<k>(1-exp(-w/r))]; pair ODE Eqs. (2)-(4); without rewiring one continuous transition; with rewiring transcritical invasion threshold, lower saddle-node persistence threshold, bistability/hysteresis and first-order transitions; Hopf/limit cycles at high w.",
+      "not_transferred": "their feedback is negative susceptible rewiring with pair closure, not exact lumpable matching/budding; no theorem transferred."
+    },
+    {
+      "source": "Linker & Remenik (2020), The contact process with dynamic edges on Z, Electron. J. Probab. 25 paper 80, DOI 10.1214/20-EJP480; arXiv:1905.02641v3",
+      "read_status": "abstract/metadata fetched here; full-read ledger in Round-2 F1",
+      "used_for": "state-independent dynamic percolation: small edge speed or sparse edge density can immunise; fast environment approximates rescaled static CP; no universal sign of dynamic connectivity.",
+      "not_transferred": "edges are state-independent transmission routes, not state-generated maintenance buds."
+    },
+    {
+      "source": "Schapira & Valesin (2023), The contact process on dynamic regular graphs: monotonicity and subcritical phase, arXiv:2309.17040v1",
+      "read_status": "abstract/metadata fetched here; theorem statements via Round-2 F1 ledger",
+      "used_for": "state-independent edge switching on dynamic random d-regular graphs: critical value strictly decreasing in switching speed v; subcritical exponential tail and logarithmic extinction.",
+      "not_transferred": "state-independent edge switching, not active-site-created links."
+    },
+    {
+      "source": "Lashari & Trapman (2018), Branching process approach for epidemics in dynamic partnership network, J. Math. Biol. 76(1-2):265-294, DOI 10.1007/s00285-017-1147-0 (PMC5754507)",
+      "read_status": "primary full text (PMC HTML) through Sections 1-3; Crossref metadata checked for authors/volume/pages",
+      "used_for": "dynamic partnership network with maximal partner capacity n; branching approximations can fail under dependencies at n=1; asymptotically exact for n=infinity as population grows. Supports explicit near-empty branching assumptions and caution that finite-capacity matching adds dependencies.",
+      "not_transferred": "their SI model has no recovery/maintenance pairing and no bud-to-inactive-target activation; R0 formulas not used."
+    },
+    {
+      "source": "Fernley, M\u00f6rters & Ortgiese (2023/2025), The contact process on a graph adapting to the infection, arXiv:2312.06251v1 (SPA 183:104596, 2025)",
+      "read_status": "abstract/metadata fetched here; full-read ledger in Round-2 F1/F2",
+      "used_for": "adaptive negative rewiring shifts the phase transition; infection can trigger topology updates so monotonicity/self-duality fail; Galton-Watson/evolving-forest approximation.",
+      "not_transferred": "their feedback suppresses infection; our budding/ pairing feedback is positive protection/recruitment; no theorem transferred."
+    }
+  ]
+}

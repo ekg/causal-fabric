@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Contract tests for Round 3 A6 exact models and scaling identities.
+
+Run from this directory:
+    PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider test_a6.py
+"""
+from __future__ import annotations
+
+from fractions import Fraction as F
+
+import pytest
+
+import models as M
+
+
+def test_monomial_exact_formula_and_critical_identities():
+    # recurrence/product-sum/closed all agree and exact lambda=1 identities
+    for a in (0, 1, 2):
+        for b in (0, 1, 2):
+            for lam in (F(1, 2), F(1), F(2)):
+                for n in (1, 4, 8):
+                    e1 = M.monomial_expected(n, a, b, lam, 1)
+                    assert e1 == M.monomial_product_sum(n, a, b, lam, 1)
+                    assert e1 == M.monomial_e1_closed(n, a, b, lam, 1)
+                    assert e1 > 0
+    for n in (1, 4, 8, 16):
+        assert M.monomial_expected(n, 0, 0, 1, 1) == F(n)
+        assert M.monomial_expected(n, 1, 1, 1, 1) == M.harmonic(n)
+        assert M.monomial_expected(n, 2, 2, 1, 1) == sum(
+            (F(1, j * j) for j in range(1, n + 1)), F(0)
+        )
+
+
+def test_monomial_threshold_class_boundaries():
+    # gamma < 0: bounded for all lambda; representative exact monotone bounded values
+    v4 = M.monomial_expected(4, 0, 1, 2)
+    v8 = M.monomial_expected(8, 0, 1, 2)
+    v16 = M.monomial_expected(16, 0, 1, 2)
+    assert v4 < v8 < v16 < F(4)
+    # gamma > 0: superexponential; (2,1), lam=2 term domination
+    assert M.monomial_expected(16, 2, 1, 2) > F(10) ** 9
+    # gamma = 0: subcritical bounded, critical classes by alpha, supercritical exponential
+    assert M.monomial_expected(16, 1, 1, F(1, 2)) < F(2)
+    assert M.monomial_expected(16, 0, 0, 1) == F(16)
+    assert M.monomial_expected(16, 1, 1, 1) == M.harmonic(16)
+    assert M.monomial_expected(16, 2, 2, 1) < F(2)
+    # lambda=2 exponential: doubling n roughly squares growth for constant-rate case
+    assert M.monomial_expected(8, 0, 0, 2) == F(2 ** 8 - 1)
+    assert M.monomial_expected(16, 0, 0, 2) == F(2 ** 16 - 1)
+
+
+def test_basal_closed_forms_and_threshold_order():
+    for n in (1, 4, 8, 16):
+        assert M.basal_expected(n, 1, 1) == F(n)
+        assert M.basal_expected(n, 1, 2) == F(n * (n + 3), 4)
+        assert M.basal_expected(n, 1, 3) == F(n * (n * n + 6 * n + 11), 18)
+        for m in (1, 2, 3):
+            assert M.basal_expected(n, 1, m) == M.basal_expected_product(n, 1, m)
+    # subcritical bounded, supercritical increasing
+    assert M.basal_expected(16, F(1, 2), 3) < F(30)
+    assert M.basal_expected(16, 2, 1) > M.basal_expected(8, 2, 1)
+
+
+def test_complete_graph_matches_sis_product_formula():
+    # complete b_k = beta*k*(n-k) corresponds to SIS lambda = beta*n (delta=1)
+    for n in (4, 6, 8):
+        for lam in (F(1, 2), F(1), F(3, 2), F(2)):
+            beta = lam / F(n)
+            e1 = M.complete_expected(n, beta, 1, 1)
+            ball = F(0)
+            prod = F(1)
+            for j in range(1, n + 1):
+                ball += prod / F(j)
+                if j < n:
+                    prod *= lam * F(n - j, n)
+            assert e1 == ball
+
+
+def test_star_lumped_chain_matches_labelled_micro_transitions():
+    for N in (2, 3, 4):
+        beta, delta = F(3, 2), F(1)
+        st = M.StarChain(N)
+        n = N + 1
+        adj = [[] for _ in range(n)]
+        for v in range(1, n):
+            adj[0].append(v)
+            adj[v].append(0)
+        for mask in range(1 << n):
+            o = (mask >> 0) & 1
+            k = sum((mask >> v) & 1 for v in range(1, n))
+            micro = {}
+            for v in range(n):
+                if (mask >> v) & 1:
+                    tgt = mask ^ (1 << v)
+                    key = ((tgt >> 0) & 1, sum((tgt >> u) & 1 for u in range(1, n)))
+                    micro[key] = micro.get(key, F(0)) + delta
+                else:
+                    cnt = sum(1 for u in adj[v] if (mask >> u) & 1)
+                    if cnt:
+                        tgt = mask | (1 << v)
+                        key = ((tgt >> 0) & 1, sum((tgt >> u) & 1 for u in range(1, n)))
+                        micro[key] = micro.get(key, F(0)) + beta * cnt
+            expected = st.rates((o, k), beta, delta) if (o, k) != (0, 0) else {}
+            assert {s: v for s, v in micro.items() if v != 0} == expected
+
+
+def test_graph_orbit_quotient_matches_full_micro_solve_n6():
+    cases = [
+        ("ring", M.graph_edges_ring(6), M.graph_gens_ring(6)),
+        ("path", M.graph_edges_path(6), M.graph_gens_path(6)),
+        ("grid", M.graph_edges_grid_2x3(), M.graph_gens_grid_2x3()),
+    ]
+    for name, edges, gens in cases:
+        beta, delta = F(1, 2), F(1)
+        ch = M.GraphChain(6, edges, gens)
+        assert ch.verify_quotient_invariance(beta, delta)
+        q = ch.solve(beta, delta)["time"]
+        mic = M.micro_graph_expected(6, edges, beta, delta)["time"]
+        for mask in range(1 << 6):
+            assert q[ch.oid[mask]] == mic[mask], f"{name} mask {mask}"
+
+
+def test_matched_budget_identity_and_scale_covariance():
+    for gname, edges, n in [
+        ("ring", M.graph_edges_ring(6), 6),
+        ("path", M.graph_edges_path(6), 6),
+        ("star", [(0, v) for v in range(1, 6)], 6),
+    ]:
+        m_edges = len(edges)
+        B = F(2)
+        beta = M.matched_beta(B, m_edges, n)
+        assert M.matcher_budget(beta, m_edges, n) == B
+        deg = [0] * n
+        for u, v in edges:
+            deg[u] += 1
+            deg[v] += 1
+        assert sum(beta * d for d in deg) / n == B
+    # exact rate-rescaling E(delta,beta) = delta^{-1} E(1,beta/delta)
+    ch = M.GraphChain(6, M.graph_edges_ring(6), M.graph_gens_ring(6))
+    t1 = ch.uniform_single_seed(ch.solve(F(3, 2), F(2))["time"])
+    t2 = ch.uniform_single_seed(ch.solve(F(3, 4), F(1))["time"])
+    assert t1 == t2 / F(2)
+    assert M.monomial_expected(8, 1, 1, F(3, 2), F(2)) == M.monomial_expected(
+        8, 1, 1, F(3, 4), F(1)
+    ) / F(2)
+
+
+def test_declared_measures_time_vs_ues_event_count():
+    # unit-rate ring n=6: expected absorption time and expected UES jump count differ
+    ch = M.GraphChain(6, M.graph_edges_ring(6), M.graph_gens_ring(6))
+    res = ch.solve(1, 1, want_events=True)
+    t = ch.uniform_single_seed(res["time"])
+    ev = ch.uniform_single_seed(res["events"])
+    assert t != ev
+    # complete-graph UES expected event counts from one seed are exact integers
+    assert M.complete_expected_events(6, 1).denominator == 1
+    assert M.complete_expected_events(8, 1).denominator == 1
+    # harmonic-number pure-decay boundary identity (zero births)
+    assert M.bd_expected_time(8, lambda k: F(0), lambda k: F(k), 8) == M.harmonic(8)
+
+
+def test_discrete_threshold_class_labels():
+    assert M.monomial_class(0, 1, F(2)) == "bounded_all_lambda"
+    assert M.monomial_class(2, 1, F(1, 100)) == "superexponential_all_lambda"
+    assert M.monomial_class(1, 1, F(1, 2)) == "bounded_subcritical"
+    assert M.monomial_class(1, 1, F(1)) == "logarithmic_critical"
+    assert M.monomial_class(0, 0, F(1)) == "polynomial_critical"
+    assert M.monomial_class(2, 2, F(1)) == "bounded_critical"
+    assert M.monomial_class(1, 1, F(2)) == "exponential_supercritical"

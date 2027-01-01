@@ -1,0 +1,290 @@
+"""Build results.json for Round 3 F6 (infinite/growing persistence)."""
+from __future__ import annotations
+
+import json
+import math
+from fractions import Fraction
+from pathlib import Path
+from typing import Dict, List, Optional
+
+import f6_core as core
+
+HERE = Path(__file__).resolve().parent
+
+
+def s(x: object) -> str:
+    if x is None:
+        return core.INF
+    return str(x)
+
+
+def build() -> Dict[str, object]:
+    out: Dict[str, object] = {
+        "lane": "spontaneous_organization/round3/f_asymptotic/F6",
+        "arithmetic": "exact fractions for all finite/exact claims; floats only in diagnostic lists clearly marked",
+        "no_global_clock": (
+            "primitive state is the event-indexed jump chain; continuous-time "
+            "quantities use the declared holding-time measure S_n=sum Exp(q(X_j))"
+        ),
+    }
+
+    # ------------------------------------------------------------------
+    # Finite recurrence vs positive recurrence vs survival
+    # ------------------------------------------------------------------
+    out["finite_two_state"] = [
+        core.finite_two_state_chain(Fraction(1, 3)),
+        core.finite_two_state_chain(Fraction(1, 2)),
+    ]
+
+    refl: List[Dict[str, object]] = []
+    for M in range(1, 13):
+        pis = core.reflecting_cap_stationary(M)
+        # verify sum = 1 exact
+        assert sum(pis, Fraction(0)) == 1
+        refl.append({
+            "M": M,
+            "pi_0": str(pis[0]),
+            "pi_M": str(pis[-1]),
+            "sum_pi": str(sum(pis, Fraction(0))),
+            "mean_return_to0": str(core.reflecting_cap_return_time(M)),
+            "p_1_hit0_beforeM": str(core.reflecting_hitting_prob_0(1, M)),
+        })
+    out["reflecting_cap_null_recurrence"] = {
+        "table": refl,
+        "limit_statement": (
+            "each finite cap M is positive recurrent with mean return 2M and "
+            "P_1(hit 0 before M)=(M-1)/M -> 1; limit chain is recurrent with "
+            "infinite mean return and no invariant probability (null recurrent)"
+        ),
+    }
+
+    out["critical_binary_galton_watson"] = core.critical_binary_gw_data(12)
+    out["supercritical_binary_galton_watson"] = core.supercritical_binary_gw_data(
+        Fraction(3, 4), 10
+    )
+
+    biased = []
+    for p in [Fraction(1, 3), Fraction(1, 2), Fraction(2, 3), Fraction(3, 4)]:
+        et = core.biased_walk_expected_hit_time(p)
+        biased.append({
+            "p_up": str(p),
+            "q_down": str(1 - p),
+            "p_hit0_from1": str(core.biased_walk_absorption_prob(p)),
+            "p_survive_forever_from1": str(core.biased_walk_survival_prob(p)),
+            "expected_hit_time_from1": s(et),
+            "null_recurrent_boundary": p == Fraction(1, 2),
+        })
+    out["biased_walk_absorbing_at_zero"] = {
+        "table": biased,
+        "note": (
+            "countable-state escape counterexample: p>q gives 0<P_1(tau=infinity)<1 "
+            "even though 0 is accessible from every state and is a positive-recurrent "
+            "absorbing state; p=q is null recurrent (hit a.s., infinite mean); "
+            "p<q hits a.s. with finite mean 1/(q-p)"
+        ),
+    }
+
+    # ------------------------------------------------------------------
+    # Infinite interval colony exact classification
+    # ------------------------------------------------------------------
+    lam_list = [Fraction(1, 4), Fraction(1, 2), Fraction(3, 4), Fraction(1), Fraction(3, 2), Fraction(2)]
+    infinite_tables: List[Dict[str, object]] = []
+    for lam in lam_list:
+        p_surv = core.interval_survival_prob(lam)
+        et = core.interval_expected_time_infinite(lam)
+        ej = core.interval_expected_events_infinite(lam)
+        hitting = {str(m): str(core.interval_hitting_prob(lam, m)) for m in [1, 2, 3, 5, 10]}
+        if lam < 1:
+            M = 25
+            part = core.interval_expected_range_truncated(lam, M)
+            tail = core.interval_range_tail_bound(lam, M)
+            range_info = {
+                "M": M,
+                "partial_E_range": str(part),
+                "certified_tail_bound": str(tail),
+                "lower": str(part),
+                "upper": str(part + tail),
+                "p_range_infinite": "0",
+                "E_range_finite": True,
+            }
+            if lam == Fraction(1, 2):
+                range_info["exact_E_range"] = str(core.interval_expected_range_exact_special(lam))
+        elif lam == 1:
+            M = 50
+            part = core.interval_expected_range_truncated(lam, M)
+            harmonic_partial = str(part)
+            range_info = {
+                "M": M,
+                "partial_E_range": harmonic_partial,
+                "p_range_infinite": "0",
+                "E_range_finite": False,
+                "divergence_witness": (
+                    "P(L>=m)=2/(m+1); sum_m 2/(m+1)=infinity; L finite a.s."
+                ),
+            }
+        else:
+            M = 10
+            part = core.interval_expected_range_truncated(lam, M)
+            range_info = {
+                "M": M,
+                "partial_E_range": str(part),
+                "p_range_infinite": str(p_surv),
+                "L_is_infinity_with_probability_p": True,
+                "E_range_finite": False,
+            }
+        infinite_tables.append({
+            "lam": str(lam),
+            "p_survival_infinite": str(p_surv),
+            "p_extinction": str(1 - p_surv),
+            "expected_time_infinite": s(et),
+            "expected_events_infinite": s(ej),
+            "hitting_probabilities_hit_m_before_0": hitting,
+            "range": range_info,
+            "p_k_from_k1_k2_k3": [
+                str(core.interval_survival_prob_from(k, lam)) for k in (1, 2, 3)
+            ],
+        })
+    out["interval_infinite"] = infinite_tables
+
+    # ------------------------------------------------------------------
+    # Finite-capacity growing family: exact lifetimes and limits
+    # ------------------------------------------------------------------
+    finite_tables: List[Dict[str, object]] = []
+    for lam in [Fraction(1, 2), Fraction(1), Fraction(3, 2), Fraction(2)]:
+        rows = []
+        for N in range(1, 13):
+            et = core.interval_expected_time_finite(lam, N)
+            ej = core.interval_expected_events_finite(lam, N)
+            # independent Gaussian solve for small N (cross-check here; checker
+            # performs its own independent solve too)
+            direct_ok = True
+            if N <= 8:
+                direct_ok = (
+                    core.interval_finite_expected_time_direct(lam, N) == et
+                    and core.interval_finite_expected_events_direct(lam, N) == ej
+                )
+            rows.append({
+                "N": N,
+                "E_tau": str(et),
+                "E_events": str(ej),
+                "direct_solve_ok": direct_ok,
+            })
+        finite_tables.append({
+            "lam": str(lam),
+            "rows": rows,
+            "finite_cap_absorption_probabilities_1_to_N_direct": {
+                str(N): [str(x) for x in core.interval_finite_absorption_probabilities_direct(lam, N)]
+                for N in range(1, 5)
+            },
+            "limits": {
+                "laplace_or_exponential_scaling": (
+                    "lambda<1: bounded -> 1/(1-lambda); lambda=1: linear N and 4N-3; "
+                    "lambda>1: exponential lambda^N/(lambda-1) and 4 lambda^N/(lambda-1)"
+                ),
+                "p_tau_infinity_each_N": "0",
+            },
+        })
+    out["interval_finite_capacity"] = finite_tables
+
+    # larger exact N witnesses for exponential growth
+    large_N = []
+    for N in [16, 20, 24]:
+        lam = Fraction(2)
+        large_N.append({
+            "lam": "2",
+            "N": N,
+            "E_tau": str(core.interval_expected_time_finite(lam, N)),
+            "E_events": str(core.interval_expected_events_finite(lam, N)),
+        })
+    out["interval_large_N_witnesses"] = large_N
+
+    # ------------------------------------------------------------------
+    # Noncommutation of limits (event-index exact DP)
+    # ------------------------------------------------------------------
+    lam_noncomm = Fraction(2)
+    horizon = 12
+    inf_dp = core.event_survival_dp(lam_noncomm, None, horizon)
+    compare = []
+    for h in range(0, horizon + 1):
+        inf_at_h = core.event_survival_at_h(lam_noncomm, None, h)
+        cap_eq = core.event_survival_at_h(lam_noncomm, h + 1, h)
+        compare.append({
+            "h": h,
+            "P_inf_T_gt_h": str(inf_at_h),
+            "P_cap_ge_h_plus_1_T_gt_h": str(cap_eq),
+            "exact_equal": inf_at_h == cap_eq,
+        })
+    # finite cap N=4 survival decays with h
+    cap4 = core.event_survival_dp(lam_noncomm, 4, 30)
+    cap4_selected = {str(h): cap4["alive_probabilities"][h] for h in [0, 2, 4, 8, 12, 16, 20, 24, 30]}
+    out["noncommutation"] = {
+        "lam": "2",
+        "p_survival_infinite": str(core.interval_survival_prob(lam_noncomm)),
+        "infinite_event_index_survival_dp": inf_dp,
+        "equality_with_cap_for_horizon": compare,
+        "finite_cap_4_survival_selected_short_horizon_not_eventual": cap4_selected,
+        "iterated_limits": {
+            "lim_t_to_inf_lim_N_to_inf_P_N_T_gt_t": str(core.interval_survival_prob(lam_noncomm)),
+            "lim_N_to_inf_lim_t_to_inf_P_N_T_gt_t": "0",
+            "finite_N_survive_forever": "0",
+            "comment": (
+                "event-index and continuous-time limits agree; P_N(T>t)->P_inf(T>t) "
+                "for each t (coupling: cap can matter only after N recruitments), "
+                "and each finite-N chain absorbs a.s."
+            ),
+        },
+    }
+
+    # ------------------------------------------------------------------
+    # Hitting/harmonic residuals and exact range data
+    # ------------------------------------------------------------------
+    residuals = []
+    for lam in [Fraction(1, 2), Fraction(1), Fraction(2), Fraction(3, 2)]:
+        for m in [1, 2, 3, 5, 10]:
+            residuals.append({
+                "lam": str(lam),
+                "m": m,
+                "hitting_harmonic_residual": str(core.interval_hitting_equation_residual(lam, m)),
+            })
+    out["exact_residuals"] = {
+        "hitting": residuals,
+        "survival_harmonic_lam2_K20": str(core.interval_survival_harmonic_residual(Fraction(2), 20)),
+    }
+
+    # ------------------------------------------------------------------
+    # Full-occupancy death-only witness (elementary local-global split)
+    # ------------------------------------------------------------------
+    death_windows = []
+    for w in [1, 2, 4, 8, 16, 32]:
+        death_windows.append({
+            "window_size": w,
+            "P_all_window_sites_dead_by_t_eq_log2": str(core.death_only_window_probability(w, "log2")),
+        })
+    out["death_only_full_occupancy"] = {
+        "model": "sites Z all active at 0; independent rate-1 death clocks; no repair",
+        "tau_infinity_a_s": True,
+        "each_fixed_site_eventually_inactive_a_s": True,
+        "finite_window_identity": death_windows,
+        "proof_note": (
+            "for every fixed t, P(all sites in window w dead by t)=(1-e^{-t})^w "
+            "-> 0; sup_i T_i=infinity a.s.; each T_i<infinity a.s."
+        ),
+    }
+
+    return out
+
+
+def main() -> None:
+    res = build()
+    path = HERE / "results.json"
+    path.write_text(json.dumps(res, indent=2, sort_keys=True))
+    print(f"wrote {path}")
+    # concise summary
+    print("interval p_survive:", {row["lam"]: row["p_survival_infinite"] for row in res["interval_infinite"]})
+    print("E_tau formula lambda=1,2 N=1..4:",
+          [(str(core.interval_expected_time_finite(Fraction(1), N)),
+            str(core.interval_expected_time_finite(Fraction(2), N))) for N in range(1, 5)])
+
+
+if __name__ == "__main__":
+    main()

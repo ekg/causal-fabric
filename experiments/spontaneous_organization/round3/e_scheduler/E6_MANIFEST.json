@@ -1,0 +1,64 @@
+{
+  "schema": "spontaneous_organization_round3_E6_manifest_v1",
+  "artifacts": [
+    {
+      "path": "e6_core.py",
+      "bytes": 28013,
+      "sha256": "27251565fb7df05f9181c1e445bcd2222391c303640fcb86566c70de7f5b4bce"
+    },
+    {
+      "path": "run_study.py",
+      "bytes": 29398,
+      "sha256": "f1bfdafd98f70fcd56f1aa1e06353a9eb486d8f2982699930f982df65d893ebd"
+    },
+    {
+      "path": "check_e6.py",
+      "bytes": 24084,
+      "sha256": "8947e4d2562bc7b05b82155c92cb4831140e0c1c95af5972249c4b112170efed"
+    },
+    {
+      "path": "test_e6.py",
+      "bytes": 8399,
+      "sha256": "ed6b4ab146d9ff4cd8eaf85d9e70e17d73a4e2013adc5e70f10274eaa8e2fa75"
+    },
+    {
+      "path": "data/e6_results.json",
+      "bytes": 15239,
+      "sha256": "500872e6edd4bc468176d926bffccf0f4a10d2c9ed4e0a63a36f487e9ce7eac8"
+    },
+    {
+      "path": "E6_README.md",
+      "bytes": 26319,
+      "sha256": "376918e8ee4fb7465f7703cc68d8903f286b87c935cce0dec78b6cfe4e95cdf3"
+    }
+  ],
+  "note": {
+    "path": "notes/spontaneous_organization/round3/E6_endogenous_budget_scheduling.md",
+    "bytes": 1442,
+    "sha256": "95ef6d1183add55281ca98c9fb4b790956e03f62066acbcd7efe498430a1c468",
+    "word_count": 191
+  },
+  "commands": [
+    "PYTHONDONTWRITEBYTECODE=1 python3 run_study.py",
+    "PYTHONDONTWRITEBYTECODE=1 python3 check_e6.py",
+    "PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider test_e6.py"
+  ],
+  "validation": {
+    "checker_checks": 302,
+    "checker_failures": 0,
+    "pytest_passed": 11,
+    "display_float_fields": 17,
+    "undocumented_float_fields": 0
+  },
+  "note_summary": {
+    "worlds": ["W_tri", "W_site", "W_raw", "W_flag", "W_depth", "W_flag_build", "W_ladder_L4_k2", "W_ladder_L3_k3", "W_charge_L4_k2_inc", "W_charge_L4_k2_set", "W_reuse_r1..r5"],
+    "selection_kl_bound": "D_KL(P||P0) >= log2(1/q) for a.s. forcing; equality iff P=P0(.|Gamma)",
+    "token_bound": "D_KL(P||P_UE) <= E[#nonbaseline steps] log2 M; tight on W_ladder",
+    "no_physical_lift": true,
+    "novelty_claim": false
+  },
+  "peer_files_not_modified": [
+    "experiments/spontaneous_organization/round2/e_scheduler_information/*",
+    "notes/spontaneous_organization/round2/*"
+  ]
+}

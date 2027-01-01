@@ -1,0 +1,207 @@
+{
+  "check_count": 16,
+  "checks": [
+    {
+      "details": {
+        "commitment_sha": "ce2c703f83c791c74af30d66d88d4051400a4c2ba8fa8797fd7a5f61e4d82343",
+        "stored_sha": "ce2c703f83c791c74af30d66d88d4051400a4c2ba8fa8797fd7a5f61e4d82343"
+      },
+      "id": "V01_bundle_hash_matches_commitment",
+      "passed": true
+    },
+    {
+      "details": {
+        "recomputed_sha": "ce2c703f83c791c74af30d66d88d4051400a4c2ba8fa8797fd7a5f61e4d82343",
+        "stored_sha": "ce2c703f83c791c74af30d66d88d4051400a4c2ba8fa8797fd7a5f61e4d82343"
+      },
+      "id": "V02_recomputed_bundle_equals_stored",
+      "passed": true
+    },
+    {
+      "details": {
+        "field_checks": 1848,
+        "mismatches": 0
+      },
+      "id": "V03_primary_exact_vs_committed_truth",
+      "passed": true
+    },
+    {
+      "details": {
+        "checked": 16,
+        "details": {
+          "generative_activity_ge_initial_2": true,
+          "generative_activity_gt_initial": true,
+          "generative_core_gt_initial": true,
+          "generative_core_plus_extension_ge_initial_2": true,
+          "generative_primary": true,
+          "generative_union_plus_extension_ge_initial_2": true,
+          "generative_union_plus_extension_gt_initial": true,
+          "persistent_core_any": true,
+          "persistent_core_at_least_2": true,
+          "persistent_core_at_least_half": true,
+          "persistent_core_multistate_terminal": true,
+          "persistent_core_singleton_terminal": true,
+          "persistent_multistate_terminal_active": true,
+          "persistent_recurrent_activity_any": true,
+          "persistent_singleton_terminal_active": true,
+          "persistent_union_support_any": true
+        },
+        "mismatches": 0
+      },
+      "id": "V04_definition_flips_match_C2_committed",
+      "passed": true
+    },
+    {
+      "details": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true
+      },
+      "id": "V05_horizon_flips_match_C2_committed",
+      "passed": true
+    },
+    {
+      "details": {
+        "absorbing_zero": 70,
+        "activity_mismatch": 3,
+        "persistent_mismatch": 15
+      },
+      "id": "V06_weight_projection_matches_C2_committed",
+      "passed": true
+    },
+    {
+      "details": {
+        "conflicting_groups": {
+          "generative": 2,
+          "organization_class": 4,
+          "persistent_org": 2
+        },
+        "lookup_correct": {
+          "generative": 110,
+          "organization_class": 53,
+          "persistent_org": 68
+        },
+        "oracle_correct": {
+          "generative": 126,
+          "organization_class": 120,
+          "persistent_org": 126
+        }
+      },
+      "id": "V07_descriptor_conflicts_and_lookup_match_C2_committed",
+      "passed": true
+    },
+    {
+      "details": {
+        "levels": 9
+      },
+      "id": "V07b_core_threshold_sweep_matches_C2_committed",
+      "passed": true
+    },
+    {
+      "details": {
+        "checks": 1848,
+        "matches": 1848
+      },
+      "id": "V07c_action_union_exact_fields",
+      "passed": true
+    },
+    {
+      "details": {
+        "mismatches": 0
+      },
+      "id": "V08_procedure_invariance_recomputed",
+      "passed": true
+    },
+    {
+      "details": {
+        "full_depth_field_mismatches": 0,
+        "full_site_field_mismatches": 0
+      },
+      "id": "V09_full_site_and_full_depth_controls",
+      "passed": true
+    },
+    {
+      "details": {
+        "graph_only": {
+          "max_terminal_state_count": 132,
+          "reachable_state_count": 132,
+          "terminal_scc_count": 132,
+          "terminal_total_states": 132
+        },
+        "initial_oblivious": {
+          "max_terminal_active": 132,
+          "max_terminal_core_size": 132,
+          "max_terminal_state_count": 132,
+          "max_terminal_union_support": 132,
+          "min_terminal_active": 132,
+          "organization_signature": 132,
+          "reachable_state_count": 132,
+          "terminal_scc_count": 132,
+          "terminal_total_states": 132
+        }
+      },
+      "id": "V10_structural_observers_exact_against_truth",
+      "passed": true
+    },
+    {
+      "details": {
+        "decoys_ignored": true,
+        "id_order_blind": true,
+        "relabel_exact": true,
+        "token_scan_clean": true
+      },
+      "id": "V11_leakage_invariance_probes",
+      "passed": true
+    },
+    {
+      "details": {
+        "decoy": true,
+        "static": true
+      },
+      "id": "V12_sandbox_reproduction",
+      "passed": true
+    },
+    {
+      "details": {
+        "events": [
+          "public_inputs_hashed",
+          "observer_commitment_written",
+          "sandbox_reproduction_before_truth",
+          "private_truth_revealed"
+        ],
+        "public_hashes": {
+          "measurement_schema.json": "2c17cc4b3f2b0192c810e4fe1c282f3cd69729f1c16cea2cfd06d858d93603ff",
+          "queries.json": "a7019f94b1cd0ab841a707f00382aa7e3e46f850ffdf0d74373ed27a950e13c8",
+          "train.json": "b8dc5a66244379dabf2f0acc61b1b8af3201f3e58170744d6a003d2564ee0a0a"
+        }
+      },
+      "id": "V13_phase_order_and_public_hashes",
+      "passed": true
+    },
+    {
+      "details": {
+        "action_union_equals_primary": true,
+        "all_procedures_equal_primary": true,
+        "decoys_ignored": true,
+        "full_site_projection_equals_primary": true,
+        "graph_only_structural_fields_exact": true,
+        "id_and_order_blind": true,
+        "initial_oblivious_structural_fields_exact": true,
+        "max_depth_horizon_equals_primary": true,
+        "primary_all_fields_exact": true,
+        "public_token_scan_clean": true,
+        "relabel_blind": true,
+        "sandbox_reproduction_matches_commitment": true,
+        "static_source_audit_clean": true
+      },
+      "id": "V14_validation_pass",
+      "passed": true
+    }
+  ],
+  "checks_passed": 16,
+  "recomputed_bundle_sha256": "ce2c703f83c791c74af30d66d88d4051400a4c2ba8fa8797fd7a5f61e4d82343",
+  "source_data_dir": "/home/erikg/causal-fabric/experiments/spontaneous_organization/round2/c_autonomous_discovery/c2_blinded_observer_evaluator/data",
+  "status": "PASS",
+  "workspace": "/home/erikg/causal-fabric/experiments/spontaneous_organization/round3/c_discovery/observer_sensitivity"
+}

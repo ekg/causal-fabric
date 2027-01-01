@@ -1,0 +1,120 @@
+"""Pytest tests for Round 3 F6 exact core."""
+from fractions import Fraction
+
+import f6_core as core
+
+
+def test_finite_two_state_positive_recurrent_but_extinct():
+    d = core.finite_two_state_chain(Fraction(1, 3))
+    assert d["recurrent"] and d["positive_recurrent"] and d["finite_recurrence"]
+    assert d["stationary_pi1"] == "1/4"
+    assert d["p_survive_forever_from1"] == "0"
+    assert d["mean_first_hit0_from1"] == "1"
+
+
+def test_reflecting_cap_stationary_and_return_time():
+    for M in range(1, 12):
+        pis = core.reflecting_cap_stationary(M)
+        assert sum(pis, Fraction(0)) == 1
+        assert core.reflecting_cap_return_time(M) == 2 * M
+        assert str(core.reflecting_cap_return_time(M)) == str(2 * M)
+
+
+def test_critical_gw_infinite_mean_bounds():
+    d = core.critical_binary_gw_data(10)
+    assert d["bounds_1_over_n1_le_a_n_le_2_over_n2"]
+    assert d["expected_extinction_time_infinite"]
+    assert d["p_extinction"] == "1"
+    assert d["p_survival"] == "0"
+    # a_n recursion exact
+    a = [Fraction(x) for x in d["a_n_equal_P_tau_gt_n"]]
+    assert a[0] == 1
+    assert a[1] == Fraction(1, 2)
+    for i in range(1, len(a)):
+        assert a[i] == a[i - 1] - a[i - 1] ** 2 / 2
+
+
+def test_supercritical_gw_interior_survival():
+    d = core.supercritical_binary_gw_data(Fraction(3, 4), 8)
+    assert d["extinction_probability"] == "1/3"
+    assert d["survival_probability"] == "2/3"
+    assert d["p_survival_strictly_between_0_and_1"]
+
+
+def test_interval_finite_lifetimes_formula_and_direct():
+    for lam in [Fraction(1, 2), Fraction(1), Fraction(3, 2), Fraction(2)]:
+        for N in range(1, 8):
+            assert core.interval_expected_time_finite(lam, N) == core.interval_finite_expected_time_direct(lam, N)
+            assert core.interval_expected_events_finite(lam, N) == core.interval_finite_expected_events_direct(lam, N)
+    assert core.interval_expected_time_finite(Fraction(2), 4) == 15
+    assert core.interval_expected_events_finite(Fraction(2), 4) == 57
+    assert core.interval_expected_time_finite(Fraction(1), 10) == 10
+    assert core.interval_expected_events_finite(Fraction(1), 10) == 37
+
+
+def test_interval_infinite_survival_threshold_and_harmonic():
+    for lam in [Fraction(1, 2), Fraction(3, 4), Fraction(1)]:
+        assert core.interval_survival_prob(lam) == 0
+        assert core.interval_expected_time_infinite(lam) is None or lam < 1
+    assert core.interval_survival_prob(Fraction(3, 2)) == Fraction(1, 2)
+    assert core.interval_survival_prob(Fraction(2)) == Fraction(2, 3)
+    assert core.interval_survival_prob_from(2, Fraction(2)) == Fraction(5, 6)
+    assert core.interval_survival_prob_from(3, Fraction(2)) == Fraction(11, 12)
+    assert core.interval_survival_harmonic_residual(Fraction(2), 12) == 0
+    # subcritical exact mean lifetime/event count
+    assert core.interval_expected_time_infinite(Fraction(1, 2)) == 2
+    assert core.interval_expected_events_infinite(Fraction(1, 2)) == 5
+    assert core.interval_expected_time_infinite(Fraction(1)) is None
+
+
+def test_interval_hitting_and_range_exact():
+    # hitting probabilities solve harmonic equation
+    for lam in [Fraction(1, 2), Fraction(1), Fraction(2)]:
+        for m in [1, 2, 5, 10]:
+            assert core.interval_hitting_equation_residual(lam, m) == 0
+    assert core.interval_hitting_prob(Fraction(1), 10) == Fraction(2, 11)
+    assert core.interval_hitting_prob(Fraction(1, 2), 1) == 1
+    assert core.interval_hitting_prob(Fraction(1, 2), 2) == Fraction(1, 2)
+    assert core.interval_hitting_prob(Fraction(1, 2), 3) == Fraction(1, 4)
+    assert core.interval_expected_range_exact_special(Fraction(1, 2)) == 2
+    # tail-bound sandwich contains 2 for lam=1/2 at truncation M=10
+    part = core.interval_expected_range_truncated(Fraction(1, 2), 10)
+    tail = core.interval_range_tail_bound(Fraction(1, 2), 10)
+    assert part <= 2 <= part + tail
+
+
+def test_noncommutation_event_dp():
+    lam = Fraction(2)
+    inf = [Fraction(x) for x in core.event_survival_dp(lam, None, 8)["alive_probabilities"]]
+    assert inf[0] == 1
+    assert inf[1] == Fraction(4, 5)
+    for h in range(9):
+        assert core.event_survival_at_h(lam, h + 1, h) == inf[h]
+    # finite capacity always absorbs a.s.
+    for N in [1, 2, 3, 4]:
+        aps = core.interval_finite_absorption_probabilities_direct(lam, N)
+        assert all(x == 1 for x in aps)
+    # cap-2 survival at horizon 4 differs from infinite
+    assert core.event_survival_at_h(lam, 2, 4) != core.event_survival_at_h(lam, None, 4)
+
+
+def test_death_only_window_exact():
+    assert core.death_only_window_probability(1, "log2") == Fraction(1, 2)
+    assert core.death_only_window_probability(4, "log2") == Fraction(1, 16)
+    # increases window -> smaller probability
+    assert core.death_only_window_probability(8, "log2") < core.death_only_window_probability(4, "log2")
+
+
+def test_biased_walk_escape_counterexample():
+    # p<q: absorption a.s. finite mean
+    assert core.biased_walk_absorption_prob(Fraction(1, 3)) == 1
+    assert core.biased_walk_expected_hit_time(Fraction(1, 3)) == Fraction(3)
+    # p=q: absorption a.s., infinite mean (null-recurrent absorption)
+    assert core.biased_walk_absorption_prob(Fraction(1, 2)) == 1
+    assert core.biased_walk_expected_hit_time(Fraction(1, 2)) is None
+    # p>q: positive escape probability even though 0 accessible from every state
+    assert core.biased_walk_absorption_prob(Fraction(2, 3)) == Fraction(1, 2)
+    assert core.biased_walk_survival_prob(Fraction(2, 3)) == Fraction(1, 2)
+    assert core.biased_walk_expected_hit_time(Fraction(2, 3)) is None
+    assert core.biased_walk_absorption_prob(Fraction(3, 4)) == Fraction(1, 3)
+    assert core.biased_walk_survival_prob(Fraction(3, 4)) == Fraction(2, 3)

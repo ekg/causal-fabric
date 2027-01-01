@@ -1,0 +1,115 @@
+{
+  "program": "Round-2 G4 causal realization complexity",
+  "fetched_this_session": [
+    {
+      "id": "shalizi_crutchfield_2001",
+      "authors": "Cosma Rohilla Shalizi; James P. Crutchfield",
+      "title": "Computational Mechanics: Pattern and Prediction, Structure and Simplicity",
+      "venue": "Journal of Statistical Physics 104 (2001), 817-879",
+      "arxiv": "cond-mat/9907176",
+      "url_fetched": "https://csc.ucdavis.edu/~cmg/papers/cmppss.pdf",
+      "alt_url": "https://arxiv.org/abs/cond-mat/9907176",
+      "evidence_label": "primary_fetched",
+      "read_pages": "32-page PDF extracted; definitions and Section V read",
+      "labels": {
+        "Definition 5 (A Process's Causal States)": "pp. 9-10: causal states group histories by equality of conditional distributions over future observables",
+        "Section V (Optimalities and Uniqueness)": "pp. 13-16",
+        "Theorem 2 (Causal States Are Minimal)": "p. 15: C_mu(Rhat) >= C_mu(S) for prescient rivals",
+        "Remark 3 (minimal sufficient statistic)": "p. 15: causal states are minimal sufficient statistics; there is a function g from any prescient rival to S",
+        "Theorem 3 (Causal States Are Unique)": "pp. 15-16: equality C_mu(Rhat)=C_mu(S) implies an invertible a.e. state correspondence",
+        "Remark after Definition 12": "p. 15: 'we could trivially elaborate internal states, while still generating the same observed process. C_mu for those states would grow without bound and so be arbitrary and not a characteristic property of the process'",
+        "Appendix H.4 (Formal Language Theory)": "p. 26: notes the finite-state case is analogous to 'Nerode equivalence classing'"
+      },
+      "g4_use": "Prior art for behavior-determined residual-state minimality and for the refutation of raw internal-state counts as a behavior-determined complexity: arbitrary hidden-state elaboration leaves the observed process fixed. G4 does not claim novelty for minimality; it adds a local-event realization-cost layer (one-site-write event counts), class-relative lower bounds and exact witnesses."
+    },
+    {
+      "id": "linial_1992",
+      "authors": "Nathan Linial",
+      "title": "Locality in Distributed Graph Algorithms",
+      "venue": "SIAM Journal on Computing 21(1), February 1992, 193-201",
+      "doi": "10.1137/0221015",
+      "url_fetched": "https://courses.csail.mit.edu/6.852/08/papers/Linial.pdf",
+      "evidence_label": "primary_fetched",
+      "read_pages": "9-page PDF extracted; model, Theorem 2.1, Theorem 2.2 read",
+      "labels": {
+        "p. 193 abstract": "processors restricted to collecting data from distance at most t in time t; locality lower bounds",
+        "p. 194 model observation": "'At time t each processor knows the labeling of all nodes at distance t or less away ... Note that no further information can reach a processor by time t.'",
+        "Theorem 2.2": "p. 196: a synchronous distributed algorithm that 2-colors a labeled 2n-cycle requires at least n-1 time units",
+        "Theorem 2.1": "p. 195: MIS on a labeled n-cycle requires at least (1/2)(log* n - 1) time; 3-coloring lower bound"
+      },
+      "g4_use": "Prior art for locality/distance lower bounds and for topology-dependent computation time. G4's locality-radius lower bound is the elementary asynchronous finite-event one-site-write analogue (dependency support stays within radius q*t); no novelty is claimed for the radius principle. G4 uses it to show the same observable copy behavior has realization cost equal to pairwise graph distance across path/star/complete graphs, so topology scalars (diameter/degree) do not determine realization cost."
+    }
+  ],
+  "classical_metadata_only": [
+    {
+      "id": "nerode_1958",
+      "authors": "Anil Nerode",
+      "title": "Linear Automaton Transformations",
+      "venue": "Proceedings of the American Mathematical Society 9(4), 1958, 541-544",
+      "doi": "10.1090/S0002-9939-1958-0135681-9",
+      "evidence_label": "primary_metadata_only",
+      "note": "AMS PDF fetch returned HTTP 403; original page/DOI and pagination confirmed by search. Used only as classical context for residual equivalence; G4's finite residual-index theorem is proved directly and its values are recomputed in g4_verify_results.py."
+    },
+    {
+      "id": "myhill_1957",
+      "authors": "John Myhill",
+      "title": "Finite Automata and the Representation of Events",
+      "venue": "WADC Technical Report 57-624, 1957, pp. 112-137",
+      "evidence_label": "primary_metadata_only",
+      "note": "Metadata located via search and secondary citations; original report not fetched. Classical context only; no load-bearing G4 claim."
+    }
+  ],
+  "neighboring_search_leads_not_load_bearing": [
+    {
+      "topic": "minimal realization of discrete-event systems in max-plus algebra",
+      "lead": "On the Boolean minimal realization problem in the max-plus algebra (Systems & Control Letters record surfaced in search)",
+      "evidence_label": "search_metadata_only",
+      "note": "Alternative terminology for behavior-to-realization order lower bounds; not fetched and not used in G4."
+    },
+    {
+      "topic": "communication complexity lower bounds",
+      "lead": "A. C. C. Yao, Some Complexity Questions Related to Distributive Computing (STOC 1979), pp. 209-213, DOI 10.1145/800135.804414",
+      "evidence_label": "search_metadata_only",
+      "note": "Neighboring resource-lower-bound field surfaced in search; original PDF not obtained; not used in G4."
+    }
+  ],
+  "inherited_context_from_G1_G3_ledgers": [
+    {
+      "id": "hamming_1950",
+      "citation": "R. W. Hamming, Error Detecting and Error Correcting Codes, Bell System Technical Journal 29(2):147-160, 1950",
+      "ledger": "data/g1_sources.json",
+      "evidence_label": "inherited_from_G1_ledger_primary_fetched",
+      "g4_use": "Code distance/tolerance context only; G4 computes all code-set properties directly from raw tuples."
+    },
+    {
+      "id": "singleton_1964",
+      "citation": "R. C. Singleton, Maximum Distance q-Nary Codes, IEEE Trans. Inf. Theory 10(2):116-118, 1964",
+      "ledger": "data/sources.json (G3)",
+      "evidence_label": "inherited_from_G3_ledger_primary_fetched",
+      "g4_use": "Context for projection/erasure bounds only; not relied on in G4 computations."
+    },
+    {
+      "id": "aho_beeri_ullman_1979",
+      "citation": "A. V. Aho, C. Beeri, J. D. Ullman, The Theory of Joins in Relational Data Bases, SIGMOD 1979, pp. 107-112",
+      "ledger": "data/g1_sources.json and data/sources.json (G3)",
+      "evidence_label": "inherited_from_G1_G3_ledgers_primary_fetched",
+      "g4_use": "Projection-loss/lossless-fiber context only."
+    },
+    {
+      "id": "perez_garcia_et_al_2007",
+      "citation": "D. Perez-Garcia, F. Verstraete, M. M. Wolf, J. I. Cirac, Matrix Product State Representations, Quantum Inf. Comput. 7(5-6):401-430, 2007, arXiv:quant-ph/0608197",
+      "ledger": "data/sources.json (G3)",
+      "evidence_label": "inherited_from_G3_ledger_primary_fetched",
+      "g4_use": "Tensor/MPS flattening-rank context only; G4 recomputes all cut ranks directly."
+    }
+  ],
+  "search_queries_used": [
+    "Shalizi Crutchfield computational mechanics causal states epsilon-machine statistical complexity paper",
+    "Myhill Nerode minimal deterministic automaton distinguishable states lower bound original paper",
+    "causal realization complexity minimal event realization behavior lower bound",
+    "Linial locality distributed graph algorithms lower bound PDF",
+    "Nerode 1958 Linear Automaton Transformations Proceedings American Mathematical Society PDF ams.org",
+    "communication complexity Yao 1979 distributive computing PDF",
+    "causal cone light cone influence propagation local updates lower bound graph distance"
+  ]
+}

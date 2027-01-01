@@ -1,0 +1,2539 @@
+{
+  "commitment": {
+    "bundle_sha256": "ce2c703f83c791c74af30d66d88d4051400a4c2ba8fa8797fd7a5f61e4d82343",
+    "created_utc": "2027-01-01T11:50:09.457255+00:00",
+    "observer_source_sha256": {
+      "c7_observers.py": "01035ea5179aaae478360dc019da073a7ee84913036faae699c2d1a7d544ecfc",
+      "observer_cli.py": "010e1821fc8481d78e0df376d0b3ed38a96df9ebd1daee586a5e45c557c29d9c"
+    },
+    "protocol": "round3-c7-observer-sensitivity-v1",
+    "public_input_sha256": {
+      "measurement_schema.json": "2c17cc4b3f2b0192c810e4fe1c282f3cd69729f1c16cea2cfd06d858d93603ff",
+      "queries.json": "a7019f94b1cd0ab841a707f00382aa7e3e46f850ffdf0d74373ed27a950e13c8",
+      "train.json": "b8dc5a66244379dabf2f0acc61b1b8af3201f3e58170744d6a003d2564ee0a0a"
+    },
+    "world_count": 132
+  },
+  "decoy_invariance": {
+    "elapsed_seconds": 11.936,
+    "static": {
+      "baseline_sha256": "ce2c703f83c791c74af30d66d88d4051400a4c2ba8fa8797fd7a5f61e4d82343",
+      "bundle_sha256": "ce2c703f83c791c74af30d66d88d4051400a4c2ba8fa8797fd7a5f61e4d82343",
+      "differing_world_count": 0,
+      "differing_worlds": [],
+      "exact_bundle_equal": true,
+      "ignored": true
+    },
+    "true": {
+      "baseline_sha256": "ce2c703f83c791c74af30d66d88d4051400a4c2ba8fa8797fd7a5f61e4d82343",
+      "bundle_sha256": "ce2c703f83c791c74af30d66d88d4051400a4c2ba8fa8797fd7a5f61e4d82343",
+      "differing_world_count": 0,
+      "differing_worlds": [],
+      "exact_bundle_equal": true,
+      "ignored": true
+    },
+    "wrong": {
+      "baseline_sha256": "ce2c703f83c791c74af30d66d88d4051400a4c2ba8fa8797fd7a5f61e4d82343",
+      "bundle_sha256": "ce2c703f83c791c74af30d66d88d4051400a4c2ba8fa8797fd7a5f61e4d82343",
+      "differing_world_count": 0,
+      "differing_worlds": [],
+      "exact_bundle_equal": true,
+      "ignored": true
+    }
+  },
+  "duplicate_transfer": {
+    "all_duplicate_groups_truth_consistent": true,
+    "cross_split_duplicate_groups": 4,
+    "duplicate_groups": 30,
+    "duplicate_worlds_in_groups": 136,
+    "elapsed_seconds": 0.015,
+    "note": "public train/query files carry no outcome labels; duplicates create provenance ambiguity, not public answer leakage",
+    "public_table_signature_groups": 74,
+    "query_worlds_with_cross_split_train_duplicate": [
+      "w0002",
+      "w0015",
+      "w0018",
+      "w0061",
+      "w0066",
+      "w0068",
+      "w0079",
+      "w0110",
+      "w0131",
+      "w0174"
+    ],
+    "query_worlds_with_cross_split_train_duplicate_count": 10
+  },
+  "id_order_salt": {
+    "differing_world_count": 0,
+    "differing_worlds": [],
+    "elapsed_seconds": 3.7,
+    "identical_world_bundles_after_id_strip": 132,
+    "order_and_id_blind": true,
+    "world_count": 132
+  },
+  "impoverished_baselines": {
+    "descriptor_groups": {
+      "conflicting_groups": {
+        "generative": 2,
+        "organization_class": 4,
+        "persistent_org": 2
+      },
+      "oracle_group_majority_ceiling_accuracy": {
+        "generative": "21/22",
+        "organization_class": "10/11",
+        "persistent_org": "21/22"
+      },
+      "oracle_group_majority_ceiling_correct": {
+        "generative": 126,
+        "organization_class": 120,
+        "persistent_org": 126
+      },
+      "query_group_count": 43,
+      "query_world_count": 132,
+      "train_group_count": 16
+    },
+    "elapsed_seconds": 2.984,
+    "id_order": {
+      "generative": {
+        "file_position": {
+          "model": {
+            "constant": false,
+            "left": true,
+            "right": false,
+            "threshold": "0.5"
+          },
+          "query_correct": 109
+        },
+        "id_number": {
+          "model": {
+            "constant": false,
+            "left": true,
+            "right": false,
+            "threshold": "2.5"
+          },
+          "query_correct": 108
+        },
+        "majority_correct": 110
+      },
+      "organization_class": {
+        "file_position": {
+          "model": {
+            "constant": false,
+            "left": "persistent_static",
+            "right": "extinct",
+            "threshold": "13.5"
+          },
+          "query_correct": 55
+        },
+        "id_number": {
+          "model": {
+            "constant": false,
+            "left": "persistent_static",
+            "right": "extinct",
+            "threshold": "38.5"
+          },
+          "query_correct": 50
+        },
+        "majority_correct": 55
+      },
+      "persistent_org": {
+        "file_position": {
+          "model": {
+            "constant": false,
+            "left": true,
+            "right": false,
+            "threshold": "9.5"
+          },
+          "query_correct": 67
+        },
+        "id_number": {
+          "model": {
+            "constant": false,
+            "left": true,
+            "right": false,
+            "threshold": "27.0"
+          },
+          "query_correct": 65
+        },
+        "majority_correct": 67
+      }
+    },
+    "provenance": {
+      "fabric": {
+        "oracle_group_majority_accuracy": "35/66",
+        "oracle_group_majority_correct": 70,
+        "pure_query_groups": 29,
+        "query_distinct_values": 3,
+        "train_descriptor_lookup_accuracy": "4/11",
+        "train_descriptor_lookup_correct": 48
+      },
+      "heldout_fabric": {
+        "oracle_group_majority_accuracy": "103/132",
+        "oracle_group_majority_correct": 103,
+        "pure_query_groups": 33,
+        "query_distinct_values": 2,
+        "train_descriptor_lookup_accuracy": "8/11",
+        "train_descriptor_lookup_correct": 96
+      },
+      "heldout_rule": {
+        "oracle_group_majority_accuracy": "37/44",
+        "oracle_group_majority_correct": 111,
+        "pure_query_groups": 38,
+        "query_distinct_values": 2,
+        "train_descriptor_lookup_accuracy": "6/11",
+        "train_descriptor_lookup_correct": 72
+      },
+      "heldout_size": {
+        "oracle_group_majority_accuracy": "1",
+        "oracle_group_majority_correct": 132,
+        "pure_query_groups": 43,
+        "query_distinct_values": 2,
+        "train_descriptor_lookup_accuracy": "2/11",
+        "train_descriptor_lookup_correct": 24
+      },
+      "initial_kind": {
+        "oracle_group_majority_accuracy": "1",
+        "oracle_group_majority_correct": 132,
+        "pure_query_groups": 43,
+        "query_distinct_values": 2,
+        "train_descriptor_lookup_accuracy": "35/66",
+        "train_descriptor_lookup_correct": 70
+      },
+      "n_sites": {
+        "oracle_group_majority_accuracy": "1",
+        "oracle_group_majority_correct": 132,
+        "pure_query_groups": 43,
+        "query_distinct_values": 4,
+        "train_descriptor_lookup_accuracy": "3/22",
+        "train_descriptor_lookup_correct": 18
+      },
+      "public_initial_state_inferred_initial_kind_accuracy": "1",
+      "public_initial_state_inferred_initial_kind_correct": 132,
+      "rule_family": {
+        "oracle_group_majority_accuracy": "67/132",
+        "oracle_group_majority_correct": 67,
+        "pure_query_groups": 29,
+        "query_distinct_values": 9,
+        "train_descriptor_lookup_accuracy": "1/11",
+        "train_descriptor_lookup_correct": 12
+      }
+    },
+    "targets": {
+      "generative": {
+        "descriptor_lookup_seen_groups": 12,
+        "descriptor_majority_lookup_correct": 110,
+        "knn1_18surface_correct": 132,
+        "knn1_18surface_tie_majority_correct": 132,
+        "knn1_18surface_tie_worlds": 106,
+        "knn1_descriptor5_correct": 115,
+        "knn1_descriptor5_tie_majority_correct": 113,
+        "knn1_descriptor5_tie_worlds": 114,
+        "knn3_18surface_correct": 132,
+        "stump_correct": 110,
+        "stump_model": {
+          "constant": true,
+          "prediction": false,
+          "train_error": 8
+        },
+        "surface_tree_depth2_correct": 110,
+        "surface_tree_depth2_model": {
+          "counts": {
+            "False": 40,
+            "True": 8
+          },
+          "leaf": true,
+          "n": 48,
+          "prediction": false
+        },
+        "train_majority_correct": 110,
+        "train_majority_prediction": false
+      },
+      "organization_class": {
+        "descriptor_lookup_seen_groups": 12,
+        "descriptor_majority_lookup_correct": 53,
+        "knn1_18surface_correct": 129,
+        "knn1_18surface_tie_majority_correct": 129,
+        "knn1_18surface_tie_worlds": 106,
+        "knn1_descriptor5_correct": 90,
+        "knn1_descriptor5_tie_majority_correct": 88,
+        "knn1_descriptor5_tie_worlds": 114,
+        "knn3_18surface_correct": 125,
+        "stump_correct": 95,
+        "stump_model": {
+          "constant": false,
+          "feature": "min_reachable_active",
+          "feature_index": 5,
+          "left": "extinct",
+          "right": "persistent_static",
+          "threshold": "1/2",
+          "train_error": 16
+        },
+        "surface_tree_depth2_correct": 100,
+        "surface_tree_depth2_model": {
+          "error": 16,
+          "feature": "min_reachable_active",
+          "feature_index": 5,
+          "leaf": false,
+          "left": {
+            "error": 8,
+            "feature": "mean_distinct_successors",
+            "feature_index": 11,
+            "leaf": false,
+            "left": {
+              "counts": {
+                "extinct": 16,
+                "persistent_generative": 8
+              },
+              "leaf": true,
+              "n": 24,
+              "prediction": "extinct"
+            },
+            "n": 32,
+            "right": {
+              "counts": {
+                "active_noncore": 8
+              },
+              "leaf": true,
+              "n": 8,
+              "prediction": "active_noncore"
+            },
+            "threshold": "575/128"
+          },
+          "n": 48,
+          "right": {
+            "counts": {
+              "persistent_static": 16
+            },
+            "leaf": true,
+            "n": 16,
+            "prediction": "persistent_static"
+          },
+          "threshold": "1/2"
+        },
+        "train_majority_correct": 55,
+        "train_majority_prediction": "extinct"
+      },
+      "persistent_org": {
+        "descriptor_lookup_seen_groups": 12,
+        "descriptor_majority_lookup_correct": 68,
+        "knn1_18surface_correct": 129,
+        "knn1_18surface_tie_majority_correct": 129,
+        "knn1_18surface_tie_worlds": 106,
+        "knn1_descriptor5_correct": 107,
+        "knn1_descriptor5_tie_majority_correct": 105,
+        "knn1_descriptor5_tie_worlds": 114,
+        "knn3_18surface_correct": 125,
+        "stump_correct": 107,
+        "stump_model": {
+          "constant": false,
+          "feature": "min_reachable_active",
+          "feature_index": 5,
+          "left": false,
+          "right": true,
+          "threshold": "1/2",
+          "train_error": 8
+        },
+        "surface_tree_depth2_correct": 115,
+        "surface_tree_depth2_model": {
+          "error": 8,
+          "feature": "min_reachable_active",
+          "feature_index": 5,
+          "leaf": false,
+          "left": {
+            "error": 4,
+            "feature": "n_self_loop_transitions",
+            "feature_index": 12,
+            "leaf": false,
+            "left": {
+              "counts": {
+                "False": 20
+              },
+              "leaf": true,
+              "n": 20,
+              "prediction": false
+            },
+            "n": 32,
+            "right": {
+              "counts": {
+                "False": 4,
+                "True": 8
+              },
+              "leaf": true,
+              "n": 12,
+              "prediction": true
+            },
+            "threshold": "23"
+          },
+          "n": 48,
+          "right": {
+            "counts": {
+              "True": 16
+            },
+            "leaf": true,
+            "n": 16,
+            "prediction": true
+          },
+          "threshold": "1/2"
+        },
+        "train_majority_correct": 67,
+        "train_majority_prediction": false
+      }
+    }
+  },
+  "phase_log": [
+    {
+      "event": "public_inputs_hashed",
+      "private_truth_read": false,
+      "public_sha256": {
+        "measurement_schema.json": "2c17cc4b3f2b0192c810e4fe1c282f3cd69729f1c16cea2cfd06d858d93603ff",
+        "queries.json": "a7019f94b1cd0ab841a707f00382aa7e3e46f850ffdf0d74373ed27a950e13c8",
+        "train.json": "b8dc5a66244379dabf2f0acc61b1b8af3201f3e58170744d6a003d2564ee0a0a"
+      },
+      "utc": "2027-01-01T11:50:05.797128+00:00"
+    },
+    {
+      "bundle_sha256": "ce2c703f83c791c74af30d66d88d4051400a4c2ba8fa8797fd7a5f61e4d82343",
+      "elapsed_seconds": 3.814,
+      "event": "observer_commitment_written",
+      "private_truth_read": false,
+      "utc": "2027-01-01T11:50:09.611205+00:00"
+    },
+    {
+      "bundle_sha256_matches": true,
+      "decoy_bundle_sha256_matches": true,
+      "elapsed_seconds": 7.779,
+      "event": "sandbox_reproduction_before_truth",
+      "utc": "2027-01-01T11:50:17.390511+00:00"
+    },
+    {
+      "event": "private_truth_revealed",
+      "private_truth_sha256": "c3cd3b1bafc01b618f5f041906916822d65d26f511699ed464201cd7246cd763",
+      "utc": "2027-01-01T11:50:17.398003+00:00"
+    }
+  ],
+  "relabel_invariance": {
+    "action_order_permutation": {
+      "all_fields_exact": true,
+      "examples": [],
+      "field_mismatches": 0,
+      "world_count": 132,
+      "worlds_equal": 132
+    },
+    "elapsed_seconds": 0.221,
+    "site_coordinate_permutation": {
+      "all_fields_exact": true,
+      "examples": [],
+      "field_mismatches": 0,
+      "world_count": 132,
+      "worlds_equal": 132
+    },
+    "state_order_permutation": {
+      "all_fields_exact": true,
+      "examples": [],
+      "field_mismatches": 0,
+      "world_count": 132,
+      "worlds_equal": 132
+    }
+  },
+  "sandbox": {
+    "decoy_static": {
+      "bundle_sha256": "ce2c703f83c791c74af30d66d88d4051400a4c2ba8fa8797fd7a5f61e4d82343",
+      "bundle_sha256_matches_commitment": true,
+      "contains_private_files": false,
+      "elapsed_seconds": 3.871,
+      "inventory": [
+        "c7_observers.py",
+        "observer_cli.py",
+        "predictions.json",
+        "queries.json"
+      ],
+      "stdout": "{\"world_count\": 132, \"bundle_sha256\": \"ce2c703f83c791c74af30d66d88d4051400a4c2ba8fa8797fd7a5f61e4d82343\"}",
+      "world_count": 132
+    },
+    "static": {
+      "bundle_sha256": "ce2c703f83c791c74af30d66d88d4051400a4c2ba8fa8797fd7a5f61e4d82343",
+      "bundle_sha256_matches_commitment": true,
+      "contains_private_files": false,
+      "elapsed_seconds": 3.862,
+      "inventory": [
+        "c7_observers.py",
+        "observer_cli.py",
+        "predictions.json",
+        "queries.json"
+      ],
+      "stdout": "{\"world_count\": 132, \"bundle_sha256\": \"ce2c703f83c791c74af30d66d88d4051400a4c2ba8fa8797fd7a5f61e4d82343\"}",
+      "world_count": 132
+    }
+  },
+  "scoring": {
+    "action_prefix": {
+      "1": {
+        "class_flips": {
+          "agreement_count": 103,
+          "examples": [
+            {
+              "base": "active_noncore",
+              "index": 3,
+              "variant": "persistent_generative"
+            },
+            {
+              "base": "active_noncore",
+              "index": 6,
+              "variant": "persistent_generative"
+            },
+            {
+              "base": "extinct",
+              "index": 8,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "extinct",
+              "index": 12,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "active_noncore",
+              "index": 13,
+              "variant": "persistent_generative"
+            }
+          ],
+          "false_to_true": 0,
+          "flip_count": 29,
+          "total": 132,
+          "true_to_false": 0
+        },
+        "generative_accuracy": 126,
+        "organization_class_accuracy": 103,
+        "persistent_accuracy": 103,
+        "persistent_flips": {
+          "agreement_count": 103,
+          "examples": [
+            {
+              "base": false,
+              "index": 3,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 6,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 8,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 12,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 13,
+              "variant": true
+            }
+          ],
+          "false_to_true": 29,
+          "flip_count": 29,
+          "total": 132,
+          "true_to_false": 0
+        }
+      },
+      "2": {
+        "class_flips": {
+          "agreement_count": 103,
+          "examples": [
+            {
+              "base": "active_noncore",
+              "index": 3,
+              "variant": "persistent_generative"
+            },
+            {
+              "base": "active_noncore",
+              "index": 6,
+              "variant": "persistent_generative"
+            },
+            {
+              "base": "extinct",
+              "index": 8,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "extinct",
+              "index": 12,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "active_noncore",
+              "index": 13,
+              "variant": "persistent_generative"
+            }
+          ],
+          "false_to_true": 0,
+          "flip_count": 29,
+          "total": 132,
+          "true_to_false": 0
+        },
+        "generative_accuracy": 126,
+        "organization_class_accuracy": 103,
+        "persistent_accuracy": 103,
+        "persistent_flips": {
+          "agreement_count": 103,
+          "examples": [
+            {
+              "base": false,
+              "index": 3,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 6,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 8,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 12,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 13,
+              "variant": true
+            }
+          ],
+          "false_to_true": 29,
+          "flip_count": 29,
+          "total": 132,
+          "true_to_false": 0
+        }
+      },
+      "3": {
+        "class_flips": {
+          "agreement_count": 103,
+          "examples": [
+            {
+              "base": "active_noncore",
+              "index": 3,
+              "variant": "persistent_generative"
+            },
+            {
+              "base": "active_noncore",
+              "index": 6,
+              "variant": "persistent_generative"
+            },
+            {
+              "base": "extinct",
+              "index": 8,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "extinct",
+              "index": 12,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "active_noncore",
+              "index": 13,
+              "variant": "persistent_generative"
+            }
+          ],
+          "false_to_true": 0,
+          "flip_count": 29,
+          "total": 132,
+          "true_to_false": 0
+        },
+        "generative_accuracy": 126,
+        "organization_class_accuracy": 103,
+        "persistent_accuracy": 103,
+        "persistent_flips": {
+          "agreement_count": 103,
+          "examples": [
+            {
+              "base": false,
+              "index": 3,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 6,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 8,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 12,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 13,
+              "variant": true
+            }
+          ],
+          "false_to_true": 29,
+          "flip_count": 29,
+          "total": 132,
+          "true_to_false": 0
+        }
+      }
+    },
+    "action_union": {
+      "all_fields_exact": true,
+      "class_flips": {
+        "agreement_count": 132,
+        "examples": [],
+        "false_to_true": 0,
+        "flip_count": 0,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "exact_field_checks": 1848,
+      "exact_field_matches": 1848,
+      "generative_accuracy": 132,
+      "generative_flips": {
+        "agreement_count": 132,
+        "examples": [],
+        "false_to_true": 0,
+        "flip_count": 0,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "organization_class_accuracy": 132,
+      "persistent_accuracy": 132,
+      "persistent_flips": {
+        "agreement_count": 132,
+        "examples": [],
+        "false_to_true": 0,
+        "flip_count": 0,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "recurrent_activity_accuracy": 132
+    },
+    "core_threshold_sweep": {
+      "0": {
+        "flip_count_vs_threshold_1": 67,
+        "true_count": 132
+      },
+      "1": {
+        "flip_count_vs_threshold_1": 0,
+        "true_count": 65
+      },
+      "2": {
+        "flip_count_vs_threshold_1": 0,
+        "true_count": 65
+      },
+      "3": {
+        "flip_count_vs_threshold_1": 0,
+        "true_count": 65
+      },
+      "4": {
+        "flip_count_vs_threshold_1": 9,
+        "true_count": 56
+      },
+      "5": {
+        "flip_count_vs_threshold_1": 25,
+        "true_count": 40
+      },
+      "6": {
+        "flip_count_vs_threshold_1": 32,
+        "true_count": 33
+      },
+      "7": {
+        "flip_count_vs_threshold_1": 38,
+        "true_count": 27
+      },
+      "8": {
+        "flip_count_vs_threshold_1": 52,
+        "true_count": 13
+      }
+    },
+    "definition_variants": {
+      "generative_activity_ge_initial_2": {
+        "agreement_count": 126,
+        "examples": [
+          {
+            "base": false,
+            "index": 3,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 6,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 13,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 44,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 71,
+            "variant": true
+          }
+        ],
+        "false_to_true": 6,
+        "flip_count": 6,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "generative_activity_gt_initial": {
+        "agreement_count": 126,
+        "examples": [
+          {
+            "base": false,
+            "index": 3,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 6,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 13,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 44,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 71,
+            "variant": true
+          }
+        ],
+        "false_to_true": 6,
+        "flip_count": 6,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "generative_core_gt_initial": {
+        "agreement_count": 132,
+        "examples": [],
+        "false_to_true": 0,
+        "flip_count": 0,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "generative_core_plus_extension_ge_initial_2": {
+        "agreement_count": 132,
+        "examples": [],
+        "false_to_true": 0,
+        "flip_count": 0,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "generative_primary": {
+        "agreement_count": 132,
+        "examples": [],
+        "false_to_true": 0,
+        "flip_count": 0,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "generative_reachable_max_ge_initial_2": {
+        "agreement_count": 126,
+        "examples": [
+          {
+            "base": false,
+            "index": 3,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 6,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 13,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 44,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 71,
+            "variant": true
+          }
+        ],
+        "false_to_true": 6,
+        "flip_count": 6,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "generative_reachable_max_gt_initial": {
+        "agreement_count": 126,
+        "examples": [
+          {
+            "base": false,
+            "index": 3,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 6,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 13,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 44,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 71,
+            "variant": true
+          }
+        ],
+        "false_to_true": 6,
+        "flip_count": 6,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "generative_union_plus_extension_ge_initial_2": {
+        "agreement_count": 126,
+        "examples": [
+          {
+            "base": false,
+            "index": 3,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 6,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 13,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 44,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 71,
+            "variant": true
+          }
+        ],
+        "false_to_true": 6,
+        "flip_count": 6,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "generative_union_plus_extension_gt_initial": {
+        "agreement_count": 126,
+        "examples": [
+          {
+            "base": false,
+            "index": 3,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 6,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 13,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 44,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 71,
+            "variant": true
+          }
+        ],
+        "false_to_true": 6,
+        "flip_count": 6,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "generative_union_support_gt_initial": {
+        "agreement_count": 126,
+        "examples": [
+          {
+            "base": false,
+            "index": 3,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 6,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 13,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 44,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 71,
+            "variant": true
+          }
+        ],
+        "false_to_true": 6,
+        "flip_count": 6,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "persistent_core_any": {
+        "agreement_count": 132,
+        "examples": [],
+        "false_to_true": 0,
+        "flip_count": 0,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "persistent_core_at_least_2": {
+        "agreement_count": 132,
+        "examples": [],
+        "false_to_true": 0,
+        "flip_count": 0,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "persistent_core_at_least_half": {
+        "agreement_count": 126,
+        "examples": [
+          {
+            "base": true,
+            "index": 26,
+            "variant": false
+          },
+          {
+            "base": true,
+            "index": 28,
+            "variant": false
+          },
+          {
+            "base": true,
+            "index": 37,
+            "variant": false
+          },
+          {
+            "base": true,
+            "index": 88,
+            "variant": false
+          },
+          {
+            "base": true,
+            "index": 115,
+            "variant": false
+          }
+        ],
+        "false_to_true": 0,
+        "flip_count": 6,
+        "total": 132,
+        "true_to_false": 6
+      },
+      "persistent_core_multistate_terminal": {
+        "agreement_count": 67,
+        "examples": [
+          {
+            "base": true,
+            "index": 0,
+            "variant": false
+          },
+          {
+            "base": true,
+            "index": 2,
+            "variant": false
+          },
+          {
+            "base": true,
+            "index": 4,
+            "variant": false
+          },
+          {
+            "base": true,
+            "index": 5,
+            "variant": false
+          },
+          {
+            "base": true,
+            "index": 7,
+            "variant": false
+          }
+        ],
+        "false_to_true": 0,
+        "flip_count": 65,
+        "total": 132,
+        "true_to_false": 65
+      },
+      "persistent_core_singleton_terminal": {
+        "agreement_count": 132,
+        "examples": [],
+        "false_to_true": 0,
+        "flip_count": 0,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "persistent_intersection_all_terminal_core": {
+        "agreement_count": 93,
+        "examples": [
+          {
+            "base": true,
+            "index": 0,
+            "variant": false
+          },
+          {
+            "base": true,
+            "index": 5,
+            "variant": false
+          },
+          {
+            "base": true,
+            "index": 10,
+            "variant": false
+          },
+          {
+            "base": true,
+            "index": 17,
+            "variant": false
+          },
+          {
+            "base": true,
+            "index": 24,
+            "variant": false
+          }
+        ],
+        "false_to_true": 0,
+        "flip_count": 39,
+        "total": 132,
+        "true_to_false": 39
+      },
+      "persistent_majority_core_any": {
+        "agreement_count": 132,
+        "examples": [],
+        "false_to_true": 0,
+        "flip_count": 0,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "persistent_multistate_terminal_active": {
+        "agreement_count": 55,
+        "examples": [
+          {
+            "base": true,
+            "index": 0,
+            "variant": false
+          },
+          {
+            "base": true,
+            "index": 2,
+            "variant": false
+          },
+          {
+            "base": false,
+            "index": 3,
+            "variant": true
+          },
+          {
+            "base": true,
+            "index": 4,
+            "variant": false
+          },
+          {
+            "base": true,
+            "index": 5,
+            "variant": false
+          }
+        ],
+        "false_to_true": 12,
+        "flip_count": 77,
+        "total": 132,
+        "true_to_false": 65
+      },
+      "persistent_reachable_cycle_active_any": {
+        "agreement_count": 103,
+        "examples": [
+          {
+            "base": false,
+            "index": 3,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 6,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 8,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 12,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 13,
+            "variant": true
+          }
+        ],
+        "false_to_true": 29,
+        "flip_count": 29,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "persistent_recurrent_activity_any": {
+        "agreement_count": 120,
+        "examples": [
+          {
+            "base": false,
+            "index": 3,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 6,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 13,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 32,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 44,
+            "variant": true
+          }
+        ],
+        "false_to_true": 12,
+        "flip_count": 12,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "persistent_singleton_terminal_active": {
+        "agreement_count": 132,
+        "examples": [],
+        "false_to_true": 0,
+        "flip_count": 0,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "persistent_two_core_terminal_classes": {
+        "agreement_count": 106,
+        "examples": [
+          {
+            "base": true,
+            "index": 2,
+            "variant": false
+          },
+          {
+            "base": true,
+            "index": 4,
+            "variant": false
+          },
+          {
+            "base": true,
+            "index": 7,
+            "variant": false
+          },
+          {
+            "base": true,
+            "index": 11,
+            "variant": false
+          },
+          {
+            "base": true,
+            "index": 21,
+            "variant": false
+          }
+        ],
+        "false_to_true": 0,
+        "flip_count": 26,
+        "total": 132,
+        "true_to_false": 26
+      },
+      "persistent_union_support_any": {
+        "agreement_count": 120,
+        "examples": [
+          {
+            "base": false,
+            "index": 3,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 6,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 13,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 32,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 44,
+            "variant": true
+          }
+        ],
+        "false_to_true": 12,
+        "flip_count": 12,
+        "total": 132,
+        "true_to_false": 0
+      }
+    },
+    "elapsed_seconds": 0.009,
+    "graph_only": {
+      "all_exact": true,
+      "note": "graph-only observer cannot see site-state bits; active/core/class targets are not defined for it",
+      "structural_field_checks": 528,
+      "structural_field_matches": {
+        "max_terminal_state_count": 132,
+        "reachable_state_count": 132,
+        "terminal_scc_count": 132,
+        "terminal_total_states": 132
+      }
+    },
+    "horizons": {
+      "0": {
+        "class_flips": {
+          "agreement_count": 81,
+          "examples": [
+            {
+              "base": "active_noncore",
+              "index": 3,
+              "variant": "extinct"
+            },
+            {
+              "base": "persistent_generative",
+              "index": 5,
+              "variant": "extinct"
+            },
+            {
+              "base": "active_noncore",
+              "index": 6,
+              "variant": "extinct"
+            },
+            {
+              "base": "extinct",
+              "index": 8,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "persistent_generative",
+              "index": 10,
+              "variant": "extinct"
+            }
+          ],
+          "false_to_true": 0,
+          "flip_count": 51,
+          "total": 132,
+          "true_to_false": 0
+        },
+        "generative_accuracy": 110,
+        "generative_flips": {
+          "agreement_count": 110,
+          "examples": [
+            {
+              "base": true,
+              "index": 5,
+              "variant": false
+            },
+            {
+              "base": true,
+              "index": 10,
+              "variant": false
+            },
+            {
+              "base": true,
+              "index": 11,
+              "variant": false
+            },
+            {
+              "base": true,
+              "index": 23,
+              "variant": false
+            },
+            {
+              "base": true,
+              "index": 24,
+              "variant": false
+            }
+          ],
+          "false_to_true": 0,
+          "flip_count": 22,
+          "total": 132,
+          "true_to_false": 22
+        },
+        "organization_class_accuracy": 81,
+        "persistent_accuracy": 87,
+        "persistent_flips": {
+          "agreement_count": 87,
+          "examples": [
+            {
+              "base": true,
+              "index": 5,
+              "variant": false
+            },
+            {
+              "base": false,
+              "index": 8,
+              "variant": true
+            },
+            {
+              "base": true,
+              "index": 10,
+              "variant": false
+            },
+            {
+              "base": true,
+              "index": 11,
+              "variant": false
+            },
+            {
+              "base": false,
+              "index": 12,
+              "variant": true
+            }
+          ],
+          "false_to_true": 23,
+          "flip_count": 45,
+          "total": 132,
+          "true_to_false": 22
+        },
+        "recurrent_activity_accuracy": 87,
+        "sum_states_retained": 132,
+        "worlds_truncated": 74
+      },
+      "1": {
+        "class_flips": {
+          "agreement_count": 115,
+          "examples": [
+            {
+              "base": "extinct",
+              "index": 8,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "extinct",
+              "index": 12,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "extinct",
+              "index": 14,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "extinct",
+              "index": 16,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "extinct",
+              "index": 20,
+              "variant": "persistent_static"
+            }
+          ],
+          "false_to_true": 0,
+          "flip_count": 17,
+          "total": 132,
+          "true_to_false": 0
+        },
+        "generative_accuracy": 132,
+        "generative_flips": {
+          "agreement_count": 132,
+          "examples": [],
+          "false_to_true": 0,
+          "flip_count": 0,
+          "total": 132,
+          "true_to_false": 0
+        },
+        "organization_class_accuracy": 115,
+        "persistent_accuracy": 115,
+        "persistent_flips": {
+          "agreement_count": 115,
+          "examples": [
+            {
+              "base": false,
+              "index": 8,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 12,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 14,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 16,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 20,
+              "variant": true
+            }
+          ],
+          "false_to_true": 17,
+          "flip_count": 17,
+          "total": 132,
+          "true_to_false": 0
+        },
+        "recurrent_activity_accuracy": 115,
+        "sum_states_retained": 656,
+        "worlds_truncated": 68
+      },
+      "2": {
+        "class_flips": {
+          "agreement_count": 115,
+          "examples": [
+            {
+              "base": "extinct",
+              "index": 8,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "extinct",
+              "index": 12,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "extinct",
+              "index": 14,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "extinct",
+              "index": 16,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "extinct",
+              "index": 20,
+              "variant": "persistent_static"
+            }
+          ],
+          "false_to_true": 0,
+          "flip_count": 17,
+          "total": 132,
+          "true_to_false": 0
+        },
+        "generative_accuracy": 132,
+        "generative_flips": {
+          "agreement_count": 132,
+          "examples": [],
+          "false_to_true": 0,
+          "flip_count": 0,
+          "total": 132,
+          "true_to_false": 0
+        },
+        "organization_class_accuracy": 115,
+        "persistent_accuracy": 115,
+        "persistent_flips": {
+          "agreement_count": 115,
+          "examples": [
+            {
+              "base": false,
+              "index": 8,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 12,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 14,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 16,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 20,
+              "variant": true
+            }
+          ],
+          "false_to_true": 17,
+          "flip_count": 17,
+          "total": 132,
+          "true_to_false": 0
+        },
+        "recurrent_activity_accuracy": 115,
+        "sum_states_retained": 2025,
+        "worlds_truncated": 64
+      },
+      "3": {
+        "class_flips": {
+          "agreement_count": 115,
+          "examples": [
+            {
+              "base": "extinct",
+              "index": 8,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "extinct",
+              "index": 12,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "extinct",
+              "index": 14,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "extinct",
+              "index": 16,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "extinct",
+              "index": 20,
+              "variant": "persistent_static"
+            }
+          ],
+          "false_to_true": 0,
+          "flip_count": 17,
+          "total": 132,
+          "true_to_false": 0
+        },
+        "generative_accuracy": 132,
+        "generative_flips": {
+          "agreement_count": 132,
+          "examples": [],
+          "false_to_true": 0,
+          "flip_count": 0,
+          "total": 132,
+          "true_to_false": 0
+        },
+        "organization_class_accuracy": 115,
+        "persistent_accuracy": 115,
+        "persistent_flips": {
+          "agreement_count": 115,
+          "examples": [
+            {
+              "base": false,
+              "index": 8,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 12,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 14,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 16,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 20,
+              "variant": true
+            }
+          ],
+          "false_to_true": 17,
+          "flip_count": 17,
+          "total": 132,
+          "true_to_false": 0
+        },
+        "recurrent_activity_accuracy": 115,
+        "sum_states_retained": 4272,
+        "worlds_truncated": 59
+      },
+      "4": {
+        "class_flips": {
+          "agreement_count": 115,
+          "examples": [
+            {
+              "base": "extinct",
+              "index": 8,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "extinct",
+              "index": 12,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "extinct",
+              "index": 14,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "extinct",
+              "index": 16,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "extinct",
+              "index": 20,
+              "variant": "persistent_static"
+            }
+          ],
+          "false_to_true": 0,
+          "flip_count": 17,
+          "total": 132,
+          "true_to_false": 0
+        },
+        "generative_accuracy": 132,
+        "generative_flips": {
+          "agreement_count": 132,
+          "examples": [],
+          "false_to_true": 0,
+          "flip_count": 0,
+          "total": 132,
+          "true_to_false": 0
+        },
+        "organization_class_accuracy": 115,
+        "persistent_accuracy": 117,
+        "persistent_flips": {
+          "agreement_count": 117,
+          "examples": [
+            {
+              "base": false,
+              "index": 8,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 12,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 14,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 16,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 20,
+              "variant": true
+            }
+          ],
+          "false_to_true": 15,
+          "flip_count": 15,
+          "total": 132,
+          "true_to_false": 0
+        },
+        "recurrent_activity_accuracy": 115,
+        "sum_states_retained": 6705,
+        "worlds_truncated": 50
+      },
+      "5": {
+        "class_flips": {
+          "agreement_count": 115,
+          "examples": [
+            {
+              "base": "extinct",
+              "index": 8,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "extinct",
+              "index": 12,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "extinct",
+              "index": 14,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "extinct",
+              "index": 16,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "extinct",
+              "index": 20,
+              "variant": "persistent_static"
+            }
+          ],
+          "false_to_true": 0,
+          "flip_count": 17,
+          "total": 132,
+          "true_to_false": 0
+        },
+        "generative_accuracy": 132,
+        "generative_flips": {
+          "agreement_count": 132,
+          "examples": [],
+          "false_to_true": 0,
+          "flip_count": 0,
+          "total": 132,
+          "true_to_false": 0
+        },
+        "organization_class_accuracy": 115,
+        "persistent_accuracy": 118,
+        "persistent_flips": {
+          "agreement_count": 118,
+          "examples": [
+            {
+              "base": false,
+              "index": 8,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 12,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 14,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 16,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 20,
+              "variant": true
+            }
+          ],
+          "false_to_true": 14,
+          "flip_count": 14,
+          "total": 132,
+          "true_to_false": 0
+        },
+        "recurrent_activity_accuracy": 115,
+        "sum_states_retained": 8447,
+        "worlds_truncated": 47
+      },
+      "6": {
+        "class_flips": {
+          "agreement_count": 116,
+          "examples": [
+            {
+              "base": "extinct",
+              "index": 8,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "extinct",
+              "index": 14,
+              "variant": "active_noncore"
+            },
+            {
+              "base": "extinct",
+              "index": 16,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "extinct",
+              "index": 20,
+              "variant": "persistent_static"
+            },
+            {
+              "base": "extinct",
+              "index": 22,
+              "variant": "persistent_static"
+            }
+          ],
+          "false_to_true": 0,
+          "flip_count": 16,
+          "total": 132,
+          "true_to_false": 0
+        },
+        "generative_accuracy": 132,
+        "generative_flips": {
+          "agreement_count": 132,
+          "examples": [],
+          "false_to_true": 0,
+          "flip_count": 0,
+          "total": 132,
+          "true_to_false": 0
+        },
+        "organization_class_accuracy": 116,
+        "persistent_accuracy": 120,
+        "persistent_flips": {
+          "agreement_count": 120,
+          "examples": [
+            {
+              "base": false,
+              "index": 8,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 16,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 20,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 22,
+              "variant": true
+            },
+            {
+              "base": false,
+              "index": 25,
+              "variant": true
+            }
+          ],
+          "false_to_true": 12,
+          "flip_count": 12,
+          "total": 132,
+          "true_to_false": 0
+        },
+        "recurrent_activity_accuracy": 116,
+        "sum_states_retained": 9337,
+        "worlds_truncated": 39
+      }
+    },
+    "initial_oblivious": {
+      "class_flips": {
+        "agreement_count": 89,
+        "examples": [
+          {
+            "base": "persistent_static",
+            "index": 0,
+            "variant": "persistent_generative"
+          },
+          {
+            "base": "persistent_static",
+            "index": 2,
+            "variant": "persistent_generative"
+          },
+          {
+            "base": "persistent_static",
+            "index": 4,
+            "variant": "persistent_generative"
+          },
+          {
+            "base": "persistent_static",
+            "index": 7,
+            "variant": "persistent_generative"
+          },
+          {
+            "base": "persistent_static",
+            "index": 17,
+            "variant": "persistent_generative"
+          }
+        ],
+        "false_to_true": 0,
+        "flip_count": 43,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "generative_accuracy": 89,
+      "generative_flips": {
+        "agreement_count": 89,
+        "examples": [
+          {
+            "base": false,
+            "index": 0,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 2,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 4,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 7,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 17,
+            "variant": true
+          }
+        ],
+        "false_to_true": 43,
+        "flip_count": 43,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "organization_class_accuracy": 89,
+      "persistent_accuracy": 132,
+      "recurrent_activity_accuracy": 132,
+      "structural_all_exact": true,
+      "structural_field_checks": 1188,
+      "structural_field_matches": {
+        "max_terminal_active": 132,
+        "max_terminal_core_size": 132,
+        "max_terminal_state_count": 132,
+        "max_terminal_union_support": 132,
+        "min_terminal_active": 132,
+        "organization_signature": 132,
+        "reachable_state_count": 132,
+        "terminal_scc_count": 132,
+        "terminal_total_states": 132
+      }
+    },
+    "primary": {
+      "all_fields_exact": true,
+      "exact_field_matches": {
+        "generative": 132,
+        "initial_active": 132,
+        "max_terminal_active": 132,
+        "max_terminal_core_size": 132,
+        "max_terminal_state_count": 132,
+        "max_terminal_union_support": 132,
+        "min_terminal_active": 132,
+        "organization_class": 132,
+        "organization_signature": 132,
+        "persistent_org": 132,
+        "reachable_state_count": 132,
+        "recurrent_activity": 132,
+        "terminal_scc_count": 132,
+        "terminal_total_states": 132
+      },
+      "mismatch_count": 0,
+      "mismatch_examples": [],
+      "total_field_checks": 1848,
+      "total_field_matches": 1848
+    },
+    "procedures": {
+      "all_procedures_equal_primary": true,
+      "procedures": {
+        "closure": {
+          "examples": [],
+          "field_mismatches": 0,
+          "worlds_equal": 132
+        },
+        "kosaraju": {
+          "examples": [],
+          "field_mismatches": 0,
+          "worlds_equal": 132
+        },
+        "reach_char": {
+          "examples": [],
+          "field_mismatches": 0,
+          "worlds_equal": 132
+        },
+        "tarjan": {
+          "examples": [],
+          "field_mismatches": 0,
+          "worlds_equal": 132
+        }
+      }
+    },
+    "single_action": {
+      "action_counts": {
+        "5": 12,
+        "6": 12,
+        "7": 54,
+        "8": 54
+      },
+      "any_single_action_matches_class": 103,
+      "any_single_action_matches_generative": 126,
+      "any_single_action_matches_persistent": 103,
+      "world_count": 132
+    },
+    "site_prefix": {
+      "1": {
+        "class_flips": {
+          "agreement_count": 92,
+          "examples": [
+            {
+              "base": "persistent_static",
+              "index": 0,
+              "variant": "active_noncore"
+            },
+            {
+              "base": "persistent_generative",
+              "index": 5,
+              "variant": "active_noncore"
+            },
+            {
+              "base": "extinct",
+              "index": 14,
+              "variant": "active_noncore"
+            },
+            {
+              "base": "extinct",
+              "index": 16,
+              "variant": "active_noncore"
+            },
+            {
+              "base": "persistent_static",
+              "index": 17,
+              "variant": "active_noncore"
+            }
+          ],
+          "false_to_true": 0,
+          "flip_count": 40,
+          "total": 132,
+          "true_to_false": 0
+        },
+        "generative_accuracy": 124,
+        "mean_projected_state_count": "103/66",
+        "organization_class_accuracy": 92,
+        "persistent_accuracy": 101,
+        "persistent_flips": {
+          "agreement_count": 101,
+          "examples": [
+            {
+              "base": true,
+              "index": 0,
+              "variant": false
+            },
+            {
+              "base": true,
+              "index": 5,
+              "variant": false
+            },
+            {
+              "base": true,
+              "index": 17,
+              "variant": false
+            },
+            {
+              "base": true,
+              "index": 26,
+              "variant": false
+            },
+            {
+              "base": true,
+              "index": 29,
+              "variant": false
+            }
+          ],
+          "false_to_true": 0,
+          "flip_count": 31,
+          "total": 132,
+          "true_to_false": 31
+        },
+        "strongly_lumpable_worlds": 84
+      },
+      "2": {
+        "class_flips": {
+          "agreement_count": 104,
+          "examples": [
+            {
+              "base": "persistent_static",
+              "index": 0,
+              "variant": "active_noncore"
+            },
+            {
+              "base": "persistent_generative",
+              "index": 5,
+              "variant": "active_noncore"
+            },
+            {
+              "base": "extinct",
+              "index": 14,
+              "variant": "active_noncore"
+            },
+            {
+              "base": "extinct",
+              "index": 16,
+              "variant": "active_noncore"
+            },
+            {
+              "base": "persistent_static",
+              "index": 17,
+              "variant": "active_noncore"
+            }
+          ],
+          "false_to_true": 0,
+          "flip_count": 28,
+          "total": 132,
+          "true_to_false": 0
+        },
+        "generative_accuracy": 124,
+        "mean_projected_state_count": "85/33",
+        "organization_class_accuracy": 104,
+        "persistent_accuracy": 113,
+        "persistent_flips": {
+          "agreement_count": 113,
+          "examples": [
+            {
+              "base": true,
+              "index": 0,
+              "variant": false
+            },
+            {
+              "base": true,
+              "index": 5,
+              "variant": false
+            },
+            {
+              "base": true,
+              "index": 17,
+              "variant": false
+            },
+            {
+              "base": true,
+              "index": 26,
+              "variant": false
+            },
+            {
+              "base": true,
+              "index": 37,
+              "variant": false
+            }
+          ],
+          "false_to_true": 0,
+          "flip_count": 19,
+          "total": 132,
+          "true_to_false": 19
+        },
+        "strongly_lumpable_worlds": 84
+      },
+      "4": {
+        "class_flips": {
+          "agreement_count": 114,
+          "examples": [
+            {
+              "base": "persistent_static",
+              "index": 0,
+              "variant": "active_noncore"
+            },
+            {
+              "base": "persistent_generative",
+              "index": 5,
+              "variant": "active_noncore"
+            },
+            {
+              "base": "extinct",
+              "index": 14,
+              "variant": "active_noncore"
+            },
+            {
+              "base": "extinct",
+              "index": 16,
+              "variant": "active_noncore"
+            },
+            {
+              "base": "persistent_static",
+              "index": 17,
+              "variant": "active_noncore"
+            }
+          ],
+          "false_to_true": 0,
+          "flip_count": 18,
+          "total": 132,
+          "true_to_false": 0
+        },
+        "generative_accuracy": 130,
+        "mean_projected_state_count": "365/44",
+        "organization_class_accuracy": 114,
+        "persistent_accuracy": 123,
+        "persistent_flips": {
+          "agreement_count": 123,
+          "examples": [
+            {
+              "base": true,
+              "index": 0,
+              "variant": false
+            },
+            {
+              "base": true,
+              "index": 5,
+              "variant": false
+            },
+            {
+              "base": true,
+              "index": 17,
+              "variant": false
+            },
+            {
+              "base": true,
+              "index": 37,
+              "variant": false
+            },
+            {
+              "base": true,
+              "index": 52,
+              "variant": false
+            }
+          ],
+          "false_to_true": 0,
+          "flip_count": 9,
+          "total": 132,
+          "true_to_false": 9
+        },
+        "strongly_lumpable_worlds": 84
+      },
+      "full_site_count_control": {
+        "exact_field_checks": 1848,
+        "exact_field_matches": 1848,
+        "worlds": 132,
+        "worlds_exact": 132
+      }
+    },
+    "site_projection_all_pairs": {
+      "total_subsets": 2946,
+      "worlds_all_class_match": 98,
+      "worlds_any_class_match": 104,
+      "worlds_any_generative_match": 124,
+      "worlds_any_lumpable": 84,
+      "worlds_any_persistent_match": 113
+    },
+    "weight": {
+      "generative_accuracy": 126,
+      "generative_flips": {
+        "agreement_count": 126,
+        "examples": [
+          {
+            "base": false,
+            "index": 3,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 6,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 13,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 44,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 71,
+            "variant": true
+          }
+        ],
+        "false_to_true": 6,
+        "flip_count": 6,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "persistent_core_all_positive_accuracy": 129,
+      "persistent_core_all_positive_flips": {
+        "agreement_count": 129,
+        "examples": [
+          {
+            "base": true,
+            "index": 0,
+            "variant": false
+          },
+          {
+            "base": true,
+            "index": 62,
+            "variant": false
+          },
+          {
+            "base": true,
+            "index": 118,
+            "variant": false
+          }
+        ],
+        "false_to_true": 0,
+        "flip_count": 3,
+        "total": 132,
+        "true_to_false": 3
+      },
+      "persistent_has_positive_accuracy": 117,
+      "persistent_has_positive_flips": {
+        "agreement_count": 117,
+        "examples": [
+          {
+            "base": true,
+            "index": 0,
+            "variant": false
+          },
+          {
+            "base": false,
+            "index": 3,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 6,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 13,
+            "variant": true
+          },
+          {
+            "base": false,
+            "index": 32,
+            "variant": true
+          }
+        ],
+        "false_to_true": 12,
+        "flip_count": 15,
+        "total": 132,
+        "true_to_false": 3
+      },
+      "recurrent_activity_accuracy": 129,
+      "worlds_with_lumped_absorbing_zero": 70
+    },
+    "world_count": 132
+  },
+  "source_audit": {
+    "c7_observers.py": {
+      "disallowed_imports": [],
+      "file_io_call_names": [],
+      "forbidden_non_docstring_literal_hits": [],
+      "imports": [
+        "__future__",
+        "collections",
+        "fractions",
+        "hashlib",
+        "itertools",
+        "json",
+        "sys",
+        "typing"
+      ],
+      "source_sha256": "01035ea5179aaae478360dc019da073a7ee84913036faae699c2d1a7d544ecfc"
+    },
+    "elapsed_seconds": 0.027,
+    "observer_cli.py": {
+      "disallowed_imports": [],
+      "file_io_call_names": [
+        "read_text",
+        "write_text"
+      ],
+      "forbidden_non_docstring_literal_hits": [],
+      "imports": [
+        "__future__",
+        "argparse",
+        "c7_observers",
+        "hashlib",
+        "json",
+        "pathlib",
+        "sys"
+      ],
+      "source_sha256": "010e1821fc8481d78e0df376d0b3ed38a96df9ebd1daee586a5e45c557c29d9c"
+    }
+  },
+  "summary": {
+    "bundle_sha256": "ce2c703f83c791c74af30d66d88d4051400a4c2ba8fa8797fd7a5f61e4d82343",
+    "horizon_full_mismatch_fields": 0,
+    "pass_criteria": {
+      "action_union_equals_primary": true,
+      "all_procedures_equal_primary": true,
+      "decoys_ignored": true,
+      "full_site_projection_equals_primary": true,
+      "graph_only_structural_fields_exact": true,
+      "id_and_order_blind": true,
+      "initial_oblivious_structural_fields_exact": true,
+      "max_depth_horizon_equals_primary": true,
+      "primary_all_fields_exact": true,
+      "public_token_scan_clean": true,
+      "relabel_blind": true,
+      "sandbox_reproduction_matches_commitment": true,
+      "static_source_audit_clean": true
+    },
+    "protocol": "round3-c7-observer-sensitivity-v1",
+    "source_data_dir": "/home/erikg/causal-fabric/experiments/spontaneous_organization/round2/c_autonomous_discovery/c2_blinded_observer_evaluator/data",
+    "source_private_truth_sha256": "c3cd3b1bafc01b618f5f041906916822d65d26f511699ed464201cd7246cd763",
+    "source_public_sha256": {
+      "measurement_schema.json": "2c17cc4b3f2b0192c810e4fe1c282f3cd69729f1c16cea2cfd06d858d93603ff",
+      "queries.json": "a7019f94b1cd0ab841a707f00382aa7e3e46f850ffdf0d74373ed27a950e13c8",
+      "train.json": "b8dc5a66244379dabf2f0acc61b1b8af3201f3e58170744d6a003d2564ee0a0a"
+    },
+    "validation_pass": true
+  },
+  "token_scan": {
+    "elapsed_seconds": 0.03,
+    "provenance_token_hits": {
+      "measurement_schema.json": {},
+      "queries.json": {},
+      "train.json": {}
+    },
+    "public_world_key_contract": [
+      "action_count",
+      "id",
+      "initial_index",
+      "site_count",
+      "states",
+      "transitions"
+    ],
+    "total_provenance_token_hits": 0,
+    "world_key_violation_count": 0,
+    "world_key_violations": []
+  },
+  "total_elapsed_seconds": 30.548
+}

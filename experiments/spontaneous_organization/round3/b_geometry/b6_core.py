@@ -1,0 +1,873 @@
+"""B6 geometry necessity bounds: exact finite structural and endogenous-link probes.
+
+Round 3 Program B, worker B6.  Governing vision: ``DIRECTION.md``.  This module
+is self-contained (standard library only) and is an exact finite calibration
+artifact; it makes no priority, asymptotic or physical claim.
+
+No primitive global clock, metric, lattice or physical geometry is assumed.
+Three declared finite models are used:
+
+1. ``structural`` -- supplied undirected potential graphs.  Realized link
+   geometries are subgraphs ``H <= G`` (a link register exists for every
+   supplied potential edge and is written by a local event).  Exact invariants:
+   diameter, vertex connectivity, spanning trees, minimum-diameter spanning
+   tree, the exact *diameter/register frontier* (minimum realized register
+   count for each achievable effective diameter and vice versa), and the exact
+   minimum register count for (k+1)-vertex-connected realizations.
+
+2. ``endogenous`` -- a finite one-site-write local-event world on ``n`` signal
+   sites plus one binary register site per supplied edge.  ``install_e`` writes
+   a register, ``prop`` propagates liveness along an installed register,
+   ``kill_v``/``break_e`` are damage events.  Organisation means: all signal
+   sites live and the realized register graph connected.  Exact BFS/DP gives
+   minimum formation cost, optimal goal-state counts, and repair costs.
+   Nowhere is a global clock, round counter, metric or supplied geometry
+   (beyond the declared potential adjacency) assumed.
+
+3. ``observer`` -- two finite local-event worlds (direct vs relay) with
+   identical signal-interface trace semantics on all finite words (exact
+   product BFS, same trace convention as Round-2 B3) but different realized
+   register counts, install costs and internal causal distance.
+
+A fourth exact object is a declared finite stochastic maintenance chain: a
+step is one constructive event slot; each live required bit decodes
+independently with probability ``p``; one dead bit is repaired if a live bit
+remains (k=0 absorbing because repair needs a live enabler).  All rationals
+are exact ``fractions.Fraction`` values.
+"""
+from __future__ import annotations
+
+from collections import deque
+from dataclasses import dataclass
+from fractions import Fraction
+from itertools import combinations
+from math import comb
+from typing import Any, Callable, Dict, Iterable, Iterator, List, Optional, Sequence, Set, Tuple
+
+Edge = Tuple[int, int]
+State = Tuple[Any, ...]
+
+
+# ---------------------------------------------------------------------------
+# Graph constructors
+# ---------------------------------------------------------------------------
+
+def norm_edges(n: int, edges: Iterable[Edge]) -> List[Edge]:
+    out: Set[Edge] = set()
+    for u, v in edges:
+        if u == v:
+            raise ValueError("self loop")
+        if not (0 <= u < n and 0 <= v < n):
+            raise ValueError("edge out of range")
+        out.add((min(u, v), max(u, v)))
+    return sorted(out)
+
+
+def _path(n: int) -> Tuple[int, List[Edge]]:
+    return n, [(i, i + 1) for i in range(n - 1)]
+
+
+def _cycle(n: int) -> Tuple[int, List[Edge]]:
+    return n, [(i, (i + 1) % n) for i in range(n)]
+
+
+def _grid(rows: int, cols: int) -> Tuple[int, List[Edge]]:
+    idx = lambda r, c: r * cols + c
+    edges: List[Edge] = []
+    for r in range(rows):
+        for c in range(cols):
+            if c + 1 < cols:
+                edges.append((idx(r, c), idx(r, c + 1)))
+            if r + 1 < rows:
+                edges.append((idx(r, c), idx(r + 1, c)))
+    return rows * cols, edges
+
+
+def _star(n: int) -> Tuple[int, List[Edge]]:
+    return n, [(0, i) for i in range(1, n)]
+
+
+def _complete(n: int) -> Tuple[int, List[Edge]]:
+    return n, [(i, j) for i in range(n) for j in range(i + 1, n)]
+
+
+def _cube(d: int) -> Tuple[int, List[Edge]]:
+    n = 1 << d
+    edges: List[Edge] = []
+    for x in range(n):
+        for b in range(d):
+            y = x ^ (1 << b)
+            if x < y:
+                edges.append((x, y))
+    return n, edges
+
+
+def _wagner_m8() -> Tuple[int, List[Edge]]:
+    # Mobius ladder on 8 vertices: cycle C8 plus 4 opposite chords.
+    edges = [(i, (i + 1) % 8) for i in range(8)] + [(i, i + 4) for i in range(4)]
+    return 8, edges
+
+
+def _k33() -> Tuple[int, List[Edge]]:
+    return 6, [(i, j) for i in range(3) for j in range(3, 6)]
+
+
+def world_specs8() -> Dict[str, Tuple[int, List[Edge]]]:
+    specs = {
+        "path8": _path(8),
+        "cycle8": _cycle(8),
+        "grid2x4": _grid(2, 4),
+        "star8": _star(8),
+        "complete8": _complete(8),
+        "cube_Q3": _cube(3),
+        "wagner_M8": _wagner_m8(),
+    }
+    return {k: (n, norm_edges(n, e)) for k, (n, e) in specs.items()}
+
+
+def world_specs6() -> Dict[str, Tuple[int, List[Edge]]]:
+    specs = {
+        "path6": _path(6),
+        "cycle6": _cycle(6),
+        "grid2x3": _grid(2, 3),
+        "star6": _star(6),
+        "K3,3": _k33(),
+    }
+    return {k: (n, norm_edges(n, e)) for k, (n, e) in specs.items()}
+
+
+def world_specs5() -> Dict[str, Tuple[int, List[Edge]]]:
+    specs = {
+        "path5": _path(5),
+        "cycle5": _cycle(5),
+        "star5": _star(5),
+        "complete5": _complete(5),
+    }
+    return {k: (n, norm_edges(n, e)) for k, (n, e) in specs.items()}
+
+
+# ---------------------------------------------------------------------------
+# Basic exact graph invariants
+# ---------------------------------------------------------------------------
+
+def adjacency(n: int, edges: Sequence[Edge]) -> Tuple[Tuple[int, ...], ...]:
+    nbrs: List[List[int]] = [[] for _ in range(n)]
+    for u, v in edges:
+        nbrs[u].append(v)
+        nbrs[v].append(u)
+    return tuple(tuple(sorted(x)) for x in nbrs)
+
+
+def bfs_dist(n: int, nbrs: Sequence[Sequence[int]], start: int) -> List[int]:
+    dist = [-1] * n
+    dist[start] = 0
+    q = deque([start])
+    while q:
+        x = q.popleft()
+        for y in nbrs[x]:
+            if dist[y] < 0:
+                dist[y] = dist[x] + 1
+                q.append(y)
+    return dist
+
+
+def all_pairs_distances(n: int, edges: Sequence[Edge]) -> List[List[int]]:
+    nbrs = adjacency(n, edges)
+    return [bfs_dist(n, nbrs, s) for s in range(n)]
+
+
+def diameter(n: int, edges: Sequence[Edge]) -> int:
+    d = all_pairs_distances(n, edges)
+    if any(x < 0 for row in d for x in row):
+        return -1
+    return max(max(row) for row in d)
+
+
+def is_connected(n: int, edges: Sequence[Edge]) -> bool:
+    if n <= 1:
+        return True
+    nbrs = adjacency(n, edges)
+    return all(x >= 0 for x in bfs_dist(n, nbrs, 0))
+
+
+def vertex_connectivity(n: int, edges: Sequence[Edge]) -> int:
+    """Exact vertex connectivity; kappa(K_n) = n-1 (standard convention)."""
+    edges = norm_edges(n, edges)
+    if n <= 1:
+        return 0
+    if len(edges) == n * (n - 1) // 2:
+        return n - 1
+    verts = list(range(n))
+    for k in range(1, n):
+        for removed in combinations(verts, k):
+            rem = set(removed)
+            keep = [v for v in verts if v not in rem]
+            if not keep:
+                continue
+            idx = {v: i for i, v in enumerate(keep)}
+            sub = [(idx[u], idx[v]) for (u, v) in edges if u not in rem and v not in rem]
+            if not is_connected(len(keep), sub):
+                return k
+    return n - 1
+
+
+def degree_stats(n: int, edges: Sequence[Edge]) -> Tuple[int, int]:
+    nbrs = adjacency(n, edges)
+    degs = [len(x) for x in nbrs]
+    return min(degs), max(degs)
+
+
+# ---------------------------------------------------------------------------
+# Spanning trees and the diameter/register frontier
+# ---------------------------------------------------------------------------
+
+def _is_tree(n: int, edges: Sequence[Edge]) -> bool:
+    if len(edges) != n - 1:
+        return False
+    parent = list(range(n))
+
+    def find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for u, v in edges:
+        ru, rv = find(u), find(v)
+        if ru == rv:
+            return False
+        parent[ru] = rv
+    return True
+
+
+def enumerate_spanning_trees(n: int, edges: Sequence[Edge], cap: int = 60000) -> List[Tuple[Edge, ...]]:
+    edges = norm_edges(n, edges)
+    if comb(len(edges), n - 1) > cap:
+        raise ValueError("spanning-tree enumeration exceeds cap; use a special case")
+    trees: List[Tuple[Edge, ...]] = []
+    for comb_edges in combinations(edges, n - 1):
+        if _is_tree(n, comb_edges):
+            trees.append(tuple(comb_edges))
+    return trees
+
+
+def spanning_tree_count(n: int, edges: Sequence[Edge]) -> int:
+    """Exact number of spanning trees via the Matrix-Tree theorem (Kirchhoff)."""
+    nbrs = adjacency(n, edges)
+    lap = [[Fraction(0) for _ in range(n)] for _ in range(n)]
+    for u in range(n):
+        lap[u][u] = Fraction(len(nbrs[u]))
+        for v in nbrs[u]:
+            lap[u][v] -= Fraction(1)
+    minor = [row[: n - 1] for row in lap[: n - 1]]
+    return int(_exact_det(minor))
+
+
+def _exact_det(mat: List[List[Fraction]]) -> Fraction:
+    n = len(mat)
+    m = [row[:] for row in mat]
+    sign = 1
+    det = Fraction(1)
+    for col in range(n):
+        piv = None
+        for r in range(col, n):
+            if m[r][col] != 0:
+                piv = r
+                break
+        if piv is None:
+            return Fraction(0)
+        if piv != col:
+            m[col], m[piv] = m[piv], m[col]
+            sign = -sign
+        det *= m[col][col]
+        inv = Fraction(1, 1) / m[col][col]
+        for r in range(col + 1, n):
+            if m[r][col] != 0:
+                factor = m[r][col] * inv
+                for c in range(col, n):
+                    m[r][c] -= factor * m[col][c]
+    return det * sign
+
+
+def min_diameter_spanning_tree(n: int, edges: Sequence[Edge]) -> Dict[str, Any]:
+    edges = norm_edges(n, edges)
+    if n == 8 and len(edges) == 28:
+        # K8: any star spanning tree has diameter 2; a tree on 8 >= 3 vertices
+        # has diameter >= 2, so 2 is the exact minimum.
+        star = tuple(sorted((0, i) for i in range(1, 8)))
+        return {
+            "min_diameter": 2,
+            "witness": star,
+            "max_degree": 7,
+            "n_min_diameter_trees": None,
+            "note": "K8 star spanning tree reaches the tree diameter lower bound 2; "
+                    "tree count not enumerated (8^6 = 262144 by Cayley)",
+        }
+    trees = enumerate_spanning_trees(n, edges)
+    best_d = None
+    best: List[Tuple[Edge, ...]] = []
+    for t in trees:
+        d = diameter(n, t)
+        if best_d is None or d < best_d:
+            best_d, best = d, [t]
+        elif d == best_d:
+            best.append(t)
+    best = sorted(best)
+    witness = best[0]
+    degs = [0] * n
+    for u, v in witness:
+        degs[u] += 1
+        degs[v] += 1
+    return {
+        "min_diameter": best_d,
+        "witness": witness,
+        "max_degree": max(degs),
+        "n_min_diameter_trees": len(best),
+        "n_spanning_trees": len(trees),
+    }
+
+
+def diameter_register_frontier(n: int, edges: Sequence[Edge]) -> Dict[str, Any]:
+    """Exact realized-subgraph diameter/register frontier for H <= G.
+
+    Returns for each connected edge count e the minimum achievable effective
+    diameter, and for each achievable diameter d the minimum edge count.
+    Realized link registers are binary and one per supplied edge, so |E(H)|
+    is also the number of link registers that must be installed and refreshed.
+    """
+    edges = norm_edges(n, edges)
+    emax = len(edges)
+    if emax > 14:
+        # Complete graphs are the only >14-edge worlds used here.  For K_n:
+        # any spanning tree has diameter >= 2; a star has diameter 2 and n-1
+        # edges; a graph of diameter 1 is complete and needs all n(n-1)/2 edges.
+        if emax != n * (n - 1) // 2:
+            raise ValueError("frontier: dense non-complete graph not supported")
+        by_edges = {e: 2 for e in range(n - 1, emax)}
+        by_edges[emax] = 1
+        by_diameter = {2: n - 1, 1: emax}
+        return {
+            "by_edges": {str(k): v for k, v in sorted(by_edges.items())},
+            "by_diameter": {str(k): v for k, v in sorted(by_diameter.items())},
+            "n_connected_by_edges": sorted(by_edges),
+            "witness_by_diameter": {
+                "2": sorted((0, i) for i in range(1, n)),
+                "1": [list(e) for e in edges],
+            },
+            "note": "complete graph analytic frontier: star tree diameter 2 at n-1 "
+                    "edges; complete realization diameter 1 at all edges",
+        }
+    by_edges: Dict[int, int] = {}
+    witness_by_edges: Dict[int, Tuple[Edge, ...]] = {}
+    by_diameter: Dict[int, int] = {}
+    witness_by_diameter: Dict[int, Tuple[Edge, ...]] = {}
+    for mask in range(1 << emax):
+        sub = [edges[i] for i in range(emax) if (mask >> i) & 1]
+        e = len(sub)
+        if e < n - 1:
+            continue
+        if not is_connected(n, sub):
+            continue
+        d = diameter(n, sub)
+        if e not in by_edges or d < by_edges[e]:
+            by_edges[e] = d
+            witness_by_edges[e] = tuple(sub)
+        if d not in by_diameter or e < by_diameter[d]:
+            by_diameter[d] = e
+            witness_by_diameter[d] = tuple(sub)
+    # close down: achievable diameter <= d
+    ds = sorted(by_diameter)
+    by_diameter_le: Dict[int, int] = {}
+    best_e = None
+    for d in range(min(ds), max(ds) + 1):
+        if d in by_diameter:
+            best_e = by_diameter[d] if best_e is None else min(best_e, by_diameter[d])
+        if best_e is not None:
+            by_diameter_le[d] = best_e
+    return {
+        "by_edges": {str(k): v for k, v in sorted(by_edges.items())},
+        "by_diameter": {str(k): v for k, v in sorted(by_diameter.items())},
+        "by_diameter_le": {str(k): v for k, v in sorted(by_diameter_le.items())},
+        "witness_by_edges": {str(k): [list(x) for x in v] for k, v in sorted(witness_by_edges.items())},
+        "witness_by_diameter": {str(k): [list(x) for x in v] for k, v in sorted(witness_by_diameter.items())},
+    }
+
+
+# ---------------------------------------------------------------------------
+# Fault-tolerant (k+1)-vertex-connected realizations
+# ---------------------------------------------------------------------------
+
+def _is_kappa_vertex_connected(n: int, edges: Sequence[Edge], kappa: int) -> bool:
+    """True iff removal of any < kappa vertices leaves the rest connected."""
+    if kappa <= 1:
+        return is_connected(n, edges)
+    verts = list(range(n))
+    for j in range(1, kappa):
+        for removed in combinations(verts, j):
+            rem = set(removed)
+            keep = [v for v in verts if v not in rem]
+            if len(keep) <= 1:
+                continue
+            idx = {v: i for i, v in enumerate(keep)}
+            sub = [(idx[u], idx[v]) for (u, v) in edges if u not in rem and v not in rem]
+            if not is_connected(len(keep), sub):
+                return False
+    return True
+
+
+def min_edges_for_vertex_connectivity(n: int, edges: Sequence[Edge], kappa: int) -> Optional[int]:
+    """Exact minimum |E(H)| over spanning H <= G with kappa(H) >= kappa.
+
+    kappa = 1 is plain connectivity: n-1 edges iff G is connected.
+    For kappa >= 2 the elementary degree-sum bound applies:
+      kappa(H) >= kappa => delta(H) >= kappa => |E(H)| >= ceil(kappa*n/2).
+    Complete graphs attain ceil(kappa*n/2) for 2 <= kappa < n (Harary 1962).
+    For K_n with n <= 6 the value is checked by exact enumeration here.
+    """
+    edges = norm_edges(n, edges)
+    if kappa <= 1:
+        return (n - 1) if is_connected(n, edges) else None
+    lower = (kappa * n + 1) // 2
+    emax = len(edges)
+    if emax == n * (n - 1) // 2:
+        if n <= 6:
+            found = _search_min_kappa(n, edges, kappa, lower)
+            if found != lower:
+                raise AssertionError(f"complete graph K{n}: kappa={kappa} found {found} != {lower}")
+        return lower
+    return _search_min_kappa(n, edges, kappa, lower)
+
+
+def _search_min_kappa(n: int, edges: Sequence[Edge], kappa: int, lower: int) -> Optional[int]:
+    emax = len(edges)
+    for e in range(max(lower, n - 1), emax + 1):
+        for sub in combinations(edges, e):
+            if _is_kappa_vertex_connected(n, sub, kappa):
+                return e
+    return None
+
+
+# ---------------------------------------------------------------------------
+# Endogenous-link local-event world
+# ---------------------------------------------------------------------------
+
+class EndogenousWorld:
+    """Finite one-site-write local-event world with endogenous link registers.
+
+    Sites: signals 0..n-1 plus one binary register site per supplied edge.
+    Constructive events (cost 1 each, one site written):
+      install_e : enabled iff at least one endpoint of e is live; writes reg_e=1
+      prop_{e,v}: enabled iff reg_e=1 and the other endpoint is live;
+                  writes signal v := 1
+    Damage events (used only to construct damaged states, never in repair):
+      kill_v    : writes signal v := 0
+      break_e   : writes reg_e := 0
+    Organisation O: all n signal sites live AND the realized register graph
+    (supplied edges whose register is 1) is connected on all n sites.
+    """
+
+    def __init__(self, name: str, n: int, edges: Sequence[Edge]):
+        self.name = name
+        self.n = n
+        self.edges: List[Edge] = norm_edges(n, edges)
+        self.r = len(self.edges)
+        self.full_live = (1 << n) - 1
+        self.full_reg = (1 << self.r) - 1
+        self.edge_masks = [(1 << u) | (1 << v) for (u, v) in self.edges]
+
+    # -- events ------------------------------------------------------------
+    def event_names(self) -> List[str]:
+        names = [f"install:{i}" for i in range(self.r)]
+        for i, (u, v) in enumerate(self.edges):
+            names.append(f"prop:{i}:{u}")
+            names.append(f"prop:{i}:{v}")
+        return names
+
+    def event_cost(self, ev: str) -> int:
+        return 1
+
+    def apply(self, state: Tuple[int, int], ev: str) -> Optional[Tuple[int, int]]:
+        live, reg = state
+        kind, _, rest = ev.partition(":")
+        if kind == "install":
+            i = int(rest)
+            if (live & self.edge_masks[i]) == 0:
+                return None
+            return (live, reg | (1 << i))
+        if kind == "prop":
+            i_s, _, v_s = rest.partition(":")
+            i, v = int(i_s), int(v_s)
+            u, w = self.edges[i]
+            other = w if v == u else u
+            if not (reg >> i) & 1:
+                return None
+            if not (live >> other) & 1:
+                return None
+            return (live | (1 << v), reg)
+        if kind == "kill":
+            v = int(rest)
+            return (live & ~(1 << v), reg)
+        if kind == "break":
+            i = int(rest)
+            return (live, reg & ~(1 << i))
+        raise KeyError(ev)
+
+    def realized_connected(self, reg: int) -> bool:
+        sub = [self.edges[i] for i in range(self.r) if (reg >> i) & 1]
+        return is_connected(self.n, sub)
+
+    def is_goal(self, state: Tuple[int, int]) -> bool:
+        live, reg = state
+        return live == self.full_live and self.realized_connected(reg)
+
+    def reg_mask(self, edges: Sequence[Edge]) -> int:
+        lookup = {tuple(e): i for i, e in enumerate(self.edges)}
+        mask = 0
+        for e in edges:
+            u, v = min(e), max(e)
+            mask |= 1 << lookup[(u, v)]
+        return mask
+
+    # -- exact search ------------------------------------------------------
+    def bfs_from_initial(self) -> Dict[str, Any]:
+        start = (1, 0)  # one live seed, no installed geometry
+        dist: Dict[Tuple[int, int], int] = {start: 0}
+        parent: Dict[Tuple[int, int], Tuple[Tuple[int, int], str]] = {}
+        q = deque([start])
+        events = self.event_names()
+        while q:
+            st = q.popleft()
+            for ev in events:
+                nxt = self.apply(st, ev)
+                if nxt is None or nxt == st:
+                    continue
+                if nxt not in dist:
+                    dist[nxt] = dist[st] + 1
+                    parent[nxt] = (st, ev)
+                    q.append(nxt)
+        goal_states = [st for st in dist if self.is_goal(st)]
+        if not goal_states:
+            raise AssertionError("no goal reachable")
+        min_d = min(dist[s] for s in goal_states)
+        min_goals = sorted(s for s in goal_states if dist[s] == min_d)
+        # reconstruct one witness word
+        st = min_goals[0]
+        word: List[str] = []
+        while st in parent:
+            prev, ev = parent[st]
+            word.append(ev)
+            st = prev
+        word.reverse()
+        return {
+            "min_formation_cost": min_d,
+            "n_goal_states_at_min": len(min_goals),
+            "min_goal_reg_masks": [s[1] for s in min_goals],
+            "witness_word": word,
+            "n_reachable_states": len(dist),
+        }
+
+    def repair_cost_table(self) -> Dict[Tuple[int, int], int]:
+        """Exact min constructive events to reach O from every state.
+
+        Constructive events only add live/reg bits (monotone), and O is
+        upward-closed, so exact DP over states in descending popcount works.
+        """
+        nbits = self.n + self.r
+        events = self.event_names()
+        INF = 10 ** 9
+        dist: Dict[Tuple[int, int], int] = {}
+        states = list(range(1 << nbits))
+        # enumeration order: descending popcount of live+reg
+        def key(m: int) -> int:
+            return bin(m).count("1")
+        # iterate over all (live, reg) pairs in descending total popcount
+        by_pop: List[List[Tuple[int, int]]] = [[] for _ in range(nbits + 1)]
+        for live in range(1 << self.n):
+            pl = bin(live).count("1")
+            for reg in range(1 << self.r):
+                by_pop[pl + bin(reg).count("1")].append((live, reg))
+        for pop in range(nbits, -1, -1):
+            for st in by_pop[pop]:
+                if self.is_goal(st):
+                    dist[st] = 0
+                    continue
+                best = INF
+                for ev in events:
+                    nxt = self.apply(st, ev)
+                    if nxt is None or nxt == st:
+                        continue
+                    d = dist.get(nxt, INF)
+                    if d + 1 < best:
+                        best = d + 1
+                dist[st] = best
+        return dist
+
+    def canonical_goal(self, mdst_edges: Sequence[Edge]) -> Tuple[int, int]:
+        return (self.full_live, self.reg_mask(mdst_edges))
+
+
+# ---------------------------------------------------------------------------
+# Observation semantics (same trace convention as Round-2 B3)
+# ---------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class Event:
+    name: str
+    reads: Tuple[int, ...]
+    write: int
+    rule: Callable[[Tuple[Any, ...], Any], Any]
+    cost: int = 1
+
+
+@dataclass
+class OWorld:
+    name: str
+    n: int
+    initial: State
+    events: Dict[str, Event]
+    protocols: Dict[str, Tuple[str, ...]]
+    signal_sites: Tuple[int, ...]
+    potential_links: Tuple[Tuple[int, int], ...]
+    link_registers: Dict[Tuple[int, int], int]
+
+
+def apply_raw_event(w: OWorld, state: State, name: str) -> Optional[State]:
+    ev = w.events.get(name)
+    if ev is None:
+        return None
+    vals = tuple(state[i] for i in ev.reads)
+    new = ev.rule(vals, state[ev.write])
+    if new is None:
+        return None
+    out = list(state)
+    out[ev.write] = new
+    return tuple(out)
+
+
+def apply_action(w: OWorld, state: State, label: str) -> Optional[State]:
+    seq = w.protocols.get(label)
+    if seq is None:
+        seq = (label,) if label in w.events else None
+    if seq is None:
+        return None
+    cur: Optional[State] = state
+    for nm in seq:
+        if cur is None:
+            return None
+        cur = apply_raw_event(w, cur, nm)
+    return cur
+
+
+def action_cost(w: OWorld, label: str) -> Optional[int]:
+    seq = w.protocols.get(label)
+    if seq is None:
+        seq = (label,) if label in w.events else None
+    if seq is None:
+        return None
+    return sum(w.events[nm].cost for nm in seq)
+
+
+def observation_projection(state: State, reads: Sequence[int]) -> Tuple[Any, ...]:
+    return tuple(state[i] for i in reads)
+
+
+def observation_trace(w: OWorld, state: State, word: Sequence[str], reads: Sequence[int]) -> Tuple[Tuple[str, Any], ...]:
+    st: Optional[State] = state
+    tr: List[Tuple[str, Any]] = [("obs", observation_projection(state, reads))]
+    for label in word:
+        if st is None:
+            break
+        nxt = apply_action(w, st, label)
+        if nxt is None:
+            tr.append(("disabled", label))
+            break
+        st = nxt
+        tr.append(("obs", observation_projection(st, reads)))
+    return tuple(tr)
+
+
+def observation_equivalence(
+    w1: OWorld, s1: State, w2: OWorld, s2: State,
+    reads: Sequence[int], actions: Sequence[str],
+) -> Dict[str, Any]:
+    """Exact product-BFS trace equivalence over all finite words."""
+    reads_t = tuple(reads)
+    acts = tuple(sorted(set(actions)))
+    if observation_projection(s1, reads_t) != observation_projection(s2, reads_t):
+        return {"equivalent": False, "relation_size": 0, "witness_word": [], "minimal_depth": 0}
+    start = (s1, s2)
+    q: deque[Tuple[Tuple[State, State], Tuple[str, ...]]] = deque([(start, ())])
+    seen = {start}
+    while q:
+        (a_st, b_st), word = q.popleft()
+        for label in acts:
+            na = apply_action(w1, a_st, label)
+            nb = apply_action(w2, b_st, label)
+            if (na is None) != (nb is None):
+                return {"equivalent": False, "relation_size": len(seen),
+                        "witness_word": list(word + (label,)), "minimal_depth": len(word) + 1}
+            if na is None and nb is None:
+                continue
+            assert na is not None and nb is not None
+            if observation_projection(na, reads_t) != observation_projection(nb, reads_t):
+                return {"equivalent": False, "relation_size": len(seen),
+                        "witness_word": list(word + (label,)), "minimal_depth": len(word) + 1}
+            pair = (na, nb)
+            if pair not in seen:
+                seen.add(pair)
+                q.append((pair, word + (label,)))
+    return {"equivalent": True, "relation_size": len(seen), "witness_word": None, "minimal_depth": None}
+
+
+def build_direct_relay_worlds() -> Dict[str, OWorld]:
+    """Direct (1 register) vs hidden-relay (2 registers) endogenous worlds.
+
+    Observer interface: read signal sites {0,2}; actions pulse, reset1, toggle.
+    Both worlds have identical traces on every finite observer word, while the
+    relay world must maintain 2 link registers and 1 extra internal signal site.
+    """
+    def const(v: int):
+        return lambda reads, old: v
+
+    def copy_first(reads, old):
+        return reads[-1]
+
+    def toggle(reads, old):
+        return 1 - old
+
+    direct = OWorld(
+        name="direct",
+        n=4,
+        initial=(0, 0, 0, 0),
+        events={
+            "d_set0": Event("d_set0", (), 0, const(1), 1),
+            "d_clear0": Event("d_clear0", (), 0, const(0), 1),
+            "d_install": Event("d_install", (), 3, const(1), 1),
+            "d_prop": Event("d_prop", (3, 0), 2, copy_first, 1),
+            "d_reset": Event("d_reset", (), 2, const(0), 1),
+            "d_toggle": Event("d_toggle", (), 2, toggle, 1),
+        },
+        protocols={
+            "pulse": ("d_set0", "d_install", "d_prop"),
+            "reset1": ("d_clear0", "d_reset"),
+            "toggle": ("d_toggle",),
+        },
+        signal_sites=(0, 1, 2),
+        potential_links=((0, 2),),
+        link_registers={(0, 2): 3},
+    )
+    relay = OWorld(
+        name="relay",
+        n=5,
+        initial=(0, 0, 0, 0, 0),
+        events={
+            "r_set0": Event("r_set0", (), 0, const(1), 1),
+            "r_clear0": Event("r_clear0", (), 0, const(0), 1),
+            "r_install_a": Event("r_install_a", (), 3, const(1), 1),
+            "r_install_b": Event("r_install_b", (), 4, const(1), 1),
+            "r_copy01": Event("r_copy01", (3, 0), 1, copy_first, 1),
+            "r_copy12": Event("r_copy12", (4, 1), 2, copy_first, 1),
+            "r_reset": Event("r_reset", (), 2, const(0), 1),
+            "r_toggle": Event("r_toggle", (), 2, toggle, 1),
+        },
+        protocols={
+            "pulse": ("r_set0", "r_install_a", "r_install_b", "r_copy01", "r_copy12"),
+            "reset1": ("r_clear0", "r_reset"),
+            "toggle": ("r_toggle",),
+        },
+        signal_sites=(0, 1, 2),
+        potential_links=((0, 1), (1, 2)),
+        link_registers={(0, 1): 3, (1, 2): 4},
+    )
+    return {"direct": direct, "relay": relay}
+
+
+# ---------------------------------------------------------------------------
+# Exact stochastic maintenance chain
+# ---------------------------------------------------------------------------
+
+def chain_transitions(M: int, p: Fraction) -> List[List[Tuple[int, Fraction]]]:
+    """Transitions of the declared maintenance chain on k = 0..M live bits.
+
+    One step = one constructive event slot.  Each of the k live required bits
+    independently decodes with probability p.  If at least one live bit
+    remains after decoding, one dead bit is repaired (one-site write); if all
+    k bits decoded, no live enabler remains, so k=0 is absorbing.
+    """
+    p = Fraction(p)
+    q = 1 - p
+    trans: List[List[Tuple[int, Fraction]]] = []
+    for k in range(M + 1):
+        if k == 0:
+            trans.append([(0, Fraction(1))])
+            continue
+        acc: Dict[int, Fraction] = {}
+        for j in range(k + 1):
+            prob = Fraction(comb(k, j)) * (p ** j) * (q ** (k - j))
+            if prob == 0:
+                continue
+            k2 = 0 if j == k else min(M, k - j + 1)
+            acc[k2] = acc.get(k2, Fraction(0)) + prob
+        trans.append(sorted(acc.items()))
+    return trans
+
+
+def _solve_exact(mat: List[List[Fraction]], rhs: List[Fraction]) -> List[Fraction]:
+    n = len(rhs)
+    aug = [mat[i][:] + [rhs[i]] for i in range(n)]
+    for col in range(n):
+        piv = None
+        for r in range(col, n):
+            if aug[r][col] != 0:
+                piv = r
+                break
+        if piv is None:
+            raise ValueError("singular system")
+        if piv != col:
+            aug[col], aug[piv] = aug[piv], aug[col]
+        inv = Fraction(1, 1) / aug[col][col]
+        for c in range(col, n + 1):
+            aug[col][c] *= inv
+        for r in range(n):
+            if r != col and aug[r][col] != 0:
+                f = aug[r][col]
+                for c in range(col, n + 1):
+                    aug[r][c] -= f * aug[col][c]
+    return [aug[i][n] for i in range(n)]
+
+
+def expected_absorption_times(M: int, p: Fraction) -> List[Fraction]:
+    """Exact expected steps to absorption at k=0 from every starting k."""
+    trans = chain_transitions(M, p)
+    # unknown t_1..t_M; t_0 = 0.  Equation: t_k - sum_{k'>=1} P t_k' = 1
+    mat: List[List[Fraction]] = []
+    rhs: List[Fraction] = []
+    for k in range(1, M + 1):
+        row = [Fraction(0)] * M
+        row[k - 1] = Fraction(1)
+        for k2, pr in trans[k]:
+            if k2 >= 1:
+                row[k2 - 1] -= pr
+        mat.append(row)
+        rhs.append(Fraction(1))
+    sol = _solve_exact(mat, rhs)
+    return [Fraction(0)] + sol
+
+
+def expected_drift(M: int, p: Fraction) -> List[Fraction]:
+    trans = chain_transitions(M, p)
+    out: List[Fraction] = []
+    for k in range(M + 1):
+        d = Fraction(0)
+        for k2, pr in trans[k]:
+            d += pr * (k2 - k)
+        out.append(d)
+    return out
+
+
+def absorption_accessible_bound(M: int, p: Fraction) -> Fraction:
+    """From any k >= 1, probability all k live bits decode in one step = p^k.
+
+    (Used for the a.s. and finite-expectation statement in the note.)
+    """
+    return Fraction(p) ** M

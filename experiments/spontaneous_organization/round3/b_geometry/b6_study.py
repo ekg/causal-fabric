@@ -1,0 +1,617 @@
+"""B6 study driver: geometry necessity bounds under local resource constraints.
+
+Round 3 Program B, worker B6.  Runs exact finite computations for:
+
+  S1. Structural invariants and the exact diameter/register frontier on n=8
+      supplied worlds (realized geometry H <= G).
+  S2. Fault-tolerant realizations: exact minimum realized register counts for
+      kappa(H) >= 2 and kappa(H) >= 3 (1- and 2-blocked-site tolerance).
+  S3. Endogenous local-event world (n=6, n=5): exact minimum formation cost,
+      number of optimal goal states (= spanning trees), and exact repair-cost
+      tables under writable damage and under loss of all live enablers.
+  S4. Layer separation witnesses: same supplied/different realized; same
+      realized/different supplied (Hamiltonian path in every connected world);
+      direct vs relay observer-identical worlds with different register cost;
+      supplied dead-link unobservability.
+  S5. Exact rational stochastic maintenance chain: expected absorption times,
+      exact drift formula, sustainable-bit threshold near 1/p, geometry
+      independence (chain depends on M = n + e only).
+
+Writes data/results.json.  No physical, quantum, gravitational, metric,
+dimension or curvature claim is made; all graphs are declared potential
+adjacency specializations and all counts are finite exact calibration.
+"""
+from __future__ import annotations
+
+import json
+import os
+from fractions import Fraction
+from itertools import combinations
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+import b6_core as C
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(HERE, "data")
+
+
+def frac_str(x: Fraction) -> str:
+    return f"{x.numerator}/{x.denominator}"
+
+
+def jf(x: Any) -> Any:
+    if isinstance(x, Fraction):
+        return frac_str(x)
+    if isinstance(x, dict):
+        return {str(k): jf(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [jf(v) for v in x]
+    return x
+
+
+def find_hamiltonian_path(n: int, edges: Sequence[Tuple[int, int]]) -> Optional[Tuple[int, ...]]:
+    nbrs = C.adjacency(n, edges)
+    start_candidates = sorted(range(n), key=lambda v: len(nbrs[v]))
+    for start in start_candidates:
+        path = [start]
+        used = {start}
+
+        def rec(x: int) -> bool:
+            if len(path) == n:
+                return True
+            for y in nbrs[x]:
+                if y not in used:
+                    used.add(y)
+                    path.append(y)
+                    if rec(y):
+                        return True
+                    path.pop()
+                    used.remove(y)
+            return False
+
+        if rec(start):
+            return tuple(path)
+    return None
+
+
+def path_edges(path: Sequence[int]) -> List[Tuple[int, int]]:
+    return [(min(a, b), max(a, b)) for a, b in zip(path, path[1:])]
+
+
+# ---------------------------------------------------------------------------
+# S1 + S2: n=8 structural worlds
+# ---------------------------------------------------------------------------
+
+def structural_study(specs: Dict[str, Tuple[int, List[Tuple[int, int]]]]) -> Dict[str, Any]:
+    out: Dict[str, Any] = {}
+    for name, (n, edges) in specs.items():
+        md, mx = C.degree_stats(n, edges)
+        mdst = C.min_diameter_spanning_tree(n, edges)
+        fr = C.diameter_register_frontier(n, edges)
+        kappa = C.vertex_connectivity(n, edges)
+        rec: Dict[str, Any] = {
+            "n": n,
+            "m_supplied_edges": len(edges),
+            "min_degree": md,
+            "max_degree": mx,
+            "diameter": C.diameter(n, edges),
+            "vertex_connectivity": kappa,
+            "spanning_tree_count": C.spanning_tree_count(n, edges),
+            "mdst": {
+                "min_diameter": mdst["min_diameter"],
+                "witness": [list(e) for e in mdst["witness"]],
+                "max_degree": mdst["max_degree"],
+                "n_min_diameter_trees": mdst["n_min_diameter_trees"],
+            },
+            "diameter_register_frontier": fr,
+            "min_edges_kappa_ge": {
+                "1": C.min_edges_for_vertex_connectivity(n, edges, 1),
+                "2": C.min_edges_for_vertex_connectivity(n, edges, 2),
+                "3": C.min_edges_for_vertex_connectivity(n, edges, 3),
+            },
+        }
+        # tree-budget and best-achievable summaries
+        fr_by_d = {int(k): v for k, v in fr["by_diameter"].items()}
+        rec["diameter_at_tree_budget"] = mdst["min_diameter"]
+        rec["min_registers_for_supplied_diameter"] = fr_by_d.get(C.diameter(n, edges))
+        rec["best_realizable_diameter"] = min(fr_by_d)
+        rec["min_registers_for_diameter_le_2"] = _min_edges_le(fr, 2)
+        rec["min_registers_for_diameter_le_3"] = _min_edges_le(fr, 3)
+        rec["min_registers_for_diameter_le_4"] = _min_edges_le(fr, 4)
+        # Hamiltonian path realization (same realized P8 in every world)
+        hp = find_hamiltonian_path(n, edges)
+        rec["hamiltonian_path"] = list(hp) if hp else None
+        if hp:
+            pe = path_edges(hp)
+            rec["hamiltonian_path_is_subgraph"] = all(e in [tuple(x) for x in edges] for e in pe)
+            rec["hamiltonian_path_register_count"] = len(pe)
+            rec["hamiltonian_path_diameter"] = C.diameter(n, pe)
+            rec["hamiltonian_path_maintenance_writes_per_cycle"] = n + len(pe)
+        out[name] = rec
+    return out
+
+
+def _min_edges_le(fr: Dict[str, Any], d: int) -> Optional[int]:
+    cands = [e for dd, e in ((int(k), v) for k, v in fr["by_diameter"].items()) if dd <= d]
+    return min(cands) if cands else None
+
+
+# ---------------------------------------------------------------------------
+# S3: endogenous local-event world
+# ---------------------------------------------------------------------------
+
+def _summarize_cost_values(vals: Sequence[int], inf_sentinel: int = 10 ** 9) -> Dict[str, Any]:
+    finite = sorted(set(v for v in vals if v < inf_sentinel))
+    inf_count = sum(1 for v in vals if v >= inf_sentinel)
+    return {"finite_costs": finite, "n_unreachable": inf_count}
+
+
+def endogenous_study(specs: Dict[str, Tuple[int, List[Tuple[int, int]]]]) -> Dict[str, Any]:
+    out: Dict[str, Any] = {}
+    for name, (n, edges) in specs.items():
+        w = C.EndogenousWorld(name, n, edges)
+        mdst = C.min_diameter_spanning_tree(n, edges)
+        b = w.bfs_from_initial()
+        goal = w.canonical_goal(mdst["witness"])
+        tab = w.repair_cost_table()
+        INF = 10 ** 9
+
+        # formation witness decomposition
+        word = b["witness_word"]
+        n_installs = sum(1 for e in word if e.startswith("install:"))
+        n_props = sum(1 for e in word if e.startswith("prop:"))
+
+        # single damages
+        kill_costs = [tab[w.apply(goal, f"kill:{v}")] for v in range(n)]
+        tree_edge_idx = [i for i in range(w.r) if (goal[1] >> i) & 1]
+        break_costs = [tab[w.apply(goal, f"break:{i}")] for i in tree_edge_idx]
+        pair_kill_costs = []
+        for u, v in combinations(range(n), 2):
+            st = w.apply(goal, f"kill:{u}")
+            st = w.apply(st, f"kill:{v}")
+            pair_kill_costs.append(tab[st])
+        # kill all
+        st = goal
+        for v in range(n):
+            st = w.apply(st, f"kill:{v}")
+        kill_all_cost = tab[st]
+        # break all realized registers
+        st = goal
+        for i in tree_edge_idx:
+            st = w.apply(st, f"break:{i}")
+        break_all_cost = tab[st]
+        # kill k of n sites: all costs
+        kill_sizes: Dict[str, Any] = {}
+        for k in range(1, n + 1):
+            vals = []
+            for S in combinations(range(n), k):
+                st = goal
+                for v in S:
+                    st = w.apply(st, f"kill:{v}")
+                vals.append(tab[st])
+            kill_sizes[str(k)] = _summarize_cost_values(vals, INF)
+        # non-tree register break: installing an extra register then breaking it
+        extra = None
+        for i in range(w.r):
+            if i not in tree_edge_idx:
+                st_extra = w.apply(goal, f"install:{i}")
+                extra = {
+                    "edge_index": i,
+                    "install_cost": 1,
+                    "repair_after_break": tab[w.apply(st_extra, f"break:{i}")],
+                }
+                break
+
+        out[name] = {
+            "n": n,
+            "m_edges": len(edges),
+            "min_formation_cost": b["min_formation_cost"],
+            "expected_2_sqrt_m": 2 * (n - 1),
+            "goal_states_at_min": b["n_goal_states_at_min"],
+            "n_reachable_states": b["n_reachable_states"],
+            "spanning_tree_count": C.spanning_tree_count(n, edges),
+            "formation_install_events_in_witness": n_installs,
+            "formation_prop_events_in_witness": n_props,
+            "witness_word": word,
+            "canonical_goal_kind": "minimum_diameter_spanning_tree",
+            "canonical_goal_tree_diameter": mdst["min_diameter"],
+            "canonical_goal_register_count": n - 1,
+            "repair_single_kill": _summarize_cost_values(kill_costs, INF),
+            "repair_single_tree_break": _summarize_cost_values(break_costs, INF),
+            "repair_pair_kill": _summarize_cost_values(pair_kill_costs, INF),
+            "kill_all_cost": kill_all_cost if kill_all_cost < INF else None,
+            "kill_all_unreachable": kill_all_cost >= INF,
+            "break_all_tree_registers_cost": break_all_cost,
+            "kill_by_size": kill_sizes,
+            "maintenance_writes_full_reset_cycle": n + (n - 1),
+            "extra_non_tree_register": extra,
+        }
+    return out
+
+
+# ---------------------------------------------------------------------------
+# S4: layer separation witnesses
+# ---------------------------------------------------------------------------
+
+def _world_with_dead_supplied_register() -> C.OWorld:
+    """Relay world plus a supplied-but-never-writable register (dead supply)."""
+    base = C.build_direct_relay_worlds()["relay"]
+    events = dict(base.events)
+    # site 5 is a supplied register that no event ever writes (constant 0)
+    lr = dict(base.link_registers)
+    lr[(0, 2)] = 5
+    return C.OWorld(
+        name="relay_plus_dead_supplied",
+        n=6,
+        initial=base.initial + (0,),
+        events=events,
+        protocols=base.protocols,
+        signal_sites=base.signal_sites,
+        potential_links=base.potential_links + ((0, 2),),
+        link_registers=lr,
+    )
+
+
+def layer_separation_study(struct8: Dict[str, Any]) -> Dict[str, Any]:
+    out: Dict[str, Any] = {}
+
+    # (a) same supplied, different realized
+    g = C.world_specs8()["grid2x4"]
+    n, edges = g
+    fr = C.diameter_register_frontier(n, edges)
+    out["same_supplied_different_realized"] = {
+        "world": "grid2x4",
+        "supplied_diameter": C.diameter(n, edges),
+        "realized_tree_registers_7_diameter": int(fr["by_edges"]["7"]),
+        "realized_8_registers_diameter": int(fr["by_edges"]["8"]),
+        "supplied_vs_effective_gap_witness": {
+            "realized_7_edges": fr["witness_by_edges"]["7"],
+            "realized_8_edges": fr["witness_by_edges"]["8"],
+        },
+    }
+
+    # (b) same realized (P8), different supplied
+    same_p8 = {}
+    for name, rec in struct8.items():
+        if rec["hamiltonian_path"]:
+            same_p8[name] = {
+                "supplied_diameter": rec["diameter"],
+                "supplied_kappa": rec["vertex_connectivity"],
+                "realized_path_diameter": rec["hamiltonian_path_diameter"],
+                "realized_registers": rec["hamiltonian_path_register_count"],
+                "maintenance_writes_per_cycle": rec["hamiltonian_path_maintenance_writes_per_cycle"],
+            }
+    out["same_realized_path_different_supplied"] = same_p8
+
+    # (c) direct vs relay observer equivalence + resource difference
+    ws = C.build_direct_relay_worlds()
+    D, R = ws["direct"], ws["relay"]
+    eq = C.observation_equivalence(D, D.initial, R, R.initial, reads=(0, 2),
+                                   actions=("pulse", "reset1", "toggle"))
+    enriched = C.observation_equivalence(D, D.initial, R, R.initial, reads=(0, 1, 2),
+                                         actions=("pulse", "reset1", "toggle"))
+    out["direct_vs_relay"] = {
+        "signal_reads": [0, 2],
+        "observer_actions": ["pulse", "reset1", "toggle"],
+        "equivalence": eq,
+        "enriched_reads": [0, 1, 2],
+        "enriched_equivalence": enriched,
+        "direct": {
+            "n_sites": D.n,
+            "n_registers": len(D.link_registers),
+            "n_required_live_bits_for_pulse": 3,  # site0, site2, register3
+            "pulse_event_count": C.action_cost(D, "pulse"),
+            "internal_propagation_distance_0_to_2": 1,
+            "maintenance_writes_per_cycle_all_live": 4,
+        },
+        "relay": {
+            "n_sites": R.n,
+            "n_registers": len(R.link_registers),
+            "n_required_live_bits_for_pulse": 5,  # site0, site1, site2, reg3, reg4
+            "pulse_event_count": C.action_cost(R, "pulse"),
+            "internal_propagation_distance_0_to_2": 2,
+            "maintenance_writes_per_cycle_all_live": 5,
+        },
+    }
+
+    # (d) supplied dead-link unobservability
+    Rdead = _world_with_dead_supplied_register()
+    eq_dead = C.observation_equivalence(R, R.initial, Rdead, Rdead.initial, reads=(0, 2),
+                                        actions=("pulse", "reset1", "toggle"))
+    out["supplied_dead_link_unobservable"] = {
+        "base": "relay",
+        "extended": "relay_plus_dead_supplied (extra supplied potential link 0-2 with "
+                    "register site 5 that no event writes)",
+        "supplied_links_base": [list(x) for x in R.potential_links],
+        "supplied_links_extended": [list(x) for x in Rdead.potential_links],
+        "equivalence_reads_0_2": eq_dead,
+    }
+    return out
+
+
+def complete_graph_witnesses() -> Dict[str, Any]:
+    """Constructive witnesses that complete graphs attain the degree-sum bound."""
+    def complete(n: int):
+        return [(i, j) for i in range(n) for j in range(i + 1, n)]
+
+    k5_2 = [(i, (i + 1) % 5) for i in range(5)]
+    k5_3 = k5_2 + [(0, 2), (1, 3), (2, 4)]
+    k6_2 = [(i, (i + 1) % 6) for i in range(6)]
+    k6_3 = [(i, j) for i in range(3) for j in range(3, 6)]
+    k8_2 = [(i, (i + 1) % 8) for i in range(8)]
+    k8_3 = [(i, (i + 1) % 8) for i in range(8)] + [(i, i + 4) for i in range(4)]
+    out: Dict[str, Any] = {}
+    for n, w2, w3 in [(5, k5_2, k5_3), (6, k6_2, k6_3), (8, k8_2, k8_3)]:
+        E = [tuple(sorted(e)) for e in complete(n)]
+        for kappa, w in [(2, w2), (3, w3)]:
+            wn = C.norm_edges(n, w)
+            assert all(e in E for e in wn)
+            kap = C.vertex_connectivity(n, wn)
+            lower = (kappa * n + 1) // 2
+            out[f"K{n}_kappa_ge_{kappa}"] = {
+                "lower_bound_degree_sum": lower,
+                "witness_edges": len(wn),
+                "witness_kappa": kap,
+                "attains_bound": (len(wn) == lower and kap >= kappa),
+                "witness": [list(e) for e in wn],
+            }
+    return out
+
+
+# ---------------------------------------------------------------------------
+# S5: exact stochastic maintenance chain
+# ---------------------------------------------------------------------------
+
+def stochastic_study() -> Dict[str, Any]:
+    out: Dict[str, Any] = {}
+    grid: Dict[str, Any] = {}
+    for M in (5, 7, 9, 11, 13, 15):
+        for p_str in ("1/4", "1/6", "1/10", "1/20"):
+            p = Fraction(p_str)
+            t = C.expected_absorption_times(M, p)
+            dr = C.expected_drift(M, p)
+            pos = [k for k in range(1, M) if dr[k] > 0]
+            zero = [k for k in range(1, M) if dr[k] == 0]
+            grid[f"M={M},p={p_str}"] = {
+                "M": M,
+                "p": p_str,
+                "expected_absorption_from_M": frac_str(t[M]),
+                "expected_absorption_from_M_float": float(t[M]),
+                "log10_expected_absorption_from_M": float(t[M]) if t[M] == 0 else _log10_frac(t[M]),
+                "drift_at_M": frac_str(dr[M]),
+                "drift_at_M_float": float(dr[M]),
+                "interior_positive_drift_k": pos,
+                "interior_zero_drift_k": zero,
+                "max_interior_positive_drift_k": max(pos) if pos else None,
+                "p_times_M_float": float(p * M),
+                "one_step_full_loss_probability_p_to_M": frac_str(C.absorption_accessible_bound(M, p)),
+            }
+    out["grid"] = grid
+
+    # drift identity check: D(k) = 1 - p k - p^k for 1 <= k < M
+    drift_identity_ok = True
+    for M in (5, 9, 15):
+        for p_str in ("1/4", "1/10", "1/20"):
+            p = Fraction(p_str)
+            dr = C.expected_drift(M, p)
+            for k in range(1, M):
+                if dr[k] != 1 - p * k - p ** k:
+                    drift_identity_ok = False
+            if dr[M] != 1 - p * M - p ** M - (1 - p) ** M:
+                drift_identity_ok = False
+    out["drift_identity"] = {
+        "formula_interior": "D(k) = 1 - p*k - p**k for 1 <= k < M",
+        "formula_top": "D(M) = 1 - p*M - p**M - (1-p)**M",
+        "verified_exact_on_M_5_9_15": drift_identity_ok,
+    }
+
+    # geometry-irrelevance demonstration: same M => same chain
+    out["geometry_irrelevance"] = {
+        "statement": "The chain depends on the realized organization only through "
+                     "M = number of required live bits (signal sites + realized link "
+                     "registers); the supplied graph and the realized diameter do not enter.",
+        "M_for_n8_tree_realization": 8 + 7,
+        "M_for_n8_complete_diameter1_realization": 8 + 28,
+        "M_for_direct_observer_world": 4,
+        "M_for_relay_observer_world": 5,
+    }
+
+    # M = 15 (n=8 tree) vs M = 36 (n=8 complete diameter-1 realization), p = 1/10, 1/20
+    exposure = {}
+    for p_str in ("1/10", "1/20"):
+        p = Fraction(p_str)
+        t15 = C.expected_absorption_times(15, p)
+        t36 = C.expected_absorption_times(36, p)
+        exposure[f"p={p_str}"] = {
+            "M_15_expected_absorption": frac_str(t15[15]),
+            "M_15_float": float(t15[15]),
+            "M_36_expected_absorption_float": float(t36[36]),
+            "M_36_expected_absorption_fraction": frac_str(t36[36]),
+            "M_36_log10_float": _log10_frac(t36[36]),
+            "p_times_M_15": float(p * 15),
+            "p_times_M_36": float(p * 36),
+        }
+    out["maintenance_burden_exposure"] = exposure
+
+    # exact capacity threshold k_cap(p) = max{k >= 1 : p*k + p**k < 1}
+    capacity = {}
+    for p_str in ("1/4", "1/6", "1/10", "1/20"):
+        p = Fraction(p_str)
+        kcap = 0
+        k = 1
+        while p * k + p ** k < 1:
+            kcap = k
+            k += 1
+        capacity[p_str] = {
+            "k_cap": kcap,
+            "p_times_k_cap_float": float(p * kcap),
+            "drift_formula": "D(k) = 1 - p*k - p**k; k_cap is the largest k with D(k) > 0",
+        }
+        # exact check that D(k_cap) > 0 and D(k_cap + 1) <= 0
+        assert (1 - p * kcap - p ** kcap) > 0
+        assert (1 - p * (kcap + 1) - p ** (kcap + 1)) <= 0
+    out["capacity_threshold"] = capacity
+
+    # lifetime vs M saturation table (strictly increasing, plateau above capacity)
+    sat: Dict[str, Any] = {}
+    for p_str, Ms in (("1/10", [5, 7, 9, 11, 13, 15, 17, 19, 21, 25, 30, 36]),
+                      ("1/20", [5, 7, 9, 11, 13, 15, 17, 19, 21, 25, 30, 36])):
+        p = Fraction(p_str)
+        prev = None
+        rows = []
+        for M in Ms:
+            t = C.expected_absorption_times(M, p)[M]
+            rows.append({
+                "M": M,
+                "expected_absorption_float": float(t),
+                "log10_expected_absorption": _log10_frac(t),
+                "strictly_larger_than_previous": None if prev is None else bool(prev < t),
+                "expected_absorption_fraction": frac_str(t),
+            })
+            prev = t
+        sat[f"p={p_str}"] = rows
+    out["lifetime_vs_M_saturation"] = sat
+
+    # register-cost sensitivity: n=8 realizations and their M = n + e
+    reg_cost = {}
+    for p_str in ("1/10", "1/20"):
+        p = Fraction(p_str)
+        row = {}
+        for label, M in (("tree_e7", 15), ("kappa2_e8", 16), ("diam2_wagner_e12", 20),
+                         ("complete_diam1_e28", 36)):
+            t = C.expected_absorption_times(M, p)[M]
+            row[label] = {
+                "M": M,
+                "expected_absorption_float": float(t),
+                "log10_expected_absorption": _log10_frac(t),
+            }
+        reg_cost[p_str] = row
+    out["register_cost_sensitivity_n8"] = reg_cost
+    return out
+
+
+def _log10_frac(x: Fraction) -> float:
+    import math
+    if x == 0:
+        return float("-inf")
+
+    def lg_int(s: str) -> float:
+        n = len(s)
+        if n > 16:
+            return math.log10(float(s[:16])) + (n - 16)
+        return math.log10(float(s))
+
+    return lg_int(str(x.numerator)) - lg_int(str(x.denominator))
+
+
+# ---------------------------------------------------------------------------
+# main
+# ---------------------------------------------------------------------------
+
+def main() -> Dict[str, Any]:
+    os.makedirs(DATA, exist_ok=True)
+    specs8 = C.world_specs8()
+    specs6 = C.world_specs6()
+    specs5 = C.world_specs5()
+
+    struct8 = structural_study(specs8)
+    struct6 = structural_study(specs6)
+    struct5 = structural_study(specs5)
+    endo6 = endogenous_study(specs6)
+    endo5 = endogenous_study(specs5)
+    layers = layer_separation_study(struct8)
+    stoch = stochastic_study()
+    complete_witnesses = complete_graph_witnesses()
+
+    # compact "headline" summary
+    headline = {
+        "formation_identity": {
+            "statement": "min formation cost from one live seed to all n live and "
+                         "realized register graph connected equals 2(n-1) in every "
+                         "connected supplied world; goal states at that distance "
+                         "equal the number of spanning trees.",
+            "n6_min_formation": {k: v["min_formation_cost"] for k, v in endo6.items()},
+            "n6_goal_states_at_min": {k: v["goal_states_at_min"] for k, v in endo6.items()},
+            "n6_spanning_tree_count": {k: v["spanning_tree_count"] for k, v in endo6.items()},
+            "n5_min_formation": {k: v["min_formation_cost"] for k, v in endo5.items()},
+            "n5_goal_states_at_min": {k: v["goal_states_at_min"] for k, v in endo5.items()},
+            "n5_spanning_tree_count": {k: v["spanning_tree_count"] for k, v in endo5.items()},
+        },
+        "maintenance_identity": {
+            "statement": "writes per full-reset maintenance cycle = n + e where e is "
+                         "the number of realized link registers; minimum e = n-1 "
+                         "(spanning tree), so minimum = 2n-1, attained in every "
+                         "connected supplied world.",
+            "n6_minimum_writes_per_cycle": 2 * 6 - 1,
+            "n8_minimum_writes_per_cycle": 2 * 8 - 1,
+        },
+        "geometry_idle_writable_damage": {
+            "n6_single_kill_costs": {k: v["repair_single_kill"]["finite_costs"] for k, v in endo6.items()},
+            "n6_single_tree_break_costs": {k: v["repair_single_tree_break"]["finite_costs"] for k, v in endo6.items()},
+            "n6_pair_kill_costs": {k: v["repair_pair_kill"]["finite_costs"] for k, v in endo6.items()},
+            "n6_kill_by_size": {k: {s: v["finite_costs"] for s, v in rec["kill_by_size"].items()}
+                               for k, rec in endo6.items()},
+            "n6_kill_all_unreachable": {k: v["kill_all_unreachable"] for k, v in endo6.items()},
+        },
+        "diameter_register_frontier_brief": {
+            k: {
+                "supplied_diameter": v["diameter"],
+                "tree_budget_e": 7,
+                "diameter_at_tree_budget": v["diameter_at_tree_budget"],
+                "min_registers_for_supplied_diameter": v["min_registers_for_supplied_diameter"],
+                "min_registers_diameter_le_2": v["min_registers_for_diameter_le_2"],
+                "min_registers_diameter_le_3": v["min_registers_for_diameter_le_3"],
+                "min_registers_diameter_le_4": v["min_registers_for_diameter_le_4"],
+            }
+            for k, v in struct8.items()
+        },
+        "fault_tolerance_registers": {
+            k: {
+                "kappa_supplied": v["vertex_connectivity"],
+                "min_edges_kappa_ge_2": v["min_edges_kappa_ge"]["2"],
+                "min_edges_kappa_ge_3": v["min_edges_kappa_ge"]["3"],
+            }
+            for k, v in struct8.items()
+        },
+        "layer_separation_brief": {
+            "direct_vs_relay_equivalent": layers["direct_vs_relay"]["equivalence"]["equivalent"],
+            "direct_vs_relay_relation_size": layers["direct_vs_relay"]["equivalence"]["relation_size"],
+            "direct_registers": layers["direct_vs_relay"]["direct"]["n_registers"],
+            "relay_registers": layers["direct_vs_relay"]["relay"]["n_registers"],
+            "same_realized_path_worlds": list(layers["same_realized_path_different_supplied"].keys()),
+            "dead_supplied_link_equivalent": layers["supplied_dead_link_unobservable"]["equivalence_reads_0_2"]["equivalent"],
+        },
+    }
+
+    results: Dict[str, Any] = {
+        "meta": {
+            "lane": "round3/b_geometry (B6)",
+            "governing_vision": "DIRECTION.md",
+            "artifact_kind": "exact finite calibration; single-worker unblinded; no priority claim",
+            "no_clock": True,
+            "no_physical_claim": True,
+            "note": "Graphs are declared potential adjacency specializations. "
+                    "'Geometry' means declared graph structure or realized register "
+                    "structure only; no metric, dimension, curvature, quantum, "
+                    "gravity, agency or evolutionary-selection claim is made.",
+        },
+        "headline": headline,
+        "structural8": struct8,
+        "structural6": struct6,
+        "structural5": struct5,
+        "endogenous6": endo6,
+        "endogenous5": endo5,
+        "layer_separation": layers,
+        "stochastic": stoch,
+        "complete_graph_witnesses": complete_witnesses,
+    }
+    path = os.path.join(DATA, "results.json")
+    with open(path, "w") as fh:
+        json.dump(jf(results), fh, indent=2, sort_keys=True)
+    print(f"wrote {path}")
+    print(json.dumps(jf(headline), indent=2, sort_keys=True)[:6000])
+    return results
+
+
+if __name__ == "__main__":
+    main()

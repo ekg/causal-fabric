@@ -1,0 +1,5506 @@
+{
+  "closure_vs_trap": {
+    "product_closed_not_trap": {
+      "marked_initial": true,
+      "product_closed": true,
+      "siphon": true,
+      "support": [
+        "a",
+        "b"
+      ],
+      "trap": false,
+      "world": "W_product_closed_not_trap"
+    },
+    "siphon_not_trap": {
+      "marked_initial": true,
+      "siphon": true,
+      "support": [
+        "a",
+        "b"
+      ],
+      "trap": false,
+      "world": "W_siph_not_trap"
+    },
+    "trap_not_product_closed": {
+      "marked_initial": true,
+      "product_closed": false,
+      "siphon": true,
+      "support": [
+        "a",
+        "b"
+      ],
+      "trap": true,
+      "world": "W_add_preserves"
+    },
+    "trap_not_siphon": {
+      "marked_initial": true,
+      "siphon": false,
+      "support": [
+        "a",
+        "b"
+      ],
+      "trap": true,
+      "world": "W_trap_not_siphon"
+    }
+  },
+  "cycle_profiles": {
+    "W_fair_r3r4_cycle": {
+      "enabled_always": [],
+      "enabled_union": [
+        "r1",
+        "r3",
+        "r4"
+      ],
+      "events": [
+        "r3",
+        "r4"
+      ],
+      "final_marking": {
+        "a": 1
+      },
+      "fired_events": [
+        "r3",
+        "r4"
+      ],
+      "legal": true,
+      "marking_changes": 2,
+      "nondegenerate": true,
+      "periodic": true,
+      "start": {
+        "a": 1
+      },
+      "strong_fair": false,
+      "visited_states": [
+        {
+          "a": 1
+        },
+        {
+          "c": 1
+        }
+      ],
+      "weak_fair": true
+    },
+    "W_fair_weak_cycle_avoiding_r3": {
+      "enabled_always": [],
+      "enabled_union": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "events": [
+        "r1",
+        "r2"
+      ],
+      "final_marking": {
+        "a": 1
+      },
+      "fired_events": [
+        "r1",
+        "r2"
+      ],
+      "legal": true,
+      "marking_changes": 2,
+      "nondegenerate": true,
+      "periodic": true,
+      "start": {
+        "a": 1
+      },
+      "strong_fair": false,
+      "visited_states": [
+        {
+          "a": 1
+        },
+        {
+          "b": 1
+        }
+      ],
+      "weak_fair": true
+    },
+    "W_generate_weak_cycle_avoiding_g": {
+      "enabled_always": [
+        "r1"
+      ],
+      "enabled_union": [
+        "g",
+        "r1",
+        "r2"
+      ],
+      "events": [
+        "r1",
+        "r2"
+      ],
+      "final_marking": {
+        "a": 2
+      },
+      "fired_events": [
+        "r1",
+        "r2"
+      ],
+      "legal": true,
+      "marking_changes": 2,
+      "nondegenerate": true,
+      "periodic": true,
+      "start": {
+        "a": 2
+      },
+      "strong_fair": false,
+      "visited_states": [
+        {
+          "a": 2
+        },
+        {
+          "a": 1,
+          "b": 1
+        }
+      ],
+      "weak_fair": true
+    },
+    "W_noise_cycle": {
+      "enabled_always": [
+        "e1",
+        "e2"
+      ],
+      "enabled_union": [
+        "e1",
+        "e2"
+      ],
+      "events": [
+        "e1"
+      ],
+      "final_marking": {
+        "a": 1
+      },
+      "fired_events": [
+        "e1"
+      ],
+      "legal": true,
+      "marking_changes": 0,
+      "nondegenerate": false,
+      "periodic": true,
+      "start": {
+        "a": 1
+      },
+      "strong_fair": false,
+      "visited_states": [
+        {
+          "a": 1
+        }
+      ],
+      "weak_fair": false
+    },
+    "W_noise_fair_cycle": {
+      "enabled_always": [
+        "e1",
+        "e2"
+      ],
+      "enabled_union": [
+        "e1",
+        "e2"
+      ],
+      "events": [
+        "e1",
+        "e2"
+      ],
+      "final_marking": {
+        "a": 1
+      },
+      "fired_events": [
+        "e1",
+        "e2"
+      ],
+      "legal": true,
+      "marking_changes": 0,
+      "nondegenerate": false,
+      "periodic": true,
+      "start": {
+        "a": 1
+      },
+      "strong_fair": true,
+      "visited_states": [
+        {
+          "a": 1
+        },
+        {
+          "a": 1
+        }
+      ],
+      "weak_fair": true
+    },
+    "W_osc_cycle": {
+      "enabled_always": [],
+      "enabled_union": [
+        "r1",
+        "r2"
+      ],
+      "events": [
+        "r1",
+        "r2"
+      ],
+      "final_marking": {
+        "a": 1
+      },
+      "fired_events": [
+        "r1",
+        "r2"
+      ],
+      "legal": true,
+      "marking_changes": 2,
+      "nondegenerate": true,
+      "periodic": true,
+      "start": {
+        "a": 1
+      },
+      "strong_fair": true,
+      "visited_states": [
+        {
+          "a": 1
+        },
+        {
+          "b": 1
+        }
+      ],
+      "weak_fair": true
+    }
+  },
+  "directed_accessibility": {
+    "W_die_a_to_b": {
+      "shortest_distance": 1,
+      "start": {
+        "a": 1
+      },
+      "target": {
+        "b": 1
+      },
+      "world": "W_die"
+    },
+    "W_die_b_to_a": {
+      "shortest_distance": null,
+      "start": {
+        "b": 1
+      },
+      "target": {
+        "a": 1
+      },
+      "world": "W_die"
+    },
+    "W_fair_a_to_c": {
+      "shortest_distance": 1,
+      "start": {
+        "a": 1
+      },
+      "target": {
+        "c": 1
+      },
+      "world": "W_fair"
+    },
+    "W_fair_c_to_b": {
+      "shortest_distance": 2,
+      "start": {
+        "c": 1
+      },
+      "target": {
+        "b": 1
+      },
+      "world": "W_fair"
+    },
+    "W_generate_from_a1_c1_back_to_m0": {
+      "shortest_distance": null,
+      "start": {
+        "a": 1,
+        "c": 1
+      },
+      "target": {
+        "a": 2
+      },
+      "world": "W_generate"
+    },
+    "W_generate_m0_to_Q2_d_marked_a1_d1": {
+      "shortest_distance": 3,
+      "start": {
+        "a": 2
+      },
+      "target": {
+        "a": 1,
+        "d": 1
+      },
+      "world": "W_generate"
+    },
+    "W_generate_m0_to_Q2_marked_a1_c1": {
+      "shortest_distance": 2,
+      "start": {
+        "a": 2
+      },
+      "target": {
+        "a": 1,
+        "c": 1
+      },
+      "world": "W_generate"
+    },
+    "W_osc_a_to_b": {
+      "shortest_distance": 1,
+      "start": {
+        "a": 1
+      },
+      "target": {
+        "b": 1
+      },
+      "world": "W_osc"
+    },
+    "W_osc_b_to_a": {
+      "shortest_distance": 1,
+      "start": {
+        "b": 1
+      },
+      "target": {
+        "a": 1
+      },
+      "world": "W_osc"
+    },
+    "W_seed_gap_m0_to_a": {
+      "shortest_distance": null,
+      "start": {
+        "c": 1
+      },
+      "target": {
+        "a": 1
+      },
+      "world": "W_seed_gap"
+    }
+  },
+  "extension_checks_from_W_osc": {
+    "added_events": {
+      "grow_a_to_a_plus_c": {
+        "consumes_Q": true,
+        "event_inputs": {
+          "a": 1
+        },
+        "event_outputs": {
+          "a": 1,
+          "c": 1
+        },
+        "produces_into_Q": true,
+        "product_closed_after": false,
+        "product_closed_before": true,
+        "siphon_after": true,
+        "siphon_before": true,
+        "trap_after": true,
+        "trap_before": true
+      },
+      "leak_a_to_c": {
+        "consumes_Q": true,
+        "event_inputs": {
+          "a": 1
+        },
+        "event_outputs": {
+          "c": 1
+        },
+        "produces_into_Q": false,
+        "product_closed_after": false,
+        "product_closed_before": true,
+        "siphon_after": true,
+        "siphon_before": true,
+        "trap_after": false,
+        "trap_before": true
+      },
+      "source_s_to_a": {
+        "consumes_Q": false,
+        "event_inputs": {
+          "s": 1
+        },
+        "event_outputs": {
+          "a": 1
+        },
+        "produces_into_Q": true,
+        "product_closed_after": true,
+        "product_closed_before": true,
+        "siphon_after": false,
+        "siphon_before": true,
+        "trap_after": true,
+        "trap_before": true
+      }
+    },
+    "baseline": {
+      "product_closed": true,
+      "siphon": true,
+      "trap": true
+    },
+    "support": [
+      "a",
+      "b"
+    ]
+  },
+  "fairness_forcing_checks": {
+    "W_fair_avoiding_r3": {
+      "r3": {
+        "all_avoiding_cycles_enable_target_somewhere": true,
+        "avoiding_simple_cycles": [
+          {
+            "cycle_states": [
+              {
+                "b": 1
+              },
+              {
+                "a": 1
+              }
+            ],
+            "target_enabled_at_all_cycle_states": false,
+            "target_enabled_at_some_cycle_state": true
+          }
+        ],
+        "states_reachable_without_target": [
+          {
+            "b": 1
+          },
+          {
+            "a": 1
+          }
+        ],
+        "target_event": "r3"
+      }
+    },
+    "W_generate_avoiding_g": {
+      "g": {
+        "all_avoiding_cycles_enable_target_somewhere": true,
+        "avoiding_simple_cycles": [
+          {
+            "cycle_states": [
+              {
+                "b": 2
+              },
+              {
+                "a": 1,
+                "b": 1
+              }
+            ],
+            "target_enabled_at_all_cycle_states": false,
+            "target_enabled_at_some_cycle_state": true
+          },
+          {
+            "cycle_states": [
+              {
+                "a": 1,
+                "b": 1
+              },
+              {
+                "a": 2
+              }
+            ],
+            "target_enabled_at_all_cycle_states": false,
+            "target_enabled_at_some_cycle_state": true
+          }
+        ],
+        "states_reachable_without_target": [
+          {
+            "b": 2
+          },
+          {
+            "a": 1,
+            "b": 1
+          },
+          {
+            "a": 2
+          }
+        ],
+        "target_event": "g"
+      }
+    }
+  },
+  "foundation": "Reservoir-Closure Rewriting (RCR)",
+  "generativity_W_generate": {
+    "Q": [
+      "a",
+      "b"
+    ],
+    "Q2": [
+      "c",
+      "d"
+    ],
+    "Q2_marked_after_word": true,
+    "Q2_reachable_without_Q_initial_tokens": false,
+    "Q2_unmarked_initially": true,
+    "Q_remains_marked_after_word": true,
+    "ablated_reachable_state_count": 1,
+    "generative_word": [
+      "r1",
+      "g"
+    ],
+    "m0": {
+      "a": 2
+    },
+    "marked_minimal_traps_initial": [
+      [
+        "a",
+        "b"
+      ]
+    ],
+    "minimal_traps": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "reachable_state_count": 7,
+    "state_after_word": {
+      "a": 1,
+      "c": 1
+    },
+    "terminal_scc_state_count": 4
+  },
+  "latent_persistence": {
+    "m0": {
+      "p": 1
+    },
+    "marked_minimal_traps": [],
+    "minimal_traps": [
+      [
+        "q"
+      ]
+    ],
+    "place_p_marked_in_all_reachable": true,
+    "reachable_states": [
+      {
+        "p": 1
+      }
+    ],
+    "singleton_p_is_trap": false
+  },
+  "minimal_single_token_enumeration": {
+    "active_marking_changing_worlds": [
+      {
+        "events": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "a"
+          ]
+        ],
+        "m0": "a",
+        "places": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "events": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "a"
+          ]
+        ],
+        "m0": "b",
+        "places": [
+          "a",
+          "b"
+        ]
+      }
+    ],
+    "total_worlds": 24
+  },
+  "program": "H3",
+  "round": 3,
+  "scope": "Finite multiset-rewriting (place/transition) worlds; exact structural trap/siphon/P-invariant profile, exact finite reachability where bounded, and declared fairness checks. No probability/rate, metric, spatial lattice or physical lift is assumed.",
+  "state_equation_gap": {
+    "computed": {
+      "r": 1,
+      "x": 1,
+      "y": 1
+    },
+    "firing_vector": {
+      "t1": 1,
+      "t2": 1
+    },
+    "nonnegative_integer_vector": true,
+    "reachable_states": [
+      {
+        "r": 1
+      }
+    ],
+    "satisfies_state_equation": true,
+    "target": {
+      "r": 1,
+      "x": 1,
+      "y": 1
+    },
+    "target_reachable": false
+  },
+  "world_count": 18,
+  "world_names": [
+    "W_add_destroys",
+    "W_add_preserves",
+    "W_common_no_pinv",
+    "W_die",
+    "W_fair",
+    "W_generate",
+    "W_latent",
+    "W_noise",
+    "W_osc",
+    "W_product_closed_not_trap",
+    "W_seed_gap",
+    "W_siph_not_trap",
+    "W_siphon_intersection",
+    "W_state_gap",
+    "W_static",
+    "W_trap_intersection",
+    "W_trap_not_siphon",
+    "W_vanish"
+  ],
+  "worlds": {
+    "W_add_destroys": {
+      "description": "Trap-destroying extension: leak consumes a and produces outside {a,b}; terminal c.",
+      "events": {
+        "leak": {
+          "inputs": {
+            "a": 1
+          },
+          "outputs": {
+            "c": 1
+          }
+        },
+        "r1": {
+          "inputs": {
+            "a": 1
+          },
+          "outputs": {
+            "b": 1
+          }
+        },
+        "r2": {
+          "inputs": {
+            "b": 1
+          },
+          "outputs": {
+            "a": 1
+          }
+        }
+      },
+      "incidence": {
+        "events": [
+          "leak",
+          "r1",
+          "r2"
+        ],
+        "matrix": [
+          [
+            -1,
+            -1,
+            1
+          ],
+          [
+            0,
+            1,
+            -1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "places": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "m0": {
+        "a": 1
+      },
+      "places": [
+        "a",
+        "b",
+        "c"
+      ],
+      "reachability": {
+        "edges": [
+          {
+            "event": "r2",
+            "from": 1,
+            "to": 2
+          },
+          {
+            "event": "leak",
+            "from": 2,
+            "to": 0
+          },
+          {
+            "event": "r1",
+            "from": 2,
+            "to": 1
+          }
+        ],
+        "num_states": 3,
+        "sccs": [
+          [
+            1,
+            2
+          ],
+          [
+            0
+          ]
+        ],
+        "states": [
+          {
+            "c": 1
+          },
+          {
+            "b": 1
+          },
+          {
+            "a": 1
+          }
+        ],
+        "status": "complete",
+        "terminal_scc_info": [
+          {
+            "always_marked_places": [
+              "c"
+            ],
+            "enabled_or_internal_events": [],
+            "internal_edges": [],
+            "states": [
+              0
+            ],
+            "union_marked_places": [
+              "c"
+            ]
+          }
+        ],
+        "terminal_sccs": [
+          [
+            0
+          ]
+        ]
+      },
+      "reachability_extinction": {
+        "initially_marked_siphons_that_emptied": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "initially_unmarked_traps_that_became_marked": [
+          [
+            "c"
+          ]
+        ],
+        "reachable_empty_siphons": [
+          [
+            "a",
+            "b"
+          ]
+        ]
+      },
+      "structure": {
+        "initial_empty_siphons": [],
+        "marked_minimal_traps": [],
+        "marked_traps": [
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        "maximal_traps": [
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        "minimal_p_invariant_supports": [
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        "minimal_siphons": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "minimal_traps": [
+          [
+            "c"
+          ]
+        ],
+        "p_invariant_supports": [
+          {
+            "support": [
+              "a",
+              "b",
+              "c"
+            ],
+            "weights": {
+              "a": "1",
+              "b": "1",
+              "c": "1"
+            }
+          }
+        ],
+        "product_closed_subsets": [
+          {
+            "product_closed": false,
+            "support": [
+              "a"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "b"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "c"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "a",
+              "c"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "b",
+              "c"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        ],
+        "siphons": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        "structural_checks": {
+          "every_siphon_contains_unique_maximal_trap": true,
+          "pinvariant_support_is_trap_and_siphon": true,
+          "siphons_union_closed": true,
+          "trap_and_siphon_but_not_pinv_support": [],
+          "traps_union_closed": true
+        },
+        "traps": [
+          [
+            "c"
+          ],
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ]
+      }
+    },
+    "W_add_preserves": {
+      "description": "Trap-preserving extension: grow returns a to {a,b} while producing new place c; not product-closed.",
+      "events": {
+        "grow": {
+          "inputs": {
+            "a": 1
+          },
+          "outputs": {
+            "a": 1,
+            "c": 1
+          }
+        },
+        "r1": {
+          "inputs": {
+            "a": 1
+          },
+          "outputs": {
+            "b": 1
+          }
+        },
+        "r2": {
+          "inputs": {
+            "b": 1
+          },
+          "outputs": {
+            "a": 1
+          }
+        }
+      },
+      "incidence": {
+        "events": [
+          "grow",
+          "r1",
+          "r2"
+        ],
+        "matrix": [
+          [
+            0,
+            -1,
+            1
+          ],
+          [
+            0,
+            1,
+            -1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "places": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "m0": {
+        "a": 1
+      },
+      "places": [
+        "a",
+        "b",
+        "c"
+      ],
+      "reachability": {
+        "edges": [],
+        "num_states": null,
+        "reason": "world is unbounded; only structural and finite-prefix facts are claimed",
+        "sccs": [],
+        "states": [],
+        "status": "not_enumerated",
+        "terminal_sccs": []
+      },
+      "reachability_extinction": {
+        "status": "not_computed_unbounded"
+      },
+      "structure": {
+        "initial_empty_siphons": [],
+        "marked_minimal_traps": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "marked_traps": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        "maximal_traps": [
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        "minimal_p_invariant_supports": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "minimal_siphons": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "minimal_traps": [
+          [
+            "c"
+          ],
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "p_invariant_supports": [
+          {
+            "support": [
+              "a",
+              "b"
+            ],
+            "weights": {
+              "a": "1",
+              "b": "1"
+            }
+          }
+        ],
+        "product_closed_subsets": [
+          {
+            "product_closed": false,
+            "support": [
+              "a"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "b"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "c"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "a",
+              "c"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "b",
+              "c"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        ],
+        "siphons": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        "structural_checks": {
+          "every_siphon_contains_unique_maximal_trap": true,
+          "pinvariant_support_is_trap_and_siphon": true,
+          "siphons_union_closed": true,
+          "trap_and_siphon_but_not_pinv_support": [
+            [
+              "a",
+              "b",
+              "c"
+            ]
+          ],
+          "traps_union_closed": true
+        },
+        "traps": [
+          [
+            "c"
+          ],
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ]
+      }
+    },
+    "W_common_no_pinv": {
+      "description": "Proper marked minimal trap+siphon {x,y} with no supported P-invariant; inert place s.",
+      "events": {
+        "p1": {
+          "inputs": {
+            "y": 1
+          },
+          "outputs": {
+            "x": 2
+          }
+        },
+        "p2": {
+          "inputs": {
+            "x": 1
+          },
+          "outputs": {
+            "y": 2
+          }
+        }
+      },
+      "incidence": {
+        "events": [
+          "p1",
+          "p2"
+        ],
+        "matrix": [
+          [
+            2,
+            -1
+          ],
+          [
+            -1,
+            2
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "places": [
+          "x",
+          "y",
+          "s"
+        ]
+      },
+      "m0": {
+        "s": 1,
+        "x": 2,
+        "y": 2
+      },
+      "places": [
+        "x",
+        "y",
+        "s"
+      ],
+      "reachability": {
+        "edges": [],
+        "num_states": null,
+        "reason": "world is unbounded; only structural and finite-prefix facts are claimed",
+        "sccs": [],
+        "states": [],
+        "status": "not_enumerated",
+        "terminal_sccs": []
+      },
+      "reachability_extinction": {
+        "status": "not_computed_unbounded"
+      },
+      "structure": {
+        "initial_empty_siphons": [],
+        "marked_minimal_traps": [
+          [
+            "s"
+          ],
+          [
+            "x",
+            "y"
+          ]
+        ],
+        "marked_traps": [
+          [
+            "s"
+          ],
+          [
+            "x",
+            "y"
+          ],
+          [
+            "x",
+            "y",
+            "s"
+          ]
+        ],
+        "maximal_traps": [
+          [
+            "x",
+            "y",
+            "s"
+          ]
+        ],
+        "minimal_p_invariant_supports": [
+          [
+            "s"
+          ]
+        ],
+        "minimal_siphons": [
+          [
+            "s"
+          ],
+          [
+            "x",
+            "y"
+          ]
+        ],
+        "minimal_traps": [
+          [
+            "s"
+          ],
+          [
+            "x",
+            "y"
+          ]
+        ],
+        "p_invariant_supports": [
+          {
+            "support": [
+              "s"
+            ],
+            "weights": {
+              "s": "1"
+            }
+          }
+        ],
+        "product_closed_subsets": [
+          {
+            "product_closed": false,
+            "support": [
+              "x"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "y"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "s"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "x",
+              "y"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "x",
+              "s"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "y",
+              "s"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "x",
+              "y",
+              "s"
+            ]
+          }
+        ],
+        "siphons": [
+          [
+            "s"
+          ],
+          [
+            "x",
+            "y"
+          ],
+          [
+            "x",
+            "y",
+            "s"
+          ]
+        ],
+        "structural_checks": {
+          "every_siphon_contains_unique_maximal_trap": true,
+          "pinvariant_support_is_trap_and_siphon": true,
+          "siphons_union_closed": true,
+          "trap_and_siphon_but_not_pinv_support": [
+            [
+              "x",
+              "y"
+            ],
+            [
+              "x",
+              "y",
+              "s"
+            ]
+          ],
+          "traps_union_closed": true
+        },
+        "traps": [
+          [
+            "s"
+          ],
+          [
+            "x",
+            "y"
+          ],
+          [
+            "x",
+            "y",
+            "s"
+          ]
+        ]
+      }
+    },
+    "W_die": {
+      "description": "Role transfer to dead terminal: conserved total token, no marked minimal trap.",
+      "events": {
+        "r": {
+          "inputs": {
+            "a": 1
+          },
+          "outputs": {
+            "b": 1
+          }
+        }
+      },
+      "incidence": {
+        "events": [
+          "r"
+        ],
+        "matrix": [
+          [
+            -1
+          ],
+          [
+            1
+          ]
+        ],
+        "places": [
+          "a",
+          "b"
+        ]
+      },
+      "m0": {
+        "a": 1
+      },
+      "places": [
+        "a",
+        "b"
+      ],
+      "reachability": {
+        "edges": [
+          {
+            "event": "r",
+            "from": 1,
+            "to": 0
+          }
+        ],
+        "num_states": 2,
+        "sccs": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "states": [
+          {
+            "b": 1
+          },
+          {
+            "a": 1
+          }
+        ],
+        "status": "complete",
+        "terminal_scc_info": [
+          {
+            "always_marked_places": [
+              "b"
+            ],
+            "enabled_or_internal_events": [],
+            "internal_edges": [],
+            "states": [
+              0
+            ],
+            "union_marked_places": [
+              "b"
+            ]
+          }
+        ],
+        "terminal_sccs": [
+          [
+            0
+          ]
+        ]
+      },
+      "reachability_extinction": {
+        "initially_marked_siphons_that_emptied": [
+          [
+            "a"
+          ]
+        ],
+        "initially_unmarked_traps_that_became_marked": [
+          [
+            "b"
+          ]
+        ],
+        "reachable_empty_siphons": [
+          [
+            "a"
+          ]
+        ]
+      },
+      "structure": {
+        "initial_empty_siphons": [],
+        "marked_minimal_traps": [],
+        "marked_traps": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "maximal_traps": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "minimal_p_invariant_supports": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "minimal_siphons": [
+          [
+            "a"
+          ]
+        ],
+        "minimal_traps": [
+          [
+            "b"
+          ]
+        ],
+        "p_invariant_supports": [
+          {
+            "support": [
+              "a",
+              "b"
+            ],
+            "weights": {
+              "a": "1",
+              "b": "1"
+            }
+          }
+        ],
+        "product_closed_subsets": [
+          {
+            "product_closed": false,
+            "support": [
+              "a"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "b"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "a",
+              "b"
+            ]
+          }
+        ],
+        "siphons": [
+          [
+            "a"
+          ],
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "structural_checks": {
+          "every_siphon_contains_unique_maximal_trap": true,
+          "pinvariant_support_is_trap_and_siphon": true,
+          "siphons_union_closed": true,
+          "trap_and_siphon_but_not_pinv_support": [],
+          "traps_union_closed": true
+        },
+        "traps": [
+          [
+            "b"
+          ],
+          [
+            "a",
+            "b"
+          ]
+        ]
+      }
+    },
+    "W_fair": {
+      "description": "Weak vs strong fairness separation on a minimal marked trap.",
+      "events": {
+        "r1": {
+          "inputs": {
+            "a": 1
+          },
+          "outputs": {
+            "b": 1
+          }
+        },
+        "r2": {
+          "inputs": {
+            "b": 1
+          },
+          "outputs": {
+            "a": 1
+          }
+        },
+        "r3": {
+          "inputs": {
+            "a": 1
+          },
+          "outputs": {
+            "c": 1
+          }
+        },
+        "r4": {
+          "inputs": {
+            "c": 1
+          },
+          "outputs": {
+            "a": 1
+          }
+        }
+      },
+      "incidence": {
+        "events": [
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ],
+        "matrix": [
+          [
+            -1,
+            1,
+            -1,
+            1
+          ],
+          [
+            1,
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            -1
+          ]
+        ],
+        "places": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "m0": {
+        "a": 1
+      },
+      "places": [
+        "a",
+        "b",
+        "c"
+      ],
+      "reachability": {
+        "edges": [
+          {
+            "event": "r4",
+            "from": 0,
+            "to": 2
+          },
+          {
+            "event": "r2",
+            "from": 1,
+            "to": 2
+          },
+          {
+            "event": "r1",
+            "from": 2,
+            "to": 1
+          },
+          {
+            "event": "r3",
+            "from": 2,
+            "to": 0
+          }
+        ],
+        "num_states": 3,
+        "sccs": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "states": [
+          {
+            "c": 1
+          },
+          {
+            "b": 1
+          },
+          {
+            "a": 1
+          }
+        ],
+        "status": "complete",
+        "terminal_scc_info": [
+          {
+            "always_marked_places": [],
+            "enabled_or_internal_events": [
+              "r1",
+              "r2",
+              "r3",
+              "r4"
+            ],
+            "internal_edges": [
+              {
+                "event": "r1",
+                "from": 2,
+                "to": 1
+              },
+              {
+                "event": "r3",
+                "from": 2,
+                "to": 0
+              },
+              {
+                "event": "r2",
+                "from": 1,
+                "to": 2
+              },
+              {
+                "event": "r4",
+                "from": 0,
+                "to": 2
+              }
+            ],
+            "states": [
+              0,
+              1,
+              2
+            ],
+            "union_marked_places": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        ],
+        "terminal_sccs": [
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      "reachability_extinction": {
+        "initially_marked_siphons_that_emptied": [],
+        "initially_unmarked_traps_that_became_marked": [],
+        "reachable_empty_siphons": []
+      },
+      "structure": {
+        "initial_empty_siphons": [],
+        "marked_minimal_traps": [
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        "marked_traps": [
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        "maximal_traps": [
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        "minimal_p_invariant_supports": [
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        "minimal_siphons": [
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        "minimal_traps": [
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        "p_invariant_supports": [
+          {
+            "support": [
+              "a",
+              "b",
+              "c"
+            ],
+            "weights": {
+              "a": "1",
+              "b": "1",
+              "c": "1"
+            }
+          }
+        ],
+        "product_closed_subsets": [
+          {
+            "product_closed": false,
+            "support": [
+              "a"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "b"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "c"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "a",
+              "c"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "b",
+              "c"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        ],
+        "siphons": [
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        "structural_checks": {
+          "every_siphon_contains_unique_maximal_trap": true,
+          "pinvariant_support_is_trap_and_siphon": true,
+          "siphons_union_closed": true,
+          "trap_and_siphon_but_not_pinv_support": [],
+          "traps_union_closed": true
+        },
+        "traps": [
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ]
+      }
+    },
+    "W_generate": {
+      "description": "Generative trap profile growth: Q={a,b} marked; g feeds new trap Q'={c,d}.",
+      "events": {
+        "g": {
+          "inputs": {
+            "a": 1,
+            "b": 1
+          },
+          "outputs": {
+            "a": 1,
+            "c": 1
+          }
+        },
+        "r1": {
+          "inputs": {
+            "a": 1
+          },
+          "outputs": {
+            "b": 1
+          }
+        },
+        "r2": {
+          "inputs": {
+            "b": 1
+          },
+          "outputs": {
+            "a": 1
+          }
+        },
+        "s1": {
+          "inputs": {
+            "c": 1
+          },
+          "outputs": {
+            "d": 1
+          }
+        },
+        "s2": {
+          "inputs": {
+            "d": 1
+          },
+          "outputs": {
+            "c": 1
+          }
+        }
+      },
+      "incidence": {
+        "events": [
+          "g",
+          "r1",
+          "r2",
+          "s1",
+          "s2"
+        ],
+        "matrix": [
+          [
+            0,
+            -1,
+            1,
+            0,
+            0
+          ],
+          [
+            -1,
+            1,
+            -1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            -1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            -1
+          ]
+        ],
+        "places": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      },
+      "m0": {
+        "a": 2
+      },
+      "places": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "reachability": {
+        "edges": [
+          {
+            "event": "r2",
+            "from": 0,
+            "to": 3
+          },
+          {
+            "event": "s2",
+            "from": 0,
+            "to": 1
+          },
+          {
+            "event": "r2",
+            "from": 1,
+            "to": 4
+          },
+          {
+            "event": "s1",
+            "from": 1,
+            "to": 0
+          },
+          {
+            "event": "r2",
+            "from": 2,
+            "to": 5
+          },
+          {
+            "event": "r1",
+            "from": 3,
+            "to": 0
+          },
+          {
+            "event": "s2",
+            "from": 3,
+            "to": 4
+          },
+          {
+            "event": "r1",
+            "from": 4,
+            "to": 1
+          },
+          {
+            "event": "s1",
+            "from": 4,
+            "to": 3
+          },
+          {
+            "event": "g",
+            "from": 5,
+            "to": 4
+          },
+          {
+            "event": "r1",
+            "from": 5,
+            "to": 2
+          },
+          {
+            "event": "r2",
+            "from": 5,
+            "to": 6
+          },
+          {
+            "event": "r1",
+            "from": 6,
+            "to": 5
+          }
+        ],
+        "num_states": 7,
+        "sccs": [
+          [
+            2,
+            5,
+            6
+          ],
+          [
+            0,
+            1,
+            3,
+            4
+          ]
+        ],
+        "states": [
+          {
+            "b": 1,
+            "d": 1
+          },
+          {
+            "b": 1,
+            "c": 1
+          },
+          {
+            "b": 2
+          },
+          {
+            "a": 1,
+            "d": 1
+          },
+          {
+            "a": 1,
+            "c": 1
+          },
+          {
+            "a": 1,
+            "b": 1
+          },
+          {
+            "a": 2
+          }
+        ],
+        "status": "complete",
+        "terminal_scc_info": [
+          {
+            "always_marked_places": [],
+            "enabled_or_internal_events": [
+              "r1",
+              "r2",
+              "s1",
+              "s2"
+            ],
+            "internal_edges": [
+              {
+                "event": "r1",
+                "from": 4,
+                "to": 1
+              },
+              {
+                "event": "s1",
+                "from": 4,
+                "to": 3
+              },
+              {
+                "event": "r2",
+                "from": 1,
+                "to": 4
+              },
+              {
+                "event": "s1",
+                "from": 1,
+                "to": 0
+              },
+              {
+                "event": "r1",
+                "from": 3,
+                "to": 0
+              },
+              {
+                "event": "s2",
+                "from": 3,
+                "to": 4
+              },
+              {
+                "event": "r2",
+                "from": 0,
+                "to": 3
+              },
+              {
+                "event": "s2",
+                "from": 0,
+                "to": 1
+              }
+            ],
+            "states": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "union_marked_places": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          }
+        ],
+        "terminal_sccs": [
+          [
+            0,
+            1,
+            3,
+            4
+          ]
+        ]
+      },
+      "reachability_extinction": {
+        "initially_marked_siphons_that_emptied": [],
+        "initially_unmarked_traps_that_became_marked": [
+          [
+            "c",
+            "d"
+          ]
+        ],
+        "reachable_empty_siphons": []
+      },
+      "structure": {
+        "initial_empty_siphons": [],
+        "marked_minimal_traps": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "marked_traps": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        ],
+        "maximal_traps": [
+          [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        ],
+        "minimal_p_invariant_supports": [
+          [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        ],
+        "minimal_siphons": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "minimal_traps": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ],
+        "p_invariant_supports": [
+          {
+            "support": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "weights": {
+              "a": "1",
+              "b": "1",
+              "c": "1",
+              "d": "1"
+            }
+          }
+        ],
+        "product_closed_subsets": [
+          {
+            "product_closed": false,
+            "support": [
+              "a"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "b"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "c"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "d"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "a",
+              "c"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "a",
+              "d"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "b",
+              "c"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "b",
+              "d"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "c",
+              "d"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "a",
+              "b",
+              "d"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "a",
+              "c",
+              "d"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          }
+        ],
+        "siphons": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        ],
+        "structural_checks": {
+          "every_siphon_contains_unique_maximal_trap": true,
+          "pinvariant_support_is_trap_and_siphon": true,
+          "siphons_union_closed": true,
+          "trap_and_siphon_but_not_pinv_support": [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "traps_union_closed": true
+        },
+        "traps": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "c",
+            "d"
+          ],
+          [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    "W_latent": {
+      "description": "p persists in every reachable marking although {p} is not a trap (latent persistence).",
+      "events": {
+        "e": {
+          "inputs": {
+            "p": 1,
+            "q": 1
+          },
+          "outputs": {
+            "q": 1
+          }
+        }
+      },
+      "incidence": {
+        "events": [
+          "e"
+        ],
+        "matrix": [
+          [
+            -1
+          ],
+          [
+            0
+          ]
+        ],
+        "places": [
+          "p",
+          "q"
+        ]
+      },
+      "m0": {
+        "p": 1
+      },
+      "places": [
+        "p",
+        "q"
+      ],
+      "reachability": {
+        "edges": [],
+        "num_states": 1,
+        "sccs": [
+          [
+            0
+          ]
+        ],
+        "states": [
+          {
+            "p": 1
+          }
+        ],
+        "status": "complete",
+        "terminal_scc_info": [
+          {
+            "always_marked_places": [
+              "p"
+            ],
+            "enabled_or_internal_events": [],
+            "internal_edges": [],
+            "states": [
+              0
+            ],
+            "union_marked_places": [
+              "p"
+            ]
+          }
+        ],
+        "terminal_sccs": [
+          [
+            0
+          ]
+        ]
+      },
+      "reachability_extinction": {
+        "initially_marked_siphons_that_emptied": [],
+        "initially_unmarked_traps_that_became_marked": [],
+        "reachable_empty_siphons": [
+          [
+            "q"
+          ]
+        ]
+      },
+      "structure": {
+        "initial_empty_siphons": [
+          [
+            "q"
+          ]
+        ],
+        "marked_minimal_traps": [],
+        "marked_traps": [
+          [
+            "p",
+            "q"
+          ]
+        ],
+        "maximal_traps": [
+          [
+            "p",
+            "q"
+          ]
+        ],
+        "minimal_p_invariant_supports": [
+          [
+            "q"
+          ]
+        ],
+        "minimal_siphons": [
+          [
+            "p"
+          ],
+          [
+            "q"
+          ]
+        ],
+        "minimal_traps": [
+          [
+            "q"
+          ]
+        ],
+        "p_invariant_supports": [
+          {
+            "support": [
+              "q"
+            ],
+            "weights": {
+              "q": "1"
+            }
+          }
+        ],
+        "product_closed_subsets": [
+          {
+            "product_closed": true,
+            "support": [
+              "p"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "q"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "p",
+              "q"
+            ]
+          }
+        ],
+        "siphons": [
+          [
+            "p"
+          ],
+          [
+            "q"
+          ],
+          [
+            "p",
+            "q"
+          ]
+        ],
+        "structural_checks": {
+          "every_siphon_contains_unique_maximal_trap": true,
+          "pinvariant_support_is_trap_and_siphon": true,
+          "siphons_union_closed": true,
+          "trap_and_siphon_but_not_pinv_support": [
+            [
+              "p",
+              "q"
+            ]
+          ],
+          "traps_union_closed": true
+        },
+        "traps": [
+          [
+            "q"
+          ],
+          [
+            "p",
+            "q"
+          ]
+        ]
+      }
+    },
+    "W_noise": {
+      "description": "One place, two self-loop events: endless activity with constant marking.",
+      "events": {
+        "e1": {
+          "inputs": {
+            "a": 1
+          },
+          "outputs": {
+            "a": 1
+          }
+        },
+        "e2": {
+          "inputs": {
+            "a": 1
+          },
+          "outputs": {
+            "a": 1
+          }
+        }
+      },
+      "incidence": {
+        "events": [
+          "e1",
+          "e2"
+        ],
+        "matrix": [
+          [
+            0,
+            0
+          ]
+        ],
+        "places": [
+          "a"
+        ]
+      },
+      "m0": {
+        "a": 1
+      },
+      "places": [
+        "a"
+      ],
+      "reachability": {
+        "edges": [
+          {
+            "event": "e1",
+            "from": 0,
+            "to": 0
+          },
+          {
+            "event": "e2",
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "num_states": 1,
+        "sccs": [
+          [
+            0
+          ]
+        ],
+        "states": [
+          {
+            "a": 1
+          }
+        ],
+        "status": "complete",
+        "terminal_scc_info": [
+          {
+            "always_marked_places": [
+              "a"
+            ],
+            "enabled_or_internal_events": [
+              "e1",
+              "e2"
+            ],
+            "internal_edges": [
+              {
+                "event": "e1",
+                "from": 0,
+                "to": 0
+              },
+              {
+                "event": "e2",
+                "from": 0,
+                "to": 0
+              }
+            ],
+            "states": [
+              0
+            ],
+            "union_marked_places": [
+              "a"
+            ]
+          }
+        ],
+        "terminal_sccs": [
+          [
+            0
+          ]
+        ]
+      },
+      "reachability_extinction": {
+        "initially_marked_siphons_that_emptied": [],
+        "initially_unmarked_traps_that_became_marked": [],
+        "reachable_empty_siphons": []
+      },
+      "structure": {
+        "initial_empty_siphons": [],
+        "marked_minimal_traps": [
+          [
+            "a"
+          ]
+        ],
+        "marked_traps": [
+          [
+            "a"
+          ]
+        ],
+        "maximal_traps": [
+          [
+            "a"
+          ]
+        ],
+        "minimal_p_invariant_supports": [
+          [
+            "a"
+          ]
+        ],
+        "minimal_siphons": [
+          [
+            "a"
+          ]
+        ],
+        "minimal_traps": [
+          [
+            "a"
+          ]
+        ],
+        "p_invariant_supports": [
+          {
+            "support": [
+              "a"
+            ],
+            "weights": {
+              "a": "1"
+            }
+          }
+        ],
+        "product_closed_subsets": [
+          {
+            "product_closed": true,
+            "support": [
+              "a"
+            ]
+          }
+        ],
+        "siphons": [
+          [
+            "a"
+          ]
+        ],
+        "structural_checks": {
+          "every_siphon_contains_unique_maximal_trap": true,
+          "pinvariant_support_is_trap_and_siphon": true,
+          "siphons_union_closed": true,
+          "trap_and_siphon_but_not_pinv_support": [],
+          "traps_union_closed": true
+        },
+        "traps": [
+          [
+            "a"
+          ]
+        ]
+      }
+    },
+    "W_osc": {
+      "description": "Minimal two-place active marked-trap oscillator.",
+      "events": {
+        "r1": {
+          "inputs": {
+            "a": 1
+          },
+          "outputs": {
+            "b": 1
+          }
+        },
+        "r2": {
+          "inputs": {
+            "b": 1
+          },
+          "outputs": {
+            "a": 1
+          }
+        }
+      },
+      "incidence": {
+        "events": [
+          "r1",
+          "r2"
+        ],
+        "matrix": [
+          [
+            -1,
+            1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "places": [
+          "a",
+          "b"
+        ]
+      },
+      "m0": {
+        "a": 1
+      },
+      "places": [
+        "a",
+        "b"
+      ],
+      "reachability": {
+        "edges": [
+          {
+            "event": "r2",
+            "from": 0,
+            "to": 1
+          },
+          {
+            "event": "r1",
+            "from": 1,
+            "to": 0
+          }
+        ],
+        "num_states": 2,
+        "sccs": [
+          [
+            0,
+            1
+          ]
+        ],
+        "states": [
+          {
+            "b": 1
+          },
+          {
+            "a": 1
+          }
+        ],
+        "status": "complete",
+        "terminal_scc_info": [
+          {
+            "always_marked_places": [],
+            "enabled_or_internal_events": [
+              "r1",
+              "r2"
+            ],
+            "internal_edges": [
+              {
+                "event": "r1",
+                "from": 1,
+                "to": 0
+              },
+              {
+                "event": "r2",
+                "from": 0,
+                "to": 1
+              }
+            ],
+            "states": [
+              0,
+              1
+            ],
+            "union_marked_places": [
+              "a",
+              "b"
+            ]
+          }
+        ],
+        "terminal_sccs": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "reachability_extinction": {
+        "initially_marked_siphons_that_emptied": [],
+        "initially_unmarked_traps_that_became_marked": [],
+        "reachable_empty_siphons": []
+      },
+      "structure": {
+        "initial_empty_siphons": [],
+        "marked_minimal_traps": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "marked_traps": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "maximal_traps": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "minimal_p_invariant_supports": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "minimal_siphons": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "minimal_traps": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "p_invariant_supports": [
+          {
+            "support": [
+              "a",
+              "b"
+            ],
+            "weights": {
+              "a": "1",
+              "b": "1"
+            }
+          }
+        ],
+        "product_closed_subsets": [
+          {
+            "product_closed": false,
+            "support": [
+              "a"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "b"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "a",
+              "b"
+            ]
+          }
+        ],
+        "siphons": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "structural_checks": {
+          "every_siphon_contains_unique_maximal_trap": true,
+          "pinvariant_support_is_trap_and_siphon": true,
+          "siphons_union_closed": true,
+          "trap_and_siphon_but_not_pinv_support": [],
+          "traps_union_closed": true
+        },
+        "traps": [
+          [
+            "a",
+            "b"
+          ]
+        ]
+      }
+    },
+    "W_product_closed_not_trap": {
+      "description": "Q={a,b} is product-closed (COT-style) but not a trap: external cofactor x enables a drain.",
+      "events": {
+        "r1": {
+          "inputs": {
+            "a": 1
+          },
+          "outputs": {
+            "b": 1
+          }
+        },
+        "r2": {
+          "inputs": {
+            "a": 1,
+            "x": 1
+          },
+          "outputs": {
+            "c": 1
+          }
+        }
+      },
+      "incidence": {
+        "events": [
+          "r1",
+          "r2"
+        ],
+        "matrix": [
+          [
+            -1,
+            -1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            -1
+          ]
+        ],
+        "places": [
+          "a",
+          "b",
+          "c",
+          "x"
+        ]
+      },
+      "m0": {
+        "a": 1,
+        "x": 1
+      },
+      "places": [
+        "a",
+        "b",
+        "c",
+        "x"
+      ],
+      "reachability": {
+        "edges": [
+          {
+            "event": "r1",
+            "from": 2,
+            "to": 1
+          },
+          {
+            "event": "r2",
+            "from": 2,
+            "to": 0
+          }
+        ],
+        "num_states": 3,
+        "sccs": [
+          [
+            2
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "states": [
+          {
+            "c": 1
+          },
+          {
+            "b": 1,
+            "x": 1
+          },
+          {
+            "a": 1,
+            "x": 1
+          }
+        ],
+        "status": "complete",
+        "terminal_scc_info": [
+          {
+            "always_marked_places": [
+              "b",
+              "x"
+            ],
+            "enabled_or_internal_events": [],
+            "internal_edges": [],
+            "states": [
+              1
+            ],
+            "union_marked_places": [
+              "b",
+              "x"
+            ]
+          },
+          {
+            "always_marked_places": [
+              "c"
+            ],
+            "enabled_or_internal_events": [],
+            "internal_edges": [],
+            "states": [
+              0
+            ],
+            "union_marked_places": [
+              "c"
+            ]
+          }
+        ],
+        "terminal_sccs": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ]
+      },
+      "reachability_extinction": {
+        "initially_marked_siphons_that_emptied": [
+          [
+            "a"
+          ],
+          [
+            "x"
+          ],
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "c"
+          ],
+          [
+            "a",
+            "x"
+          ],
+          [
+            "a",
+            "b",
+            "x"
+          ]
+        ],
+        "initially_unmarked_traps_that_became_marked": [
+          [
+            "b"
+          ],
+          [
+            "c"
+          ],
+          [
+            "b",
+            "c"
+          ]
+        ],
+        "reachable_empty_siphons": [
+          [
+            "a"
+          ],
+          [
+            "x"
+          ],
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "c"
+          ],
+          [
+            "a",
+            "x"
+          ],
+          [
+            "a",
+            "b",
+            "x"
+          ]
+        ]
+      },
+      "structure": {
+        "initial_empty_siphons": [],
+        "marked_minimal_traps": [],
+        "marked_traps": [
+          [
+            "c",
+            "x"
+          ],
+          [
+            "a",
+            "b",
+            "c"
+          ],
+          [
+            "b",
+            "c",
+            "x"
+          ],
+          [
+            "a",
+            "b",
+            "c",
+            "x"
+          ]
+        ],
+        "maximal_traps": [
+          [
+            "a",
+            "b",
+            "c",
+            "x"
+          ]
+        ],
+        "minimal_p_invariant_supports": [
+          [
+            "c",
+            "x"
+          ],
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        "minimal_siphons": [
+          [
+            "a"
+          ],
+          [
+            "x"
+          ]
+        ],
+        "minimal_traps": [
+          [
+            "b"
+          ],
+          [
+            "c"
+          ]
+        ],
+        "p_invariant_supports": [
+          {
+            "support": [
+              "c",
+              "x"
+            ],
+            "weights": {
+              "c": "1",
+              "x": "1"
+            }
+          },
+          {
+            "support": [
+              "a",
+              "b",
+              "c"
+            ],
+            "weights": {
+              "a": "1",
+              "b": "1",
+              "c": "1"
+            }
+          },
+          {
+            "support": [
+              "a",
+              "b",
+              "c",
+              "x"
+            ],
+            "weights": {
+              "a": "1",
+              "b": "1",
+              "c": "2",
+              "x": "1"
+            }
+          }
+        ],
+        "product_closed_subsets": [
+          {
+            "product_closed": false,
+            "support": [
+              "a"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "b"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "c"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "x"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "a",
+              "c"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "a",
+              "x"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "b",
+              "c"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "b",
+              "x"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "c",
+              "x"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "a",
+              "b",
+              "x"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "a",
+              "c",
+              "x"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "b",
+              "c",
+              "x"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "a",
+              "b",
+              "c",
+              "x"
+            ]
+          }
+        ],
+        "siphons": [
+          [
+            "a"
+          ],
+          [
+            "x"
+          ],
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "c"
+          ],
+          [
+            "a",
+            "x"
+          ],
+          [
+            "c",
+            "x"
+          ],
+          [
+            "a",
+            "b",
+            "c"
+          ],
+          [
+            "a",
+            "b",
+            "x"
+          ],
+          [
+            "a",
+            "c",
+            "x"
+          ],
+          [
+            "a",
+            "b",
+            "c",
+            "x"
+          ]
+        ],
+        "structural_checks": {
+          "every_siphon_contains_unique_maximal_trap": true,
+          "pinvariant_support_is_trap_and_siphon": true,
+          "siphons_union_closed": true,
+          "trap_and_siphon_but_not_pinv_support": [],
+          "traps_union_closed": true
+        },
+        "traps": [
+          [
+            "b"
+          ],
+          [
+            "c"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "x"
+          ],
+          [
+            "a",
+            "b",
+            "c"
+          ],
+          [
+            "b",
+            "c",
+            "x"
+          ],
+          [
+            "a",
+            "b",
+            "c",
+            "x"
+          ]
+        ]
+      }
+    },
+    "W_seed_gap": {
+      "description": "Closed trap/siphon pair {a,b} exists structurally but is an empty siphon: grounding gap.",
+      "events": {
+        "r1": {
+          "inputs": {
+            "a": 1
+          },
+          "outputs": {
+            "b": 1
+          }
+        },
+        "r2": {
+          "inputs": {
+            "b": 1
+          },
+          "outputs": {
+            "a": 1
+          }
+        },
+        "r3": {
+          "inputs": {
+            "c": 1
+          },
+          "outputs": {
+            "c": 1
+          }
+        }
+      },
+      "incidence": {
+        "events": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "matrix": [
+          [
+            -1,
+            1,
+            0
+          ],
+          [
+            1,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "places": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "m0": {
+        "c": 1
+      },
+      "places": [
+        "a",
+        "b",
+        "c"
+      ],
+      "reachability": {
+        "edges": [
+          {
+            "event": "r3",
+            "from": 0,
+            "to": 0
+          }
+        ],
+        "num_states": 1,
+        "sccs": [
+          [
+            0
+          ]
+        ],
+        "states": [
+          {
+            "c": 1
+          }
+        ],
+        "status": "complete",
+        "terminal_scc_info": [
+          {
+            "always_marked_places": [
+              "c"
+            ],
+            "enabled_or_internal_events": [
+              "r3"
+            ],
+            "internal_edges": [
+              {
+                "event": "r3",
+                "from": 0,
+                "to": 0
+              }
+            ],
+            "states": [
+              0
+            ],
+            "union_marked_places": [
+              "c"
+            ]
+          }
+        ],
+        "terminal_sccs": [
+          [
+            0
+          ]
+        ]
+      },
+      "reachability_extinction": {
+        "initially_marked_siphons_that_emptied": [],
+        "initially_unmarked_traps_that_became_marked": [],
+        "reachable_empty_siphons": [
+          [
+            "a",
+            "b"
+          ]
+        ]
+      },
+      "structure": {
+        "initial_empty_siphons": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "marked_minimal_traps": [
+          [
+            "c"
+          ]
+        ],
+        "marked_traps": [
+          [
+            "c"
+          ],
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        "maximal_traps": [
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        "minimal_p_invariant_supports": [
+          [
+            "c"
+          ],
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "minimal_siphons": [
+          [
+            "c"
+          ],
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "minimal_traps": [
+          [
+            "c"
+          ],
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "p_invariant_supports": [
+          {
+            "support": [
+              "c"
+            ],
+            "weights": {
+              "c": "1"
+            }
+          },
+          {
+            "support": [
+              "a",
+              "b"
+            ],
+            "weights": {
+              "a": "1",
+              "b": "1"
+            }
+          },
+          {
+            "support": [
+              "a",
+              "b",
+              "c"
+            ],
+            "weights": {
+              "a": "1",
+              "b": "1",
+              "c": "1"
+            }
+          }
+        ],
+        "product_closed_subsets": [
+          {
+            "product_closed": false,
+            "support": [
+              "a"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "b"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "c"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "a",
+              "c"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "b",
+              "c"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        ],
+        "siphons": [
+          [
+            "c"
+          ],
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        "structural_checks": {
+          "every_siphon_contains_unique_maximal_trap": true,
+          "pinvariant_support_is_trap_and_siphon": true,
+          "siphons_union_closed": true,
+          "trap_and_siphon_but_not_pinv_support": [],
+          "traps_union_closed": true
+        },
+        "traps": [
+          [
+            "c"
+          ],
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ]
+      }
+    },
+    "W_siph_not_trap": {
+      "description": "Siphon {a,b} not a trap: initially marked, removable by out, then permanently empty.",
+      "events": {
+        "out": {
+          "inputs": {
+            "a": 1
+          },
+          "outputs": {
+            "c": 1
+          }
+        },
+        "r": {
+          "inputs": {
+            "a": 1
+          },
+          "outputs": {
+            "b": 1
+          }
+        }
+      },
+      "incidence": {
+        "events": [
+          "out",
+          "r"
+        ],
+        "matrix": [
+          [
+            -1,
+            -1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "places": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "m0": {
+        "a": 1
+      },
+      "places": [
+        "a",
+        "b",
+        "c"
+      ],
+      "reachability": {
+        "edges": [
+          {
+            "event": "out",
+            "from": 2,
+            "to": 0
+          },
+          {
+            "event": "r",
+            "from": 2,
+            "to": 1
+          }
+        ],
+        "num_states": 3,
+        "sccs": [
+          [
+            2
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "states": [
+          {
+            "c": 1
+          },
+          {
+            "b": 1
+          },
+          {
+            "a": 1
+          }
+        ],
+        "status": "complete",
+        "terminal_scc_info": [
+          {
+            "always_marked_places": [
+              "b"
+            ],
+            "enabled_or_internal_events": [],
+            "internal_edges": [],
+            "states": [
+              1
+            ],
+            "union_marked_places": [
+              "b"
+            ]
+          },
+          {
+            "always_marked_places": [
+              "c"
+            ],
+            "enabled_or_internal_events": [],
+            "internal_edges": [],
+            "states": [
+              0
+            ],
+            "union_marked_places": [
+              "c"
+            ]
+          }
+        ],
+        "terminal_sccs": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ]
+      },
+      "reachability_extinction": {
+        "initially_marked_siphons_that_emptied": [
+          [
+            "a"
+          ],
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "c"
+          ]
+        ],
+        "initially_unmarked_traps_that_became_marked": [
+          [
+            "b"
+          ],
+          [
+            "c"
+          ],
+          [
+            "b",
+            "c"
+          ]
+        ],
+        "reachable_empty_siphons": [
+          [
+            "a"
+          ],
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "c"
+          ]
+        ]
+      },
+      "structure": {
+        "initial_empty_siphons": [],
+        "marked_minimal_traps": [],
+        "marked_traps": [
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        "maximal_traps": [
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        "minimal_p_invariant_supports": [
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        "minimal_siphons": [
+          [
+            "a"
+          ]
+        ],
+        "minimal_traps": [
+          [
+            "b"
+          ],
+          [
+            "c"
+          ]
+        ],
+        "p_invariant_supports": [
+          {
+            "support": [
+              "a",
+              "b",
+              "c"
+            ],
+            "weights": {
+              "a": "1",
+              "b": "1",
+              "c": "1"
+            }
+          }
+        ],
+        "product_closed_subsets": [
+          {
+            "product_closed": false,
+            "support": [
+              "a"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "b"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "c"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "a",
+              "c"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "b",
+              "c"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        ],
+        "siphons": [
+          [
+            "a"
+          ],
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "c"
+          ],
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        "structural_checks": {
+          "every_siphon_contains_unique_maximal_trap": true,
+          "pinvariant_support_is_trap_and_siphon": true,
+          "siphons_union_closed": true,
+          "trap_and_siphon_but_not_pinv_support": [],
+          "traps_union_closed": true
+        },
+        "traps": [
+          [
+            "b"
+          ],
+          [
+            "c"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ]
+      }
+    },
+    "W_siphon_intersection": {
+      "description": "Siphons {x,a} and {x,b} have non-siphon intersection {x}.",
+      "events": {
+        "e": {
+          "inputs": {
+            "a": 1,
+            "b": 1
+          },
+          "outputs": {
+            "x": 1
+          }
+        }
+      },
+      "incidence": {
+        "events": [
+          "e"
+        ],
+        "matrix": [
+          [
+            1
+          ],
+          [
+            -1
+          ],
+          [
+            -1
+          ]
+        ],
+        "places": [
+          "x",
+          "a",
+          "b"
+        ]
+      },
+      "m0": {
+        "x": 1
+      },
+      "places": [
+        "x",
+        "a",
+        "b"
+      ],
+      "reachability": {
+        "edges": [],
+        "num_states": 1,
+        "sccs": [
+          [
+            0
+          ]
+        ],
+        "states": [
+          {
+            "x": 1
+          }
+        ],
+        "status": "complete",
+        "terminal_scc_info": [
+          {
+            "always_marked_places": [
+              "x"
+            ],
+            "enabled_or_internal_events": [],
+            "internal_edges": [],
+            "states": [
+              0
+            ],
+            "union_marked_places": [
+              "x"
+            ]
+          }
+        ],
+        "terminal_sccs": [
+          [
+            0
+          ]
+        ]
+      },
+      "reachability_extinction": {
+        "initially_marked_siphons_that_emptied": [],
+        "initially_unmarked_traps_that_became_marked": [],
+        "reachable_empty_siphons": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ],
+          [
+            "a",
+            "b"
+          ]
+        ]
+      },
+      "structure": {
+        "initial_empty_siphons": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ],
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "marked_minimal_traps": [
+          [
+            "x"
+          ]
+        ],
+        "marked_traps": [
+          [
+            "x"
+          ],
+          [
+            "x",
+            "a"
+          ],
+          [
+            "x",
+            "b"
+          ],
+          [
+            "x",
+            "a",
+            "b"
+          ]
+        ],
+        "maximal_traps": [
+          [
+            "x",
+            "a",
+            "b"
+          ]
+        ],
+        "minimal_p_invariant_supports": [
+          [
+            "x",
+            "a"
+          ],
+          [
+            "x",
+            "b"
+          ]
+        ],
+        "minimal_siphons": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ]
+        ],
+        "minimal_traps": [
+          [
+            "x"
+          ]
+        ],
+        "p_invariant_supports": [
+          {
+            "support": [
+              "x",
+              "a"
+            ],
+            "weights": {
+              "a": "1",
+              "x": "1"
+            }
+          },
+          {
+            "support": [
+              "x",
+              "b"
+            ],
+            "weights": {
+              "b": "1",
+              "x": "1"
+            }
+          },
+          {
+            "support": [
+              "x",
+              "a",
+              "b"
+            ],
+            "weights": {
+              "a": "1",
+              "b": "1",
+              "x": "2"
+            }
+          }
+        ],
+        "product_closed_subsets": [
+          {
+            "product_closed": true,
+            "support": [
+              "x"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "a"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "b"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "x",
+              "a"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "x",
+              "b"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "x",
+              "a",
+              "b"
+            ]
+          }
+        ],
+        "siphons": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ],
+          [
+            "x",
+            "a"
+          ],
+          [
+            "x",
+            "b"
+          ],
+          [
+            "a",
+            "b"
+          ],
+          [
+            "x",
+            "a",
+            "b"
+          ]
+        ],
+        "structural_checks": {
+          "every_siphon_contains_unique_maximal_trap": true,
+          "pinvariant_support_is_trap_and_siphon": true,
+          "siphons_union_closed": true,
+          "trap_and_siphon_but_not_pinv_support": [],
+          "traps_union_closed": true
+        },
+        "traps": [
+          [
+            "x"
+          ],
+          [
+            "x",
+            "a"
+          ],
+          [
+            "x",
+            "b"
+          ],
+          [
+            "x",
+            "a",
+            "b"
+          ]
+        ]
+      }
+    },
+    "W_state_gap": {
+      "description": "State equation has a nonnegative integer solution for an unreachable target.",
+      "events": {
+        "t1": {
+          "inputs": {
+            "y": 1
+          },
+          "outputs": {
+            "x": 2
+          }
+        },
+        "t2": {
+          "inputs": {
+            "x": 1
+          },
+          "outputs": {
+            "y": 2
+          }
+        }
+      },
+      "incidence": {
+        "events": [
+          "t1",
+          "t2"
+        ],
+        "matrix": [
+          [
+            2,
+            -1
+          ],
+          [
+            -1,
+            2
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "places": [
+          "x",
+          "y",
+          "r"
+        ]
+      },
+      "m0": {
+        "r": 1
+      },
+      "places": [
+        "x",
+        "y",
+        "r"
+      ],
+      "reachability": {
+        "edges": [],
+        "num_states": 1,
+        "sccs": [
+          [
+            0
+          ]
+        ],
+        "states": [
+          {
+            "r": 1
+          }
+        ],
+        "status": "complete",
+        "terminal_scc_info": [
+          {
+            "always_marked_places": [
+              "r"
+            ],
+            "enabled_or_internal_events": [],
+            "internal_edges": [],
+            "states": [
+              0
+            ],
+            "union_marked_places": [
+              "r"
+            ]
+          }
+        ],
+        "terminal_sccs": [
+          [
+            0
+          ]
+        ]
+      },
+      "reachability_extinction": {
+        "initially_marked_siphons_that_emptied": [],
+        "initially_unmarked_traps_that_became_marked": [],
+        "reachable_empty_siphons": [
+          [
+            "x",
+            "y"
+          ]
+        ]
+      },
+      "structure": {
+        "initial_empty_siphons": [
+          [
+            "x",
+            "y"
+          ]
+        ],
+        "marked_minimal_traps": [
+          [
+            "r"
+          ]
+        ],
+        "marked_traps": [
+          [
+            "r"
+          ],
+          [
+            "x",
+            "y",
+            "r"
+          ]
+        ],
+        "maximal_traps": [
+          [
+            "x",
+            "y",
+            "r"
+          ]
+        ],
+        "minimal_p_invariant_supports": [
+          [
+            "r"
+          ]
+        ],
+        "minimal_siphons": [
+          [
+            "r"
+          ],
+          [
+            "x",
+            "y"
+          ]
+        ],
+        "minimal_traps": [
+          [
+            "r"
+          ],
+          [
+            "x",
+            "y"
+          ]
+        ],
+        "p_invariant_supports": [
+          {
+            "support": [
+              "r"
+            ],
+            "weights": {
+              "r": "1"
+            }
+          }
+        ],
+        "product_closed_subsets": [
+          {
+            "product_closed": false,
+            "support": [
+              "x"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "y"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "r"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "x",
+              "y"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "x",
+              "r"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "y",
+              "r"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "x",
+              "y",
+              "r"
+            ]
+          }
+        ],
+        "siphons": [
+          [
+            "r"
+          ],
+          [
+            "x",
+            "y"
+          ],
+          [
+            "x",
+            "y",
+            "r"
+          ]
+        ],
+        "structural_checks": {
+          "every_siphon_contains_unique_maximal_trap": true,
+          "pinvariant_support_is_trap_and_siphon": true,
+          "siphons_union_closed": true,
+          "trap_and_siphon_but_not_pinv_support": [
+            [
+              "x",
+              "y"
+            ],
+            [
+              "x",
+              "y",
+              "r"
+            ]
+          ],
+          "traps_union_closed": true
+        },
+        "traps": [
+          [
+            "r"
+          ],
+          [
+            "x",
+            "y"
+          ],
+          [
+            "x",
+            "y",
+            "r"
+          ]
+        ]
+      }
+    },
+    "W_static": {
+      "description": "One place, no events: marked trap, no activity, no generativity.",
+      "events": {},
+      "incidence": {
+        "events": [],
+        "matrix": [
+          []
+        ],
+        "places": [
+          "c"
+        ]
+      },
+      "m0": {
+        "c": 1
+      },
+      "places": [
+        "c"
+      ],
+      "reachability": {
+        "edges": [],
+        "num_states": 1,
+        "sccs": [
+          [
+            0
+          ]
+        ],
+        "states": [
+          {
+            "c": 1
+          }
+        ],
+        "status": "complete",
+        "terminal_scc_info": [
+          {
+            "always_marked_places": [
+              "c"
+            ],
+            "enabled_or_internal_events": [],
+            "internal_edges": [],
+            "states": [
+              0
+            ],
+            "union_marked_places": [
+              "c"
+            ]
+          }
+        ],
+        "terminal_sccs": [
+          [
+            0
+          ]
+        ]
+      },
+      "reachability_extinction": {
+        "initially_marked_siphons_that_emptied": [],
+        "initially_unmarked_traps_that_became_marked": [],
+        "reachable_empty_siphons": []
+      },
+      "structure": {
+        "initial_empty_siphons": [],
+        "marked_minimal_traps": [
+          [
+            "c"
+          ]
+        ],
+        "marked_traps": [
+          [
+            "c"
+          ]
+        ],
+        "maximal_traps": [
+          [
+            "c"
+          ]
+        ],
+        "minimal_p_invariant_supports": [
+          [
+            "c"
+          ]
+        ],
+        "minimal_siphons": [
+          [
+            "c"
+          ]
+        ],
+        "minimal_traps": [
+          [
+            "c"
+          ]
+        ],
+        "p_invariant_supports": [
+          {
+            "support": [
+              "c"
+            ],
+            "weights": {
+              "c": "1"
+            }
+          }
+        ],
+        "product_closed_subsets": [
+          {
+            "product_closed": true,
+            "support": [
+              "c"
+            ]
+          }
+        ],
+        "siphons": [
+          [
+            "c"
+          ]
+        ],
+        "structural_checks": {
+          "every_siphon_contains_unique_maximal_trap": true,
+          "pinvariant_support_is_trap_and_siphon": true,
+          "siphons_union_closed": true,
+          "trap_and_siphon_but_not_pinv_support": [],
+          "traps_union_closed": true
+        },
+        "traps": [
+          [
+            "c"
+          ]
+        ]
+      }
+    },
+    "W_trap_intersection": {
+      "description": "Traps {x,a} and {x,b} have non-trap intersection {x}.",
+      "events": {
+        "e": {
+          "inputs": {
+            "x": 1
+          },
+          "outputs": {
+            "a": 1,
+            "b": 1
+          }
+        }
+      },
+      "incidence": {
+        "events": [
+          "e"
+        ],
+        "matrix": [
+          [
+            -1
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "places": [
+          "x",
+          "a",
+          "b"
+        ]
+      },
+      "m0": {
+        "x": 1
+      },
+      "places": [
+        "x",
+        "a",
+        "b"
+      ],
+      "reachability": {
+        "edges": [
+          {
+            "event": "e",
+            "from": 1,
+            "to": 0
+          }
+        ],
+        "num_states": 2,
+        "sccs": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "states": [
+          {
+            "a": 1,
+            "b": 1
+          },
+          {
+            "x": 1
+          }
+        ],
+        "status": "complete",
+        "terminal_scc_info": [
+          {
+            "always_marked_places": [
+              "a",
+              "b"
+            ],
+            "enabled_or_internal_events": [],
+            "internal_edges": [],
+            "states": [
+              0
+            ],
+            "union_marked_places": [
+              "a",
+              "b"
+            ]
+          }
+        ],
+        "terminal_sccs": [
+          [
+            0
+          ]
+        ]
+      },
+      "reachability_extinction": {
+        "initially_marked_siphons_that_emptied": [
+          [
+            "x"
+          ]
+        ],
+        "initially_unmarked_traps_that_became_marked": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ],
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "reachable_empty_siphons": [
+          [
+            "x"
+          ]
+        ]
+      },
+      "structure": {
+        "initial_empty_siphons": [],
+        "marked_minimal_traps": [],
+        "marked_traps": [
+          [
+            "x",
+            "a"
+          ],
+          [
+            "x",
+            "b"
+          ],
+          [
+            "x",
+            "a",
+            "b"
+          ]
+        ],
+        "maximal_traps": [
+          [
+            "x",
+            "a",
+            "b"
+          ]
+        ],
+        "minimal_p_invariant_supports": [
+          [
+            "x",
+            "a"
+          ],
+          [
+            "x",
+            "b"
+          ]
+        ],
+        "minimal_siphons": [
+          [
+            "x"
+          ]
+        ],
+        "minimal_traps": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ]
+        ],
+        "p_invariant_supports": [
+          {
+            "support": [
+              "x",
+              "a"
+            ],
+            "weights": {
+              "a": "1",
+              "x": "1"
+            }
+          },
+          {
+            "support": [
+              "x",
+              "b"
+            ],
+            "weights": {
+              "b": "1",
+              "x": "1"
+            }
+          },
+          {
+            "support": [
+              "x",
+              "a",
+              "b"
+            ],
+            "weights": {
+              "a": "1",
+              "b": "1",
+              "x": "2"
+            }
+          }
+        ],
+        "product_closed_subsets": [
+          {
+            "product_closed": false,
+            "support": [
+              "x"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "a"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "b"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "x",
+              "a"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "x",
+              "b"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "x",
+              "a",
+              "b"
+            ]
+          }
+        ],
+        "siphons": [
+          [
+            "x"
+          ],
+          [
+            "x",
+            "a"
+          ],
+          [
+            "x",
+            "b"
+          ],
+          [
+            "x",
+            "a",
+            "b"
+          ]
+        ],
+        "structural_checks": {
+          "every_siphon_contains_unique_maximal_trap": true,
+          "pinvariant_support_is_trap_and_siphon": true,
+          "siphons_union_closed": true,
+          "trap_and_siphon_but_not_pinv_support": [],
+          "traps_union_closed": true
+        },
+        "traps": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ],
+          [
+            "x",
+            "a"
+          ],
+          [
+            "x",
+            "b"
+          ],
+          [
+            "a",
+            "b"
+          ],
+          [
+            "x",
+            "a",
+            "b"
+          ]
+        ]
+      }
+    },
+    "W_trap_not_siphon": {
+      "description": "Trap {a,b} not a siphon: external source s -> a can inject into it.",
+      "events": {
+        "r1": {
+          "inputs": {
+            "a": 1
+          },
+          "outputs": {
+            "b": 1
+          }
+        },
+        "r2": {
+          "inputs": {
+            "b": 1
+          },
+          "outputs": {
+            "a": 1
+          }
+        },
+        "src": {
+          "inputs": {
+            "s": 1
+          },
+          "outputs": {
+            "a": 1
+          }
+        }
+      },
+      "incidence": {
+        "events": [
+          "r1",
+          "r2",
+          "src"
+        ],
+        "matrix": [
+          [
+            -1,
+            1,
+            1
+          ],
+          [
+            1,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ],
+        "places": [
+          "a",
+          "b",
+          "s"
+        ]
+      },
+      "m0": {
+        "a": 1,
+        "s": 1
+      },
+      "places": [
+        "a",
+        "b",
+        "s"
+      ],
+      "reachability": {
+        "edges": [
+          {
+            "event": "r2",
+            "from": 0,
+            "to": 2
+          },
+          {
+            "event": "src",
+            "from": 0,
+            "to": 3
+          },
+          {
+            "event": "r2",
+            "from": 1,
+            "to": 3
+          },
+          {
+            "event": "r1",
+            "from": 2,
+            "to": 0
+          },
+          {
+            "event": "src",
+            "from": 2,
+            "to": 4
+          },
+          {
+            "event": "r1",
+            "from": 3,
+            "to": 1
+          },
+          {
+            "event": "r2",
+            "from": 3,
+            "to": 4
+          },
+          {
+            "event": "r1",
+            "from": 4,
+            "to": 3
+          }
+        ],
+        "num_states": 5,
+        "sccs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3,
+            4
+          ]
+        ],
+        "states": [
+          {
+            "b": 1,
+            "s": 1
+          },
+          {
+            "b": 2
+          },
+          {
+            "a": 1,
+            "s": 1
+          },
+          {
+            "a": 1,
+            "b": 1
+          },
+          {
+            "a": 2
+          }
+        ],
+        "status": "complete",
+        "terminal_scc_info": [
+          {
+            "always_marked_places": [],
+            "enabled_or_internal_events": [
+              "r1",
+              "r2"
+            ],
+            "internal_edges": [
+              {
+                "event": "r1",
+                "from": 4,
+                "to": 3
+              },
+              {
+                "event": "r1",
+                "from": 3,
+                "to": 1
+              },
+              {
+                "event": "r2",
+                "from": 3,
+                "to": 4
+              },
+              {
+                "event": "r2",
+                "from": 1,
+                "to": 3
+              }
+            ],
+            "states": [
+              1,
+              3,
+              4
+            ],
+            "union_marked_places": [
+              "a",
+              "b"
+            ]
+          }
+        ],
+        "terminal_sccs": [
+          [
+            1,
+            3,
+            4
+          ]
+        ]
+      },
+      "reachability_extinction": {
+        "initially_marked_siphons_that_emptied": [
+          [
+            "s"
+          ]
+        ],
+        "initially_unmarked_traps_that_became_marked": [],
+        "reachable_empty_siphons": [
+          [
+            "s"
+          ]
+        ]
+      },
+      "structure": {
+        "initial_empty_siphons": [],
+        "marked_minimal_traps": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "marked_traps": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "b",
+            "s"
+          ]
+        ],
+        "maximal_traps": [
+          [
+            "a",
+            "b",
+            "s"
+          ]
+        ],
+        "minimal_p_invariant_supports": [
+          [
+            "a",
+            "b",
+            "s"
+          ]
+        ],
+        "minimal_siphons": [
+          [
+            "s"
+          ]
+        ],
+        "minimal_traps": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "p_invariant_supports": [
+          {
+            "support": [
+              "a",
+              "b",
+              "s"
+            ],
+            "weights": {
+              "a": "1",
+              "b": "1",
+              "s": "1"
+            }
+          }
+        ],
+        "product_closed_subsets": [
+          {
+            "product_closed": false,
+            "support": [
+              "a"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "b"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "s"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "a",
+              "s"
+            ]
+          },
+          {
+            "product_closed": false,
+            "support": [
+              "b",
+              "s"
+            ]
+          },
+          {
+            "product_closed": true,
+            "support": [
+              "a",
+              "b",
+              "s"
+            ]
+          }
+        ],
+        "siphons": [
+          [
+            "s"
+          ],
+          [
+            "a",
+            "b",
+            "s"
+          ]
+        ],
+        "structural_checks": {
+          "every_siphon_contains_unique_maximal_trap": true,
+          "pinvariant_support_is_trap_and_siphon": true,
+          "siphons_union_closed": true,
+          "trap_and_siphon_but_not_pinv_support": [],
+          "traps_union_closed": true
+        },
+        "traps": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "b",
+            "s"
+          ]
+        ]
+      }
+    },
+    "W_vanish": {
+      "description": "One place and one annihilating event: total extinction.",
+      "events": {
+        "r": {
+          "inputs": {
+            "a": 1
+          },
+          "outputs": {}
+        }
+      },
+      "incidence": {
+        "events": [
+          "r"
+        ],
+        "matrix": [
+          [
+            -1
+          ]
+        ],
+        "places": [
+          "a"
+        ]
+      },
+      "m0": {
+        "a": 1
+      },
+      "places": [
+        "a"
+      ],
+      "reachability": {
+        "edges": [
+          {
+            "event": "r",
+            "from": 1,
+            "to": 0
+          }
+        ],
+        "num_states": 2,
+        "sccs": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "states": [
+          {},
+          {
+            "a": 1
+          }
+        ],
+        "status": "complete",
+        "terminal_scc_info": [
+          {
+            "always_marked_places": [],
+            "enabled_or_internal_events": [],
+            "internal_edges": [],
+            "states": [
+              0
+            ],
+            "union_marked_places": []
+          }
+        ],
+        "terminal_sccs": [
+          [
+            0
+          ]
+        ]
+      },
+      "reachability_extinction": {
+        "initially_marked_siphons_that_emptied": [
+          [
+            "a"
+          ]
+        ],
+        "initially_unmarked_traps_that_became_marked": [],
+        "reachable_empty_siphons": [
+          [
+            "a"
+          ]
+        ]
+      },
+      "structure": {
+        "initial_empty_siphons": [],
+        "marked_minimal_traps": [],
+        "marked_traps": [],
+        "maximal_traps": [],
+        "minimal_p_invariant_supports": [],
+        "minimal_siphons": [
+          [
+            "a"
+          ]
+        ],
+        "minimal_traps": [],
+        "p_invariant_supports": [],
+        "product_closed_subsets": [
+          {
+            "product_closed": true,
+            "support": [
+              "a"
+            ]
+          }
+        ],
+        "siphons": [
+          [
+            "a"
+          ]
+        ],
+        "structural_checks": {
+          "every_siphon_contains_unique_maximal_trap": true,
+          "pinvariant_support_is_trap_and_siphon": true,
+          "siphons_union_closed": true,
+          "trap_and_siphon_but_not_pinv_support": [],
+          "traps_union_closed": true
+        },
+        "traps": []
+      }
+    }
+  }
+}

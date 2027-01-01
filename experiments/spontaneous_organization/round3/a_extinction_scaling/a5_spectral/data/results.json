@@ -1,0 +1,3251 @@
+{
+  "meta": {
+    "task": "Round 3 fresh approach A5: spectral/substochastic Markov/QSD theory for self-maintenance extinction",
+    "workspace": "experiments/spontaneous_organization/round3/a_extinction_scaling/a5_spectral/",
+    "note": "notes/spontaneous_organization/round3/A5_spectral_lifetime_theory.md",
+    "arithmetic": "exact fractions.Fraction; decimal fields are explicitly labelled renderings",
+    "deterministic": true,
+    "no_sampling": true,
+    "no_physical_claims": true,
+    "governing_documents": [
+      "AGENTS.md",
+      "DIRECTION.md",
+      "AUTONOMOUS_ORGANIZATION_AGENDA.md",
+      "manuscript_necessary_fabric.md",
+      "notes/spontaneous_organization/round2/orientation.md",
+      "notes/spontaneous_organization/round2/OPERATOR_DIRECTIVE.md",
+      "notes/spontaneous_organization/round3/orientation.md"
+    ],
+    "generated_by": "study.py"
+  },
+  "primitive_2state": {
+    "description": "Primitive irreducible 2-state motif; exact rho=3/4, QSD=(1/2,1/2).",
+    "chain": {
+      "labels": [
+        "s0",
+        "s1"
+      ],
+      "size": 2,
+      "Q_exact": [
+        [
+          "1/2",
+          "1/2"
+        ],
+        [
+          "1/4",
+          "1/4"
+        ]
+      ],
+      "Q_decimal": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.25,
+          0.25
+        ]
+      ],
+      "row_sums_exact": [
+        "1",
+        "1/2"
+      ],
+      "defects_exact": [
+        "0",
+        "1/2"
+      ],
+      "row_sums_decimal": [
+        1.0,
+        0.5
+      ],
+      "defects_decimal": [
+        0.0,
+        0.5
+      ]
+    },
+    "characteristic_polynomial_ascending_exact": [
+      "0",
+      "-3/4",
+      "1"
+    ],
+    "rho_exact": "3/4",
+    "rho_decimal": "0.750000000000",
+    "eigenvalues_exact": [
+      "0",
+      "3/4"
+    ],
+    "qsd_exact": [
+      "1/2",
+      "1/2"
+    ],
+    "qsd_mean_exact": "4",
+    "qsd_mean_decimal": "4.000000000000",
+    "right_eigenvector_l_dot_r_one_exact": [
+      "4/3",
+      "2/3"
+    ],
+    "doob_transform_exact": [
+      [
+        "2/3",
+        "1/3"
+      ],
+      [
+        "2/3",
+        "1/3"
+      ]
+    ],
+    "doob_stationary_pi_l_times_r_exact": [
+      "2/3",
+      "1/3"
+    ],
+    "fundamental_matrix_exact": [
+      [
+        "3",
+        "2"
+      ],
+      [
+        "1",
+        "2"
+      ]
+    ],
+    "mean_vector_exact": [
+      "5",
+      "3"
+    ],
+    "mean_e0_exact": "5",
+    "mean_e1_exact": "3",
+    "mean_e0_decimal": "5.000000000000",
+    "mean_e1_decimal": "3.000000000000",
+    "second_factorial_moment_vector_exact": [
+      "32",
+      "16"
+    ],
+    "variance_e0_exact": "12",
+    "survival_e0_exact": [
+      "1",
+      "1",
+      "3/4",
+      "9/16",
+      "27/64",
+      "81/256",
+      "243/1024"
+    ],
+    "survival_e1_exact": [
+      "1",
+      "1/2",
+      "3/8",
+      "9/32",
+      "27/128",
+      "81/512",
+      "243/2048"
+    ],
+    "survival_qsd_exact": [
+      "1",
+      "3/4",
+      "9/16",
+      "27/64",
+      "81/256",
+      "243/1024",
+      "729/4096"
+    ],
+    "survival_formula_e0": "S_n(e0)=(4/3)(3/4)^n for n>=1; S_0=1",
+    "survival_formula_e1": "S_n(e1)=(2/3)(3/4)^n for n>=1; S_0=1",
+    "survival_formula_qsd": "S_n(qsd)=(3/4)^n for all n>=0",
+    "generating_denominator_D_asc_exact": [
+      "1",
+      "-3/4"
+    ],
+    "generating_numerator_e0_N_asc_exact": [
+      "1",
+      "1/4"
+    ],
+    "generating_numerator_e1_N_asc_exact": [
+      "1",
+      "-1/4"
+    ],
+    "generating_eval_at_one_exact": {
+      "D(1)": "1/4",
+      "N_e0(1)": "5/4",
+      "N_e1(1)": "3/4"
+    },
+    "collatz_test_vector_exact": [
+      "2",
+      "1"
+    ],
+    "collatz_bounds_exact": {
+      "lo_exact": "3/4",
+      "hi_exact": "3/4",
+      "lo_decimal": "0.750000000000",
+      "hi_decimal": "0.750000000000"
+    },
+    "identity_residuals_e0": {
+      "survival": [
+        "1",
+        "1",
+        "3/4",
+        "9/16",
+        "27/64",
+        "81/256",
+        "243/1024",
+        "729/4096"
+      ],
+      "flux_residuals": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "fundamental_residuals": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "mean": "5",
+      "generating_minus_linear_mean": "0"
+    },
+    "exact_checks": {
+      "q_irreducible": true,
+      "q_primitive": true,
+      "period": 1,
+      "qsd_sum_one": true,
+      "qsd_residual_zero": true,
+      "qsd_survival_equals_rho_pow": true,
+      "qsd_mean_equals_one_over_one_minus_rho": true,
+      "right_eigenvector_residual_zero": true,
+      "l_dot_r_one": true,
+      "l_dot_one_one": true,
+      "doob_rows_sum_one": true,
+      "doob_stationary_pi_equals_l_times_r": true,
+      "doob_pi_over_r_equals_l": true,
+      "collatz_exact_equals_rho": true,
+      "fundamental_visits_qsd": true,
+      "mean_constraint_l_dot_mean": true,
+      "generating_mean_e0": true,
+      "generating_mean_e1": true
+    },
+    "all_checks_pass": true
+  },
+  "periodic_2state": {
+    "description": "Irreducible period-2 2-state motif; unique QSD, but Yaglom limit from e0 fails (oscillates).",
+    "chain": {
+      "labels": [
+        "s0",
+        "s1"
+      ],
+      "size": 2,
+      "Q_exact": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1/4",
+          "0"
+        ]
+      ],
+      "Q_decimal": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.25,
+          0.0
+        ]
+      ],
+      "row_sums_exact": [
+        "1",
+        "1/4"
+      ],
+      "defects_exact": [
+        "0",
+        "3/4"
+      ],
+      "row_sums_decimal": [
+        1.0,
+        0.25
+      ],
+      "defects_decimal": [
+        0.0,
+        0.75
+      ]
+    },
+    "characteristic_polynomial_ascending_exact": [
+      "-1/4",
+      "0",
+      "1"
+    ],
+    "eigenvalues_exact": [
+      "-1/2",
+      "1/2"
+    ],
+    "rho_exact": "1/2",
+    "rho_decimal": "0.500000000000",
+    "qsd_exact": [
+      "1/3",
+      "2/3"
+    ],
+    "qsd_mean_exact": "2",
+    "mean_vector_exact": [
+      "8/3",
+      "5/3"
+    ],
+    "mean_e0_exact": "8/3",
+    "mean_e1_exact": "5/3",
+    "mean_e0_decimal": "2.666666666667",
+    "mean_e1_decimal": "1.666666666667",
+    "survival_e0_exact": [
+      "1",
+      "1",
+      "1/4",
+      "1/4",
+      "1/16",
+      "1/16",
+      "1/64",
+      "1/64"
+    ],
+    "survival_e1_exact": [
+      "1",
+      "1/4",
+      "1/4",
+      "1/16",
+      "1/16",
+      "1/64",
+      "1/64",
+      "1/256"
+    ],
+    "survival_qsd_exact": [
+      "1",
+      "1/2",
+      "1/4",
+      "1/8",
+      "1/16",
+      "1/32",
+      "1/64",
+      "1/128"
+    ],
+    "survival_formula_e0": "S_{2k}(e0)=4^{-k}, S_{2k+1}(e0)=4^{-k} (k>=0)",
+    "survival_formula_qsd": "S_n(qsd)=(1/2)^n",
+    "conditional_law_from_e0_exact_n0_to_6": [
+      [
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "0"
+      ]
+    ],
+    "conditional_law_from_qsd_exact_n0_to_3": [
+      [
+        "1/3",
+        "2/3"
+      ],
+      [
+        "1/3",
+        "2/3"
+      ],
+      [
+        "1/3",
+        "2/3"
+      ],
+      [
+        "1/3",
+        "2/3"
+      ]
+    ],
+    "generating_denominator_D_asc_exact": [
+      "1",
+      "0",
+      "-1/4"
+    ],
+    "generating_numerator_e0_N_asc_exact": [
+      "1",
+      "1"
+    ],
+    "generating_numerator_e1_N_asc_exact": [
+      "1",
+      "1/4"
+    ],
+    "generating_numerator_qsd_N_asc_exact": [
+      "1",
+      "1/2"
+    ],
+    "identity_residuals_e0": {
+      "survival": [
+        "1",
+        "1",
+        "1/4",
+        "1/4",
+        "1/16",
+        "1/16",
+        "1/64"
+      ],
+      "flux_residuals": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "fundamental_residuals": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "mean": "8/3",
+      "generating_minus_linear_mean": "0"
+    },
+    "exact_checks": {
+      "q_irreducible": true,
+      "q_not_primitive_as_expected": true,
+      "period": 2,
+      "rho_is_half": true,
+      "eigenvalues_plus_minus_half": true,
+      "qsd_eq_one_third_two_thirds": true,
+      "qsd_survival_equals_rho_pow": true,
+      "qsd_mean_two": true,
+      "conditional_from_e0_alternates": true,
+      "conditional_from_qsd_constant": true,
+      "generating_e0": true,
+      "generating_e1": true,
+      "generating_qsd": true
+    },
+    "all_checks_pass": true
+  },
+  "jordan_family": {
+    "description": "Reducible bidiagonal family Q_m = (1/2)I + (1/2)N, N^m=0. rho=1/2 independent of m; QSD=e_{m-1} mean 2; from s0 the mean is 2m and the tail has a degree m-1 polynomial prefactor times (1/2)^t.",
+    "a_exact": "1/2",
+    "b_exact": "1/2",
+    "rho_exact": "1/2",
+    "rows": [
+      {
+        "m": 1,
+        "rho_exact": "1/2",
+        "characteristic_polynomial_ascending_exact": [
+          "-1/2",
+          "1"
+        ],
+        "qsd_exact": [
+          "1"
+        ],
+        "qsd_mean_exact": "2",
+        "mean_vector_exact": [
+          "2"
+        ],
+        "mean_from_s0_exact": "2",
+        "mean_from_s0_decimal": "2.000000000000",
+        "mean_from_last_exact": "2",
+        "s_0_to_11_exact": [
+          "1",
+          "1/2",
+          "1/4",
+          "1/8",
+          "1/16",
+          "1/32",
+          "1/64",
+          "1/128",
+          "1/256",
+          "1/512",
+          "1/1024",
+          "1/2048"
+        ],
+        "binomial_formula_matches_first_12": true,
+        "qsd_matches_last_basis_vector": true,
+        "mean_equals_2m": true,
+        "qsd_mean_equals_2": true
+      },
+      {
+        "m": 2,
+        "rho_exact": "1/2",
+        "characteristic_polynomial_ascending_exact": [
+          "1/4",
+          "-1",
+          "1"
+        ],
+        "qsd_exact": [
+          "0",
+          "1"
+        ],
+        "qsd_mean_exact": "2",
+        "mean_vector_exact": [
+          "4",
+          "2"
+        ],
+        "mean_from_s0_exact": "4",
+        "mean_from_s0_decimal": "4.000000000000",
+        "mean_from_last_exact": "2",
+        "s_0_to_11_exact": [
+          "1",
+          "1",
+          "3/4",
+          "1/2",
+          "5/16",
+          "3/16",
+          "7/64",
+          "1/16",
+          "9/256",
+          "5/256",
+          "11/1024",
+          "3/512"
+        ],
+        "binomial_formula_matches_first_12": true,
+        "qsd_matches_last_basis_vector": true,
+        "mean_equals_2m": true,
+        "qsd_mean_equals_2": true
+      },
+      {
+        "m": 3,
+        "rho_exact": "1/2",
+        "characteristic_polynomial_ascending_exact": [
+          "-1/8",
+          "3/4",
+          "-3/2",
+          "1"
+        ],
+        "qsd_exact": [
+          "0",
+          "0",
+          "1"
+        ],
+        "qsd_mean_exact": "2",
+        "mean_vector_exact": [
+          "6",
+          "4",
+          "2"
+        ],
+        "mean_from_s0_exact": "6",
+        "mean_from_s0_decimal": "6.000000000000",
+        "mean_from_last_exact": "2",
+        "s_0_to_11_exact": [
+          "1",
+          "1",
+          "1",
+          "7/8",
+          "11/16",
+          "1/2",
+          "11/32",
+          "29/128",
+          "37/256",
+          "23/256",
+          "7/128",
+          "67/2048"
+        ],
+        "binomial_formula_matches_first_12": true,
+        "qsd_matches_last_basis_vector": true,
+        "mean_equals_2m": true,
+        "qsd_mean_equals_2": true
+      },
+      {
+        "m": 4,
+        "rho_exact": "1/2",
+        "characteristic_polynomial_ascending_exact": [
+          "1/16",
+          "-1/2",
+          "3/2",
+          "-2",
+          "1"
+        ],
+        "qsd_exact": [
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        "qsd_mean_exact": "2",
+        "mean_vector_exact": [
+          "8",
+          "6",
+          "4",
+          "2"
+        ],
+        "mean_from_s0_exact": "8",
+        "mean_from_s0_decimal": "8.000000000000",
+        "mean_from_last_exact": "2",
+        "s_0_to_11_exact": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "15/16",
+          "13/16",
+          "21/32",
+          "1/2",
+          "93/256",
+          "65/256",
+          "11/64",
+          "29/256"
+        ],
+        "binomial_formula_matches_first_12": true,
+        "qsd_matches_last_basis_vector": true,
+        "mean_equals_2m": true,
+        "qsd_mean_equals_2": true
+      },
+      {
+        "m": 5,
+        "rho_exact": "1/2",
+        "characteristic_polynomial_ascending_exact": [
+          "-1/32",
+          "5/16",
+          "-5/4",
+          "5/2",
+          "-5/2",
+          "1"
+        ],
+        "qsd_exact": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        "qsd_mean_exact": "2",
+        "mean_vector_exact": [
+          "10",
+          "8",
+          "6",
+          "4",
+          "2"
+        ],
+        "mean_from_s0_exact": "10",
+        "mean_from_s0_decimal": "10.000000000000",
+        "mean_from_last_exact": "2",
+        "s_0_to_11_exact": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "31/32",
+          "57/64",
+          "99/128",
+          "163/256",
+          "1/2",
+          "193/512",
+          "281/1024"
+        ],
+        "binomial_formula_matches_first_12": true,
+        "qsd_matches_last_basis_vector": true,
+        "mean_equals_2m": true,
+        "qsd_mean_equals_2": true
+      },
+      {
+        "m": 6,
+        "rho_exact": "1/2",
+        "characteristic_polynomial_ascending_exact": [
+          "1/64",
+          "-3/16",
+          "15/16",
+          "-5/2",
+          "15/4",
+          "-3",
+          "1"
+        ],
+        "qsd_exact": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        "qsd_mean_exact": "2",
+        "mean_vector_exact": [
+          "12",
+          "10",
+          "8",
+          "6",
+          "4",
+          "2"
+        ],
+        "mean_from_s0_exact": "12",
+        "mean_from_s0_decimal": "12.000000000000",
+        "mean_from_last_exact": "2",
+        "s_0_to_11_exact": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "63/64",
+          "15/16",
+          "219/256",
+          "191/256",
+          "319/512",
+          "1/2"
+        ],
+        "binomial_formula_matches_first_12": true,
+        "qsd_matches_last_basis_vector": true,
+        "mean_equals_2m": true,
+        "qsd_mean_equals_2": true
+      },
+      {
+        "m": 7,
+        "rho_exact": "1/2",
+        "characteristic_polynomial_ascending_exact": [
+          "-1/128",
+          "7/64",
+          "-21/32",
+          "35/16",
+          "-35/8",
+          "21/4",
+          "-7/2",
+          "1"
+        ],
+        "qsd_exact": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        "qsd_mean_exact": "2",
+        "mean_vector_exact": [
+          "14",
+          "12",
+          "10",
+          "8",
+          "6",
+          "4",
+          "2"
+        ],
+        "mean_from_s0_exact": "14",
+        "mean_from_s0_decimal": "14.000000000000",
+        "mean_from_last_exact": "2",
+        "s_0_to_11_exact": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "127/128",
+          "247/256",
+          "233/256",
+          "53/64",
+          "743/1024"
+        ],
+        "binomial_formula_matches_first_12": true,
+        "qsd_matches_last_basis_vector": true,
+        "mean_equals_2m": true,
+        "qsd_mean_equals_2": true
+      },
+      {
+        "m": 8,
+        "rho_exact": "1/2",
+        "characteristic_polynomial_ascending_exact": [
+          "1/256",
+          "-1/16",
+          "7/16",
+          "-7/4",
+          "35/8",
+          "-7",
+          "7",
+          "-4",
+          "1"
+        ],
+        "qsd_exact": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        "qsd_mean_exact": "2",
+        "mean_vector_exact": [
+          "16",
+          "14",
+          "12",
+          "10",
+          "8",
+          "6",
+          "4",
+          "2"
+        ],
+        "mean_from_s0_exact": "16",
+        "mean_from_s0_decimal": "16.000000000000",
+        "mean_from_last_exact": "2",
+        "s_0_to_11_exact": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "255/256",
+          "251/256",
+          "121/128",
+          "227/256"
+        ],
+        "binomial_formula_matches_first_12": true,
+        "qsd_matches_last_basis_vector": true,
+        "mean_equals_2m": true,
+        "qsd_mean_equals_2": true
+      }
+    ],
+    "all_binomial_formula_checks_pass": true,
+    "mean_multiplier_formula": "E_{s0}[tau]=2m, E_{s_{m-1}}[tau]=2 for every m>=1"
+  },
+  "nilpotent_family": {
+    "description": "Nilpotent deterministic shift Q_m with rho=0 for every m; from s0, tau=m deterministically, so a fixed spectral radius 0 coexists with unbounded (linear in m) mean lifetime and finite-support survival.",
+    "rows": [
+      {
+        "m": 1,
+        "rho_exact": "0",
+        "characteristic_polynomial_ascending_exact": [
+          "0",
+          "1"
+        ],
+        "qsd_exact": [
+          "1"
+        ],
+        "qsd_mean_exact": "1",
+        "mean_vector_exact": [
+          "1"
+        ],
+        "mean_from_s0_exact": "1",
+        "mean_from_s0_decimal": "1.000000000000",
+        "s_0_to_m_plus_1_exact": [
+          "1",
+          "0",
+          "0"
+        ],
+        "step_survival_matches": true,
+        "qsd_matches_last_basis_vector": true,
+        "mean_equals_m": true
+      },
+      {
+        "m": 2,
+        "rho_exact": "0",
+        "characteristic_polynomial_ascending_exact": [
+          "0",
+          "0",
+          "1"
+        ],
+        "qsd_exact": [
+          "0",
+          "1"
+        ],
+        "qsd_mean_exact": "1",
+        "mean_vector_exact": [
+          "2",
+          "1"
+        ],
+        "mean_from_s0_exact": "2",
+        "mean_from_s0_decimal": "2.000000000000",
+        "s_0_to_m_plus_1_exact": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "step_survival_matches": true,
+        "qsd_matches_last_basis_vector": true,
+        "mean_equals_m": true
+      },
+      {
+        "m": 3,
+        "rho_exact": "0",
+        "characteristic_polynomial_ascending_exact": [
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        "qsd_exact": [
+          "0",
+          "0",
+          "1"
+        ],
+        "qsd_mean_exact": "1",
+        "mean_vector_exact": [
+          "3",
+          "2",
+          "1"
+        ],
+        "mean_from_s0_exact": "3",
+        "mean_from_s0_decimal": "3.000000000000",
+        "s_0_to_m_plus_1_exact": [
+          "1",
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "step_survival_matches": true,
+        "qsd_matches_last_basis_vector": true,
+        "mean_equals_m": true
+      },
+      {
+        "m": 4,
+        "rho_exact": "0",
+        "characteristic_polynomial_ascending_exact": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        "qsd_exact": [
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        "qsd_mean_exact": "1",
+        "mean_vector_exact": [
+          "4",
+          "3",
+          "2",
+          "1"
+        ],
+        "mean_from_s0_exact": "4",
+        "mean_from_s0_decimal": "4.000000000000",
+        "s_0_to_m_plus_1_exact": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "step_survival_matches": true,
+        "qsd_matches_last_basis_vector": true,
+        "mean_equals_m": true
+      },
+      {
+        "m": 5,
+        "rho_exact": "0",
+        "characteristic_polynomial_ascending_exact": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        "qsd_exact": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        "qsd_mean_exact": "1",
+        "mean_vector_exact": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ],
+        "mean_from_s0_exact": "5",
+        "mean_from_s0_decimal": "5.000000000000",
+        "s_0_to_m_plus_1_exact": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "step_survival_matches": true,
+        "qsd_matches_last_basis_vector": true,
+        "mean_equals_m": true
+      },
+      {
+        "m": 6,
+        "rho_exact": "0",
+        "characteristic_polynomial_ascending_exact": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        "qsd_exact": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        "qsd_mean_exact": "1",
+        "mean_vector_exact": [
+          "6",
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ],
+        "mean_from_s0_exact": "6",
+        "mean_from_s0_decimal": "6.000000000000",
+        "s_0_to_m_plus_1_exact": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "step_survival_matches": true,
+        "qsd_matches_last_basis_vector": true,
+        "mean_equals_m": true
+      },
+      {
+        "m": 7,
+        "rho_exact": "0",
+        "characteristic_polynomial_ascending_exact": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        "qsd_exact": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        "qsd_mean_exact": "1",
+        "mean_vector_exact": [
+          "7",
+          "6",
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ],
+        "mean_from_s0_exact": "7",
+        "mean_from_s0_decimal": "7.000000000000",
+        "s_0_to_m_plus_1_exact": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "step_survival_matches": true,
+        "qsd_matches_last_basis_vector": true,
+        "mean_equals_m": true
+      },
+      {
+        "m": 8,
+        "rho_exact": "0",
+        "characteristic_polynomial_ascending_exact": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        "qsd_exact": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        "qsd_mean_exact": "1",
+        "mean_vector_exact": [
+          "8",
+          "7",
+          "6",
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ],
+        "mean_from_s0_exact": "8",
+        "mean_from_s0_decimal": "8.000000000000",
+        "s_0_to_m_plus_1_exact": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "step_survival_matches": true,
+        "qsd_matches_last_basis_vector": true,
+        "mean_equals_m": true
+      }
+    ],
+    "all_step_checks_pass": true,
+    "all_means_equal_m": true
+  },
+  "unfold_boundary": {
+    "eps_0": {
+      "eps_exact": "0",
+      "chain": {
+        "labels": [
+          "s0",
+          "s1"
+        ],
+        "size": 2,
+        "Q_exact": [
+          [
+            "1/2",
+            "1/2"
+          ],
+          [
+            "0",
+            "1/2"
+          ]
+        ],
+        "Q_decimal": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.0,
+            0.5
+          ]
+        ],
+        "row_sums_exact": [
+          "1",
+          "1/2"
+        ],
+        "defects_exact": [
+          "0",
+          "1/2"
+        ],
+        "row_sums_decimal": [
+          1.0,
+          0.5
+        ],
+        "defects_decimal": [
+          0.0,
+          0.5
+        ]
+      },
+      "characteristic_polynomial_ascending_exact": [
+        "1/4",
+        "-1",
+        "1"
+      ],
+      "is_irreducible": false,
+      "is_primitive": false,
+      "period": null,
+      "mean_vector_exact": [
+        "4",
+        "2"
+      ],
+      "mean_e0_exact": "4",
+      "mean_e1_exact": "2",
+      "mean_e0_decimal": "4.000000000000",
+      "mean_e1_decimal": "2.000000000000",
+      "survival_e0_exact": [
+        "1",
+        "1",
+        "3/4",
+        "1/2",
+        "5/16",
+        "3/16",
+        "7/64",
+        "1/16"
+      ],
+      "survival_e1_exact": [
+        "1",
+        "1/2",
+        "1/4",
+        "1/8",
+        "1/16",
+        "1/32",
+        "1/64",
+        "1/128"
+      ],
+      "generating_denominator_D_asc_exact": [
+        "1",
+        "-1",
+        "1/4"
+      ],
+      "generating_numerator_e0_N_asc_exact": [
+        "1"
+      ],
+      "generating_numerator_e1_N_asc_exact": [
+        "1",
+        "-1/2"
+      ],
+      "rho_exact": "1/2",
+      "qsd_exact": [
+        "0",
+        "1"
+      ],
+      "qsd_mean_exact": "2",
+      "survival_formula_e0": "S_n(e0)=(1+n)2^{-n}",
+      "survival_formula_e1": "S_n(e1)=2^{-n}",
+      "eigenvalues_exact": [
+        "1/2",
+        "1/2"
+      ],
+      "algebraic_multiplicity_of_rho": 2,
+      "jordan_block_size_at_rho": 2,
+      "collatz_bounds_at_x_ones": {
+        "lo_exact": "1/2",
+        "hi_exact": "1",
+        "lo_decimal": "0.500000000000",
+        "hi_decimal": "1.000000000000"
+      }
+    },
+    "eps_1_over_8": {
+      "eps_exact": "1/8",
+      "chain": {
+        "labels": [
+          "s0",
+          "s1"
+        ],
+        "size": 2,
+        "Q_exact": [
+          [
+            "1/2",
+            "1/2"
+          ],
+          [
+            "1/8",
+            "1/2"
+          ]
+        ],
+        "Q_decimal": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.125,
+            0.5
+          ]
+        ],
+        "row_sums_exact": [
+          "1",
+          "5/8"
+        ],
+        "defects_exact": [
+          "0",
+          "3/8"
+        ],
+        "row_sums_decimal": [
+          1.0,
+          0.625
+        ],
+        "defects_decimal": [
+          0.0,
+          0.375
+        ]
+      },
+      "characteristic_polynomial_ascending_exact": [
+        "3/16",
+        "-1",
+        "1"
+      ],
+      "is_irreducible": true,
+      "is_primitive": true,
+      "period": 1,
+      "mean_vector_exact": [
+        "16/3",
+        "10/3"
+      ],
+      "mean_e0_exact": "16/3",
+      "mean_e1_exact": "10/3",
+      "mean_e0_decimal": "5.333333333333",
+      "mean_e1_decimal": "3.333333333333",
+      "survival_e0_exact": [
+        "1",
+        "1",
+        "13/16",
+        "5/8",
+        "121/256",
+        "91/256",
+        "1093/4096",
+        "205/1024"
+      ],
+      "survival_e1_exact": [
+        "1",
+        "5/8",
+        "7/16",
+        "41/128",
+        "61/256",
+        "365/2048",
+        "547/4096",
+        "3281/32768"
+      ],
+      "generating_denominator_D_asc_exact": [
+        "1",
+        "-1",
+        "3/16"
+      ],
+      "generating_numerator_e0_N_asc_exact": [
+        "1"
+      ],
+      "generating_numerator_e1_N_asc_exact": [
+        "1",
+        "-3/8"
+      ],
+      "rho_exact": "3/4",
+      "rho_decimal": "0.750000000000",
+      "eigenvalues_exact": [
+        "1/4",
+        "3/4"
+      ],
+      "qsd_exact": [
+        "1/3",
+        "2/3"
+      ],
+      "qsd_mean_exact": "4",
+      "right_eigenvector_l_dot_r_one_exact": [
+        "3/2",
+        "3/4"
+      ],
+      "doob_transform_exact": [
+        [
+          "2/3",
+          "1/3"
+        ],
+        [
+          "1/3",
+          "2/3"
+        ]
+      ],
+      "doob_stationary_pi_l_times_r_exact": [
+        "1/2",
+        "1/2"
+      ],
+      "survival_formula_e0": "S_n(e0)=(3/2)(3/4)^n-(1/2)(1/4)^n",
+      "survival_formula_e1": "S_n(e1)=(3/4)^{n+1}+(1/4)^{n+1}",
+      "collatz_bounds_at_x_ones": {
+        "lo_exact": "5/8",
+        "hi_exact": "1",
+        "lo_decimal": "0.625000000000",
+        "hi_decimal": "1.000000000000"
+      },
+      "collatz_exact_at_r": {
+        "lo_exact": "3/4",
+        "hi_exact": "3/4",
+        "lo_decimal": "0.750000000000",
+        "hi_decimal": "0.750000000000"
+      }
+    },
+    "description": "Reducibility-breaking perturbation Q_eps; eps=0 has repeated Perron eigenvalue 1/2 (Jordan block, polynomial tail, exact rho=1/2); eps=1/8 is primitive with eigenvalues 3/4,1/4, rho=3/4 and pure asymptotic exponential decay. Spectral radius jumps as 1/2+sqrt(eps/2).",
+    "general_eigenvalue_formula": "lambda_pm = 1/2 +/- sqrt(eps/2); rho = 1/2+sqrt(eps/2) for 0<eps<=1/2"
+  },
+  "bottleneck_families": {
+    "description": "Two-state entry-plus-slow-state family Q=[[0,q],[0,1-p]]. rho=1-p and QSD=e1 mean 1/p, while E_entry=1+q/p depends on the declared initial state; the ratio can be exponential, linear, bounded, or infinite.",
+    "families": {
+      "A_q_eq_p_eq_2_pow_minus_N": {
+        "formula": "q_N=p_N=2^{-N}; rho=1-2^{-N}; QSD mean=2^N; E_entry=1+q/p=2",
+        "rows": [
+          {
+            "N": 1,
+            "q_exact": "1/2",
+            "p_exact": "1/2",
+            "rho_exact": "1/2",
+            "rho_decimal": "0.500000000000",
+            "qsd_mean_exact": "2",
+            "qsd_mean_decimal": "2.000000000000",
+            "mean_from_entry_exact": "2",
+            "mean_from_entry_decimal": "2.000000000000",
+            "qsd_exact": [
+              "0",
+              "1"
+            ],
+            "ratio_qsd_over_entry_exact": "1"
+          },
+          {
+            "N": 2,
+            "q_exact": "1/4",
+            "p_exact": "1/4",
+            "rho_exact": "3/4",
+            "rho_decimal": "0.750000000000",
+            "qsd_mean_exact": "4",
+            "qsd_mean_decimal": "4.000000000000",
+            "mean_from_entry_exact": "2",
+            "mean_from_entry_decimal": "2.000000000000",
+            "qsd_exact": [
+              "0",
+              "1"
+            ],
+            "ratio_qsd_over_entry_exact": "2"
+          },
+          {
+            "N": 3,
+            "q_exact": "1/8",
+            "p_exact": "1/8",
+            "rho_exact": "7/8",
+            "rho_decimal": "0.875000000000",
+            "qsd_mean_exact": "8",
+            "qsd_mean_decimal": "8.000000000000",
+            "mean_from_entry_exact": "2",
+            "mean_from_entry_decimal": "2.000000000000",
+            "qsd_exact": [
+              "0",
+              "1"
+            ],
+            "ratio_qsd_over_entry_exact": "4"
+          },
+          {
+            "N": 4,
+            "q_exact": "1/16",
+            "p_exact": "1/16",
+            "rho_exact": "15/16",
+            "rho_decimal": "0.937500000000",
+            "qsd_mean_exact": "16",
+            "qsd_mean_decimal": "16.000000000000",
+            "mean_from_entry_exact": "2",
+            "mean_from_entry_decimal": "2.000000000000",
+            "qsd_exact": [
+              "0",
+              "1"
+            ],
+            "ratio_qsd_over_entry_exact": "8"
+          },
+          {
+            "N": 5,
+            "q_exact": "1/32",
+            "p_exact": "1/32",
+            "rho_exact": "31/32",
+            "rho_decimal": "0.968750000000",
+            "qsd_mean_exact": "32",
+            "qsd_mean_decimal": "32.000000000000",
+            "mean_from_entry_exact": "2",
+            "mean_from_entry_decimal": "2.000000000000",
+            "qsd_exact": [
+              "0",
+              "1"
+            ],
+            "ratio_qsd_over_entry_exact": "16"
+          },
+          {
+            "N": 6,
+            "q_exact": "1/64",
+            "p_exact": "1/64",
+            "rho_exact": "63/64",
+            "rho_decimal": "0.984375000000",
+            "qsd_mean_exact": "64",
+            "qsd_mean_decimal": "64.000000000000",
+            "mean_from_entry_exact": "2",
+            "mean_from_entry_decimal": "2.000000000000",
+            "qsd_exact": [
+              "0",
+              "1"
+            ],
+            "ratio_qsd_over_entry_exact": "32"
+          },
+          {
+            "N": 7,
+            "q_exact": "1/128",
+            "p_exact": "1/128",
+            "rho_exact": "127/128",
+            "rho_decimal": "0.992187500000",
+            "qsd_mean_exact": "128",
+            "qsd_mean_decimal": "128.000000000000",
+            "mean_from_entry_exact": "2",
+            "mean_from_entry_decimal": "2.000000000000",
+            "qsd_exact": [
+              "0",
+              "1"
+            ],
+            "ratio_qsd_over_entry_exact": "64"
+          },
+          {
+            "N": 8,
+            "q_exact": "1/256",
+            "p_exact": "1/256",
+            "rho_exact": "255/256",
+            "rho_decimal": "0.996093750000",
+            "qsd_mean_exact": "256",
+            "qsd_mean_decimal": "256.000000000000",
+            "mean_from_entry_exact": "2",
+            "mean_from_entry_decimal": "2.000000000000",
+            "qsd_exact": [
+              "0",
+              "1"
+            ],
+            "ratio_qsd_over_entry_exact": "128"
+          }
+        ]
+      },
+      "B_q_1_over_N_p_1_over_N2": {
+        "formula": "q_N=1/N, p_N=1/N^2; rho=1-1/N^2; QSD mean=N^2; E_entry=1+N",
+        "rows": [
+          {
+            "N": 2,
+            "q_exact": "1/2",
+            "p_exact": "1/4",
+            "rho_exact": "3/4",
+            "qsd_mean_exact": "4",
+            "mean_from_entry_exact": "3",
+            "qsd_exact": [
+              "0",
+              "1"
+            ],
+            "ratio_qsd_over_entry_exact": "4/3"
+          },
+          {
+            "N": 3,
+            "q_exact": "1/3",
+            "p_exact": "1/9",
+            "rho_exact": "8/9",
+            "qsd_mean_exact": "9",
+            "mean_from_entry_exact": "4",
+            "qsd_exact": [
+              "0",
+              "1"
+            ],
+            "ratio_qsd_over_entry_exact": "9/4"
+          },
+          {
+            "N": 4,
+            "q_exact": "1/4",
+            "p_exact": "1/16",
+            "rho_exact": "15/16",
+            "qsd_mean_exact": "16",
+            "mean_from_entry_exact": "5",
+            "qsd_exact": [
+              "0",
+              "1"
+            ],
+            "ratio_qsd_over_entry_exact": "16/5"
+          },
+          {
+            "N": 5,
+            "q_exact": "1/5",
+            "p_exact": "1/25",
+            "rho_exact": "24/25",
+            "qsd_mean_exact": "25",
+            "mean_from_entry_exact": "6",
+            "qsd_exact": [
+              "0",
+              "1"
+            ],
+            "ratio_qsd_over_entry_exact": "25/6"
+          },
+          {
+            "N": 6,
+            "q_exact": "1/6",
+            "p_exact": "1/36",
+            "rho_exact": "35/36",
+            "qsd_mean_exact": "36",
+            "mean_from_entry_exact": "7",
+            "qsd_exact": [
+              "0",
+              "1"
+            ],
+            "ratio_qsd_over_entry_exact": "36/7"
+          },
+          {
+            "N": 7,
+            "q_exact": "1/7",
+            "p_exact": "1/49",
+            "rho_exact": "48/49",
+            "qsd_mean_exact": "49",
+            "mean_from_entry_exact": "8",
+            "qsd_exact": [
+              "0",
+              "1"
+            ],
+            "ratio_qsd_over_entry_exact": "49/8"
+          },
+          {
+            "N": 8,
+            "q_exact": "1/8",
+            "p_exact": "1/64",
+            "rho_exact": "63/64",
+            "qsd_mean_exact": "64",
+            "mean_from_entry_exact": "9",
+            "qsd_exact": [
+              "0",
+              "1"
+            ],
+            "ratio_qsd_over_entry_exact": "64/9"
+          }
+        ]
+      },
+      "C_q_half_p_2_pow_minus_N": {
+        "formula": "q_N=1/2, p_N=2^{-N}; rho=1-2^{-N}; QSD mean=2^N; E_entry=1+2^{N-1}",
+        "rows": [
+          {
+            "N": 1,
+            "q_exact": "1/2",
+            "p_exact": "1/2",
+            "rho_exact": "1/2",
+            "qsd_mean_exact": "2",
+            "mean_from_entry_exact": "2",
+            "qsd_exact": [
+              "0",
+              "1"
+            ],
+            "ratio_qsd_over_entry_exact": "1"
+          },
+          {
+            "N": 2,
+            "q_exact": "1/2",
+            "p_exact": "1/4",
+            "rho_exact": "3/4",
+            "qsd_mean_exact": "4",
+            "mean_from_entry_exact": "3",
+            "qsd_exact": [
+              "0",
+              "1"
+            ],
+            "ratio_qsd_over_entry_exact": "4/3"
+          },
+          {
+            "N": 3,
+            "q_exact": "1/2",
+            "p_exact": "1/8",
+            "rho_exact": "7/8",
+            "qsd_mean_exact": "8",
+            "mean_from_entry_exact": "5",
+            "qsd_exact": [
+              "0",
+              "1"
+            ],
+            "ratio_qsd_over_entry_exact": "8/5"
+          },
+          {
+            "N": 4,
+            "q_exact": "1/2",
+            "p_exact": "1/16",
+            "rho_exact": "15/16",
+            "qsd_mean_exact": "16",
+            "mean_from_entry_exact": "9",
+            "qsd_exact": [
+              "0",
+              "1"
+            ],
+            "ratio_qsd_over_entry_exact": "16/9"
+          },
+          {
+            "N": 5,
+            "q_exact": "1/2",
+            "p_exact": "1/32",
+            "rho_exact": "31/32",
+            "qsd_mean_exact": "32",
+            "mean_from_entry_exact": "17",
+            "qsd_exact": [
+              "0",
+              "1"
+            ],
+            "ratio_qsd_over_entry_exact": "32/17"
+          },
+          {
+            "N": 6,
+            "q_exact": "1/2",
+            "p_exact": "1/64",
+            "rho_exact": "63/64",
+            "qsd_mean_exact": "64",
+            "mean_from_entry_exact": "33",
+            "qsd_exact": [
+              "0",
+              "1"
+            ],
+            "ratio_qsd_over_entry_exact": "64/33"
+          },
+          {
+            "N": 7,
+            "q_exact": "1/2",
+            "p_exact": "1/128",
+            "rho_exact": "127/128",
+            "qsd_mean_exact": "128",
+            "mean_from_entry_exact": "65",
+            "qsd_exact": [
+              "0",
+              "1"
+            ],
+            "ratio_qsd_over_entry_exact": "128/65"
+          },
+          {
+            "N": 8,
+            "q_exact": "1/2",
+            "p_exact": "1/256",
+            "rho_exact": "255/256",
+            "qsd_mean_exact": "256",
+            "mean_from_entry_exact": "129",
+            "qsd_exact": [
+              "0",
+              "1"
+            ],
+            "ratio_qsd_over_entry_exact": "256/129"
+          }
+        ]
+      },
+      "D_q_1_p_0_positive_survival": {
+        "formula": "q=1,p=0; Q=[[0,1],[0,1]]; rho=1; E_entry=infinity; survival probability 1",
+        "Q_exact": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "row_sums_exact": [
+          "1",
+          "1"
+        ],
+        "defects_exact": [
+          "0",
+          "0"
+        ],
+        "rho_exact": "1",
+        "survival_from_entry_exact": "S_n(entry)=1 for all n>=0",
+        "qsd_exact": [
+          "0",
+          "1"
+        ],
+        "qsd_mean": "infinity"
+      }
+    }
+  },
+  "uniform_families": {
+    "description": "Uniform kernel Q_N=(1-p_N)I_3 on three transient states: exact rho=1-p_N, uniform law is a QSD (Q is reducible with three equal diagonal classes, so QSDs are non-unique), S_n=(1-p_N)^n, and E=1/p_N from every state. p_N controls exponential/linear/quadratic lifetime classes exactly.",
+    "families": {
+      "exponential_p_2_pow_minus_N": {
+        "formula": "p_N=2^{-N}; rho=1-2^{-N}; E=2^N exponential in N",
+        "k": 3,
+        "rows": [
+          {
+            "N": 2,
+            "p_exact": "1/4",
+            "rho_exact": "3/4",
+            "rho_decimal": "0.750000000000",
+            "qsd_exact": [
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            "qsd_mean_exact": "4",
+            "qsd_mean_decimal": "4.000000000000",
+            "mean_vector_exact": [
+              "4",
+              "4",
+              "4"
+            ],
+            "mean_from_e0_exact": "4"
+          },
+          {
+            "N": 3,
+            "p_exact": "1/8",
+            "rho_exact": "7/8",
+            "rho_decimal": "0.875000000000",
+            "qsd_exact": [
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            "qsd_mean_exact": "8",
+            "qsd_mean_decimal": "8.000000000000",
+            "mean_vector_exact": [
+              "8",
+              "8",
+              "8"
+            ],
+            "mean_from_e0_exact": "8"
+          },
+          {
+            "N": 4,
+            "p_exact": "1/16",
+            "rho_exact": "15/16",
+            "rho_decimal": "0.937500000000",
+            "qsd_exact": [
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            "qsd_mean_exact": "16",
+            "qsd_mean_decimal": "16.000000000000",
+            "mean_vector_exact": [
+              "16",
+              "16",
+              "16"
+            ],
+            "mean_from_e0_exact": "16"
+          },
+          {
+            "N": 5,
+            "p_exact": "1/32",
+            "rho_exact": "31/32",
+            "rho_decimal": "0.968750000000",
+            "qsd_exact": [
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            "qsd_mean_exact": "32",
+            "qsd_mean_decimal": "32.000000000000",
+            "mean_vector_exact": [
+              "32",
+              "32",
+              "32"
+            ],
+            "mean_from_e0_exact": "32"
+          },
+          {
+            "N": 6,
+            "p_exact": "1/64",
+            "rho_exact": "63/64",
+            "rho_decimal": "0.984375000000",
+            "qsd_exact": [
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            "qsd_mean_exact": "64",
+            "qsd_mean_decimal": "64.000000000000",
+            "mean_vector_exact": [
+              "64",
+              "64",
+              "64"
+            ],
+            "mean_from_e0_exact": "64"
+          },
+          {
+            "N": 7,
+            "p_exact": "1/128",
+            "rho_exact": "127/128",
+            "rho_decimal": "0.992187500000",
+            "qsd_exact": [
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            "qsd_mean_exact": "128",
+            "qsd_mean_decimal": "128.000000000000",
+            "mean_vector_exact": [
+              "128",
+              "128",
+              "128"
+            ],
+            "mean_from_e0_exact": "128"
+          },
+          {
+            "N": 8,
+            "p_exact": "1/256",
+            "rho_exact": "255/256",
+            "rho_decimal": "0.996093750000",
+            "qsd_exact": [
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            "qsd_mean_exact": "256",
+            "qsd_mean_decimal": "256.000000000000",
+            "mean_vector_exact": [
+              "256",
+              "256",
+              "256"
+            ],
+            "mean_from_e0_exact": "256"
+          }
+        ]
+      },
+      "linear_p_1_over_N": {
+        "formula": "p_N=1/N; rho=1-1/N; E=N linear in N",
+        "k": 3,
+        "rows": [
+          {
+            "N": 2,
+            "p_exact": "1/2",
+            "rho_exact": "1/2",
+            "rho_decimal": "0.500000000000",
+            "qsd_exact": [
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            "qsd_mean_exact": "2",
+            "qsd_mean_decimal": "2.000000000000",
+            "mean_vector_exact": [
+              "2",
+              "2",
+              "2"
+            ],
+            "mean_from_e0_exact": "2"
+          },
+          {
+            "N": 3,
+            "p_exact": "1/3",
+            "rho_exact": "2/3",
+            "rho_decimal": "0.666666666667",
+            "qsd_exact": [
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            "qsd_mean_exact": "3",
+            "qsd_mean_decimal": "3.000000000000",
+            "mean_vector_exact": [
+              "3",
+              "3",
+              "3"
+            ],
+            "mean_from_e0_exact": "3"
+          },
+          {
+            "N": 4,
+            "p_exact": "1/4",
+            "rho_exact": "3/4",
+            "rho_decimal": "0.750000000000",
+            "qsd_exact": [
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            "qsd_mean_exact": "4",
+            "qsd_mean_decimal": "4.000000000000",
+            "mean_vector_exact": [
+              "4",
+              "4",
+              "4"
+            ],
+            "mean_from_e0_exact": "4"
+          },
+          {
+            "N": 5,
+            "p_exact": "1/5",
+            "rho_exact": "4/5",
+            "rho_decimal": "0.800000000000",
+            "qsd_exact": [
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            "qsd_mean_exact": "5",
+            "qsd_mean_decimal": "5.000000000000",
+            "mean_vector_exact": [
+              "5",
+              "5",
+              "5"
+            ],
+            "mean_from_e0_exact": "5"
+          },
+          {
+            "N": 6,
+            "p_exact": "1/6",
+            "rho_exact": "5/6",
+            "rho_decimal": "0.833333333333",
+            "qsd_exact": [
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            "qsd_mean_exact": "6",
+            "qsd_mean_decimal": "6.000000000000",
+            "mean_vector_exact": [
+              "6",
+              "6",
+              "6"
+            ],
+            "mean_from_e0_exact": "6"
+          },
+          {
+            "N": 7,
+            "p_exact": "1/7",
+            "rho_exact": "6/7",
+            "rho_decimal": "0.857142857143",
+            "qsd_exact": [
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            "qsd_mean_exact": "7",
+            "qsd_mean_decimal": "7.000000000000",
+            "mean_vector_exact": [
+              "7",
+              "7",
+              "7"
+            ],
+            "mean_from_e0_exact": "7"
+          },
+          {
+            "N": 8,
+            "p_exact": "1/8",
+            "rho_exact": "7/8",
+            "rho_decimal": "0.875000000000",
+            "qsd_exact": [
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            "qsd_mean_exact": "8",
+            "qsd_mean_decimal": "8.000000000000",
+            "mean_vector_exact": [
+              "8",
+              "8",
+              "8"
+            ],
+            "mean_from_e0_exact": "8"
+          }
+        ]
+      },
+      "quadratic_p_1_over_N2": {
+        "formula": "p_N=1/N^2; rho=1-1/N^2; E=N^2 quadratic in N",
+        "k": 3,
+        "rows": [
+          {
+            "N": 2,
+            "p_exact": "1/4",
+            "rho_exact": "3/4",
+            "rho_decimal": "0.750000000000",
+            "qsd_exact": [
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            "qsd_mean_exact": "4",
+            "qsd_mean_decimal": "4.000000000000",
+            "mean_vector_exact": [
+              "4",
+              "4",
+              "4"
+            ],
+            "mean_from_e0_exact": "4"
+          },
+          {
+            "N": 3,
+            "p_exact": "1/9",
+            "rho_exact": "8/9",
+            "rho_decimal": "0.888888888889",
+            "qsd_exact": [
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            "qsd_mean_exact": "9",
+            "qsd_mean_decimal": "9.000000000000",
+            "mean_vector_exact": [
+              "9",
+              "9",
+              "9"
+            ],
+            "mean_from_e0_exact": "9"
+          },
+          {
+            "N": 4,
+            "p_exact": "1/16",
+            "rho_exact": "15/16",
+            "rho_decimal": "0.937500000000",
+            "qsd_exact": [
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            "qsd_mean_exact": "16",
+            "qsd_mean_decimal": "16.000000000000",
+            "mean_vector_exact": [
+              "16",
+              "16",
+              "16"
+            ],
+            "mean_from_e0_exact": "16"
+          },
+          {
+            "N": 5,
+            "p_exact": "1/25",
+            "rho_exact": "24/25",
+            "rho_decimal": "0.960000000000",
+            "qsd_exact": [
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            "qsd_mean_exact": "25",
+            "qsd_mean_decimal": "25.000000000000",
+            "mean_vector_exact": [
+              "25",
+              "25",
+              "25"
+            ],
+            "mean_from_e0_exact": "25"
+          },
+          {
+            "N": 6,
+            "p_exact": "1/36",
+            "rho_exact": "35/36",
+            "rho_decimal": "0.972222222222",
+            "qsd_exact": [
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            "qsd_mean_exact": "36",
+            "qsd_mean_decimal": "36.000000000000",
+            "mean_vector_exact": [
+              "36",
+              "36",
+              "36"
+            ],
+            "mean_from_e0_exact": "36"
+          },
+          {
+            "N": 7,
+            "p_exact": "1/49",
+            "rho_exact": "48/49",
+            "rho_decimal": "0.979591836735",
+            "qsd_exact": [
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            "qsd_mean_exact": "49",
+            "qsd_mean_decimal": "49.000000000000",
+            "mean_vector_exact": [
+              "49",
+              "49",
+              "49"
+            ],
+            "mean_from_e0_exact": "49"
+          },
+          {
+            "N": 8,
+            "p_exact": "1/64",
+            "rho_exact": "63/64",
+            "rho_decimal": "0.984375000000",
+            "qsd_exact": [
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            "qsd_mean_exact": "64",
+            "qsd_mean_decimal": "64.000000000000",
+            "mean_vector_exact": [
+              "64",
+              "64",
+              "64"
+            ],
+            "mean_from_e0_exact": "64"
+          }
+        ]
+      }
+    }
+  },
+  "register_world": {
+    "description": "Exact 2-node complete-pair L=2 Lane-C symmetric register world: 12 states (11 transient + all-zero extinction), 7 one-site-write events, uniform enabled-event selection. Exact seed mean 136/43, matching Round 2 A2/A4. Principal 9-state SCC spectral radius bracketed by an exact rational Collatz-Wielandt certificate.",
+    "n": 2,
+    "kind": "complete",
+    "L": 2,
+    "pairs": [
+      [
+        0,
+        1
+      ]
+    ],
+    "transient_states": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        2
+      ]
+    ],
+    "transient_labels": [
+      "001",
+      "002",
+      "010",
+      "011",
+      "012",
+      "100",
+      "101",
+      "102",
+      "110",
+      "111",
+      "112"
+    ],
+    "initial_state": [
+      1,
+      0,
+      0
+    ],
+    "initial_index": 5,
+    "zero_state": [
+      0,
+      0,
+      0
+    ],
+    "chain": {
+      "labels": [
+        "001",
+        "002",
+        "010",
+        "011",
+        "012",
+        "100",
+        "101",
+        "102",
+        "110",
+        "111",
+        "112"
+      ],
+      "size": 11,
+      "Q_exact": [
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "1/2",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "1/3",
+          "0",
+          "1/3",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1/3",
+          "0"
+        ],
+        [
+          "0",
+          "1/3",
+          "0",
+          "1/3",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1/3"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1/2",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "1/3",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1/3",
+          "0",
+          "0",
+          "0",
+          "1/3",
+          "0"
+        ],
+        [
+          "0",
+          "1/3",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1/3",
+          "0",
+          "0",
+          "0",
+          "1/3"
+        ],
+        [
+          "0",
+          "0",
+          "1/2",
+          "0",
+          "0",
+          "1/2",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "1/4",
+          "0",
+          "0",
+          "1/4",
+          "0",
+          "1/4",
+          "0",
+          "1/4"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "1/3",
+          "0",
+          "0",
+          "1/3",
+          "0",
+          "1/3",
+          "0"
+        ]
+      ],
+      "Q_decimal": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.3333333333333333,
+          0.0,
+          0.3333333333333333,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.3333333333333333,
+          0.0
+        ],
+        [
+          0.0,
+          0.3333333333333333,
+          0.0,
+          0.3333333333333333,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.3333333333333333
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.3333333333333333,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.3333333333333333,
+          0.0,
+          0.0,
+          0.0,
+          0.3333333333333333,
+          0.0
+        ],
+        [
+          0.0,
+          0.3333333333333333,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.3333333333333333,
+          0.0,
+          0.0,
+          0.0,
+          0.3333333333333333
+        ],
+        [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.25,
+          0.0,
+          0.0,
+          0.25,
+          0.0,
+          0.25,
+          0.0,
+          0.25
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.3333333333333333,
+          0.0,
+          0.0,
+          0.3333333333333333,
+          0.0,
+          0.3333333333333333,
+          0.0
+        ]
+      ],
+      "row_sums_exact": [
+        "0",
+        "1",
+        "1/2",
+        "1",
+        "1",
+        "1/2",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "defects_exact": [
+        "1",
+        "0",
+        "1/2",
+        "0",
+        "0",
+        "1/2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "row_sums_decimal": [
+        0.0,
+        1.0,
+        0.5,
+        1.0,
+        1.0,
+        0.5,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "defects_decimal": [
+        1.0,
+        0.0,
+        0.5,
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "all_states_can_reach_zero": true,
+    "n_states_total_including_zero": 12,
+    "sccs_transient": [
+      {
+        "size": 1,
+        "labels": [
+          "001"
+        ],
+        "states": [
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "row_sums_exact": [
+          "0"
+        ]
+      },
+      {
+        "size": 1,
+        "labels": [
+          "002"
+        ],
+        "states": [
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "row_sums_exact": [
+          "1"
+        ]
+      },
+      {
+        "size": 9,
+        "labels": [
+          "010",
+          "011",
+          "012",
+          "100",
+          "101",
+          "102",
+          "110",
+          "111",
+          "112"
+        ],
+        "states": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        "row_sums_exact": [
+          "1",
+          "1/2"
+        ]
+      }
+    ],
+    "principal_scc_labels": [
+      "010",
+      "011",
+      "012",
+      "100",
+      "101",
+      "102",
+      "110",
+      "111",
+      "112"
+    ],
+    "principal_scc_states": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        2
+      ]
+    ],
+    "principal_scc_Q_exact": [
+      [
+        "0",
+        "1/2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "1/3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1/3",
+        "0"
+      ],
+      [
+        "0",
+        "1/3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1/3"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1/2",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "1/3",
+        "0",
+        "0",
+        "0",
+        "1/3",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1/3",
+        "0",
+        "0",
+        "0",
+        "1/3"
+      ],
+      [
+        "1/2",
+        "0",
+        "0",
+        "1/2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "1/4",
+        "0",
+        "0",
+        "1/4",
+        "0",
+        "1/4",
+        "0",
+        "1/4"
+      ],
+      [
+        "0",
+        "0",
+        "1/3",
+        "0",
+        "0",
+        "1/3",
+        "0",
+        "1/3",
+        "0"
+      ]
+    ],
+    "characteristic_polynomial_all_ascending_exact": [
+      "0",
+      "0",
+      "0",
+      "-1/648",
+      "0",
+      "1/216",
+      "0",
+      "29/216",
+      "0",
+      "-29/36",
+      "0",
+      "1"
+    ],
+    "characteristic_polynomial_factorization": "x^3*(6*x^2-1)*(108*x^6-69*x^4+3*x^2+1)/648",
+    "mean_vector_exact": [
+      "1",
+      "2",
+      "136/43",
+      "186/43",
+      "226/43",
+      "136/43",
+      "186/43",
+      "226/43",
+      "179/43",
+      "250/43",
+      "277/43"
+    ],
+    "mean_initial_exact": "136/43",
+    "mean_initial_decimal": "3.162790697674",
+    "mean_min_exact": "1",
+    "mean_max_exact": "277/43",
+    "mean_min_decimal": "1.000000000000",
+    "mean_max_decimal": "6.441860465116",
+    "survival_initial_n0_to_10_exact": [
+      "1",
+      "1/2",
+      "1/2",
+      "1/4",
+      "1/4",
+      "7/48",
+      "7/48",
+      "47/576",
+      "47/576",
+      "949/20736",
+      "949/20736"
+    ],
+    "generating_denominator_D_asc_exact": [
+      "1",
+      "0",
+      "-29/36",
+      "0",
+      "29/216",
+      "0",
+      "1/216",
+      "0",
+      "-1/648"
+    ],
+    "generating_numerator_initial_N_asc_exact": [
+      "1",
+      "1/2",
+      "-11/36",
+      "-11/72",
+      "-1/54",
+      "5/432",
+      "7/432",
+      "0",
+      "-1/648"
+    ],
+    "generating_D_at_one_exact": "215/648",
+    "generating_N_at_one_exact": "85/81",
+    "generating_ratio_at_one_exact": "136/43",
+    "collatz_vector_on_principal_scc_exact": [
+      "1556/8285",
+      "2809/9996",
+      "3113/8807",
+      "1556/8285",
+      "2809/9996",
+      "3113/8807",
+      "2480/9879",
+      "4254/9605",
+      "1602/3127"
+    ],
+    "rho_bracket_exact": {
+      "lo_exact": "3842931/5136700",
+      "hi_exact": "1967438984/2629799845",
+      "lo_decimal": "0.748132263905",
+      "hi_decimal": "0.748132595620"
+    },
+    "rho_numeric_diagnostic": "0.7481324708067952 (not load-bearing)",
+    "qsd_mean_bracket_exact": {
+      "lo_exact": "5136700/1293769",
+      "hi_exact": "2629799845/662360861",
+      "lo_decimal": "3.970337826923",
+      "hi_decimal": "3.970343055943"
+    },
+    "qsd_mean_numeric_diagnostic": "3.97034... (not load-bearing)",
+    "m_step_bounds_principal_scc": {
+      "10": {
+        "c_m_exact": "0",
+        "C_m_exact": "13433/124416",
+        "c_m_decimal": "0.000000000000",
+        "C_m_decimal": "0.107968428498",
+        "mean_bound_from_initial_lo_exact": "62221/20736",
+        "mean_bound_from_initial_hi_exact": "8682/2581",
+        "mean_bound_lo_decimal": "3.000626929012",
+        "mean_bound_hi_decimal": "3.363812475785",
+        "contains_exact_seed_mean": true
+      },
+      "20": {
+        "c_m_exact": "0",
+        "C_m_exact": "44617772467/7522959753216",
+        "c_m_decimal": "0.000000000000",
+        "C_m_decimal": "0.005930880123",
+        "mean_bound_from_initial_lo_exact": "3954420795023/1253826625536",
+        "mean_bound_from_initial_hi_exact": "23726524770138/7478341980749",
+        "mean_bound_lo_decimal": "3.153881656750",
+        "mean_bound_hi_decimal": "3.172698551526",
+        "contains_exact_seed_mean": true
+      },
+      "30": {
+        "c_m_exact": "0",
+        "C_m_exact": "148185409342674737/454884608478875222016",
+        "c_m_decimal": "0.000000000000",
+        "C_m_decimal": "0.000325764835",
+        "mean_bound_from_initial_lo_exact": "239747035352500208293/75814101413145870336",
+        "mean_bound_from_initial_hi_exact": "1438482212115001249758/454736423069532547279",
+        "mean_bound_lo_decimal": "3.162301351381",
+        "mean_bound_hi_decimal": "3.163331853659",
+        "contains_exact_seed_mean": true
+      }
+    },
+    "identity_residuals_initial": {
+      "survival": [
+        "1",
+        "1/2",
+        "1/2",
+        "1/4",
+        "1/4",
+        "7/48",
+        "7/48",
+        "47/576",
+        "47/576"
+      ],
+      "flux_residuals": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "fundamental_residuals": [
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "mean": "136/43",
+      "generating_minus_linear_mean": "0"
+    },
+    "exact_checks": {
+      "all_12_states_reach_zero": true,
+      "scc_sizes_1_1_9": true,
+      "principal_scc_is_strongly_connected": true,
+      "exact_mean_seed_136_over_43": true,
+      "generating_ratio_equals_seed_mean": true,
+      "collatz_bracket_contains_numeric_rho": true,
+      "qsd_mean_bracket_contains_numeric_qsd_mean": true,
+      "seed_mean_below_qsd_lower_bound": true,
+      "all_m_step_bounds_contain_seed_mean": true
+    },
+    "all_checks_pass": true
+  },
+  "summary": {
+    "exact_finite_identities": [
+      "S_n(mu)=mu Q^n 1; P(tau=n)=mu Q^{n-1}(1-Q1); S_n-S_{n+1}=mu Q^n(1-Q1)",
+      "E_tau=mu (I-Q)^{-1} 1; E[tau(tau-1)]=2 mu ((I-Q)^{-2}-(I-Q)^{-1}) 1",
+      "F(z)=sum_n S_n z^n=N(z)/D(z), D(z)=det(I-zQ), N degree < s; E_tau=F(1) when rho<1",
+      "QSD nu: nu Q=rho nu => S_n(nu)=rho^n, E_nu tau=1/(1-rho), nu(1-Q1)=1-rho, expected visits nu(I-Q)^{-1}=nu/(1-rho)",
+      "Doob h-transform P^h_{ij}=Q_{ij} r_j/(rho r_i) is stochastic; stationary law pi^h_i=l_i r_i; l^T1=1, l^Tr=1"
+    ],
+    "exact_finite_bounds": [
+      "Collatz-Wielandt: min_i (Qx)_i/x_i <= rho(Q) <= max_i (Qx)_i/x_i for every x>0; equivalently min_i(1-(Qx)_i/x_i) <= 1-rho <= max_i(1-(Qx)_i/x_i)",
+      "Row-defect special case x=1: 1-max_i d_i <= rho(Q) <= 1-min_i d_i",
+      "m-step: c_m^{1/m} <= rho(Q) <= C_m^{1/m}, c_m=min_i(Q^m1)_i, C_m=max_i(Q^m1)_i",
+      "m-step lifetime: sum_{j<m}S_j(x)/(1-c_m) <= E_x tau <= sum_{j<m}S_j(x)/(1-C_m) (finite upper when C_m<1)",
+      "If Q^m 1 >= c_m 1 and 1-c_m <= A N^{-p}, then E_x tau >= (1/A) N^p; if Q^m1 <= C_m1 and 1-C_m >= B N^{-q}, then E_x tau <= (m/B) N^q"
+    ],
+    "tail_conditions": [
+      "Fixed finite Q: S_n is a finite sum of n^j lambda^n terms (Jordan decomposition); exponential rate rho with at most polynomial prefactor.",
+      "Primitive Q: S_n(mu) ~ rho^n (mu^T r)(l^T1) with l^T1=1; pure exponential asymptotic, Yaglom limit l.",
+      "Irreducible periodic Q (period d>1): QSD exists exactly (S_n=rho^n from nu) but Yaglom limit from other starts oscillates by residue class (periodic_2state exact counterexample).",
+      "Reducible Q with repeated dominant eigenvalue/Jordan chain length g: polynomial prefactor n^{g-1} rho^n and mean multiplier g (jordan_family exact; Darroch-Seneta \u00a79/Mandl).",
+      "Across families: rho_n near 1 controls spectral timescale, but start-state overlap and dimension/Jordan structure are independent; rho=0 nilpotent chain has mean m, and rho=1-2^{-N} bottleneck has entry mean 2 (exact counterexamples).",
+      "Finite Q with rho<1 absorbs a.s. even when 1-rho is exponentially small; positive survival requires an accessible closed class (rho=1), as in bottleneck D."
+    ],
+    "novelty_position": "No priority claimed for Perron-Frobenius, Collatz-Wielandt, finite absorbing-chain, QSD, phase-type or Doob h-transform theory. The contribution is their exact synthesis in event-step self-maintenance terms, exact rational bounds and identities, and the exact small-model counterexample suite, including the miniature Lane-C world.",
+    "scope": "Finite rational substochastic kernels only; event-step process measure, no global clock; no physical, quantum, gravitational, curvature, dimension or agency claim."
+  },
+  "status": "pass"
+}

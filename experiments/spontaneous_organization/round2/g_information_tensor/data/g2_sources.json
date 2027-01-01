@@ -1,0 +1,49 @@
+{
+  "lane": "G2",
+  "title": "External literature ledger for G2 (representation/coarse-graining invariants)",
+  "fetched": "2026-01-01",
+  "status_legend": {
+    "primary_fetched": "Primary text fetched and read in this session (abstract/full readable text or PDF text).",
+    "secondary_only": "Only secondary statements/standard textbook knowledge; not load-bearing.",
+    "primary_metadata_only": "Bibliographic metadata only."
+  },
+  "entries": [
+    {
+      "id": "JEC2017",
+      "citation": "R. G. James, C. J. Ellison, J. P. Crutchfield, Multivariate Dependence beyond Shannon Information, Entropy 19(10):531 (2017)",
+      "doi": "10.3390/e19100531",
+      "url": "https://www.mdpi.com/1099-4300/19/10/531",
+      "status": "primary_fetched",
+      "notes": "Fetched MDPI HTML readable text. Section 2, Table 1/Table 2 descriptions: dyadic and triadic distributions over three variables each with 4-letter alphabet {0,1,2,3}, eight joint events each probability 1/8, joint entropy H[X,Y,Z]=3 bits; both distributions have identical entropies for every subset (paper states any entropy/mutual information is identical; H[X|Y,Z]=0; I[X:Y|Z]=1 bit; co-information 0). Binary expansion rules given in the Table 2 discussion: dyadic X_0=Y_1, Y_0=Z_1, Z_0=X_1; triadic X_0+Y_0+Z_0=0 mod 2 and X_1=Y_1=Z_1; paper's convention example X=3 -> (X_0,X_1)=(1,1). Limitation: the numeric Table 1 arrays are images and were not present in the extracted text. G2 reconstructs the supports from the paper's stated binary rules under the paper's convention X = X_0 + 2 X_1 and verifies every stated entropy value (singles 2 bits, pairs 3 bits, joint 3 bits), size 8, 8 events of probability 1/8. Used for the entropy-blindness counterexample; no priority claim for the distributions."
+    },
+    {
+      "id": "DVC2000",
+      "citation": "W. Dür, G. Vidal, J. I. Cirac, Three qubits can be entangled in two inequivalent ways, Phys. Rev. A 62:062314 (2000)",
+      "doi": "10.1103/PhysRevA.62.062314",
+      "arxiv": "quant-ph/0005115v2",
+      "url": "https://arxiv.org/pdf/quant-ph/0005115",
+      "status": "primary_fetched",
+      "notes": "Fetched arXiv PDF text. p.1-2 Eq. (1) |GHZ> = 1/sqrt(2)(|000>+|111>), Eq. (2) |W> = 1/sqrt(3)(|001>+|010>+|100>). Abstract and Introduction: two inequivalent kinds of genuine tripartite entanglement under SLOCC; 'the W state retains maximally bipartite entanglement when any one of the three qubits is traced out'; p.2: for GHZ, 'if one of the three qubits is traced out, the remaining state is completely unentangled'. Used only for the named support sets and as prior-art context for the equal-bipartition-rank / different reduced-spectrum contrast. G2 computes flattening ranks, exact 1-site reduced spectra of the normalized flat indicator vectors, and persistence functionals itself; no physical or quantum claim is made."
+    },
+    {
+      "id": "AB1998",
+      "citation": "A. Ashikhmin, A. Barg, Minimal Vectors in Linear Codes, IEEE Trans. Inf. Theory 44(5):2010-2017 (1998)",
+      "doi": "10.1109/18.705569",
+      "url": "https://user.eng.umd.edu/~abarg/reprints/MinimalVectors98.pdf",
+      "status": "primary_fetched",
+      "notes": "Fetched PDF text. Section II-A p.2010: definition of minimal code vector and minimal support (no nonzero codeword with strictly smaller support except proportional); Lemma 2.1 Part 1 p.2010: a support U of a codeword is minimal iff rk(H(U)) = |U|-1, where H is a parity-check matrix. Used only for the standard correspondence: for binary linear codes the minimal difference supports are the circuits of the parity-check column matroid (cocircuits of the generator column matroid). No novelty claimed for this standard matroid/coding correspondence."
+    },
+    {
+      "id": "CT2006",
+      "citation": "T. M. Cover, J. A. Thomas, Elements of Information Theory, 2nd ed., Wiley (2006), Section 2.8 (data processing inequality / monotonicity of relative entropy)",
+      "status": "secondary_only",
+      "notes": "Standard textbook statement: for a Markov chain X->Y->Z, I(X;Y) >= I(X;Z) (Theorem 2.8.1 per secondary web search result citation; numbering not verified against the primary book in this session). Not load-bearing: every monotonicity inequality reported in G2 is proved directly for the declared finite frames/relations, not derived from this reference."
+    }
+  ],
+  "read_only_neighbours": {
+    "G1_note": "notes/spontaneous_organization/round2/G1_information_lower_bounds_persistence.md",
+    "G3_note": "notes/spontaneous_organization/round2/G3_tensor_geometry_exact_examples.md",
+    "round1_g_core": "experiments/spontaneous_organization/lanes/g_information/g_core.py",
+    "planning_note_corrected": "notes/spontaneous_organization/programs/G_information_team2.md (claimed U_{2,3} and its dual U_{1,3} have the same Tutte polynomial; G2 verifies T(U_{2,3})=x^2+x+y and T(U_{1,3})=x+y+y^2, which differ by the dual-variable swap; plan note historical record left unchanged)"
+  }
+}

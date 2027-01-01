@@ -1,0 +1,95 @@
+import CausalFabric.Compatibility
+import CausalFabric.Config
+import CausalFabric.Generativity
+import CausalFabric.Observers
+import CausalFabric.Resources
+import CausalFabric.TimePresentation
+
+/-!
+# CausalFabric integration root and axiom audit
+
+Aggregate entry point for the Wave-2 *Computation as Spacetime* Lean formal
+core (`proofs/lean/CausalFabric/`).  It imports every CausalFabric module
+present when this file was generated, then runs an exhaustive environment
+audit over all constants declared in `CausalFabric.*` modules:
+
+* every constant's transitive axiom dependencies (via `Lean.collectAxioms`,
+  the implementation behind `#print axioms`) must lie in the standard Lean
+  axiom set `{propext, Classical.choice, Quot.sound}`;
+* any in-module `axiom` declaration or non-generated `unsafe` constant is
+  reported as a violation.
+
+The audit prints one machine-readable `AXIOM_AUDIT` row per constant and a
+final `AXIOM_AUDIT_STATUS` line.  It deliberately does *not* throw on failure:
+the external `verify_causal_fabric_lean.py` gate is authoritative and also
+performs the static source scan (comments and strings stripped) for forbidden
+proof holes (`sorry`, `admit`), `native_decide`, `unsafe`, custom `axiom`
+declarations, and an explicit `#print axioms` probe for every public theorem.
+
+Exact compile command for a single module, from the Mathlib-enabled Lake
+project:
+
+```
+cd proofs/lean_mathlib
+lake env lean --root=../lean -o /tmp/cf_build/CausalFabric/Config.olean ../lean/CausalFabric/Config.lean
+```
+
+The supported self-contained command that compiles every module in dependency
+order, runs this environment audit, runs `#print axioms` on all public
+theorems, and emits a JSON summary is:
+
+```
+python3 proofs/lean/CausalFabric/verify_causal_fabric_lean.py
+```
+
+Standard axioms: `propext`, `Classical.choice`, `Quot.sound`.
+-/
+
+open Lean
+
+run_cmd do
+  let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
+  let env ← getEnv
+  let names := env.constants.fold (fun acc n cinfo => acc.push (n, cinfo)) #[]
+  let mut checked : Nat := 0
+  let mut theorems : Nat := 0
+  let mut violations : Nat := 0
+  for (n, cinfo) in names do
+    if let some idx := env.getModuleIdxFor? n then
+      let modName := env.header.moduleNames[idx.toNat]!
+      if ("CausalFabric.").isPrefixOf modName.toString then
+        checked := checked + 1
+        let axs ← Lean.collectAxioms n
+        let axStr := String.intercalate "," (axs.toList.map (fun a => a.toString))
+        let kind :=
+          if cinfo.isTheorem then "theorem"
+          else if cinfo.isDefinition then "def"
+          else if cinfo.isAxiom then "axiom"
+          else if cinfo.isInductive then "inductive"
+          else if cinfo.isCtor then "ctor"
+          else "other"
+        if cinfo.isTheorem then theorems := theorems + 1
+        let ns := n.toString
+        let generated := (ns.splitOn "._impl").length > 1 || (ns.splitOn "._boxed").length > 1 || (ns.splitOn "._closed_").length > 1
+        let badAxiom := axs.any (fun a => !allowed.contains a)
+        let badDecl := cinfo.isAxiom || (cinfo.isUnsafe && !generated)
+        if badAxiom || badDecl then
+          violations := violations + 1
+          logInfo ("AXIOM_VIOLATION\t" ++ modName.toString ++ "\t" ++ n.toString ++ "\t" ++ kind ++ "\t" ++ axStr)
+        logInfo ("AXIOM_AUDIT\t" ++ modName.toString ++ "\t" ++ n.toString ++ "\t" ++ kind ++ "\t" ++ axStr)
+  let verdict := if violations == 0 then "pass" else "fail"
+  logInfo ("AXIOM_AUDIT_STATUS\t" ++ verdict ++ "\tchecked=" ++ toString checked ++ "\ttheorems=" ++ toString theorems ++ "\tviolations=" ++ toString violations)
+
+-- Explicit #print axioms anchors across the core lanes.
+#print axioms CausalFabric.Fabric.forcing_eq_of_occurs
+#print axioms CausalFabric.Fabric.eventClassPartialOrder
+#print axioms CausalFabric.ternary_witness
+#print axioms CausalFabric.disjunctive_witness
+#print axioms CausalFabric.Observers.Architecture.causal_horizon_locality
+#print axioms CausalFabric.Observers.totality_intrinsic_but_not_recoverable
+#print axioms CausalFabric.LocalSystem.influence_mem_ancestor
+#print axioms CausalFabric.LocalSystem.card_essential_le_card_cone
+#print axioms CausalFabric.LocalSystem.boundary_card_lower
+#print axioms CausalFabric.TimePresentation.le_iff_all_linearExtensions
+#print axioms CausalFabric.TimePresentation.retiming_invariant
+#print axioms CausalFabric.TimePresentation.DiamondPoset.rank_unique

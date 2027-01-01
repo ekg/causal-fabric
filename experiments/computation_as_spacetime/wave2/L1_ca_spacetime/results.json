@@ -1,0 +1,1590 @@
+{
+  "checks": {
+    "anonymization": {
+      "block_cnot": {
+        "anonymous_check": true,
+        "forbidden_keys_absent": [
+          "cell",
+          "coord",
+          "rule",
+          "t",
+          "time",
+          "timestamp",
+          "x",
+          "y"
+        ],
+        "serialized_bytes": 47717
+      },
+      "life": {
+        "anonymous_check": true,
+        "forbidden_keys_absent": [
+          "cell",
+          "coord",
+          "rule",
+          "t",
+          "time",
+          "timestamp",
+          "x",
+          "y"
+        ],
+        "serialized_bytes": 454231
+      },
+      "radius4_1d_template": {
+        "anonymous_check": true,
+        "forbidden_keys_absent": [
+          "cell",
+          "coord",
+          "rule",
+          "t",
+          "time",
+          "timestamp",
+          "x",
+          "y"
+        ],
+        "serialized_bytes": 108036
+      },
+      "rule110": {
+        "anonymous_check": true,
+        "forbidden_keys_absent": [
+          "cell",
+          "coord",
+          "rule",
+          "t",
+          "time",
+          "timestamp",
+          "x",
+          "y"
+        ],
+        "serialized_bytes": 160128
+      },
+      "rule90": {
+        "anonymous_check": true,
+        "forbidden_keys_absent": [
+          "cell",
+          "coord",
+          "rule",
+          "t",
+          "time",
+          "timestamp",
+          "x",
+          "y"
+        ],
+        "serialized_bytes": 160173
+      }
+    },
+    "anonymous_output_scan": {
+      "all_fabrics_pass": true,
+      "forbidden_keys": [
+        "cell",
+        "coord",
+        "rule",
+        "t",
+        "time",
+        "timestamp",
+        "x",
+        "y"
+      ]
+    },
+    "rule90_cycle_reconstruction": {
+      "degree_histogram": {
+        "2": 61
+      },
+      "reconstructed_cycle": true
+    }
+  },
+  "definitions": {
+    "causal_template_order": "Transitive closure of the fabric's directed causal-template edges.",
+    "dimension_estimate": "From the anonymous causal order: average cumulative reachable event count C(h) by rank difference h from minimal-rank events; log-log slope beta fitted over h=2..H; report d_est = beta - 1 (C(h) ~ h^(d+1)).",
+    "event_fabric": "Finite DAG: anonymous event ids colored by state bit; directed edges are the local causal-template cover relations (radius-1 1D, 3x3 2D, pair-block reversible). Coordinates, timestamps, cell labels, update schedules and rule names are not present in fabric files.",
+    "multi_step_effective": "Flip the state at a source event, evolve the CA forward to the horizon, and record all later events whose states differ from baseline. Background- and rule-dependent; not transitive in general.",
+    "rank": "Longest directed path from minimal events; graded if equal to shortest-path rank for every event.",
+    "realized_direct_effective": "On the realized baseline trajectory, flip one input slot at one event and evaluate the rule; record whether the immediate target state changes (do-intervention, one step).",
+    "syntactic_dependency": "Rule-table support: an input slot is syntactically used iff flipping it in some rule-table context changes the output; syntactic reach is transitive closure of support edges.",
+    "temporal_direction_test": "Compare state ambiguity of in-neighbour vs out-neighbour tuples on the anonymous fabric (both orientations); an exact function in one direction only indicates a dynamical arrow."
+  },
+  "effective_dependence": {
+    "block_cnot": {
+      "multi_step_perturbation": {
+        "effective_fraction_of_template_pairs_from_perturbed_sources": 0.31453488,
+        "effective_pairs": 64920,
+        "effective_pairs_inside_template_reach_fraction": 1.0,
+        "sources_perturbed": 960,
+        "template_reachable_pairs_all_sources": 206400,
+        "template_reachable_pairs_from_perturbed_sources": 206400,
+        "transitivity_check": {
+          "ordered_triples_checked": 1768480,
+          "transitivity_violations": 877240,
+          "violation_fraction": 0.496042
+        }
+      },
+      "reversibility_check": {
+        "gate_involution": true,
+        "pairing_phase_reversed": true,
+        "reverse_trajectory_reproduces_forward": true
+      },
+      "syntactic_support_template_pairs": {
+        "first": {
+          "events": 480,
+          "pair_first_support": 1.0,
+          "pair_second_support": 0.0
+        },
+        "second": {
+          "events": 480,
+          "pair_first_support": 1.0,
+          "pair_second_support": 1.0
+        }
+      }
+    },
+    "life": {
+      "multi_step_perturbation": {
+        "effective_fraction_of_syntactic_pairs_from_perturbed_sources": 0.21242063,
+        "effective_fraction_of_template_pairs_from_perturbed_sources": 0.21242063,
+        "effective_pairs": 42824,
+        "effective_pairs_inside_syntactic_reach_fraction": 1.0,
+        "effective_pairs_inside_template_reach_fraction": 1.0,
+        "sampling_note": "sources sampled at t<4, every 8th cell (128 sources); transitivity only among sampled sources",
+        "sources_perturbed": 128,
+        "syntactic_reachable_pairs_all_sources": 2289408,
+        "syntactic_reachable_pairs_from_perturbed_sources": 201600,
+        "template_reachable_pairs_all_sources": 2289408,
+        "template_reachable_pairs_from_perturbed_sources": 201600,
+        "transitivity_check": {
+          "ordered_triples_checked": 72554,
+          "transitivity_violations": 38154,
+          "violation_fraction": 0.52587
+        }
+      },
+      "realized_direct_single_step": {
+        "center_effective_fraction": 0.227865,
+        "effective_counts": [
+          1173,
+          1180,
+          1200,
+          1184,
+          700,
+          1174,
+          1179,
+          1172,
+          1169
+        ],
+        "effective_fractions": [
+          0.381836,
+          0.384115,
+          0.390625,
+          0.385417,
+          0.227865,
+          0.382161,
+          0.383789,
+          0.38151,
+          0.380534
+        ],
+        "events_evaluated": 3072
+      },
+      "syntactic_support": {
+        "num_supporting_slots": 9,
+        "order": "(dy,dx) row-major, center index 4",
+        "support": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "rule110": {
+      "multi_step_perturbation": {
+        "effective_fraction_of_syntactic_pairs_from_perturbed_sources": 0.28813758,
+        "effective_fraction_of_template_pairs_from_perturbed_sources": 0.28813758,
+        "effective_pairs": 410233,
+        "effective_pairs_inside_syntactic_reach_fraction": 1.0,
+        "effective_pairs_inside_template_reach_fraction": 1.0,
+        "sources_perturbed": 2440,
+        "syntactic_reachable_pairs_all_sources": 1423740,
+        "syntactic_reachable_pairs_from_perturbed_sources": 1423740,
+        "template_reachable_pairs_all_sources": 1423740,
+        "template_reachable_pairs_from_perturbed_sources": 1423740,
+        "transitivity_check": {
+          "ordered_triples_checked": 26475266,
+          "transitivity_violations": 12833343,
+          "violation_fraction": 0.48473
+        }
+      },
+      "realized_direct_single_step": {
+        "effective_counts": [
+          828,
+          1810,
+          1961
+        ],
+        "effective_fractions": [
+          0.339344,
+          0.741803,
+          0.803689
+        ],
+        "events_evaluated": 2440
+      },
+      "syntactic_cover_edges": 7320,
+      "syntactic_cover_edges_per_step": 183,
+      "syntactic_support_slots_left_center_right": [
+        true,
+        true,
+        true
+      ]
+    },
+    "rule90": {
+      "center_edge_effective_fraction": 0.0,
+      "center_template_edge_effective_directly": false,
+      "lucas_binomial_mod2_check": {
+        "mismatches_over_all_event_pairs": 0,
+        "note": "single-event flip propagation in linear Rule 90 over GF(2) equals the mod-2 sum of binomial(dt,k) over all periodic images with |dx + k*n| <= dt; exact agreement over all ordered event pairs with dt>=1 on the n=61 torus",
+        "observed_effective_pairs": 313418,
+        "predicted_by_lucas_binomial_parity": 313418
+      },
+      "multi_step_perturbation": {
+        "effective_fraction_of_syntactic_pairs_from_perturbed_sources": 0.41772358,
+        "effective_fraction_of_template_pairs_from_perturbed_sources": 0.2201371,
+        "effective_pairs": 313418,
+        "effective_pairs_inside_syntactic_reach_fraction": 1.0,
+        "effective_pairs_inside_template_reach_fraction": 1.0,
+        "sources_perturbed": 2440,
+        "syntactic_reachable_pairs_all_sources": 750300,
+        "syntactic_reachable_pairs_from_perturbed_sources": 750300,
+        "template_reachable_pairs_all_sources": 1423740,
+        "template_reachable_pairs_from_perturbed_sources": 1423740,
+        "transitivity_check": {
+          "ordered_triples_checked": 17185652,
+          "transitivity_violations": 10869102,
+          "violation_fraction": 0.632452
+        }
+      },
+      "realized_direct_single_step": {
+        "effective_counts": [
+          2440,
+          0,
+          2440
+        ],
+        "effective_fractions": [
+          1.0,
+          0.0,
+          1.0
+        ],
+        "events_evaluated": 2440
+      },
+      "syntactic_cover_edges": 4880,
+      "syntactic_cover_edges_per_step": 122,
+      "syntactic_support_slots_left_center_right": [
+        true,
+        false,
+        true
+      ]
+    }
+  },
+  "experiment": "L1_ca_spacetime",
+  "external_references_checked": [
+    {
+      "checked": "Read pp.1-12 (PDF extract). p.1 defines Rule 110 F table (8 entries) and states proof of Wolfram's 1985 conjecture that Rule 110 is computationally universal; Sec.3 discusses gliders.",
+      "citation": "Matthew Cook, 'Universality in Elementary Cellular Automata', Complex Systems 15(1):1-40 (2004), DOI 10.25088/ComplexSystems.15.1.1.",
+      "url": "https://content.wolfram.com/sites/13/2023/02/15-1-1.pdf"
+    },
+    {
+      "checked": "Read abstract, Sec.1-2, and queried Sec.4.1. Theorem 2.1 (HKMM): a chronological bijection between future-and-past-distinguishing d>2 spacetimes implies conformal isometry. Sec.4.1 Eq.(14) defines ordering fraction r=2R/(n(n-1)); Eqs.(17)-(18) give Myrheim-Meyer estimator <R>/<n>^2 = Gamma(d+1)Gamma(d/2)/(4 Gamma(3d/2)) = f0(d); midpoint-scaling estimator attributed to Bombelli (1987) and Reid (2003).",
+      "citation": "Sumati Surya, 'The causal set approach to quantum gravity', Living Reviews in Relativity 22:5 (2019), arXiv:1903.11544v2.",
+      "url": "https://arxiv.org/html/1903.11544v2"
+    },
+    {
+      "checked": "Read arXiv abstract: no equivariant measurable map from Poisson sprinklings to spacetime directions (even locally); no finite-valency graph consistently with Lorentz invariance.",
+      "citation": "Luca Bombelli, Joe Henson, Rafael D. Sorkin, 'Discreteness without symmetry breaking: a theorem', Mod.Phys.Lett. A24:2579-2587 (2009), arXiv:gr-qc/0605006.",
+      "url": "https://arxiv.org/abs/gr-qc/0605006"
+    },
+    {
+      "checked": "Read arXiv abstract: behavior-driven local causal-state reconstruction of coherent structures from spatiotemporal fields without direct equation analysis, illustrated on ECA.",
+      "citation": "James P. Rupe and James P. Crutchfield, 'Local causal states and discrete coherent structures', Chaos 28, 075304 (2018), arXiv:1801.00515.",
+      "url": "https://arxiv.org/abs/1801.00515"
+    }
+  ],
+  "fabrics": {
+    "block_cnot": {
+      "common_predecessor_overlap": {
+        "nodes": 40,
+        "overlap_graph_degree_histogram": {
+          "1": 40
+        },
+        "reconstructed_cycle": false,
+        "sample_rank": 2,
+        "shared_predecessor_overlap_histogram": {
+          "2": 20
+        },
+        "threshold": 2
+      },
+      "comparability_pairs_template_reach": 206400,
+      "determinism": {
+        "forward": {
+          "ambiguity_rate_repeated": 0.75,
+          "ambiguous_all_contexts": 3,
+          "ambiguous_repeated_contexts": 3,
+          "contexts_observed": 4,
+          "functional_on_observed_support": false,
+          "repeated_contexts": 4
+        },
+        "reverse": {
+          "ambiguity_rate_repeated": 0.75,
+          "ambiguous_all_contexts": 3,
+          "ambiguous_repeated_contexts": 3,
+          "contexts_observed": 4,
+          "functional_on_observed_support": false,
+          "repeated_contexts": 4
+        }
+      },
+      "dimension_estimate_from_anonymous_fabric": {
+        "H": 8,
+        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1",
+        "dimension_estimate": 1.1162,
+        "dimension_estimate_last": 1.0669,
+        "local_exponents_h_to_h1": [
+          1.3569,
+          1.205,
+          1.1447,
+          1.112,
+          1.0914,
+          1.0772,
+          1.0669
+        ],
+        "shell_counts": [
+          2.0,
+          4.0,
+          6.0,
+          8.0,
+          10.0,
+          12.0,
+          14.0,
+          16.0
+        ],
+        "sources": 40
+      },
+      "in_degree_hist": {
+        "0": 40,
+        "2": 960
+      },
+      "n_causal_template_edges": 1920,
+      "n_events": 1000,
+      "out_degree_hist": {
+        "0": 40,
+        "2": 960
+      },
+      "rank": {
+        "graded": true,
+        "height": 24,
+        "level_width_multiset": [
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40
+        ],
+        "level_widths_min_max": [
+          40,
+          40
+        ],
+        "num_rank_levels": 25
+      },
+      "reconstructed_cycle_order_available": false,
+      "wl_causal_only": {
+        "mod_complement_gauge": false,
+        "num_color_classes": 9,
+        "rounds": 4,
+        "sig_hash": "2aa2ae8a40ff7970",
+        "state_colored": false
+      },
+      "wl_state_colored_mod_complement": {
+        "mod_complement_gauge": true,
+        "num_color_classes": 940,
+        "rounds": 4,
+        "sig_hash": "bd0037a6f378b0bb",
+        "state_colored": true
+      }
+    },
+    "life": {
+      "common_predecessor_overlap": {
+        "nodes": 256,
+        "overlap_graph_degree_histogram": {
+          "8": 256
+        },
+        "reconstructed_cycle": false,
+        "sample_rank": 1,
+        "shared_predecessor_overlap_histogram": {
+          "1": 512,
+          "2": 1024,
+          "3": 512,
+          "4": 512,
+          "6": 512
+        },
+        "threshold": 4
+      },
+      "comparability_pairs_template_reach": 2289408,
+      "determinism": {
+        "forward": {
+          "ambiguity_rate_repeated": 0.0,
+          "ambiguous_all_contexts": 0,
+          "ambiguous_repeated_contexts": 0,
+          "contexts_observed": 151,
+          "functional_on_observed_support": true,
+          "method": "structurally identified block center (predecessor-block overlap) plus neighbour count; contexts grouped per rank",
+          "repeated_contexts": 137,
+          "skipped_events": 512
+        },
+        "reverse": {
+          "ambiguity_rate_repeated": 0.902256,
+          "ambiguous_all_contexts": 120,
+          "ambiguous_repeated_contexts": 120,
+          "contexts_observed": 148,
+          "functional_on_observed_support": false,
+          "method": "structurally identified block center (predecessor-block overlap) plus neighbour count; contexts grouped per rank",
+          "repeated_contexts": 133,
+          "skipped_events": 512
+        }
+      },
+      "dimension_estimate_from_anonymous_fabric": {
+        "H": 6,
+        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1",
+        "dimension_estimate": 2.0,
+        "dimension_estimate_last": 2.0,
+        "local_exponents_h_to_h1": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "shell_counts": [
+          9.0,
+          25.0,
+          49.0,
+          81.0,
+          121.0,
+          169.0
+        ],
+        "sources": 256
+      },
+      "in_degree_hist": {
+        "0": 256,
+        "9": 3072
+      },
+      "n_causal_template_edges": 27648,
+      "n_events": 3328,
+      "out_degree_hist": {
+        "0": 256,
+        "9": 3072
+      },
+      "rank": {
+        "graded": true,
+        "height": 12,
+        "level_width_multiset": [
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256
+        ],
+        "level_widths_min_max": [
+          256,
+          256
+        ],
+        "num_rank_levels": 13
+      },
+      "reconstructed_cycle_order_available": false,
+      "wl_causal_only": {
+        "mod_complement_gauge": false,
+        "num_color_classes": 9,
+        "rounds": 4,
+        "sig_hash": "39185bab64d8688a",
+        "state_colored": false
+      },
+      "wl_state_colored_mod_complement": {
+        "mod_complement_gauge": true,
+        "num_color_classes": 3328,
+        "rounds": 4,
+        "sig_hash": "093294bea3f3efcc",
+        "state_colored": true
+      }
+    },
+    "radius4_1d_template": {
+      "common_predecessor_overlap": {
+        "nodes": 81,
+        "overlap_graph_degree_histogram": {
+          "2": 81
+        },
+        "reconstructed_cycle": true,
+        "sample_rank": 2,
+        "shared_predecessor_overlap_histogram": {
+          "1": 81,
+          "2": 81,
+          "3": 81,
+          "4": 81,
+          "5": 81,
+          "6": 81,
+          "7": 81,
+          "8": 81
+        },
+        "threshold": 8
+      },
+      "comparability_pairs_template_reach": 147015,
+      "determinism": {
+        "forward": {
+          "ambiguity_rate_repeated": 0.0,
+          "ambiguous_all_contexts": 0,
+          "ambiguous_repeated_contexts": 0,
+          "contexts_observed": 1,
+          "functional_on_observed_support": true,
+          "repeated_contexts": 1
+        },
+        "reverse": {
+          "ambiguity_rate_repeated": 0.0,
+          "ambiguous_all_contexts": 0,
+          "ambiguous_repeated_contexts": 0,
+          "contexts_observed": 1,
+          "functional_on_observed_support": true,
+          "repeated_contexts": 1
+        }
+      },
+      "dimension_estimate_from_anonymous_fabric": {
+        "H": 8,
+        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1",
+        "dimension_estimate": 1.0843,
+        "dimension_estimate_last": 1.0493,
+        "local_exponents_h_to_h1": [
+          1.245,
+          1.1462,
+          1.1047,
+          1.0817,
+          1.067,
+          1.0568,
+          1.0493
+        ],
+        "shell_counts": [
+          9.0,
+          17.0,
+          25.0,
+          33.0,
+          41.0,
+          49.0,
+          57.0,
+          65.0
+        ],
+        "sources": 81
+      },
+      "in_degree_hist": {
+        "0": 81,
+        "9": 810
+      },
+      "n_causal_template_edges": 7290,
+      "n_events": 891,
+      "out_degree_hist": {
+        "0": 81,
+        "9": 810
+      },
+      "rank": {
+        "graded": true,
+        "height": 10,
+        "level_width_multiset": [
+          81,
+          81,
+          81,
+          81,
+          81,
+          81,
+          81,
+          81,
+          81,
+          81,
+          81
+        ],
+        "level_widths_min_max": [
+          81,
+          81
+        ],
+        "num_rank_levels": 11
+      },
+      "reconstructed_cycle_order_available": true,
+      "wl_causal_only": {
+        "mod_complement_gauge": false,
+        "num_color_classes": 9,
+        "rounds": 4,
+        "sig_hash": "1d8d00051ffa63a8",
+        "state_colored": false
+      },
+      "wl_state_colored_mod_complement": {
+        "mod_complement_gauge": true,
+        "num_color_classes": 9,
+        "rounds": 4,
+        "sig_hash": "1d8d00051ffa63a8",
+        "state_colored": true
+      }
+    },
+    "rule110": {
+      "common_predecessor_overlap": {
+        "nodes": 61,
+        "overlap_graph_degree_histogram": {
+          "2": 61
+        },
+        "reconstructed_cycle": true,
+        "sample_rank": 2,
+        "shared_predecessor_overlap_histogram": {
+          "1": 61,
+          "2": 61
+        },
+        "threshold": 2
+      },
+      "comparability_pairs_template_reach": 1423740,
+      "determinism": {
+        "forward": {
+          "ambiguity_rate_repeated": 0.0,
+          "ambiguous_all_contexts": 0,
+          "ambiguous_repeated_contexts": 0,
+          "contexts_observed": 311,
+          "functional_on_observed_support": true,
+          "method": "cycle-reconstructed ordered in/out-neighbour triples",
+          "repeated_contexts": 309,
+          "skipped_events": 61
+        },
+        "reverse": {
+          "ambiguity_rate_repeated": 0.706625,
+          "ambiguous_all_contexts": 224,
+          "ambiguous_repeated_contexts": 224,
+          "contexts_observed": 319,
+          "functional_on_observed_support": false,
+          "method": "cycle-reconstructed ordered in/out-neighbour triples",
+          "repeated_contexts": 317,
+          "skipped_events": 0
+        }
+      },
+      "dimension_estimate_from_anonymous_fabric": {
+        "H": 8,
+        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1",
+        "dimension_estimate": 1.0,
+        "dimension_estimate_last": 1.0,
+        "local_exponents_h_to_h1": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shell_counts": [
+          3.0,
+          5.0,
+          7.0,
+          9.0,
+          11.0,
+          13.0,
+          15.0,
+          17.0
+        ],
+        "sources": 61
+      },
+      "in_degree_hist": {
+        "0": 61,
+        "3": 2440
+      },
+      "n_causal_template_edges": 7320,
+      "n_events": 2501,
+      "out_degree_hist": {
+        "0": 61,
+        "3": 2440
+      },
+      "rank": {
+        "graded": true,
+        "height": 40,
+        "level_width_multiset": [
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61
+        ],
+        "level_widths_min_max": [
+          61,
+          61
+        ],
+        "num_rank_levels": 41
+      },
+      "reconstructed_cycle_order_available": true,
+      "wl_causal_only": {
+        "mod_complement_gauge": false,
+        "num_color_classes": 9,
+        "rounds": 4,
+        "sig_hash": "7126216d8e371f0e",
+        "state_colored": false
+      },
+      "wl_state_colored_mod_complement": {
+        "mod_complement_gauge": true,
+        "num_color_classes": 2382,
+        "rounds": 4,
+        "sig_hash": "4ff26a8b8e413c7c",
+        "state_colored": true
+      }
+    },
+    "rule90": {
+      "common_predecessor_overlap": {
+        "nodes": 61,
+        "overlap_graph_degree_histogram": {
+          "2": 61
+        },
+        "reconstructed_cycle": true,
+        "sample_rank": 2,
+        "shared_predecessor_overlap_histogram": {
+          "1": 61,
+          "2": 61
+        },
+        "threshold": 2
+      },
+      "comparability_pairs_template_reach": 1423740,
+      "determinism": {
+        "forward": {
+          "ambiguity_rate_repeated": 0.0,
+          "ambiguous_all_contexts": 0,
+          "ambiguous_repeated_contexts": 0,
+          "contexts_observed": 310,
+          "functional_on_observed_support": true,
+          "method": "cycle-reconstructed ordered in/out-neighbour triples",
+          "repeated_contexts": 306,
+          "skipped_events": 61
+        },
+        "reverse": {
+          "ambiguity_rate_repeated": 0.955414,
+          "ambiguous_all_contexts": 300,
+          "ambiguous_repeated_contexts": 300,
+          "contexts_observed": 318,
+          "functional_on_observed_support": false,
+          "method": "cycle-reconstructed ordered in/out-neighbour triples",
+          "repeated_contexts": 314,
+          "skipped_events": 0
+        }
+      },
+      "dimension_estimate_from_anonymous_fabric": {
+        "H": 8,
+        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1",
+        "dimension_estimate": 1.0,
+        "dimension_estimate_last": 1.0,
+        "local_exponents_h_to_h1": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shell_counts": [
+          3.0,
+          5.0,
+          7.0,
+          9.0,
+          11.0,
+          13.0,
+          15.0,
+          17.0
+        ],
+        "sources": 61
+      },
+      "in_degree_hist": {
+        "0": 61,
+        "3": 2440
+      },
+      "n_causal_template_edges": 7320,
+      "n_events": 2501,
+      "out_degree_hist": {
+        "0": 61,
+        "3": 2440
+      },
+      "rank": {
+        "graded": true,
+        "height": 40,
+        "level_width_multiset": [
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61
+        ],
+        "level_widths_min_max": [
+          61,
+          61
+        ],
+        "num_rank_levels": 41
+      },
+      "reconstructed_cycle_order_available": true,
+      "wl_causal_only": {
+        "mod_complement_gauge": false,
+        "num_color_classes": 9,
+        "rounds": 4,
+        "sig_hash": "7126216d8e371f0e",
+        "state_colored": false
+      },
+      "wl_state_colored_mod_complement": {
+        "mod_complement_gauge": true,
+        "num_color_classes": 2499,
+        "rounds": 4,
+        "sig_hash": "eb630f807a2a3413",
+        "state_colored": true
+      }
+    }
+  },
+  "generated_utc": "2027-01-01T23:51:30Z",
+  "non_identifiability": {
+    "bounded_access_circumference": {
+      "claim": "Two Rule 90 tori of different widths (101 vs 61) with the same initial patch on [-12,12] (length 4h+1 = 25, the initial offsets reached by the depth-6 forward diamond) have identical state-labeled causal diamonds of depth 6 around the root; global circumference/topology is not identifiable from bounded causal access.",
+      "depth_h": 6,
+      "diamond_events": 49,
+      "diamond_states_sha256": "b467f48009de4dfb",
+      "diamonds_equal": true,
+      "patch_length": 25,
+      "patch_offsets": [
+        -12,
+        12
+      ],
+      "widths": [
+        101,
+        61
+      ]
+    },
+    "causal_graph_ignores_rule": {
+      "claim": "Rule 90 and Rule 110 have identical causal-template edge sets (same n,T) and identical causal-only WL signature; the state coloring is the only carrier of dynamics.",
+      "identical_template_edge_set": true,
+      "rule110_template_edges": 7320,
+      "rule90_template_edges": 7320,
+      "state_colored_signatures_differ": true,
+      "state_colored_wl_rule110": "4ff26a8b8e413c7c",
+      "state_colored_wl_rule90": "eb630f807a2a3413",
+      "wl_causal_only_rule110": "7126216d8e371f0e",
+      "wl_causal_only_rule90": "7126216d8e371f0e"
+    },
+    "complement_gauge_rule90_vs_rule165": {
+      "claim": "Rule 165(l,c,r) = 1 - Rule 90(l,c,r). Complementing every event state in a Rule 90 fabric gives a Rule 165 fabric (and vice versa), so unrestricted bit relabeling makes the two rules non-identifiable.",
+      "isomorphism_with_state_complement": {
+        "edges_ok": true,
+        "n_mapped": 2501,
+        "states_ok": true
+      },
+      "rule165_state_colored_wl_mod_complement": "eb630f807a2a3413",
+      "rule90_state_colored_wl_mod_complement": "eb630f807a2a3413",
+      "state_rule_165_check": true
+    },
+    "local_degree_9_ambiguity": {
+      "claim": "A 1D radius-4 causal template has in-degree 9, identical to 2D Life's 3x3 template, yet its cone-growth dimension is 1, not 2. Local in-degree alone cannot identify spatial dimension.",
+      "life_dimension_estimate": {
+        "H": 6,
+        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1",
+        "dimension_estimate": 2.0,
+        "dimension_estimate_last": 2.0,
+        "local_exponents_h_to_h1": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "shell_counts": [
+          9.0,
+          25.0,
+          49.0,
+          81.0,
+          121.0,
+          169.0
+        ],
+        "sources": 256
+      },
+      "life_in_degree_hist": {
+        "0": 256,
+        "9": 3072
+      },
+      "radius4_1d_template_in_degree_hist": {
+        "0": 81,
+        "9": 810
+      },
+      "radius4_dimension_estimate": {
+        "H": 8,
+        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1",
+        "dimension_estimate": 1.0843,
+        "dimension_estimate_last": 1.0493,
+        "local_exponents_h_to_h1": [
+          1.245,
+          1.1462,
+          1.1047,
+          1.0817,
+          1.067,
+          1.0568,
+          1.0493
+        ],
+        "shell_counts": [
+          9.0,
+          17.0,
+          25.0,
+          33.0,
+          41.0,
+          49.0,
+          57.0,
+          65.0
+        ],
+        "sources": 81
+      }
+    },
+    "mirror_gauge_rule110_vs_rule124": {
+      "claim": "Rule 124 is the left-right mirror of Rule 110: 124(l,c,r)=110(r,c,l). Reflecting space maps a Rule 110 fabric to a Rule 124 fabric, so spatial orientation/rule identity is non-identifiable without an external orientation gauge.",
+      "isomorphism_under_spatial_reflection": {
+        "edges_ok": true,
+        "n_mapped": 2501,
+        "states_ok": true
+      },
+      "mirror_identity_checked": true
+    },
+    "temporal_direction": {
+      "block_cnot_arbitrary_tuple_determinism_forward": {
+        "ambiguity_rate_repeated": 0.75,
+        "ambiguous_all_contexts": 3,
+        "ambiguous_repeated_contexts": 3,
+        "contexts_observed": 4,
+        "functional_on_observed_support": false,
+        "repeated_contexts": 4
+      },
+      "block_cnot_arbitrary_tuple_determinism_reverse": {
+        "ambiguity_rate_repeated": 0.75,
+        "ambiguous_all_contexts": 3,
+        "ambiguous_repeated_contexts": 3,
+        "contexts_observed": 4,
+        "functional_on_observed_support": false,
+        "repeated_contexts": 4
+      },
+      "block_cnot_note": "local template pair is symmetric under swapping its two cells, so anonymous local determinism fails in both orientations even though the global transition is bijective and reversed state trajectory is exact",
+      "block_cnot_reverse_trajectory_reproduces_forward": true,
+      "causal_only_time_reversal_edge_isomorphism": true,
+      "claim": "The causal-only template graph of the 1D cylinder is isomorphic to its edge-reversed version under (t,x)->(T-t,x), so causal order alone carries no arrow. In Rule 90, Rule 110 and Life the state coloring selects a unique functional direction (forward deterministic with ambiguity 0; reverse ambiguous). In the reversible block CNOT CA the reversed state-labeled trajectory is itself an exact trajectory of the same rule (reverse reproduces forward), while anonymous local template determinism fails in both orientations because swapping the two cells of a pair is a template automorphism; only the global bijectivity (not an anonymous local tuple) establishes reversibility.",
+      "life_forward_ambiguity_rate": 0.0,
+      "life_reverse_ambiguity_rate": 0.902256,
+      "rule110_forward_ambiguity_rate": 0.0,
+      "rule110_reverse_ambiguity_rate": 0.706625,
+      "rule90_forward_ambiguity_rate": 0.0,
+      "rule90_reverse_ambiguity_rate": 0.955414
+    }
+  },
+  "order_invariants": {
+    "block_cnot": {
+      "anonymous": {
+        "comparability_pairs": 206400,
+        "dimension_estimate": 1.1162,
+        "graded": true,
+        "height": 24,
+        "in_degree_hist": {
+          "0": 40,
+          "2": 960
+        },
+        "level_width_multiset": [
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40
+        ],
+        "n_events": 1000,
+        "out_degree_hist": {
+          "0": 40,
+          "2": 960
+        },
+        "rank_levels": 25,
+        "wl_causal_only_hash": "2aa2ae8a40ff7970",
+        "wl_state_colored_mod_complement_hash": "bd0037a6f378b0bb"
+      },
+      "coordinate_labelled": {
+        "supplied_events_per_time_slice": 40,
+        "supplied_rule_identity": "block CNOT G(a,b)=(a,a xor b)",
+        "supplied_space_dimension": 1,
+        "supplied_spatial_shape": [
+          40
+        ],
+        "supplied_time_extent_T": 24,
+        "template_comparability_pairs": 206400,
+        "template_edges_per_event_bulk": 2
+      }
+    },
+    "life": {
+      "anonymous": {
+        "comparability_pairs": 2289408,
+        "dimension_estimate": 2.0,
+        "graded": true,
+        "height": 12,
+        "in_degree_hist": {
+          "0": 256,
+          "9": 3072
+        },
+        "level_width_multiset": [
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256
+        ],
+        "n_events": 3328,
+        "out_degree_hist": {
+          "0": 256,
+          "9": 3072
+        },
+        "rank_levels": 13,
+        "wl_causal_only_hash": "39185bab64d8688a",
+        "wl_state_colored_mod_complement_hash": "093294bea3f3efcc"
+      },
+      "coordinate_labelled": {
+        "supplied_events_per_time_slice": 256,
+        "supplied_rule_identity": "B3/S23",
+        "supplied_space_dimension": 2,
+        "supplied_spatial_shape": [
+          16,
+          16
+        ],
+        "supplied_time_extent_T": 12,
+        "template_comparability_pairs": 2289408,
+        "template_edges_per_event_bulk": 9
+      }
+    },
+    "radius4_1d_template": {
+      "anonymous": {
+        "comparability_pairs": 147015,
+        "dimension_estimate": 1.0843,
+        "graded": true,
+        "height": 10,
+        "in_degree_hist": {
+          "0": 81,
+          "9": 810
+        },
+        "level_width_multiset": [
+          81,
+          81,
+          81,
+          81,
+          81,
+          81,
+          81,
+          81,
+          81,
+          81,
+          81
+        ],
+        "n_events": 891,
+        "out_degree_hist": {
+          "0": 81,
+          "9": 810
+        },
+        "rank_levels": 11,
+        "wl_causal_only_hash": "1d8d00051ffa63a8",
+        "wl_state_colored_mod_complement_hash": "1d8d00051ffa63a8"
+      },
+      "coordinate_labelled": {
+        "supplied_events_per_time_slice": 81,
+        "supplied_rule_identity": null,
+        "supplied_space_dimension": 1,
+        "supplied_spatial_shape": [
+          81
+        ],
+        "supplied_time_extent_T": 10,
+        "template_comparability_pairs": 147015,
+        "template_edges_per_event_bulk": 9
+      }
+    },
+    "rule110": {
+      "anonymous": {
+        "comparability_pairs": 1423740,
+        "dimension_estimate": 1.0,
+        "graded": true,
+        "height": 40,
+        "in_degree_hist": {
+          "0": 61,
+          "3": 2440
+        },
+        "level_width_multiset": [
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61
+        ],
+        "n_events": 2501,
+        "out_degree_hist": {
+          "0": 61,
+          "3": 2440
+        },
+        "rank_levels": 41,
+        "wl_causal_only_hash": "7126216d8e371f0e",
+        "wl_state_colored_mod_complement_hash": "4ff26a8b8e413c7c"
+      },
+      "coordinate_labelled": {
+        "supplied_events_per_time_slice": 61,
+        "supplied_rule_identity": 110,
+        "supplied_space_dimension": 1,
+        "supplied_spatial_shape": [
+          61
+        ],
+        "supplied_time_extent_T": 40,
+        "template_comparability_pairs": 1423740,
+        "template_edges_per_event_bulk": 3
+      }
+    },
+    "rule90": {
+      "anonymous": {
+        "comparability_pairs": 1423740,
+        "dimension_estimate": 1.0,
+        "graded": true,
+        "height": 40,
+        "in_degree_hist": {
+          "0": 61,
+          "3": 2440
+        },
+        "level_width_multiset": [
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61,
+          61
+        ],
+        "n_events": 2501,
+        "out_degree_hist": {
+          "0": 61,
+          "3": 2440
+        },
+        "rank_levels": 41,
+        "wl_causal_only_hash": "7126216d8e371f0e",
+        "wl_state_colored_mod_complement_hash": "eb630f807a2a3413"
+      },
+      "coordinate_labelled": {
+        "supplied_events_per_time_slice": 61,
+        "supplied_rule_identity": 90,
+        "supplied_space_dimension": 1,
+        "supplied_spatial_shape": [
+          61
+        ],
+        "supplied_time_extent_T": 40,
+        "template_comparability_pairs": 1423740,
+        "template_edges_per_event_bulk": 3
+      }
+    }
+  },
+  "parameters": {
+    "block_cnot": {
+      "T": 24,
+      "init_seed": 404,
+      "initial_density": 0.55,
+      "n": 40
+    },
+    "life": {
+      "T": 12,
+      "init_seed": 2027,
+      "initial_density": 0.3438,
+      "nx": 16,
+      "ny": 16
+    },
+    "radius4_1d_template": {
+      "T": 10,
+      "n": 81,
+      "radius": 4
+    },
+    "rule110": {
+      "T": 40,
+      "init_seed": 110,
+      "initial_density": 0.5574,
+      "n": 61
+    },
+    "rule90": {
+      "T": 40,
+      "init_seed": 901,
+      "initial_density": 0.459,
+      "n": 61
+    }
+  },
+  "reconstruction": {
+    "block_cnot": {
+      "overlap_cycle_reconstruction": false,
+      "recovered_dimension_estimate": {
+        "H": 8,
+        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1",
+        "dimension_estimate": 1.1162,
+        "dimension_estimate_last": 1.0669,
+        "local_exponents_h_to_h1": [
+          1.3569,
+          1.205,
+          1.1447,
+          1.112,
+          1.0914,
+          1.0772,
+          1.0669
+        ],
+        "shell_counts": [
+          2.0,
+          4.0,
+          6.0,
+          8.0,
+          10.0,
+          12.0,
+          14.0,
+          16.0
+        ],
+        "sources": 40
+      },
+      "recovered_graded": true,
+      "recovered_height": 24,
+      "recovered_in_degree_hist": {
+        "0": 40,
+        "2": 960
+      },
+      "recovered_rank_levels": 25,
+      "recovered_temporal_direction_from_local_determinism": "neither direction functional on observed support"
+    },
+    "life": {
+      "overlap_cycle_reconstruction": false,
+      "recovered_dimension_estimate": {
+        "H": 6,
+        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1",
+        "dimension_estimate": 2.0,
+        "dimension_estimate_last": 2.0,
+        "local_exponents_h_to_h1": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "shell_counts": [
+          9.0,
+          25.0,
+          49.0,
+          81.0,
+          121.0,
+          169.0
+        ],
+        "sources": 256
+      },
+      "recovered_graded": true,
+      "recovered_height": 12,
+      "recovered_in_degree_hist": {
+        "0": 256,
+        "9": 3072
+      },
+      "recovered_rank_levels": 13,
+      "recovered_temporal_direction_from_local_determinism": "forward functional / reverse non-functional"
+    },
+    "radius4_1d_template": {
+      "overlap_cycle_reconstruction": true,
+      "recovered_dimension_estimate": {
+        "H": 8,
+        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1",
+        "dimension_estimate": 1.0843,
+        "dimension_estimate_last": 1.0493,
+        "local_exponents_h_to_h1": [
+          1.245,
+          1.1462,
+          1.1047,
+          1.0817,
+          1.067,
+          1.0568,
+          1.0493
+        ],
+        "shell_counts": [
+          9.0,
+          17.0,
+          25.0,
+          33.0,
+          41.0,
+          49.0,
+          57.0,
+          65.0
+        ],
+        "sources": 81
+      },
+      "recovered_graded": true,
+      "recovered_height": 10,
+      "recovered_in_degree_hist": {
+        "0": 81,
+        "9": 810
+      },
+      "recovered_rank_levels": 11,
+      "recovered_temporal_direction_from_local_determinism": "both directions functional (no local determinism arrow)"
+    },
+    "rule110": {
+      "overlap_cycle_reconstruction": true,
+      "recovered_dimension_estimate": {
+        "H": 8,
+        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1",
+        "dimension_estimate": 1.0,
+        "dimension_estimate_last": 1.0,
+        "local_exponents_h_to_h1": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shell_counts": [
+          3.0,
+          5.0,
+          7.0,
+          9.0,
+          11.0,
+          13.0,
+          15.0,
+          17.0
+        ],
+        "sources": 61
+      },
+      "recovered_graded": true,
+      "recovered_height": 40,
+      "recovered_in_degree_hist": {
+        "0": 61,
+        "3": 2440
+      },
+      "recovered_rank_levels": 41,
+      "recovered_temporal_direction_from_local_determinism": "forward functional / reverse non-functional"
+    },
+    "rule90": {
+      "overlap_cycle_reconstruction": true,
+      "recovered_dimension_estimate": {
+        "H": 8,
+        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1",
+        "dimension_estimate": 1.0,
+        "dimension_estimate_last": 1.0,
+        "local_exponents_h_to_h1": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shell_counts": [
+          3.0,
+          5.0,
+          7.0,
+          9.0,
+          11.0,
+          13.0,
+          15.0,
+          17.0
+        ],
+        "sources": 61
+      },
+      "recovered_graded": true,
+      "recovered_height": 40,
+      "recovered_in_degree_hist": {
+        "0": 61,
+        "3": 2440
+      },
+      "recovered_rank_levels": 41,
+      "recovered_temporal_direction_from_local_determinism": "forward functional / reverse non-functional"
+    }
+  },
+  "runtime_seconds": 7.16
+}

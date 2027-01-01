@@ -1,0 +1,3695 @@
+{
+  "experiment": "L5_blinded_generation_reconstruction_evaluation",
+  "preregistration": {
+    "path": "PREREGISTRATION.md",
+    "sha256": "fb60c85ab598dabc267e0a2425aa4f63ea78de67916303adc0d38a23ff0794d4",
+    "frozen_before_evaluation": true
+  },
+  "blinding_checks": {
+    "public_format_counts": {
+      "unlabelled_local_fabric_v1": 92
+    },
+    "forbidden_metadata_violations": [],
+    "observer_input": "serialized public fabric only (format, event id, label, ordered preds)",
+    "evaluator_input": "predictions and ground-truth dicts only"
+  },
+  "dataset_spec": {
+    "n_examples": 92,
+    "structured_master_seeds": [
+      91001,
+      91002
+    ],
+    "ca_rules": [
+      0,
+      204,
+      170,
+      90,
+      60,
+      150,
+      110
+    ],
+    "async_rules": [
+      "set1",
+      "toggle",
+      "xor_pair",
+      "and_pair",
+      "maj3",
+      "xor3"
+    ],
+    "constraint_rules": [
+      "const_set1",
+      "copy_left",
+      "xor_sides",
+      "and_sides",
+      "majority",
+      "xor_all"
+    ],
+    "period2_configs": [
+      [
+        3,
+        10
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        4,
+        12
+      ]
+    ],
+    "period2_seeds": [
+      93001,
+      93002,
+      93003,
+      93004
+    ],
+    "duplication_depths": [
+      4,
+      5,
+      5,
+      6
+    ],
+    "duplication_seeds": [
+      93011,
+      93012,
+      93013,
+      93014
+    ],
+    "noise_configs": [
+      [
+        32,
+        0.06
+      ],
+      [
+        48,
+        0.08
+      ],
+      [
+        48,
+        0.1
+      ],
+      [
+        64,
+        0.06
+      ],
+      [
+        32,
+        0.1
+      ],
+      [
+        64,
+        0.08
+      ],
+      [
+        48,
+        0.06
+      ],
+      [
+        64,
+        0.1
+      ]
+    ],
+    "noise_seeds": [
+      92001,
+      92002,
+      92003,
+      92004,
+      92005,
+      92006,
+      92007,
+      92008
+    ],
+    "seed_derivation": "structured seed = master*100000 + family_index*1000 + rule_index*10 + int(localized)"
+  },
+  "metrics": {
+    "n_examples": 92,
+    "targets": {
+      "effective_arity": {
+        "accuracy": 0.4674,
+        "confusion_truth_rows_pred_cols": {
+          "0": {
+            "0": 12,
+            "unresolved": 8
+          },
+          "1": {
+            "0": 10,
+            "1": 14
+          },
+          "2": {
+            "0": 15,
+            "2": 9
+          },
+          "3": {
+            "0": 12,
+            "1": 4,
+            "3": 8
+          },
+          "unresolved": {}
+        },
+        "truth_counts": {
+          "2": 24,
+          "3": 24,
+          "0": 20,
+          "1": 24
+        },
+        "predicted_counts": {
+          "0": 49,
+          "2": 9,
+          "1": 18,
+          "3": 8,
+          "unresolved": 8
+        }
+      },
+      "object_present": {
+        "accuracy": 0.9348,
+        "balanced_accuracy": 0.942,
+        "confusion_truth_rows_pred_cols": {
+          "0": {
+            "0": 64,
+            "1": 5
+          },
+          "1": {
+            "0": 1,
+            "1": 22
+          }
+        }
+      },
+      "dimension": {
+        "accuracy": 0.9891,
+        "confusion_truth_rows_pred_cols": {
+          "0+1": {
+            "0+1": 4
+          },
+          "1+1": {
+            "1+1": 76
+          },
+          "branching": {
+            "branching": 4
+          },
+          "none": {
+            "1+1": 1,
+            "none": 7
+          }
+        }
+      },
+      "arrow": {
+        "accuracy": 0.9565,
+        "confusion_truth_rows_pred_cols": {
+          "directional": {
+            "directional": 38,
+            "ambiguous": 2
+          },
+          "ambiguous": {
+            "directional": 2,
+            "ambiguous": 42
+          },
+          "none": {
+            "none": 8
+          },
+          "reversed": {}
+        }
+      }
+    },
+    "per_family": {
+      "async_rewrite": {
+        "n": 24,
+        "effective_arity_accuracy": 0.5417,
+        "object_present_accuracy": 0.9583,
+        "dimension_accuracy": 1.0,
+        "arrow_accuracy": 0.9167
+      },
+      "ca": {
+        "n": 28,
+        "effective_arity_accuracy": 0.5714,
+        "object_present_accuracy": 0.9286,
+        "dimension_accuracy": 1.0,
+        "arrow_accuracy": 0.9286
+      },
+      "constraint_network": {
+        "n": 24,
+        "effective_arity_accuracy": 0.4167,
+        "object_present_accuracy": 0.9167,
+        "dimension_accuracy": 1.0,
+        "arrow_accuracy": 1.0
+      },
+      "control_duplication": {
+        "n": 4,
+        "effective_arity_accuracy": 0.0,
+        "object_present_accuracy": 1.0,
+        "dimension_accuracy": 1.0,
+        "arrow_accuracy": 1.0
+      },
+      "control_noise": {
+        "n": 8,
+        "effective_arity_accuracy": 0.0,
+        "object_present_accuracy": 0.875,
+        "dimension_accuracy": 0.875,
+        "arrow_accuracy": 1.0
+      },
+      "control_period2": {
+        "n": 4,
+        "effective_arity_accuracy": 1.0,
+        "object_present_accuracy": 1.0,
+        "dimension_accuracy": 1.0,
+        "arrow_accuracy": 1.0
+      }
+    },
+    "negative_controls": {
+      "n": 16,
+      "effective_arity_accuracy": 0.25,
+      "object_present_accuracy": 0.9375,
+      "dimension_accuracy": 0.9375,
+      "arrow_accuracy": 1.0,
+      "false_directional_calls": 0,
+      "false_object_positives": 1,
+      "false_arity_claims": 0
+    },
+    "structured_families": {
+      "n": 76,
+      "effective_arity_accuracy": 0.5132,
+      "object_present_accuracy": 0.9342,
+      "dimension_accuracy": 1.0,
+      "arrow_accuracy": 0.9474
+    },
+    "errors": {
+      "effective_arity": [
+        {
+          "example_id": "async-and_pair-loc-rep0",
+          "family": "async_rewrite",
+          "rule": "async_and_pair",
+          "truth": "2",
+          "pred": "0"
+        },
+        {
+          "example_id": "async-and_pair-uni-rep0",
+          "family": "async_rewrite",
+          "rule": "async_and_pair",
+          "truth": "2",
+          "pred": "0"
+        },
+        {
+          "example_id": "async-and_pair-uni-rep1",
+          "family": "async_rewrite",
+          "rule": "async_and_pair",
+          "truth": "2",
+          "pred": "0"
+        },
+        {
+          "example_id": "async-maj3-loc-rep0",
+          "family": "async_rewrite",
+          "rule": "async_maj3",
+          "truth": "3",
+          "pred": "1"
+        },
+        {
+          "example_id": "async-maj3-loc-rep1",
+          "family": "async_rewrite",
+          "rule": "async_maj3",
+          "truth": "3",
+          "pred": "1"
+        },
+        {
+          "example_id": "async-maj3-uni-rep0",
+          "family": "async_rewrite",
+          "rule": "async_maj3",
+          "truth": "3",
+          "pred": "0"
+        },
+        {
+          "example_id": "async-maj3-uni-rep1",
+          "family": "async_rewrite",
+          "rule": "async_maj3",
+          "truth": "3",
+          "pred": "0"
+        },
+        {
+          "example_id": "async-xor3-uni-rep0",
+          "family": "async_rewrite",
+          "rule": "async_xor3",
+          "truth": "3",
+          "pred": "0"
+        },
+        {
+          "example_id": "async-xor3-uni-rep1",
+          "family": "async_rewrite",
+          "rule": "async_xor3",
+          "truth": "3",
+          "pred": "0"
+        },
+        {
+          "example_id": "async-xor_pair-uni-rep0",
+          "family": "async_rewrite",
+          "rule": "async_xor_pair",
+          "truth": "2",
+          "pred": "0"
+        },
+        {
+          "example_id": "async-xor_pair-uni-rep1",
+          "family": "async_rewrite",
+          "rule": "async_xor_pair",
+          "truth": "2",
+          "pred": "0"
+        },
+        {
+          "example_id": "ca-r110-uni-rep0",
+          "family": "ca",
+          "rule": "rule_110",
+          "truth": "3",
+          "pred": "0"
+        },
+        {
+          "example_id": "ca-r110-uni-rep1",
+          "family": "ca",
+          "rule": "rule_110",
+          "truth": "3",
+          "pred": "0"
+        },
+        {
+          "example_id": "ca-r150-uni-rep0",
+          "family": "ca",
+          "rule": "rule_150_xor_all",
+          "truth": "3",
+          "pred": "0"
+        },
+        {
+          "example_id": "ca-r150-uni-rep1",
+          "family": "ca",
+          "rule": "rule_150_xor_all",
+          "truth": "3",
+          "pred": "0"
+        },
+        {
+          "example_id": "ca-r170-uni-rep0",
+          "family": "ca",
+          "rule": "rule_170_right_shift",
+          "truth": "1",
+          "pred": "0"
+        },
+        {
+          "example_id": "ca-r170-uni-rep1",
+          "family": "ca",
+          "rule": "rule_170_right_shift",
+          "truth": "1",
+          "pred": "0"
+        },
+        {
+          "example_id": "ca-r204-uni-rep0",
+          "family": "ca",
+          "rule": "rule_204_identity",
+          "truth": "1",
+          "pred": "0"
+        },
+        {
+          "example_id": "ca-r204-uni-rep1",
+          "family": "ca",
+          "rule": "rule_204_identity",
+          "truth": "1",
+          "pred": "0"
+        },
+        {
+          "example_id": "ca-r60-uni-rep0",
+          "family": "ca",
+          "rule": "rule_60_xor_left_center",
+          "truth": "2",
+          "pred": "0"
+        },
+        {
+          "example_id": "ca-r60-uni-rep1",
+          "family": "ca",
+          "rule": "rule_60_xor_left_center",
+          "truth": "2",
+          "pred": "0"
+        },
+        {
+          "example_id": "ca-r90-uni-rep0",
+          "family": "ca",
+          "rule": "rule_90_xor_sides",
+          "truth": "2",
+          "pred": "0"
+        },
+        {
+          "example_id": "ca-r90-uni-rep1",
+          "family": "ca",
+          "rule": "rule_90_xor_sides",
+          "truth": "2",
+          "pred": "0"
+        },
+        {
+          "example_id": "constraint-and_sides-loc-rep0",
+          "family": "constraint_network",
+          "rule": "constraint_and_sides",
+          "truth": "2",
+          "pred": "0"
+        },
+        {
+          "example_id": "constraint-and_sides-loc-rep1",
+          "family": "constraint_network",
+          "rule": "constraint_and_sides",
+          "truth": "2",
+          "pred": "0"
+        },
+        {
+          "example_id": "constraint-and_sides-uni-rep0",
+          "family": "constraint_network",
+          "rule": "constraint_and_sides",
+          "truth": "2",
+          "pred": "0"
+        },
+        {
+          "example_id": "constraint-and_sides-uni-rep1",
+          "family": "constraint_network",
+          "rule": "constraint_and_sides",
+          "truth": "2",
+          "pred": "0"
+        },
+        {
+          "example_id": "constraint-copy_left-uni-rep0",
+          "family": "constraint_network",
+          "rule": "constraint_copy_left",
+          "truth": "1",
+          "pred": "0"
+        },
+        {
+          "example_id": "constraint-copy_left-uni-rep1",
+          "family": "constraint_network",
+          "rule": "constraint_copy_left",
+          "truth": "1",
+          "pred": "0"
+        },
+        {
+          "example_id": "constraint-majority-loc-rep0",
+          "family": "constraint_network",
+          "rule": "constraint_majority",
+          "truth": "3",
+          "pred": "1"
+        },
+        {
+          "example_id": "constraint-majority-loc-rep1",
+          "family": "constraint_network",
+          "rule": "constraint_majority",
+          "truth": "3",
+          "pred": "1"
+        },
+        {
+          "example_id": "constraint-majority-uni-rep0",
+          "family": "constraint_network",
+          "rule": "constraint_majority",
+          "truth": "3",
+          "pred": "0"
+        },
+        {
+          "example_id": "constraint-majority-uni-rep1",
+          "family": "constraint_network",
+          "rule": "constraint_majority",
+          "truth": "3",
+          "pred": "0"
+        },
+        {
+          "example_id": "constraint-xor_all-uni-rep0",
+          "family": "constraint_network",
+          "rule": "constraint_xor_all",
+          "truth": "3",
+          "pred": "0"
+        },
+        {
+          "example_id": "constraint-xor_all-uni-rep1",
+          "family": "constraint_network",
+          "rule": "constraint_xor_all",
+          "truth": "3",
+          "pred": "0"
+        },
+        {
+          "example_id": "constraint-xor_sides-uni-rep0",
+          "family": "constraint_network",
+          "rule": "constraint_xor_sides",
+          "truth": "2",
+          "pred": "0"
+        },
+        {
+          "example_id": "constraint-xor_sides-uni-rep1",
+          "family": "constraint_network",
+          "rule": "constraint_xor_sides",
+          "truth": "2",
+          "pred": "0"
+        },
+        {
+          "example_id": "control-duplication-0",
+          "family": "control_duplication",
+          "rule": "copy_tree",
+          "truth": "1",
+          "pred": "0"
+        },
+        {
+          "example_id": "control-duplication-1",
+          "family": "control_duplication",
+          "rule": "copy_tree",
+          "truth": "1",
+          "pred": "0"
+        },
+        {
+          "example_id": "control-duplication-2",
+          "family": "control_duplication",
+          "rule": "copy_tree",
+          "truth": "1",
+          "pred": "0"
+        },
+        {
+          "example_id": "control-duplication-3",
+          "family": "control_duplication",
+          "rule": "copy_tree",
+          "truth": "1",
+          "pred": "0"
+        },
+        {
+          "example_id": "control-noise-0",
+          "family": "control_noise",
+          "rule": "iid_noise",
+          "truth": "0",
+          "pred": "unresolved"
+        },
+        {
+          "example_id": "control-noise-1",
+          "family": "control_noise",
+          "rule": "iid_noise",
+          "truth": "0",
+          "pred": "unresolved"
+        },
+        {
+          "example_id": "control-noise-2",
+          "family": "control_noise",
+          "rule": "iid_noise",
+          "truth": "0",
+          "pred": "unresolved"
+        },
+        {
+          "example_id": "control-noise-3",
+          "family": "control_noise",
+          "rule": "iid_noise",
+          "truth": "0",
+          "pred": "unresolved"
+        },
+        {
+          "example_id": "control-noise-4",
+          "family": "control_noise",
+          "rule": "iid_noise",
+          "truth": "0",
+          "pred": "unresolved"
+        },
+        {
+          "example_id": "control-noise-5",
+          "family": "control_noise",
+          "rule": "iid_noise",
+          "truth": "0",
+          "pred": "unresolved"
+        },
+        {
+          "example_id": "control-noise-6",
+          "family": "control_noise",
+          "rule": "iid_noise",
+          "truth": "0",
+          "pred": "unresolved"
+        },
+        {
+          "example_id": "control-noise-7",
+          "family": "control_noise",
+          "rule": "iid_noise",
+          "truth": "0",
+          "pred": "unresolved"
+        }
+      ],
+      "object_present": [
+        {
+          "example_id": "async-toggle-loc-rep0",
+          "family": "async_rewrite",
+          "rule": "async_toggle",
+          "truth": "1",
+          "pred": "0"
+        },
+        {
+          "example_id": "ca-r90-loc-rep0",
+          "family": "ca",
+          "rule": "rule_90_xor_sides",
+          "truth": "0",
+          "pred": "1"
+        },
+        {
+          "example_id": "ca-r90-loc-rep1",
+          "family": "ca",
+          "rule": "rule_90_xor_sides",
+          "truth": "0",
+          "pred": "1"
+        },
+        {
+          "example_id": "constraint-copy_left-loc-rep0",
+          "family": "constraint_network",
+          "rule": "constraint_copy_left",
+          "truth": "0",
+          "pred": "1"
+        },
+        {
+          "example_id": "constraint-copy_left-loc-rep1",
+          "family": "constraint_network",
+          "rule": "constraint_copy_left",
+          "truth": "0",
+          "pred": "1"
+        },
+        {
+          "example_id": "control-noise-2",
+          "family": "control_noise",
+          "rule": "iid_noise",
+          "truth": "0",
+          "pred": "1"
+        }
+      ],
+      "dimension": [
+        {
+          "example_id": "control-noise-4",
+          "family": "control_noise",
+          "rule": "iid_noise",
+          "truth": "none",
+          "pred": "1+1"
+        }
+      ],
+      "arrow": [
+        {
+          "example_id": "async-maj3-loc-rep0",
+          "family": "async_rewrite",
+          "rule": "async_maj3",
+          "truth": "directional",
+          "pred": "ambiguous"
+        },
+        {
+          "example_id": "async-toggle-uni-rep1",
+          "family": "async_rewrite",
+          "rule": "async_toggle",
+          "truth": "directional",
+          "pred": "ambiguous"
+        },
+        {
+          "example_id": "ca-r170-loc-rep0",
+          "family": "ca",
+          "rule": "rule_170_right_shift",
+          "truth": "ambiguous",
+          "pred": "directional"
+        },
+        {
+          "example_id": "ca-r170-loc-rep1",
+          "family": "ca",
+          "rule": "rule_170_right_shift",
+          "truth": "ambiguous",
+          "pred": "directional"
+        }
+      ]
+    },
+    "per_example": [
+      {
+        "example_id": "async-and_pair-loc-rep0",
+        "family": "async_rewrite",
+        "rule": "async_and_pair",
+        "truth": {
+          "effective_arity": 2,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 16,
+          "max_layer_width": 8,
+          "max_out_degree": 8,
+          "max_undirected_degree": 11,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.3684,
+          "minority_fraction": 0.05,
+          "largest_minority_component": 1,
+          "minority_rank_span": 1
+        }
+      },
+      {
+        "example_id": "async-and_pair-loc-rep1",
+        "family": "async_rewrite",
+        "rule": "async_and_pair",
+        "truth": {
+          "effective_arity": 2,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 2,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 13,
+          "max_layer_width": 8,
+          "max_out_degree": 10,
+          "max_undirected_degree": 11,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.9459,
+          "minority_fraction": 0.1,
+          "largest_minority_component": 4,
+          "minority_rank_span": 3
+        }
+      },
+      {
+        "example_id": "async-and_pair-uni-rep0",
+        "family": "async_rewrite",
+        "rule": "async_and_pair",
+        "truth": {
+          "effective_arity": 2,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 12,
+          "max_layer_width": 8,
+          "max_out_degree": 6,
+          "max_undirected_degree": 9,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "async-and_pair-uni-rep1",
+        "family": "async_rewrite",
+        "rule": "async_and_pair",
+        "truth": {
+          "effective_arity": 2,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 16,
+          "max_layer_width": 8,
+          "max_out_degree": 11,
+          "max_undirected_degree": 14,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "async-maj3-loc-rep0",
+        "family": "async_rewrite",
+        "rule": "async_maj3",
+        "truth": {
+          "effective_arity": 3,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 1,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 15,
+          "max_layer_width": 8,
+          "max_out_degree": 9,
+          "max_undirected_degree": 12,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.2,
+          "largest_minority_component": 8,
+          "minority_rank_span": 7
+        }
+      },
+      {
+        "example_id": "async-maj3-loc-rep1",
+        "family": "async_rewrite",
+        "rule": "async_maj3",
+        "truth": {
+          "effective_arity": 3,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 1,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 17,
+          "max_layer_width": 8,
+          "max_out_degree": 9,
+          "max_undirected_degree": 12,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.7105,
+          "minority_fraction": 0.225,
+          "largest_minority_component": 9,
+          "minority_rank_span": 8
+        }
+      },
+      {
+        "example_id": "async-maj3-uni-rep0",
+        "family": "async_rewrite",
+        "rule": "async_maj3",
+        "truth": {
+          "effective_arity": 3,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 17,
+          "max_layer_width": 8,
+          "max_out_degree": 10,
+          "max_undirected_degree": 13,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "async-maj3-uni-rep1",
+        "family": "async_rewrite",
+        "rule": "async_maj3",
+        "truth": {
+          "effective_arity": 3,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 15,
+          "max_layer_width": 8,
+          "max_out_degree": 8,
+          "max_undirected_degree": 11,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "async-set1-loc-rep0",
+        "family": "async_rewrite",
+        "rule": "async_set1",
+        "truth": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 13,
+          "max_layer_width": 8,
+          "max_out_degree": 10,
+          "max_undirected_degree": 13,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.2105,
+          "minority_fraction": 0.15,
+          "largest_minority_component": 1,
+          "minority_rank_span": 1
+        }
+      },
+      {
+        "example_id": "async-set1-loc-rep1",
+        "family": "async_rewrite",
+        "rule": "async_set1",
+        "truth": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 17,
+          "max_layer_width": 8,
+          "max_out_degree": 7,
+          "max_undirected_degree": 10,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.0526,
+          "minority_fraction": 0.15,
+          "largest_minority_component": 1,
+          "minority_rank_span": 1
+        }
+      },
+      {
+        "example_id": "async-set1-uni-rep0",
+        "family": "async_rewrite",
+        "rule": "async_set1",
+        "truth": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 11,
+          "max_layer_width": 8,
+          "max_out_degree": 8,
+          "max_undirected_degree": 11,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.1081,
+          "minority_fraction": 0.2,
+          "largest_minority_component": 1,
+          "minority_rank_span": 1
+        }
+      },
+      {
+        "example_id": "async-set1-uni-rep1",
+        "family": "async_rewrite",
+        "rule": "async_set1",
+        "truth": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 15,
+          "max_layer_width": 8,
+          "max_out_degree": 14,
+          "max_undirected_degree": 14,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.2432,
+          "minority_fraction": 0.2,
+          "largest_minority_component": 1,
+          "minority_rank_span": 1
+        }
+      },
+      {
+        "example_id": "async-toggle-loc-rep0",
+        "family": "async_rewrite",
+        "rule": "async_toggle",
+        "truth": {
+          "effective_arity": 1,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 1,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 15,
+          "max_layer_width": 8,
+          "max_out_degree": 5,
+          "max_undirected_degree": 8,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.7692,
+          "minority_fraction": 0.45,
+          "largest_minority_component": 11,
+          "minority_rank_span": 8
+        }
+      },
+      {
+        "example_id": "async-toggle-loc-rep1",
+        "family": "async_rewrite",
+        "rule": "async_toggle",
+        "truth": {
+          "effective_arity": 1,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 1,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 14,
+          "max_layer_width": 8,
+          "max_out_degree": 9,
+          "max_undirected_degree": 12,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.9211,
+          "minority_fraction": 0.475,
+          "largest_minority_component": 10,
+          "minority_rank_span": 7
+        }
+      },
+      {
+        "example_id": "async-toggle-uni-rep0",
+        "family": "async_rewrite",
+        "rule": "async_toggle",
+        "truth": {
+          "effective_arity": 1,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 1,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 14,
+          "max_layer_width": 8,
+          "max_out_degree": 9,
+          "max_undirected_degree": 12,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.7895,
+          "minority_fraction": 0.45,
+          "largest_minority_component": 14,
+          "minority_rank_span": 9
+        }
+      },
+      {
+        "example_id": "async-toggle-uni-rep1",
+        "family": "async_rewrite",
+        "rule": "async_toggle",
+        "truth": {
+          "effective_arity": 1,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 1,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 17,
+          "max_layer_width": 8,
+          "max_out_degree": 9,
+          "max_undirected_degree": 10,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.45,
+          "largest_minority_component": 9,
+          "minority_rank_span": 8
+        }
+      },
+      {
+        "example_id": "async-xor3-loc-rep0",
+        "family": "async_rewrite",
+        "rule": "async_xor3",
+        "truth": {
+          "effective_arity": 3,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 3,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 13,
+          "max_layer_width": 8,
+          "max_out_degree": 8,
+          "max_undirected_degree": 11,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.5135,
+          "minority_fraction": 0.325,
+          "largest_minority_component": 12,
+          "minority_rank_span": 8
+        }
+      },
+      {
+        "example_id": "async-xor3-loc-rep1",
+        "family": "async_rewrite",
+        "rule": "async_xor3",
+        "truth": {
+          "effective_arity": 3,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 3,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 15,
+          "max_layer_width": 8,
+          "max_out_degree": 13,
+          "max_undirected_degree": 13,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.3514,
+          "minority_fraction": 0.475,
+          "largest_minority_component": 19,
+          "minority_rank_span": 13
+        }
+      },
+      {
+        "example_id": "async-xor3-uni-rep0",
+        "family": "async_rewrite",
+        "rule": "async_xor3",
+        "truth": {
+          "effective_arity": 3,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 16,
+          "max_layer_width": 8,
+          "max_out_degree": 6,
+          "max_undirected_degree": 9,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "async-xor3-uni-rep1",
+        "family": "async_rewrite",
+        "rule": "async_xor3",
+        "truth": {
+          "effective_arity": 3,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 14,
+          "max_layer_width": 8,
+          "max_out_degree": 13,
+          "max_undirected_degree": 13,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "async-xor_pair-loc-rep0",
+        "family": "async_rewrite",
+        "rule": "async_xor_pair",
+        "truth": {
+          "effective_arity": 2,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 2,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 17,
+          "max_layer_width": 8,
+          "max_out_degree": 7,
+          "max_undirected_degree": 10,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.6316,
+          "minority_fraction": 0.1,
+          "largest_minority_component": 3,
+          "minority_rank_span": 3
+        }
+      },
+      {
+        "example_id": "async-xor_pair-loc-rep1",
+        "family": "async_rewrite",
+        "rule": "async_xor_pair",
+        "truth": {
+          "effective_arity": 2,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 2,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 12,
+          "max_layer_width": 8,
+          "max_out_degree": 10,
+          "max_undirected_degree": 10,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.4474,
+          "minority_fraction": 0.375,
+          "largest_minority_component": 14,
+          "minority_rank_span": 11
+        }
+      },
+      {
+        "example_id": "async-xor_pair-uni-rep0",
+        "family": "async_rewrite",
+        "rule": "async_xor_pair",
+        "truth": {
+          "effective_arity": 2,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 18,
+          "max_layer_width": 8,
+          "max_out_degree": 10,
+          "max_undirected_degree": 13,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "async-xor_pair-uni-rep1",
+        "family": "async_rewrite",
+        "rule": "async_xor_pair",
+        "truth": {
+          "effective_arity": 2,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 17,
+          "max_layer_width": 8,
+          "max_out_degree": 7,
+          "max_undirected_degree": 10,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "ca-r0-loc-rep0",
+        "family": "ca",
+        "rule": "rule_0_constant",
+        "truth": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 120,
+          "n_components": 1,
+          "cycle_rank": 73,
+          "height": 5,
+          "max_layer_width": 8,
+          "max_out_degree": 3,
+          "max_undirected_degree": 6,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.0,
+          "minority_fraction": 0.0208,
+          "largest_minority_component": 1,
+          "minority_rank_span": 1
+        }
+      },
+      {
+        "example_id": "ca-r0-loc-rep1",
+        "family": "ca",
+        "rule": "rule_0_constant",
+        "truth": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 120,
+          "n_components": 1,
+          "cycle_rank": 73,
+          "height": 5,
+          "max_layer_width": 8,
+          "max_out_degree": 3,
+          "max_undirected_degree": 6,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.0,
+          "minority_fraction": 0.0208,
+          "largest_minority_component": 1,
+          "minority_rank_span": 1
+        }
+      },
+      {
+        "example_id": "ca-r0-uni-rep0",
+        "family": "ca",
+        "rule": "rule_0_constant",
+        "truth": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 120,
+          "n_components": 1,
+          "cycle_rank": 73,
+          "height": 5,
+          "max_layer_width": 8,
+          "max_out_degree": 3,
+          "max_undirected_degree": 6,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "ca-r0-uni-rep1",
+        "family": "ca",
+        "rule": "rule_0_constant",
+        "truth": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 120,
+          "n_components": 1,
+          "cycle_rank": 73,
+          "height": 5,
+          "max_layer_width": 8,
+          "max_out_degree": 3,
+          "max_undirected_degree": 6,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "ca-r110-loc-rep0",
+        "family": "ca",
+        "rule": "rule_110",
+        "truth": {
+          "effective_arity": 3,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 3,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 120,
+          "n_components": 1,
+          "cycle_rank": 73,
+          "height": 5,
+          "max_layer_width": 8,
+          "max_out_degree": 3,
+          "max_undirected_degree": 6,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.125,
+          "minority_fraction": 0.3542,
+          "largest_minority_component": 17,
+          "minority_rank_span": 6
+        }
+      },
+      {
+        "example_id": "ca-r110-loc-rep1",
+        "family": "ca",
+        "rule": "rule_110",
+        "truth": {
+          "effective_arity": 3,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 3,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 120,
+          "n_components": 1,
+          "cycle_rank": 73,
+          "height": 5,
+          "max_layer_width": 8,
+          "max_out_degree": 3,
+          "max_undirected_degree": 6,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.075,
+          "minority_fraction": 0.3542,
+          "largest_minority_component": 17,
+          "minority_rank_span": 6
+        }
+      },
+      {
+        "example_id": "ca-r110-uni-rep0",
+        "family": "ca",
+        "rule": "rule_110",
+        "truth": {
+          "effective_arity": 3,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 120,
+          "n_components": 1,
+          "cycle_rank": 73,
+          "height": 5,
+          "max_layer_width": 8,
+          "max_out_degree": 3,
+          "max_undirected_degree": 6,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "ca-r110-uni-rep1",
+        "family": "ca",
+        "rule": "rule_110",
+        "truth": {
+          "effective_arity": 3,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 120,
+          "n_components": 1,
+          "cycle_rank": 73,
+          "height": 5,
+          "max_layer_width": 8,
+          "max_out_degree": 3,
+          "max_undirected_degree": 6,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "ca-r150-loc-rep0",
+        "family": "ca",
+        "rule": "rule_150_xor_all",
+        "truth": {
+          "effective_arity": 3,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 3,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 120,
+          "n_components": 1,
+          "cycle_rank": 73,
+          "height": 5,
+          "max_layer_width": 8,
+          "max_out_degree": 3,
+          "max_undirected_degree": 6,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.25,
+          "minority_fraction": 0.3333,
+          "largest_minority_component": 16,
+          "minority_rank_span": 6
+        }
+      },
+      {
+        "example_id": "ca-r150-loc-rep1",
+        "family": "ca",
+        "rule": "rule_150_xor_all",
+        "truth": {
+          "effective_arity": 3,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 3,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 120,
+          "n_components": 1,
+          "cycle_rank": 73,
+          "height": 5,
+          "max_layer_width": 8,
+          "max_out_degree": 3,
+          "max_undirected_degree": 6,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.25,
+          "minority_fraction": 0.3333,
+          "largest_minority_component": 16,
+          "minority_rank_span": 6
+        }
+      },
+      {
+        "example_id": "ca-r150-uni-rep0",
+        "family": "ca",
+        "rule": "rule_150_xor_all",
+        "truth": {
+          "effective_arity": 3,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 120,
+          "n_components": 1,
+          "cycle_rank": 73,
+          "height": 5,
+          "max_layer_width": 8,
+          "max_out_degree": 3,
+          "max_undirected_degree": 6,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "ca-r150-uni-rep1",
+        "family": "ca",
+        "rule": "rule_150_xor_all",
+        "truth": {
+          "effective_arity": 3,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 120,
+          "n_components": 1,
+          "cycle_rank": 73,
+          "height": 5,
+          "max_layer_width": 8,
+          "max_out_degree": 3,
+          "max_undirected_degree": 6,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "ca-r170-loc-rep0",
+        "family": "ca",
+        "rule": "rule_170_right_shift",
+        "truth": {
+          "effective_arity": 1,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 1,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 120,
+          "n_components": 1,
+          "cycle_rank": 73,
+          "height": 5,
+          "max_layer_width": 8,
+          "max_out_degree": 3,
+          "max_undirected_degree": 6,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.75,
+          "minority_fraction": 0.125,
+          "largest_minority_component": 6,
+          "minority_rank_span": 6
+        }
+      },
+      {
+        "example_id": "ca-r170-loc-rep1",
+        "family": "ca",
+        "rule": "rule_170_right_shift",
+        "truth": {
+          "effective_arity": 1,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 1,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 120,
+          "n_components": 1,
+          "cycle_rank": 73,
+          "height": 5,
+          "max_layer_width": 8,
+          "max_out_degree": 3,
+          "max_undirected_degree": 6,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.75,
+          "minority_fraction": 0.125,
+          "largest_minority_component": 6,
+          "minority_rank_span": 6
+        }
+      },
+      {
+        "example_id": "ca-r170-uni-rep0",
+        "family": "ca",
+        "rule": "rule_170_right_shift",
+        "truth": {
+          "effective_arity": 1,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 120,
+          "n_components": 1,
+          "cycle_rank": 73,
+          "height": 5,
+          "max_layer_width": 8,
+          "max_out_degree": 3,
+          "max_undirected_degree": 6,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "ca-r170-uni-rep1",
+        "family": "ca",
+        "rule": "rule_170_right_shift",
+        "truth": {
+          "effective_arity": 1,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 120,
+          "n_components": 1,
+          "cycle_rank": 73,
+          "height": 5,
+          "max_layer_width": 8,
+          "max_out_degree": 3,
+          "max_undirected_degree": 6,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "ca-r204-loc-rep0",
+        "family": "ca",
+        "rule": "rule_204_identity",
+        "truth": {
+          "effective_arity": 1,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 1,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 120,
+          "n_components": 1,
+          "cycle_rank": 73,
+          "height": 5,
+          "max_layer_width": 8,
+          "max_out_degree": 3,
+          "max_undirected_degree": 6,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.125,
+          "largest_minority_component": 6,
+          "minority_rank_span": 6
+        }
+      },
+      {
+        "example_id": "ca-r204-loc-rep1",
+        "family": "ca",
+        "rule": "rule_204_identity",
+        "truth": {
+          "effective_arity": 1,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 1,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 120,
+          "n_components": 1,
+          "cycle_rank": 73,
+          "height": 5,
+          "max_layer_width": 8,
+          "max_out_degree": 3,
+          "max_undirected_degree": 6,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.125,
+          "largest_minority_component": 6,
+          "minority_rank_span": 6
+        }
+      },
+      {
+        "example_id": "ca-r204-uni-rep0",
+        "family": "ca",
+        "rule": "rule_204_identity",
+        "truth": {
+          "effective_arity": 1,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 120,
+          "n_components": 1,
+          "cycle_rank": 73,
+          "height": 5,
+          "max_layer_width": 8,
+          "max_out_degree": 3,
+          "max_undirected_degree": 6,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "ca-r204-uni-rep1",
+        "family": "ca",
+        "rule": "rule_204_identity",
+        "truth": {
+          "effective_arity": 1,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 120,
+          "n_components": 1,
+          "cycle_rank": 73,
+          "height": 5,
+          "max_layer_width": 8,
+          "max_out_degree": 3,
+          "max_undirected_degree": 6,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "ca-r60-loc-rep0",
+        "family": "ca",
+        "rule": "rule_60_xor_left_center",
+        "truth": {
+          "effective_arity": 2,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 2,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 120,
+          "n_components": 1,
+          "cycle_rank": 73,
+          "height": 5,
+          "max_layer_width": 8,
+          "max_out_degree": 3,
+          "max_undirected_degree": 6,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.25,
+          "minority_fraction": 0.3125,
+          "largest_minority_component": 15,
+          "minority_rank_span": 6
+        }
+      },
+      {
+        "example_id": "ca-r60-loc-rep1",
+        "family": "ca",
+        "rule": "rule_60_xor_left_center",
+        "truth": {
+          "effective_arity": 2,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 2,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 120,
+          "n_components": 1,
+          "cycle_rank": 73,
+          "height": 5,
+          "max_layer_width": 8,
+          "max_out_degree": 3,
+          "max_undirected_degree": 6,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.025,
+          "minority_fraction": 0.3125,
+          "largest_minority_component": 15,
+          "minority_rank_span": 6
+        }
+      },
+      {
+        "example_id": "ca-r60-uni-rep0",
+        "family": "ca",
+        "rule": "rule_60_xor_left_center",
+        "truth": {
+          "effective_arity": 2,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 120,
+          "n_components": 1,
+          "cycle_rank": 73,
+          "height": 5,
+          "max_layer_width": 8,
+          "max_out_degree": 3,
+          "max_undirected_degree": 6,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "ca-r60-uni-rep1",
+        "family": "ca",
+        "rule": "rule_60_xor_left_center",
+        "truth": {
+          "effective_arity": 2,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 120,
+          "n_components": 1,
+          "cycle_rank": 73,
+          "height": 5,
+          "max_layer_width": 8,
+          "max_out_degree": 3,
+          "max_undirected_degree": 6,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "ca-r90-loc-rep0",
+        "family": "ca",
+        "rule": "rule_90_xor_sides",
+        "truth": {
+          "effective_arity": 2,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 2,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 120,
+          "n_components": 1,
+          "cycle_rank": 73,
+          "height": 5,
+          "max_layer_width": 8,
+          "max_out_degree": 3,
+          "max_undirected_degree": 6,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.2,
+          "minority_fraction": 0.1875,
+          "largest_minority_component": 9,
+          "minority_rank_span": 4
+        }
+      },
+      {
+        "example_id": "ca-r90-loc-rep1",
+        "family": "ca",
+        "rule": "rule_90_xor_sides",
+        "truth": {
+          "effective_arity": 2,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 2,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 120,
+          "n_components": 1,
+          "cycle_rank": 73,
+          "height": 5,
+          "max_layer_width": 8,
+          "max_out_degree": 3,
+          "max_undirected_degree": 6,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.225,
+          "minority_fraction": 0.1875,
+          "largest_minority_component": 9,
+          "minority_rank_span": 4
+        }
+      },
+      {
+        "example_id": "ca-r90-uni-rep0",
+        "family": "ca",
+        "rule": "rule_90_xor_sides",
+        "truth": {
+          "effective_arity": 2,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 120,
+          "n_components": 1,
+          "cycle_rank": 73,
+          "height": 5,
+          "max_layer_width": 8,
+          "max_out_degree": 3,
+          "max_undirected_degree": 6,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "ca-r90-uni-rep1",
+        "family": "ca",
+        "rule": "rule_90_xor_sides",
+        "truth": {
+          "effective_arity": 2,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 120,
+          "n_components": 1,
+          "cycle_rank": 73,
+          "height": 5,
+          "max_layer_width": 8,
+          "max_out_degree": 3,
+          "max_undirected_degree": 6,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "constraint-and_sides-loc-rep0",
+        "family": "constraint_network",
+        "rule": "constraint_and_sides",
+        "truth": {
+          "effective_arity": 2,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 14,
+          "max_layer_width": 8,
+          "max_out_degree": 14,
+          "max_undirected_degree": 17,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.4474,
+          "minority_fraction": 0.05,
+          "largest_minority_component": 1,
+          "minority_rank_span": 1
+        }
+      },
+      {
+        "example_id": "constraint-and_sides-loc-rep1",
+        "family": "constraint_network",
+        "rule": "constraint_and_sides",
+        "truth": {
+          "effective_arity": 2,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 14,
+          "max_layer_width": 8,
+          "max_out_degree": 8,
+          "max_undirected_degree": 11,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.4595,
+          "minority_fraction": 0.05,
+          "largest_minority_component": 1,
+          "minority_rank_span": 1
+        }
+      },
+      {
+        "example_id": "constraint-and_sides-uni-rep0",
+        "family": "constraint_network",
+        "rule": "constraint_and_sides",
+        "truth": {
+          "effective_arity": 2,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 14,
+          "max_layer_width": 8,
+          "max_out_degree": 12,
+          "max_undirected_degree": 12,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "constraint-and_sides-uni-rep1",
+        "family": "constraint_network",
+        "rule": "constraint_and_sides",
+        "truth": {
+          "effective_arity": 2,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 18,
+          "max_layer_width": 8,
+          "max_out_degree": 10,
+          "max_undirected_degree": 12,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "constraint-const_set1-loc-rep0",
+        "family": "constraint_network",
+        "rule": "constraint_set1",
+        "truth": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 15,
+          "max_layer_width": 8,
+          "max_out_degree": 8,
+          "max_undirected_degree": 9,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.1579,
+          "minority_fraction": 0.15,
+          "largest_minority_component": 1,
+          "minority_rank_span": 1
+        }
+      },
+      {
+        "example_id": "constraint-const_set1-loc-rep1",
+        "family": "constraint_network",
+        "rule": "constraint_set1",
+        "truth": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 13,
+          "max_layer_width": 8,
+          "max_out_degree": 9,
+          "max_undirected_degree": 9,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.2895,
+          "minority_fraction": 0.15,
+          "largest_minority_component": 1,
+          "minority_rank_span": 1
+        }
+      },
+      {
+        "example_id": "constraint-const_set1-uni-rep0",
+        "family": "constraint_network",
+        "rule": "constraint_set1",
+        "truth": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 18,
+          "max_layer_width": 8,
+          "max_out_degree": 7,
+          "max_undirected_degree": 10,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.2632,
+          "minority_fraction": 0.2,
+          "largest_minority_component": 1,
+          "minority_rank_span": 1
+        }
+      },
+      {
+        "example_id": "constraint-const_set1-uni-rep1",
+        "family": "constraint_network",
+        "rule": "constraint_set1",
+        "truth": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 18,
+          "max_layer_width": 8,
+          "max_out_degree": 7,
+          "max_undirected_degree": 10,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.0541,
+          "minority_fraction": 0.2,
+          "largest_minority_component": 1,
+          "minority_rank_span": 1
+        }
+      },
+      {
+        "example_id": "constraint-copy_left-loc-rep0",
+        "family": "constraint_network",
+        "rule": "constraint_copy_left",
+        "truth": {
+          "effective_arity": 1,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 1,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 16,
+          "max_layer_width": 8,
+          "max_out_degree": 7,
+          "max_undirected_degree": 10,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.4595,
+          "minority_fraction": 0.175,
+          "largest_minority_component": 6,
+          "minority_rank_span": 6
+        }
+      },
+      {
+        "example_id": "constraint-copy_left-loc-rep1",
+        "family": "constraint_network",
+        "rule": "constraint_copy_left",
+        "truth": {
+          "effective_arity": 1,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 1,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 17,
+          "max_layer_width": 8,
+          "max_out_degree": 8,
+          "max_undirected_degree": 11,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.8108,
+          "minority_fraction": 0.225,
+          "largest_minority_component": 8,
+          "minority_rank_span": 3
+        }
+      },
+      {
+        "example_id": "constraint-copy_left-uni-rep0",
+        "family": "constraint_network",
+        "rule": "constraint_copy_left",
+        "truth": {
+          "effective_arity": 1,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 13,
+          "max_layer_width": 8,
+          "max_out_degree": 10,
+          "max_undirected_degree": 13,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "constraint-copy_left-uni-rep1",
+        "family": "constraint_network",
+        "rule": "constraint_copy_left",
+        "truth": {
+          "effective_arity": 1,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 15,
+          "max_layer_width": 8,
+          "max_out_degree": 7,
+          "max_undirected_degree": 10,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "constraint-majority-loc-rep0",
+        "family": "constraint_network",
+        "rule": "constraint_majority",
+        "truth": {
+          "effective_arity": 3,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 1,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 16,
+          "max_layer_width": 8,
+          "max_out_degree": 9,
+          "max_undirected_degree": 12,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.8649,
+          "minority_fraction": 0.25,
+          "largest_minority_component": 10,
+          "minority_rank_span": 9
+        }
+      },
+      {
+        "example_id": "constraint-majority-loc-rep1",
+        "family": "constraint_network",
+        "rule": "constraint_majority",
+        "truth": {
+          "effective_arity": 3,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 1,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 15,
+          "max_layer_width": 8,
+          "max_out_degree": 8,
+          "max_undirected_degree": 11,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.7632,
+          "minority_fraction": 0.325,
+          "largest_minority_component": 13,
+          "minority_rank_span": 12
+        }
+      },
+      {
+        "example_id": "constraint-majority-uni-rep0",
+        "family": "constraint_network",
+        "rule": "constraint_majority",
+        "truth": {
+          "effective_arity": 3,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 16,
+          "max_layer_width": 8,
+          "max_out_degree": 11,
+          "max_undirected_degree": 11,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "constraint-majority-uni-rep1",
+        "family": "constraint_network",
+        "rule": "constraint_majority",
+        "truth": {
+          "effective_arity": 3,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 17,
+          "max_layer_width": 8,
+          "max_out_degree": 7,
+          "max_undirected_degree": 10,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "constraint-xor_all-loc-rep0",
+        "family": "constraint_network",
+        "rule": "constraint_xor_all",
+        "truth": {
+          "effective_arity": 3,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 3,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 14,
+          "max_layer_width": 8,
+          "max_out_degree": 9,
+          "max_undirected_degree": 11,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.7222,
+          "minority_fraction": 0.2,
+          "largest_minority_component": 8,
+          "minority_rank_span": 7
+        }
+      },
+      {
+        "example_id": "constraint-xor_all-loc-rep1",
+        "family": "constraint_network",
+        "rule": "constraint_xor_all",
+        "truth": {
+          "effective_arity": 3,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 3,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 15,
+          "max_layer_width": 8,
+          "max_out_degree": 9,
+          "max_undirected_degree": 9,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.5946,
+          "minority_fraction": 0.225,
+          "largest_minority_component": 8,
+          "minority_rank_span": 8
+        }
+      },
+      {
+        "example_id": "constraint-xor_all-uni-rep0",
+        "family": "constraint_network",
+        "rule": "constraint_xor_all",
+        "truth": {
+          "effective_arity": 3,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 14,
+          "max_layer_width": 8,
+          "max_out_degree": 7,
+          "max_undirected_degree": 10,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "constraint-xor_all-uni-rep1",
+        "family": "constraint_network",
+        "rule": "constraint_xor_all",
+        "truth": {
+          "effective_arity": 3,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 12,
+          "max_layer_width": 8,
+          "max_out_degree": 9,
+          "max_undirected_degree": 12,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "constraint-xor_sides-loc-rep0",
+        "family": "constraint_network",
+        "rule": "constraint_xor_sides",
+        "truth": {
+          "effective_arity": 2,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 2,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 17,
+          "max_layer_width": 8,
+          "max_out_degree": 8,
+          "max_undirected_degree": 10,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.7297,
+          "minority_fraction": 0.375,
+          "largest_minority_component": 15,
+          "minority_rank_span": 11
+        }
+      },
+      {
+        "example_id": "constraint-xor_sides-loc-rep1",
+        "family": "constraint_network",
+        "rule": "constraint_xor_sides",
+        "truth": {
+          "effective_arity": 2,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "pred": {
+          "effective_arity": 2,
+          "object_present": true,
+          "dimension": "1+1",
+          "arrow": "directional"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 14,
+          "max_layer_width": 8,
+          "max_out_degree": 9,
+          "max_undirected_degree": 12,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 0.8108,
+          "minority_fraction": 0.35,
+          "largest_minority_component": 14,
+          "minority_rank_span": 12
+        }
+      },
+      {
+        "example_id": "constraint-xor_sides-uni-rep0",
+        "family": "constraint_network",
+        "rule": "constraint_xor_sides",
+        "truth": {
+          "effective_arity": 2,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 13,
+          "max_layer_width": 8,
+          "max_out_degree": 14,
+          "max_undirected_degree": 17,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "constraint-xor_sides-uni-rep1",
+        "family": "constraint_network",
+        "rule": "constraint_xor_sides",
+        "truth": {
+          "effective_arity": 2,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 96,
+          "n_components": 1,
+          "cycle_rank": 57,
+          "height": 16,
+          "max_layer_width": 8,
+          "max_out_degree": 12,
+          "max_undirected_degree": 12,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "control-duplication-0",
+        "family": "control_duplication",
+        "rule": "copy_tree",
+        "truth": {
+          "effective_arity": 1,
+          "object_present": false,
+          "dimension": "branching",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "branching",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 31,
+          "n_edges": 30,
+          "n_components": 1,
+          "cycle_rank": 0,
+          "height": 4,
+          "max_layer_width": 16,
+          "max_out_degree": 2,
+          "max_undirected_degree": 3,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "control-duplication-1",
+        "family": "control_duplication",
+        "rule": "copy_tree",
+        "truth": {
+          "effective_arity": 1,
+          "object_present": false,
+          "dimension": "branching",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "branching",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 63,
+          "n_edges": 62,
+          "n_components": 1,
+          "cycle_rank": 0,
+          "height": 5,
+          "max_layer_width": 32,
+          "max_out_degree": 2,
+          "max_undirected_degree": 3,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "control-duplication-2",
+        "family": "control_duplication",
+        "rule": "copy_tree",
+        "truth": {
+          "effective_arity": 1,
+          "object_present": false,
+          "dimension": "branching",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "branching",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 63,
+          "n_edges": 62,
+          "n_components": 1,
+          "cycle_rank": 0,
+          "height": 5,
+          "max_layer_width": 32,
+          "max_out_degree": 2,
+          "max_undirected_degree": 3,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "control-duplication-3",
+        "family": "control_duplication",
+        "rule": "copy_tree",
+        "truth": {
+          "effective_arity": 1,
+          "object_present": false,
+          "dimension": "branching",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "branching",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 127,
+          "n_edges": 126,
+          "n_components": 1,
+          "cycle_rank": 0,
+          "height": 6,
+          "max_layer_width": 64,
+          "max_out_degree": 2,
+          "max_undirected_degree": 3,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.0,
+          "largest_minority_component": 0,
+          "minority_rank_span": 0
+        }
+      },
+      {
+        "example_id": "control-noise-0",
+        "family": "control_noise",
+        "rule": "iid_noise",
+        "truth": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "none",
+          "arrow": "none"
+        },
+        "pred": {
+          "effective_arity": null,
+          "object_present": false,
+          "dimension": "none",
+          "arrow": "none"
+        },
+        "features": {
+          "n_events": 32,
+          "n_edges": 20,
+          "n_components": 14,
+          "cycle_rank": 2,
+          "height": 4,
+          "max_layer_width": 20,
+          "max_out_degree": 5,
+          "max_undirected_degree": 5,
+          "determinism_forward": 0.25,
+          "determinism_reverse": 0.6667,
+          "minority_fraction": 0.5,
+          "largest_minority_component": 7,
+          "minority_rank_span": 4
+        }
+      },
+      {
+        "example_id": "control-noise-1",
+        "family": "control_noise",
+        "rule": "iid_noise",
+        "truth": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "none",
+          "arrow": "none"
+        },
+        "pred": {
+          "effective_arity": null,
+          "object_present": false,
+          "dimension": "none",
+          "arrow": "none"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 87,
+          "n_components": 1,
+          "cycle_rank": 40,
+          "height": 8,
+          "max_layer_width": 8,
+          "max_out_degree": 6,
+          "max_undirected_degree": 8,
+          "determinism_forward": 0.225,
+          "determinism_reverse": 0.6571,
+          "minority_fraction": 0.4792,
+          "largest_minority_component": 20,
+          "minority_rank_span": 8
+        }
+      },
+      {
+        "example_id": "control-noise-2",
+        "family": "control_noise",
+        "rule": "iid_noise",
+        "truth": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "none",
+          "arrow": "none"
+        },
+        "pred": {
+          "effective_arity": null,
+          "object_present": true,
+          "dimension": "none",
+          "arrow": "none"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 91,
+          "n_components": 1,
+          "cycle_rank": 44,
+          "height": 7,
+          "max_layer_width": 8,
+          "max_out_degree": 6,
+          "max_undirected_degree": 8,
+          "determinism_forward": 0.2,
+          "determinism_reverse": 0.4412,
+          "minority_fraction": 0.3125,
+          "largest_minority_component": 7,
+          "minority_rank_span": 5
+        }
+      },
+      {
+        "example_id": "control-noise-3",
+        "family": "control_noise",
+        "rule": "iid_noise",
+        "truth": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "none",
+          "arrow": "none"
+        },
+        "pred": {
+          "effective_arity": null,
+          "object_present": false,
+          "dimension": "none",
+          "arrow": "none"
+        },
+        "features": {
+          "n_events": 64,
+          "n_edges": 94,
+          "n_components": 1,
+          "cycle_rank": 31,
+          "height": 5,
+          "max_layer_width": 21,
+          "max_out_degree": 4,
+          "max_undirected_degree": 6,
+          "determinism_forward": 0.186,
+          "determinism_reverse": 0.2353,
+          "minority_fraction": 0.4531,
+          "largest_minority_component": 6,
+          "minority_rank_span": 5
+        }
+      },
+      {
+        "example_id": "control-noise-4",
+        "family": "control_noise",
+        "rule": "iid_noise",
+        "truth": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "none",
+          "arrow": "none"
+        },
+        "pred": {
+          "effective_arity": null,
+          "object_present": false,
+          "dimension": "1+1",
+          "arrow": "none"
+        },
+        "features": {
+          "n_events": 32,
+          "n_edges": 42,
+          "n_components": 2,
+          "cycle_rank": 12,
+          "height": 6,
+          "max_layer_width": 13,
+          "max_out_degree": 4,
+          "max_undirected_degree": 5,
+          "determinism_forward": 0.5789,
+          "determinism_reverse": 0.3043,
+          "minority_fraction": 0.4375,
+          "largest_minority_component": 7,
+          "minority_rank_span": 5
+        }
+      },
+      {
+        "example_id": "control-noise-5",
+        "family": "control_noise",
+        "rule": "iid_noise",
+        "truth": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "none",
+          "arrow": "none"
+        },
+        "pred": {
+          "effective_arity": null,
+          "object_present": false,
+          "dimension": "none",
+          "arrow": "none"
+        },
+        "features": {
+          "n_events": 64,
+          "n_edges": 121,
+          "n_components": 2,
+          "cycle_rank": 59,
+          "height": 8,
+          "max_layer_width": 12,
+          "max_out_degree": 14,
+          "max_undirected_degree": 14,
+          "determinism_forward": 0.0962,
+          "determinism_reverse": 0.4651,
+          "minority_fraction": 0.4062,
+          "largest_minority_component": 13,
+          "minority_rank_span": 7
+        }
+      },
+      {
+        "example_id": "control-noise-6",
+        "family": "control_noise",
+        "rule": "iid_noise",
+        "truth": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "none",
+          "arrow": "none"
+        },
+        "pred": {
+          "effective_arity": null,
+          "object_present": false,
+          "dimension": "none",
+          "arrow": "none"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 53,
+          "n_components": 8,
+          "cycle_rank": 13,
+          "height": 5,
+          "max_layer_width": 20,
+          "max_out_degree": 4,
+          "max_undirected_degree": 6,
+          "determinism_forward": 0.3214,
+          "determinism_reverse": 0.6538,
+          "minority_fraction": 0.4375,
+          "largest_minority_component": 3,
+          "minority_rank_span": 3
+        }
+      },
+      {
+        "example_id": "control-noise-7",
+        "family": "control_noise",
+        "rule": "iid_noise",
+        "truth": {
+          "effective_arity": 0,
+          "object_present": false,
+          "dimension": "none",
+          "arrow": "none"
+        },
+        "pred": {
+          "effective_arity": null,
+          "object_present": false,
+          "dimension": "none",
+          "arrow": "none"
+        },
+        "features": {
+          "n_events": 64,
+          "n_edges": 127,
+          "n_components": 1,
+          "cycle_rank": 64,
+          "height": 9,
+          "max_layer_width": 12,
+          "max_out_degree": 9,
+          "max_undirected_degree": 9,
+          "determinism_forward": 0.0192,
+          "determinism_reverse": 0.4889,
+          "minority_fraction": 0.4375,
+          "largest_minority_component": 23,
+          "minority_rank_span": 8
+        }
+      },
+      {
+        "example_id": "control-period2-0",
+        "family": "control_period2",
+        "rule": "period2_toggle",
+        "truth": {
+          "effective_arity": 1,
+          "object_present": false,
+          "dimension": "0+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 1,
+          "object_present": false,
+          "dimension": "0+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 30,
+          "n_edges": 27,
+          "n_components": 3,
+          "cycle_rank": 0,
+          "height": 9,
+          "max_layer_width": 3,
+          "max_out_degree": 1,
+          "max_undirected_degree": 2,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.5,
+          "largest_minority_component": 1,
+          "minority_rank_span": 1
+        }
+      },
+      {
+        "example_id": "control-period2-1",
+        "family": "control_period2",
+        "rule": "period2_toggle",
+        "truth": {
+          "effective_arity": 1,
+          "object_present": false,
+          "dimension": "0+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 1,
+          "object_present": false,
+          "dimension": "0+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 36,
+          "n_edges": 32,
+          "n_components": 4,
+          "cycle_rank": 0,
+          "height": 8,
+          "max_layer_width": 4,
+          "max_out_degree": 1,
+          "max_undirected_degree": 2,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.4444,
+          "largest_minority_component": 1,
+          "minority_rank_span": 1
+        }
+      },
+      {
+        "example_id": "control-period2-2",
+        "family": "control_period2",
+        "rule": "period2_toggle",
+        "truth": {
+          "effective_arity": 1,
+          "object_present": false,
+          "dimension": "0+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 1,
+          "object_present": false,
+          "dimension": "0+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 40,
+          "n_edges": 35,
+          "n_components": 5,
+          "cycle_rank": 0,
+          "height": 7,
+          "max_layer_width": 5,
+          "max_out_degree": 1,
+          "max_undirected_degree": 2,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.5,
+          "largest_minority_component": 1,
+          "minority_rank_span": 1
+        }
+      },
+      {
+        "example_id": "control-period2-3",
+        "family": "control_period2",
+        "rule": "period2_toggle",
+        "truth": {
+          "effective_arity": 1,
+          "object_present": false,
+          "dimension": "0+1",
+          "arrow": "ambiguous"
+        },
+        "pred": {
+          "effective_arity": 1,
+          "object_present": false,
+          "dimension": "0+1",
+          "arrow": "ambiguous"
+        },
+        "features": {
+          "n_events": 48,
+          "n_edges": 44,
+          "n_components": 4,
+          "cycle_rank": 0,
+          "height": 11,
+          "max_layer_width": 4,
+          "max_out_degree": 1,
+          "max_undirected_degree": 2,
+          "determinism_forward": 1.0,
+          "determinism_reverse": 1.0,
+          "minority_fraction": 0.5,
+          "largest_minority_component": 1,
+          "minority_rank_span": 1
+        }
+      }
+    ]
+  },
+  "post_hoc_diagnostics": {
+    "note": "Exploratory, added after the preregistered evaluation to diagnose the effective-arity miss; primary metrics above are unchanged.",
+    "structured_arity_accuracy_by_initial_condition": {
+      "ca:uniform": {
+        "n": 14,
+        "arity_correct": 2,
+        "arity_accuracy": 0.1429
+      },
+      "ca:localized": {
+        "n": 14,
+        "arity_correct": 14,
+        "arity_accuracy": 1.0
+      },
+      "async_rewrite:uniform": {
+        "n": 12,
+        "arity_correct": 4,
+        "arity_accuracy": 0.3333
+      },
+      "async_rewrite:localized": {
+        "n": 12,
+        "arity_correct": 9,
+        "arity_accuracy": 0.75
+      },
+      "constraint_network:uniform": {
+        "n": 12,
+        "arity_correct": 2,
+        "arity_accuracy": 0.1667
+      },
+      "constraint_network:localized": {
+        "n": 12,
+        "arity_correct": 8,
+        "arity_accuracy": 0.6667
+      }
+    }
+  },
+  "environment": {
+    "python": "3.12.3",
+    "platform": "posix"
+  }
+}

@@ -1,0 +1,3222 @@
+{
+  "lane": "L2_foliations",
+  "program": "Computation as Spacetime \u2014 Wave 2",
+  "scope": "exact finite asynchronous event fabrics/posets; conflict-free main enumeration plus one conflict boundary example",
+  "definitions": {
+    "linear_extension": "total order extending the causal partial order",
+    "strict_layering": "surjective tau:E->{0..k-1} with x<y => tau(x)<tau(y); fibres nonempty antichains",
+    "cover_preserving_layering": "strict layering with tau(y)=tau(x)+1 for every cover x<y",
+    "maximal_antichain": "antichain maximal under inclusion",
+    "cutset": "maximal antichain meeting every maximal chain"
+  },
+  "examples": {
+    "diamond": {
+      "elements": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "relations": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "a",
+          "c"
+        ],
+        [
+          "a",
+          "d"
+        ],
+        [
+          "b",
+          "d"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ],
+      "covers": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "a",
+          "c"
+        ],
+        [
+          "b",
+          "d"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ],
+      "invariants": {
+        "num_events": 4,
+        "num_comparable_pairs": 5,
+        "num_incomparable_pairs": 1,
+        "covers": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b",
+            "d"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ],
+        "height": 3,
+        "width": 2,
+        "num_order_ideals": 6,
+        "num_linear_extensions": 2,
+        "linear_extensions": [
+          [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          [
+            "a",
+            "c",
+            "b",
+            "d"
+          ]
+        ],
+        "intersection_of_linear_extensions": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "c"
+          ],
+          [
+            "a",
+            "d"
+          ],
+          [
+            "b",
+            "d"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ],
+        "linear_extension_intersection_equals_causal_order": true,
+        "num_maximal_antichains": 3,
+        "maximal_antichains": [
+          [
+            "a"
+          ],
+          [
+            "d"
+          ],
+          [
+            "b",
+            "c"
+          ]
+        ],
+        "maximal_chains": [
+          [
+            "a",
+            "b",
+            "d"
+          ],
+          [
+            "a",
+            "c",
+            "d"
+          ]
+        ],
+        "maximal_antichains_not_meeting_every_maximal_chain": [],
+        "order_complex_betti_Q": {
+          "beta_0": 1,
+          "beta_1": 0,
+          "beta_2": 0,
+          "euler_characteristic": 1
+        }
+      },
+      "strict_layering_stats": {
+        "num_foliations": 3,
+        "slices_per_foliation": [
+          3,
+          4
+        ],
+        "simultaneous_pair_counts": [
+          0,
+          1
+        ],
+        "simultaneous_pairs_ever": [
+          [
+            "b",
+            "c"
+          ]
+        ],
+        "simultaneous_pairs_always": [],
+        "comparable_pairs_ever_simultaneous": [],
+        "foliations": [
+          {
+            "layers": [
+              [
+                "a"
+              ],
+              [
+                "b"
+              ],
+              [
+                "c"
+              ],
+              [
+                "d"
+              ]
+            ],
+            "num_slices": 4,
+            "level_sizes": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "simultaneous_pairs": [],
+            "num_simultaneous_pairs": 0
+          },
+          {
+            "layers": [
+              [
+                "a"
+              ],
+              [
+                "b",
+                "c"
+              ],
+              [
+                "d"
+              ]
+            ],
+            "num_slices": 3,
+            "level_sizes": [
+              1,
+              2,
+              1
+            ],
+            "simultaneous_pairs": [
+              [
+                "b",
+                "c"
+              ]
+            ],
+            "num_simultaneous_pairs": 1
+          },
+          {
+            "layers": [
+              [
+                "a"
+              ],
+              [
+                "c"
+              ],
+              [
+                "b"
+              ],
+              [
+                "d"
+              ]
+            ],
+            "num_slices": 4,
+            "level_sizes": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "simultaneous_pairs": [],
+            "num_simultaneous_pairs": 0
+          }
+        ]
+      },
+      "cover_preserving_layering_stats": {
+        "num_foliations": 1,
+        "slices_per_foliation": [
+          3
+        ],
+        "simultaneous_pair_counts": [
+          1
+        ],
+        "simultaneous_pairs_ever": [
+          [
+            "b",
+            "c"
+          ]
+        ],
+        "simultaneous_pairs_always": [
+          [
+            "b",
+            "c"
+          ]
+        ],
+        "comparable_pairs_ever_simultaneous": [],
+        "foliations": [
+          {
+            "layers": [
+              [
+                "a"
+              ],
+              [
+                "b",
+                "c"
+              ],
+              [
+                "d"
+              ]
+            ],
+            "num_slices": 3,
+            "level_sizes": [
+              1,
+              2,
+              1
+            ],
+            "simultaneous_pairs": [
+              [
+                "b",
+                "c"
+              ]
+            ],
+            "num_simultaneous_pairs": 1
+          }
+        ]
+      }
+    },
+    "n_poset": {
+      "elements": [
+        "x",
+        "a",
+        "b",
+        "y"
+      ],
+      "relations": [
+        [
+          "b",
+          "y"
+        ],
+        [
+          "x",
+          "a"
+        ],
+        [
+          "x",
+          "y"
+        ]
+      ],
+      "covers": [
+        [
+          "b",
+          "y"
+        ],
+        [
+          "x",
+          "a"
+        ],
+        [
+          "x",
+          "y"
+        ]
+      ],
+      "invariants": {
+        "num_events": 4,
+        "num_comparable_pairs": 3,
+        "num_incomparable_pairs": 3,
+        "covers": [
+          [
+            "b",
+            "y"
+          ],
+          [
+            "x",
+            "a"
+          ],
+          [
+            "x",
+            "y"
+          ]
+        ],
+        "height": 2,
+        "width": 2,
+        "num_order_ideals": 8,
+        "num_linear_extensions": 5,
+        "linear_extensions": [
+          [
+            "x",
+            "a",
+            "b",
+            "y"
+          ],
+          [
+            "x",
+            "b",
+            "a",
+            "y"
+          ],
+          [
+            "x",
+            "b",
+            "y",
+            "a"
+          ],
+          [
+            "b",
+            "x",
+            "a",
+            "y"
+          ],
+          [
+            "b",
+            "x",
+            "y",
+            "a"
+          ]
+        ],
+        "intersection_of_linear_extensions": [
+          [
+            "b",
+            "y"
+          ],
+          [
+            "x",
+            "a"
+          ],
+          [
+            "x",
+            "y"
+          ]
+        ],
+        "linear_extension_intersection_equals_causal_order": true,
+        "num_maximal_antichains": 3,
+        "maximal_antichains": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "y"
+          ],
+          [
+            "b",
+            "x"
+          ]
+        ],
+        "maximal_chains": [
+          [
+            "b",
+            "y"
+          ],
+          [
+            "x",
+            "a"
+          ],
+          [
+            "x",
+            "y"
+          ]
+        ],
+        "maximal_antichains_not_meeting_every_maximal_chain": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "order_complex_betti_Q": {
+          "beta_0": 1,
+          "beta_1": 0,
+          "euler_characteristic": 1
+        }
+      },
+      "strict_layering_stats": {
+        "num_foliations": 11,
+        "slices_per_foliation": [
+          2,
+          3,
+          4
+        ],
+        "simultaneous_pair_counts": [
+          0,
+          1,
+          2
+        ],
+        "simultaneous_pairs_ever": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "y"
+          ],
+          [
+            "b",
+            "x"
+          ]
+        ],
+        "simultaneous_pairs_always": [],
+        "comparable_pairs_ever_simultaneous": [],
+        "foliations": [
+          {
+            "layers": [
+              [
+                "b"
+              ],
+              [
+                "x"
+              ],
+              [
+                "a"
+              ],
+              [
+                "y"
+              ]
+            ],
+            "num_slices": 4,
+            "level_sizes": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "simultaneous_pairs": [],
+            "num_simultaneous_pairs": 0
+          },
+          {
+            "layers": [
+              [
+                "b"
+              ],
+              [
+                "x"
+              ],
+              [
+                "a",
+                "y"
+              ]
+            ],
+            "num_slices": 3,
+            "level_sizes": [
+              1,
+              1,
+              2
+            ],
+            "simultaneous_pairs": [
+              [
+                "a",
+                "y"
+              ]
+            ],
+            "num_simultaneous_pairs": 1
+          },
+          {
+            "layers": [
+              [
+                "b"
+              ],
+              [
+                "x"
+              ],
+              [
+                "y"
+              ],
+              [
+                "a"
+              ]
+            ],
+            "num_slices": 4,
+            "level_sizes": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "simultaneous_pairs": [],
+            "num_simultaneous_pairs": 0
+          },
+          {
+            "layers": [
+              [
+                "b",
+                "x"
+              ],
+              [
+                "a"
+              ],
+              [
+                "y"
+              ]
+            ],
+            "num_slices": 3,
+            "level_sizes": [
+              2,
+              1,
+              1
+            ],
+            "simultaneous_pairs": [
+              [
+                "b",
+                "x"
+              ]
+            ],
+            "num_simultaneous_pairs": 1
+          },
+          {
+            "layers": [
+              [
+                "b",
+                "x"
+              ],
+              [
+                "a",
+                "y"
+              ]
+            ],
+            "num_slices": 2,
+            "level_sizes": [
+              2,
+              2
+            ],
+            "simultaneous_pairs": [
+              [
+                "a",
+                "y"
+              ],
+              [
+                "b",
+                "x"
+              ]
+            ],
+            "num_simultaneous_pairs": 2
+          },
+          {
+            "layers": [
+              [
+                "b",
+                "x"
+              ],
+              [
+                "y"
+              ],
+              [
+                "a"
+              ]
+            ],
+            "num_slices": 3,
+            "level_sizes": [
+              2,
+              1,
+              1
+            ],
+            "simultaneous_pairs": [
+              [
+                "b",
+                "x"
+              ]
+            ],
+            "num_simultaneous_pairs": 1
+          },
+          {
+            "layers": [
+              [
+                "x"
+              ],
+              [
+                "a"
+              ],
+              [
+                "b"
+              ],
+              [
+                "y"
+              ]
+            ],
+            "num_slices": 4,
+            "level_sizes": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "simultaneous_pairs": [],
+            "num_simultaneous_pairs": 0
+          },
+          {
+            "layers": [
+              [
+                "x"
+              ],
+              [
+                "a",
+                "b"
+              ],
+              [
+                "y"
+              ]
+            ],
+            "num_slices": 3,
+            "level_sizes": [
+              1,
+              2,
+              1
+            ],
+            "simultaneous_pairs": [
+              [
+                "a",
+                "b"
+              ]
+            ],
+            "num_simultaneous_pairs": 1
+          },
+          {
+            "layers": [
+              [
+                "x"
+              ],
+              [
+                "b"
+              ],
+              [
+                "a"
+              ],
+              [
+                "y"
+              ]
+            ],
+            "num_slices": 4,
+            "level_sizes": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "simultaneous_pairs": [],
+            "num_simultaneous_pairs": 0
+          },
+          {
+            "layers": [
+              [
+                "x"
+              ],
+              [
+                "b"
+              ],
+              [
+                "a",
+                "y"
+              ]
+            ],
+            "num_slices": 3,
+            "level_sizes": [
+              1,
+              1,
+              2
+            ],
+            "simultaneous_pairs": [
+              [
+                "a",
+                "y"
+              ]
+            ],
+            "num_simultaneous_pairs": 1
+          },
+          {
+            "layers": [
+              [
+                "x"
+              ],
+              [
+                "b"
+              ],
+              [
+                "y"
+              ],
+              [
+                "a"
+              ]
+            ],
+            "num_slices": 4,
+            "level_sizes": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "simultaneous_pairs": [],
+            "num_simultaneous_pairs": 0
+          }
+        ]
+      },
+      "cover_preserving_layering_stats": {
+        "num_foliations": 1,
+        "slices_per_foliation": [
+          2
+        ],
+        "simultaneous_pair_counts": [
+          2
+        ],
+        "simultaneous_pairs_ever": [
+          [
+            "a",
+            "y"
+          ],
+          [
+            "b",
+            "x"
+          ]
+        ],
+        "simultaneous_pairs_always": [
+          [
+            "a",
+            "y"
+          ],
+          [
+            "b",
+            "x"
+          ]
+        ],
+        "comparable_pairs_ever_simultaneous": [],
+        "foliations": [
+          {
+            "layers": [
+              [
+                "b",
+                "x"
+              ],
+              [
+                "a",
+                "y"
+              ]
+            ],
+            "num_slices": 2,
+            "level_sizes": [
+              2,
+              2
+            ],
+            "simultaneous_pairs": [
+              [
+                "a",
+                "y"
+              ],
+              [
+                "b",
+                "x"
+              ]
+            ],
+            "num_simultaneous_pairs": 2
+          }
+        ]
+      }
+    },
+    "two_chains": {
+      "elements": [
+        "a0",
+        "a1",
+        "b0",
+        "b1"
+      ],
+      "relations": [
+        [
+          "a0",
+          "a1"
+        ],
+        [
+          "b0",
+          "b1"
+        ]
+      ],
+      "covers": [
+        [
+          "a0",
+          "a1"
+        ],
+        [
+          "b0",
+          "b1"
+        ]
+      ],
+      "invariants": {
+        "num_events": 4,
+        "num_comparable_pairs": 2,
+        "num_incomparable_pairs": 4,
+        "covers": [
+          [
+            "a0",
+            "a1"
+          ],
+          [
+            "b0",
+            "b1"
+          ]
+        ],
+        "height": 2,
+        "width": 2,
+        "num_order_ideals": 9,
+        "num_linear_extensions": 6,
+        "linear_extensions": [
+          [
+            "a0",
+            "a1",
+            "b0",
+            "b1"
+          ],
+          [
+            "a0",
+            "b0",
+            "a1",
+            "b1"
+          ],
+          [
+            "a0",
+            "b0",
+            "b1",
+            "a1"
+          ],
+          [
+            "b0",
+            "a0",
+            "a1",
+            "b1"
+          ],
+          [
+            "b0",
+            "a0",
+            "b1",
+            "a1"
+          ],
+          [
+            "b0",
+            "b1",
+            "a0",
+            "a1"
+          ]
+        ],
+        "intersection_of_linear_extensions": [
+          [
+            "a0",
+            "a1"
+          ],
+          [
+            "b0",
+            "b1"
+          ]
+        ],
+        "linear_extension_intersection_equals_causal_order": true,
+        "num_maximal_antichains": 4,
+        "maximal_antichains": [
+          [
+            "a0",
+            "b0"
+          ],
+          [
+            "a0",
+            "b1"
+          ],
+          [
+            "a1",
+            "b0"
+          ],
+          [
+            "a1",
+            "b1"
+          ]
+        ],
+        "maximal_chains": [
+          [
+            "a0",
+            "a1"
+          ],
+          [
+            "b0",
+            "b1"
+          ]
+        ],
+        "maximal_antichains_not_meeting_every_maximal_chain": [],
+        "order_complex_betti_Q": {
+          "beta_0": 2,
+          "beta_1": 0,
+          "euler_characteristic": 2
+        }
+      },
+      "strict_layering_stats": {
+        "num_foliations": 13,
+        "slices_per_foliation": [
+          2,
+          3,
+          4
+        ],
+        "simultaneous_pair_counts": [
+          0,
+          1,
+          2
+        ],
+        "simultaneous_pairs_ever": [
+          [
+            "a0",
+            "b0"
+          ],
+          [
+            "a0",
+            "b1"
+          ],
+          [
+            "a1",
+            "b0"
+          ],
+          [
+            "a1",
+            "b1"
+          ]
+        ],
+        "simultaneous_pairs_always": [],
+        "comparable_pairs_ever_simultaneous": [],
+        "foliations": [
+          {
+            "layers": [
+              [
+                "a0"
+              ],
+              [
+                "a1"
+              ],
+              [
+                "b0"
+              ],
+              [
+                "b1"
+              ]
+            ],
+            "num_slices": 4,
+            "level_sizes": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "simultaneous_pairs": [],
+            "num_simultaneous_pairs": 0
+          },
+          {
+            "layers": [
+              [
+                "a0"
+              ],
+              [
+                "a1",
+                "b0"
+              ],
+              [
+                "b1"
+              ]
+            ],
+            "num_slices": 3,
+            "level_sizes": [
+              1,
+              2,
+              1
+            ],
+            "simultaneous_pairs": [
+              [
+                "a1",
+                "b0"
+              ]
+            ],
+            "num_simultaneous_pairs": 1
+          },
+          {
+            "layers": [
+              [
+                "a0"
+              ],
+              [
+                "b0"
+              ],
+              [
+                "a1"
+              ],
+              [
+                "b1"
+              ]
+            ],
+            "num_slices": 4,
+            "level_sizes": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "simultaneous_pairs": [],
+            "num_simultaneous_pairs": 0
+          },
+          {
+            "layers": [
+              [
+                "a0"
+              ],
+              [
+                "b0"
+              ],
+              [
+                "a1",
+                "b1"
+              ]
+            ],
+            "num_slices": 3,
+            "level_sizes": [
+              1,
+              1,
+              2
+            ],
+            "simultaneous_pairs": [
+              [
+                "a1",
+                "b1"
+              ]
+            ],
+            "num_simultaneous_pairs": 1
+          },
+          {
+            "layers": [
+              [
+                "a0"
+              ],
+              [
+                "b0"
+              ],
+              [
+                "b1"
+              ],
+              [
+                "a1"
+              ]
+            ],
+            "num_slices": 4,
+            "level_sizes": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "simultaneous_pairs": [],
+            "num_simultaneous_pairs": 0
+          },
+          {
+            "layers": [
+              [
+                "a0",
+                "b0"
+              ],
+              [
+                "a1"
+              ],
+              [
+                "b1"
+              ]
+            ],
+            "num_slices": 3,
+            "level_sizes": [
+              2,
+              1,
+              1
+            ],
+            "simultaneous_pairs": [
+              [
+                "a0",
+                "b0"
+              ]
+            ],
+            "num_simultaneous_pairs": 1
+          },
+          {
+            "layers": [
+              [
+                "a0",
+                "b0"
+              ],
+              [
+                "a1",
+                "b1"
+              ]
+            ],
+            "num_slices": 2,
+            "level_sizes": [
+              2,
+              2
+            ],
+            "simultaneous_pairs": [
+              [
+                "a0",
+                "b0"
+              ],
+              [
+                "a1",
+                "b1"
+              ]
+            ],
+            "num_simultaneous_pairs": 2
+          },
+          {
+            "layers": [
+              [
+                "a0",
+                "b0"
+              ],
+              [
+                "b1"
+              ],
+              [
+                "a1"
+              ]
+            ],
+            "num_slices": 3,
+            "level_sizes": [
+              2,
+              1,
+              1
+            ],
+            "simultaneous_pairs": [
+              [
+                "a0",
+                "b0"
+              ]
+            ],
+            "num_simultaneous_pairs": 1
+          },
+          {
+            "layers": [
+              [
+                "b0"
+              ],
+              [
+                "a0"
+              ],
+              [
+                "a1"
+              ],
+              [
+                "b1"
+              ]
+            ],
+            "num_slices": 4,
+            "level_sizes": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "simultaneous_pairs": [],
+            "num_simultaneous_pairs": 0
+          },
+          {
+            "layers": [
+              [
+                "b0"
+              ],
+              [
+                "a0"
+              ],
+              [
+                "a1",
+                "b1"
+              ]
+            ],
+            "num_slices": 3,
+            "level_sizes": [
+              1,
+              1,
+              2
+            ],
+            "simultaneous_pairs": [
+              [
+                "a1",
+                "b1"
+              ]
+            ],
+            "num_simultaneous_pairs": 1
+          },
+          {
+            "layers": [
+              [
+                "b0"
+              ],
+              [
+                "a0"
+              ],
+              [
+                "b1"
+              ],
+              [
+                "a1"
+              ]
+            ],
+            "num_slices": 4,
+            "level_sizes": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "simultaneous_pairs": [],
+            "num_simultaneous_pairs": 0
+          },
+          {
+            "layers": [
+              [
+                "b0"
+              ],
+              [
+                "a0",
+                "b1"
+              ],
+              [
+                "a1"
+              ]
+            ],
+            "num_slices": 3,
+            "level_sizes": [
+              1,
+              2,
+              1
+            ],
+            "simultaneous_pairs": [
+              [
+                "a0",
+                "b1"
+              ]
+            ],
+            "num_simultaneous_pairs": 1
+          },
+          {
+            "layers": [
+              [
+                "b0"
+              ],
+              [
+                "b1"
+              ],
+              [
+                "a0"
+              ],
+              [
+                "a1"
+              ]
+            ],
+            "num_slices": 4,
+            "level_sizes": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "simultaneous_pairs": [],
+            "num_simultaneous_pairs": 0
+          }
+        ]
+      },
+      "cover_preserving_layering_stats": {
+        "num_foliations": 5,
+        "slices_per_foliation": [
+          2,
+          3,
+          4
+        ],
+        "simultaneous_pair_counts": [
+          0,
+          1,
+          2
+        ],
+        "simultaneous_pairs_ever": [
+          [
+            "a0",
+            "b0"
+          ],
+          [
+            "a0",
+            "b1"
+          ],
+          [
+            "a1",
+            "b0"
+          ],
+          [
+            "a1",
+            "b1"
+          ]
+        ],
+        "simultaneous_pairs_always": [],
+        "comparable_pairs_ever_simultaneous": [],
+        "foliations": [
+          {
+            "layers": [
+              [
+                "a0"
+              ],
+              [
+                "a1"
+              ],
+              [
+                "b0"
+              ],
+              [
+                "b1"
+              ]
+            ],
+            "num_slices": 4,
+            "level_sizes": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "simultaneous_pairs": [],
+            "num_simultaneous_pairs": 0
+          },
+          {
+            "layers": [
+              [
+                "a0"
+              ],
+              [
+                "a1",
+                "b0"
+              ],
+              [
+                "b1"
+              ]
+            ],
+            "num_slices": 3,
+            "level_sizes": [
+              1,
+              2,
+              1
+            ],
+            "simultaneous_pairs": [
+              [
+                "a1",
+                "b0"
+              ]
+            ],
+            "num_simultaneous_pairs": 1
+          },
+          {
+            "layers": [
+              [
+                "a0",
+                "b0"
+              ],
+              [
+                "a1",
+                "b1"
+              ]
+            ],
+            "num_slices": 2,
+            "level_sizes": [
+              2,
+              2
+            ],
+            "simultaneous_pairs": [
+              [
+                "a0",
+                "b0"
+              ],
+              [
+                "a1",
+                "b1"
+              ]
+            ],
+            "num_simultaneous_pairs": 2
+          },
+          {
+            "layers": [
+              [
+                "b0"
+              ],
+              [
+                "a0",
+                "b1"
+              ],
+              [
+                "a1"
+              ]
+            ],
+            "num_slices": 3,
+            "level_sizes": [
+              1,
+              2,
+              1
+            ],
+            "simultaneous_pairs": [
+              [
+                "a0",
+                "b1"
+              ]
+            ],
+            "num_simultaneous_pairs": 1
+          },
+          {
+            "layers": [
+              [
+                "b0"
+              ],
+              [
+                "b1"
+              ],
+              [
+                "a0"
+              ],
+              [
+                "a1"
+              ]
+            ],
+            "num_slices": 4,
+            "level_sizes": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "simultaneous_pairs": [],
+            "num_simultaneous_pairs": 0
+          }
+        ]
+      }
+    },
+    "v_poset": {
+      "elements": [
+        "a",
+        "b",
+        "c"
+      ],
+      "relations": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "a",
+          "c"
+        ]
+      ],
+      "covers": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "a",
+          "c"
+        ]
+      ],
+      "invariants": {
+        "num_events": 3,
+        "num_comparable_pairs": 2,
+        "num_incomparable_pairs": 1,
+        "covers": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "c"
+          ]
+        ],
+        "height": 2,
+        "width": 2,
+        "num_order_ideals": 5,
+        "num_linear_extensions": 2,
+        "linear_extensions": [
+          [
+            "a",
+            "b",
+            "c"
+          ],
+          [
+            "a",
+            "c",
+            "b"
+          ]
+        ],
+        "intersection_of_linear_extensions": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "c"
+          ]
+        ],
+        "linear_extension_intersection_equals_causal_order": true,
+        "num_maximal_antichains": 2,
+        "maximal_antichains": [
+          [
+            "a"
+          ],
+          [
+            "b",
+            "c"
+          ]
+        ],
+        "maximal_chains": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "c"
+          ]
+        ],
+        "maximal_antichains_not_meeting_every_maximal_chain": [],
+        "order_complex_betti_Q": {
+          "beta_0": 1,
+          "beta_1": 0,
+          "euler_characteristic": 1
+        }
+      },
+      "strict_layering_stats": {
+        "num_foliations": 3,
+        "slices_per_foliation": [
+          2,
+          3
+        ],
+        "simultaneous_pair_counts": [
+          0,
+          1
+        ],
+        "simultaneous_pairs_ever": [
+          [
+            "b",
+            "c"
+          ]
+        ],
+        "simultaneous_pairs_always": [],
+        "comparable_pairs_ever_simultaneous": [],
+        "foliations": [
+          {
+            "layers": [
+              [
+                "a"
+              ],
+              [
+                "b"
+              ],
+              [
+                "c"
+              ]
+            ],
+            "num_slices": 3,
+            "level_sizes": [
+              1,
+              1,
+              1
+            ],
+            "simultaneous_pairs": [],
+            "num_simultaneous_pairs": 0
+          },
+          {
+            "layers": [
+              [
+                "a"
+              ],
+              [
+                "b",
+                "c"
+              ]
+            ],
+            "num_slices": 2,
+            "level_sizes": [
+              1,
+              2
+            ],
+            "simultaneous_pairs": [
+              [
+                "b",
+                "c"
+              ]
+            ],
+            "num_simultaneous_pairs": 1
+          },
+          {
+            "layers": [
+              [
+                "a"
+              ],
+              [
+                "c"
+              ],
+              [
+                "b"
+              ]
+            ],
+            "num_slices": 3,
+            "level_sizes": [
+              1,
+              1,
+              1
+            ],
+            "simultaneous_pairs": [],
+            "num_simultaneous_pairs": 0
+          }
+        ]
+      },
+      "cover_preserving_layering_stats": {
+        "num_foliations": 1,
+        "slices_per_foliation": [
+          2
+        ],
+        "simultaneous_pair_counts": [
+          1
+        ],
+        "simultaneous_pairs_ever": [
+          [
+            "b",
+            "c"
+          ]
+        ],
+        "simultaneous_pairs_always": [
+          [
+            "b",
+            "c"
+          ]
+        ],
+        "comparable_pairs_ever_simultaneous": [],
+        "foliations": [
+          {
+            "layers": [
+              [
+                "a"
+              ],
+              [
+                "b",
+                "c"
+              ]
+            ],
+            "num_slices": 2,
+            "level_sizes": [
+              1,
+              2
+            ],
+            "simultaneous_pairs": [
+              [
+                "b",
+                "c"
+              ]
+            ],
+            "num_simultaneous_pairs": 1
+          }
+        ]
+      }
+    },
+    "antichain2": {
+      "elements": [
+        "e",
+        "x"
+      ],
+      "relations": [],
+      "covers": [],
+      "invariants": {
+        "num_events": 2,
+        "num_comparable_pairs": 0,
+        "num_incomparable_pairs": 1,
+        "covers": [],
+        "height": 1,
+        "width": 2,
+        "num_order_ideals": 4,
+        "num_linear_extensions": 2,
+        "linear_extensions": [
+          [
+            "e",
+            "x"
+          ],
+          [
+            "x",
+            "e"
+          ]
+        ],
+        "intersection_of_linear_extensions": [],
+        "linear_extension_intersection_equals_causal_order": true,
+        "num_maximal_antichains": 1,
+        "maximal_antichains": [
+          [
+            "e",
+            "x"
+          ]
+        ],
+        "maximal_chains": [
+          [
+            "e"
+          ],
+          [
+            "x"
+          ]
+        ],
+        "maximal_antichains_not_meeting_every_maximal_chain": [],
+        "order_complex_betti_Q": {
+          "beta_0": 2,
+          "euler_characteristic": 2
+        }
+      },
+      "strict_layering_stats": {
+        "num_foliations": 3,
+        "slices_per_foliation": [
+          1,
+          2
+        ],
+        "simultaneous_pair_counts": [
+          0,
+          1
+        ],
+        "simultaneous_pairs_ever": [
+          [
+            "e",
+            "x"
+          ]
+        ],
+        "simultaneous_pairs_always": [],
+        "comparable_pairs_ever_simultaneous": [],
+        "foliations": [
+          {
+            "layers": [
+              [
+                "e"
+              ],
+              [
+                "x"
+              ]
+            ],
+            "num_slices": 2,
+            "level_sizes": [
+              1,
+              1
+            ],
+            "simultaneous_pairs": [],
+            "num_simultaneous_pairs": 0
+          },
+          {
+            "layers": [
+              [
+                "e",
+                "x"
+              ]
+            ],
+            "num_slices": 1,
+            "level_sizes": [
+              2
+            ],
+            "simultaneous_pairs": [
+              [
+                "e",
+                "x"
+              ]
+            ],
+            "num_simultaneous_pairs": 1
+          },
+          {
+            "layers": [
+              [
+                "x"
+              ],
+              [
+                "e"
+              ]
+            ],
+            "num_slices": 2,
+            "level_sizes": [
+              1,
+              1
+            ],
+            "simultaneous_pairs": [],
+            "num_simultaneous_pairs": 0
+          }
+        ]
+      },
+      "cover_preserving_layering_stats": {
+        "num_foliations": 3,
+        "slices_per_foliation": [
+          1,
+          2
+        ],
+        "simultaneous_pair_counts": [
+          0,
+          1
+        ],
+        "simultaneous_pairs_ever": [
+          [
+            "e",
+            "x"
+          ]
+        ],
+        "simultaneous_pairs_always": [],
+        "comparable_pairs_ever_simultaneous": [],
+        "foliations": [
+          {
+            "layers": [
+              [
+                "e"
+              ],
+              [
+                "x"
+              ]
+            ],
+            "num_slices": 2,
+            "level_sizes": [
+              1,
+              1
+            ],
+            "simultaneous_pairs": [],
+            "num_simultaneous_pairs": 0
+          },
+          {
+            "layers": [
+              [
+                "e",
+                "x"
+              ]
+            ],
+            "num_slices": 1,
+            "level_sizes": [
+              2
+            ],
+            "simultaneous_pairs": [
+              [
+                "e",
+                "x"
+              ]
+            ],
+            "num_simultaneous_pairs": 1
+          },
+          {
+            "layers": [
+              [
+                "x"
+              ],
+              [
+                "e"
+              ]
+            ],
+            "num_slices": 2,
+            "level_sizes": [
+              1,
+              1
+            ],
+            "simultaneous_pairs": [],
+            "num_simultaneous_pairs": 0
+          }
+        ]
+      }
+    },
+    "single_event": {
+      "elements": [
+        "e"
+      ],
+      "relations": [],
+      "covers": [],
+      "invariants": {
+        "num_events": 1,
+        "num_comparable_pairs": 0,
+        "num_incomparable_pairs": 0,
+        "covers": [],
+        "height": 1,
+        "width": 1,
+        "num_order_ideals": 2,
+        "num_linear_extensions": 1,
+        "linear_extensions": [
+          [
+            "e"
+          ]
+        ],
+        "intersection_of_linear_extensions": [],
+        "linear_extension_intersection_equals_causal_order": true,
+        "num_maximal_antichains": 1,
+        "maximal_antichains": [
+          [
+            "e"
+          ]
+        ],
+        "maximal_chains": [
+          [
+            "e"
+          ]
+        ],
+        "maximal_antichains_not_meeting_every_maximal_chain": [],
+        "order_complex_betti_Q": {
+          "beta_0": 1,
+          "euler_characteristic": 1
+        }
+      },
+      "strict_layering_stats": {
+        "num_foliations": 1,
+        "slices_per_foliation": [
+          1
+        ],
+        "simultaneous_pair_counts": [
+          0
+        ],
+        "simultaneous_pairs_ever": [],
+        "simultaneous_pairs_always": [],
+        "comparable_pairs_ever_simultaneous": [],
+        "foliations": [
+          {
+            "layers": [
+              [
+                "e"
+              ]
+            ],
+            "num_slices": 1,
+            "level_sizes": [
+              1
+            ],
+            "simultaneous_pairs": [],
+            "num_simultaneous_pairs": 0
+          }
+        ]
+      },
+      "cover_preserving_layering_stats": {
+        "num_foliations": 1,
+        "slices_per_foliation": [
+          1
+        ],
+        "simultaneous_pair_counts": [
+          0
+        ],
+        "simultaneous_pairs_ever": [],
+        "simultaneous_pairs_always": [],
+        "comparable_pairs_ever_simultaneous": [],
+        "foliations": [
+          {
+            "layers": [
+              [
+                "e"
+              ]
+            ],
+            "num_slices": 1,
+            "level_sizes": [
+              1
+            ],
+            "simultaneous_pairs": [],
+            "num_simultaneous_pairs": 0
+          }
+        ]
+      }
+    }
+  },
+  "retiming": {
+    "diamond": {
+      "clock_sync": {
+        "a": 0,
+        "b": 1,
+        "c": 1,
+        "d": 2
+      },
+      "clock_seq": {
+        "a": 0,
+        "b": 1,
+        "c": 2,
+        "d": 3
+      },
+      "clock_sync_reparameterised": {
+        "a": 5,
+        "b": 7,
+        "c": 7,
+        "d": 9
+      },
+      "foliation_sync": [
+        [
+          "a"
+        ],
+        [
+          "b",
+          "c"
+        ],
+        [
+          "d"
+        ]
+      ],
+      "foliation_seq": [
+        [
+          "a"
+        ],
+        [
+          "b"
+        ],
+        [
+          "c"
+        ],
+        [
+          "d"
+        ]
+      ],
+      "same_causal_order": true,
+      "sync_and_seq_induce_same_foliation": false,
+      "sync_and_reparameterised_induce_same_foliation": true,
+      "simultaneous_pairs_sync": 1,
+      "simultaneous_pairs_seq": 0,
+      "num_slices_sync": 3,
+      "num_slices_seq": 4,
+      "linear_extensions_count_unchanged": 2
+    },
+    "two_chains": {
+      "synchronous": {
+        "clock": {
+          "a0": 0,
+          "b0": 0,
+          "a1": 1,
+          "b1": 1
+        },
+        "foliation": [
+          [
+            "a0",
+            "b0"
+          ],
+          [
+            "a1",
+            "b1"
+          ]
+        ],
+        "num_slices": 2,
+        "simultaneous_pairs": [
+          [
+            "a0",
+            "b0"
+          ],
+          [
+            "a1",
+            "b1"
+          ]
+        ],
+        "num_simultaneous_pairs": 2
+      },
+      "staggered_a1_with_b0": {
+        "clock": {
+          "a0": 0,
+          "b0": 1,
+          "a1": 1,
+          "b1": 2
+        },
+        "foliation": [
+          [
+            "a0"
+          ],
+          [
+            "a1",
+            "b0"
+          ],
+          [
+            "b1"
+          ]
+        ],
+        "num_slices": 3,
+        "simultaneous_pairs": [
+          [
+            "a1",
+            "b0"
+          ]
+        ],
+        "num_simultaneous_pairs": 1
+      },
+      "sequential_a_then_b": {
+        "clock": {
+          "a0": 0,
+          "a1": 1,
+          "b0": 2,
+          "b1": 3
+        },
+        "foliation": [
+          [
+            "a0"
+          ],
+          [
+            "a1"
+          ],
+          [
+            "b0"
+          ],
+          [
+            "b1"
+          ]
+        ],
+        "num_slices": 4,
+        "simultaneous_pairs": [],
+        "num_simultaneous_pairs": 0
+      }
+    }
+  },
+  "spurious_and_hidden": {
+    "n_poset_hidden_extended_link": {
+      "slice": [
+        "a",
+        "b"
+      ],
+      "is_maximal_antichain": true,
+      "is_cutset_meets_every_maximal_chain": false,
+      "all_maximal_chains": [
+        [
+          "b",
+          "y"
+        ],
+        [
+          "x",
+          "a"
+        ],
+        [
+          "x",
+          "y"
+        ]
+      ],
+      "bypassing_maximal_chain": [
+        [
+          "x",
+          "y"
+        ]
+      ],
+      "covers_skipping_the_slice": [
+        {
+          "cover": [
+            "x",
+            "y"
+          ],
+          "layering": [
+            [
+              "x"
+            ],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "y"
+            ]
+          ],
+          "level_gap": 2
+        }
+      ],
+      "appears_as_layer_in_strict_layering": true,
+      "strict_layering_containing_slice": [
+        [
+          [
+            "x"
+          ],
+          [
+            "a",
+            "b"
+          ],
+          [
+            "y"
+          ]
+        ]
+      ],
+      "appears_as_layer_in_cover_preserving_layering": false,
+      "cover_preserving_foliations": [
+        [
+          [
+            "b",
+            "x"
+          ],
+          [
+            "a",
+            "y"
+          ]
+        ]
+      ],
+      "reading": "The maximal antichain {a,b} is a strict-layering slice but not a cutset: the maximal chain x<y and its cover x\u22d6y bypass it.  Reading {a,b} as a complete present hides the genuine extended link x\u2192y; the layering is not cover-preserving because x\u22d6y jumps from level 0 to level 2."
+    },
+    "two_chains_spurious_synchronous_object": {
+      "fabric": "two_chains: a0<a1, b0<b1, no cross causal relations",
+      "synchronous_foliation": [
+        [
+          "a0",
+          "b0"
+        ],
+        [
+          "a1",
+          "b1"
+        ]
+      ],
+      "synchronous_foliation_is_cover_preserving": true,
+      "sequential_foliation": [
+        [
+          "a0"
+        ],
+        [
+          "a1"
+        ],
+        [
+          "b0"
+        ],
+        [
+          "b1"
+        ]
+      ],
+      "sequential_foliation_is_cover_preserving": true,
+      "cross_causal_relations": [],
+      "paired_object_present_in_synchronous": true,
+      "paired_object_present_in_sequential": false,
+      "simultaneity_profile_strict": {
+        "num_foliations": 13,
+        "simultaneous_pair_counts": [
+          0,
+          1,
+          2
+        ]
+      },
+      "simultaneity_profile_cover_preserving": {
+        "num_foliations": 5,
+        "simultaneous_pair_counts": [
+          0,
+          1,
+          2
+        ]
+      },
+      "reading": "Synchronised blocks {a0,b0},{a1,b1} present a persistent paired object, but the chains share no causal relation and no invariant object links them. Cover-preserving foliations also include staggered and sequential ones, so even unit-step slicing does not force the pairing."
+    },
+    "conflict_boundary_spurious_state": {
+      "events": [
+        "r",
+        "a",
+        "b"
+      ],
+      "causal_order": [
+        [
+          "r",
+          "a"
+        ],
+        [
+          "r",
+          "b"
+        ]
+      ],
+      "conflict": [
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "configurations": [
+        [],
+        [
+          "r"
+        ],
+        [
+          "a",
+          "r"
+        ],
+        [
+          "b",
+          "r"
+        ]
+      ],
+      "configuration_antichain_slice_pair_a_b_present": false,
+      "naive_underlying_dag_linear_extensions": [
+        [
+          "r",
+          "a",
+          "b"
+        ],
+        [
+          "r",
+          "b",
+          "a"
+        ]
+      ],
+      "naive_underlying_dag_num_strict_layerings": 3,
+      "naive_layerings_containing_conflicting_slice": [
+        [
+          [
+            "r"
+          ],
+          [
+            "a",
+            "b"
+          ]
+        ]
+      ],
+      "conflict_aware_runs": [
+        {
+          "maximal_configuration": [
+            "a",
+            "r"
+          ],
+          "linear_extensions": [
+            [
+              "r",
+              "a"
+            ]
+          ]
+        },
+        {
+          "maximal_configuration": [
+            "b",
+            "r"
+          ],
+          "linear_extensions": [
+            [
+              "r",
+              "b"
+            ]
+          ]
+        }
+      ],
+      "reading": "Ignoring conflict yields 2 linear extensions and 3 strict layerings on r<a, r<b, one of which has slice {a,b}; but no configuration contains both a and b.  A causally admissible antichain is not automatically a consistent state once conflict is present."
+    }
+  },
+  "subdivision": {
+    "antichain2_to_subdivided_e": {
+      "base": {
+        "elements": [
+          "e",
+          "x"
+        ],
+        "relations": [],
+        "num_events": 2,
+        "height": 1,
+        "width": 2,
+        "num_order_ideals": 4,
+        "num_linear_extensions": 2,
+        "linear_extensions": [
+          [
+            "e",
+            "x"
+          ],
+          [
+            "x",
+            "e"
+          ]
+        ],
+        "num_strict_layerings": 3,
+        "num_cover_preserving_layerings": 3,
+        "order_complex_betti_Q": {
+          "beta_0": 2,
+          "euler_characteristic": 2
+        }
+      },
+      "subdivided": {
+        "elements": [
+          [
+            "e",
+            0
+          ],
+          [
+            "e",
+            1
+          ],
+          [
+            "x",
+            0
+          ]
+        ],
+        "relations": [
+          [
+            [
+              "e",
+              0
+            ],
+            [
+              "e",
+              1
+            ]
+          ]
+        ],
+        "num_events": 3,
+        "height": 2,
+        "width": 2,
+        "num_order_ideals": 6,
+        "num_linear_extensions": 3,
+        "linear_extensions": [
+          [
+            [
+              "e",
+              0
+            ],
+            [
+              "e",
+              1
+            ],
+            [
+              "x",
+              0
+            ]
+          ],
+          [
+            [
+              "e",
+              0
+            ],
+            [
+              "x",
+              0
+            ],
+            [
+              "e",
+              1
+            ]
+          ],
+          [
+            [
+              "x",
+              0
+            ],
+            [
+              "e",
+              0
+            ],
+            [
+              "e",
+              1
+            ]
+          ]
+        ],
+        "num_strict_layerings": 5,
+        "num_cover_preserving_layerings": 4,
+        "order_complex_betti_Q": {
+          "beta_0": 2,
+          "beta_1": 0,
+          "euler_characteristic": 2
+        }
+      },
+      "preserved": [
+        "width",
+        "order_complex_betti_Q",
+        "macro_causal_order"
+      ],
+      "changed": [
+        "num_events",
+        "height",
+        "num_order_ideals",
+        "num_linear_extensions",
+        "num_strict_layerings",
+        "num_cover_preserving_layerings"
+      ]
+    },
+    "single_event_bounded_chain_subdivision": {
+      "base": {
+        "elements": [
+          "e"
+        ],
+        "relations": [],
+        "num_events": 1,
+        "height": 1,
+        "width": 1,
+        "num_order_ideals": 2,
+        "num_linear_extensions": 1,
+        "linear_extensions": [
+          [
+            "e"
+          ]
+        ],
+        "num_strict_layerings": 1,
+        "num_cover_preserving_layerings": 1,
+        "order_complex_betti_Q": {
+          "beta_0": 1,
+          "euler_characteristic": 1
+        }
+      },
+      "subdivided": {
+        "elements": [
+          [
+            "e",
+            0
+          ],
+          [
+            "e",
+            1
+          ]
+        ],
+        "relations": [
+          [
+            [
+              "e",
+              0
+            ],
+            [
+              "e",
+              1
+            ]
+          ]
+        ],
+        "num_events": 2,
+        "height": 2,
+        "width": 1,
+        "num_order_ideals": 3,
+        "num_linear_extensions": 1,
+        "linear_extensions": [
+          [
+            [
+              "e",
+              0
+            ],
+            [
+              "e",
+              1
+            ]
+          ]
+        ],
+        "num_strict_layerings": 1,
+        "num_cover_preserving_layerings": 1,
+        "order_complex_betti_Q": {
+          "beta_0": 1,
+          "beta_1": 0,
+          "euler_characteristic": 1
+        }
+      },
+      "preserved": [
+        "width",
+        "order_complex_betti_Q"
+      ],
+      "changed": [
+        "num_events",
+        "height",
+        "num_order_ideals",
+        "num_strict_layerings"
+      ]
+    },
+    "single_event_unbounded_antichain_refinement": {
+      "base": {
+        "elements": [
+          "e"
+        ],
+        "relations": [],
+        "num_events": 1,
+        "height": 1,
+        "width": 1,
+        "num_order_ideals": 2,
+        "num_linear_extensions": 1,
+        "linear_extensions": [
+          [
+            "e"
+          ]
+        ],
+        "num_strict_layerings": 1,
+        "num_cover_preserving_layerings": 1,
+        "order_complex_betti_Q": {
+          "beta_0": 1,
+          "euler_characteristic": 1
+        }
+      },
+      "subdivided": {
+        "elements": [
+          [
+            "e",
+            0
+          ],
+          [
+            "e",
+            1
+          ]
+        ],
+        "relations": [],
+        "num_events": 2,
+        "height": 1,
+        "width": 2,
+        "num_order_ideals": 4,
+        "num_linear_extensions": 2,
+        "linear_extensions": [
+          [
+            [
+              "e",
+              0
+            ],
+            [
+              "e",
+              1
+            ]
+          ],
+          [
+            [
+              "e",
+              1
+            ],
+            [
+              "e",
+              0
+            ]
+          ]
+        ],
+        "num_strict_layerings": 3,
+        "num_cover_preserving_layerings": 3,
+        "order_complex_betti_Q": {
+          "beta_0": 2,
+          "euler_characteristic": 2
+        }
+      },
+      "preserved": [],
+      "changed": [
+        "num_events",
+        "width",
+        "num_order_ideals",
+        "num_linear_extensions",
+        "order_complex_betti_Q"
+      ],
+      "order_complex_betti_Q_base": {
+        "beta_0": 1,
+        "euler_characteristic": 1
+      },
+      "order_complex_betti_Q_subdivided": {
+        "beta_0": 2,
+        "euler_characteristic": 2
+      },
+      "homotopy_preserved": false,
+      "reading": "Replacing an event by two concurrent copies is an admissible finite conflict-free refinement but disconnects the order complex (\u03b20 1\u21922); boundedness of the refinement controls homotopy preservation."
+    },
+    "v_poset_bounded_chain_subdivision": {
+      "base": {
+        "elements": [
+          "a",
+          "b",
+          "c"
+        ],
+        "relations": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "c"
+          ]
+        ],
+        "num_events": 3,
+        "height": 2,
+        "width": 2,
+        "num_order_ideals": 5,
+        "num_linear_extensions": 2,
+        "linear_extensions": [
+          [
+            "a",
+            "b",
+            "c"
+          ],
+          [
+            "a",
+            "c",
+            "b"
+          ]
+        ],
+        "num_strict_layerings": 3,
+        "num_cover_preserving_layerings": 1,
+        "order_complex_betti_Q": {
+          "beta_0": 1,
+          "beta_1": 0,
+          "euler_characteristic": 1
+        }
+      },
+      "subdivided": {
+        "elements": [
+          [
+            "a",
+            0
+          ],
+          [
+            "b",
+            0
+          ],
+          [
+            "b",
+            1
+          ],
+          [
+            "c",
+            0
+          ]
+        ],
+        "relations": [
+          [
+            [
+              "a",
+              0
+            ],
+            [
+              "b",
+              0
+            ]
+          ],
+          [
+            [
+              "a",
+              0
+            ],
+            [
+              "b",
+              1
+            ]
+          ],
+          [
+            [
+              "a",
+              0
+            ],
+            [
+              "c",
+              0
+            ]
+          ],
+          [
+            [
+              "b",
+              0
+            ],
+            [
+              "b",
+              1
+            ]
+          ]
+        ],
+        "num_events": 4,
+        "height": 3,
+        "width": 2,
+        "num_order_ideals": 7,
+        "num_linear_extensions": 3,
+        "linear_extensions": [
+          [
+            [
+              "a",
+              0
+            ],
+            [
+              "b",
+              0
+            ],
+            [
+              "b",
+              1
+            ],
+            [
+              "c",
+              0
+            ]
+          ],
+          [
+            [
+              "a",
+              0
+            ],
+            [
+              "b",
+              0
+            ],
+            [
+              "c",
+              0
+            ],
+            [
+              "b",
+              1
+            ]
+          ],
+          [
+            [
+              "a",
+              0
+            ],
+            [
+              "c",
+              0
+            ],
+            [
+              "b",
+              0
+            ],
+            [
+              "b",
+              1
+            ]
+          ]
+        ],
+        "num_strict_layerings": 5,
+        "num_cover_preserving_layerings": 1,
+        "order_complex_betti_Q": {
+          "beta_0": 1,
+          "beta_1": 0,
+          "beta_2": 0,
+          "euler_characteristic": 1
+        }
+      },
+      "macro_matches_base_order": true,
+      "preserved": [
+        "width",
+        "order_complex_betti_Q",
+        "macro causal order"
+      ],
+      "changed": [
+        "num_events",
+        "height",
+        "num_order_ideals",
+        "num_linear_extensions",
+        "num_strict_layerings",
+        "num_cover_preserving_layerings"
+      ]
+    }
+  },
+  "checks": {
+    "all_linear_extension_intersections_recover_causal_order": true,
+    "no_comparable_pair_simultaneous_in_any_strict_layering": true,
+    "every_strict_layering_refines_to_only_linear_extensions": true,
+    "cover_preserving_layerings_are_a_subset_of_strict_layerings": true,
+    "n_poset_strict_layerings_with_cover_gap": [
+      {
+        "cover": [
+          "b",
+          "y"
+        ],
+        "layering": [
+          [
+            "b"
+          ],
+          [
+            "x"
+          ],
+          [
+            "a"
+          ],
+          [
+            "y"
+          ]
+        ],
+        "level_gap": 3
+      },
+      {
+        "cover": [
+          "b",
+          "y"
+        ],
+        "layering": [
+          [
+            "b"
+          ],
+          [
+            "x"
+          ],
+          [
+            "a",
+            "y"
+          ]
+        ],
+        "level_gap": 2
+      },
+      {
+        "cover": [
+          "b",
+          "y"
+        ],
+        "layering": [
+          [
+            "b"
+          ],
+          [
+            "x"
+          ],
+          [
+            "y"
+          ],
+          [
+            "a"
+          ]
+        ],
+        "level_gap": 2
+      },
+      {
+        "cover": [
+          "b",
+          "y"
+        ],
+        "layering": [
+          [
+            "b",
+            "x"
+          ],
+          [
+            "a"
+          ],
+          [
+            "y"
+          ]
+        ],
+        "level_gap": 2
+      },
+      {
+        "cover": [
+          "b",
+          "y"
+        ],
+        "layering": [
+          [
+            "x"
+          ],
+          [
+            "b"
+          ],
+          [
+            "a"
+          ],
+          [
+            "y"
+          ]
+        ],
+        "level_gap": 2
+      },
+      {
+        "cover": [
+          "x",
+          "a"
+        ],
+        "layering": [
+          [
+            "b"
+          ],
+          [
+            "x"
+          ],
+          [
+            "y"
+          ],
+          [
+            "a"
+          ]
+        ],
+        "level_gap": 2
+      },
+      {
+        "cover": [
+          "x",
+          "a"
+        ],
+        "layering": [
+          [
+            "b",
+            "x"
+          ],
+          [
+            "y"
+          ],
+          [
+            "a"
+          ]
+        ],
+        "level_gap": 2
+      },
+      {
+        "cover": [
+          "x",
+          "a"
+        ],
+        "layering": [
+          [
+            "x"
+          ],
+          [
+            "b"
+          ],
+          [
+            "a"
+          ],
+          [
+            "y"
+          ]
+        ],
+        "level_gap": 2
+      },
+      {
+        "cover": [
+          "x",
+          "a"
+        ],
+        "layering": [
+          [
+            "x"
+          ],
+          [
+            "b"
+          ],
+          [
+            "a",
+            "y"
+          ]
+        ],
+        "level_gap": 2
+      },
+      {
+        "cover": [
+          "x",
+          "a"
+        ],
+        "layering": [
+          [
+            "x"
+          ],
+          [
+            "b"
+          ],
+          [
+            "y"
+          ],
+          [
+            "a"
+          ]
+        ],
+        "level_gap": 3
+      },
+      {
+        "cover": [
+          "x",
+          "y"
+        ],
+        "layering": [
+          [
+            "b"
+          ],
+          [
+            "x"
+          ],
+          [
+            "a"
+          ],
+          [
+            "y"
+          ]
+        ],
+        "level_gap": 2
+      },
+      {
+        "cover": [
+          "x",
+          "y"
+        ],
+        "layering": [
+          [
+            "b",
+            "x"
+          ],
+          [
+            "a"
+          ],
+          [
+            "y"
+          ]
+        ],
+        "level_gap": 2
+      },
+      {
+        "cover": [
+          "x",
+          "y"
+        ],
+        "layering": [
+          [
+            "x"
+          ],
+          [
+            "a"
+          ],
+          [
+            "b"
+          ],
+          [
+            "y"
+          ]
+        ],
+        "level_gap": 3
+      },
+      {
+        "cover": [
+          "x",
+          "y"
+        ],
+        "layering": [
+          [
+            "x"
+          ],
+          [
+            "a",
+            "b"
+          ],
+          [
+            "y"
+          ]
+        ],
+        "level_gap": 2
+      },
+      {
+        "cover": [
+          "x",
+          "y"
+        ],
+        "layering": [
+          [
+            "x"
+          ],
+          [
+            "b"
+          ],
+          [
+            "a"
+          ],
+          [
+            "y"
+          ]
+        ],
+        "level_gap": 3
+      },
+      {
+        "cover": [
+          "x",
+          "y"
+        ],
+        "layering": [
+          [
+            "x"
+          ],
+          [
+            "b"
+          ],
+          [
+            "a",
+            "y"
+          ]
+        ],
+        "level_gap": 2
+      },
+      {
+        "cover": [
+          "x",
+          "y"
+        ],
+        "layering": [
+          [
+            "x"
+          ],
+          [
+            "b"
+          ],
+          [
+            "y"
+          ],
+          [
+            "a"
+          ]
+        ],
+        "level_gap": 2
+      }
+    ]
+  }
+}

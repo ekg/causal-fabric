@@ -1,0 +1,974 @@
+{
+  "ambiguity": {
+    "a_glider": {
+      "C1_defect_components": 4,
+      "C1_window_connected_candidates_depth2": 0,
+      "C1_window_connected_candidates_depth3": 507,
+      "C1_window_total_candidates_depth2": 780,
+      "C1_window_total_candidates_depth3": 741,
+      "C2_orbits_meeting_defects": 18,
+      "C2_total_orbits": 420,
+      "C4_boundary_candidate_events": 300,
+      "C5_depth2_candidate_events": 240,
+      "C5_depth3_candidate_events": 442,
+      "overlap_depth2_depth3_jaccard": 0.522321
+    },
+    "collision": {
+      "full_defect_components": 5,
+      "interpretation": "The same complete spacetime supports: (i) four asymptotic glider worldtubes before collision (four time-local clusters at t=10,22,42), (ii) two compound interaction worldtubes at encounter (t=55-57), (iii) five full-spacetime defect components at depth 2 (four glider tubes plus one small satellite fragment; component count changes with depth and gap convention), and (iv) the empty defect set from t=58 on.  No criterion selects a canonical partition; decompositions overlap and change with the temporal window, depth and background.",
+      "time_local_component_series_sample": {
+        "12": 4,
+        "17": 4,
+        "2": 2,
+        "22": 4,
+        "27": 4,
+        "32": 4,
+        "37": 4,
+        "42": 4,
+        "47": 4,
+        "52": 4,
+        "57": 2,
+        "62": 0,
+        "67": 0,
+        "7": 4
+      },
+      "time_local_components_max": 4,
+      "time_local_components_min": 0
+    }
+  },
+  "background": {
+    "F_word_equals_roll_by": 10,
+    "diagonal_symmetry_mod14": {
+      "dt": 1,
+      "dx": 10
+    },
+    "ether_word": "00010011011111",
+    "space_period": 14,
+    "time_period": 7
+  },
+  "controls": {
+    "noise_control": {
+      "defect_components": 32,
+      "defect_fraction": 0.288393,
+      "note": "Local random damage on ether; defect set spreads/decays, not a bounded periodic glider.",
+      "translation_automorphisms": 1
+    },
+    "periodic_control_pure_ether": {
+      "defect_events": 0,
+      "naive_traveling_wave": [
+        {
+          "p": 1,
+          "q": 10
+        }
+      ],
+      "note": "No localized object; naive traveling-wave test still passes.",
+      "translation_automorphisms": 210
+    },
+    "random_control": {
+      "defect_components": 84,
+      "defect_fraction": 0.420536,
+      "note": "High defect fraction and no nontrivial translation symmetry; scalar activity is high but there is no bounded persistent worldtube.",
+      "translation_automorphisms": 1
+    }
+  },
+  "criteria_tests": {
+    "C1_causal_connectedness": {
+      "a_glider_defect_component_sizes_depth2": [
+        216,
+        11,
+        8,
+        5
+      ],
+      "a_glider_defect_components_depth2": 4,
+      "a_glider_defect_components_depth3": 1,
+      "a_glider_defect_connected_depth2": false,
+      "a_glider_defect_connected_depth3": true,
+      "a_glider_defect_events_depth2": 240,
+      "a_glider_defect_events_depth3": 442,
+      "depth2_minus_depth3": 6,
+      "depth2_subset_of_depth3": false,
+      "note": "At depth 2 the background-relative defect set fragments into one dominant causal component (216 events) plus three small satellite fragments, and no temporal window is fully causally connected.  At depth 3 the defect set is a single connected worldtube and 507 of 741 nonempty temporal windows are causally connected.  Connectedness, size and component count therefore depend on the lightcone depth chosen for the defect criterion, and even when connected many overlapping temporal windows satisfy it, giving no canonical object boundary.",
+      "temporal_windows_causally_connected_depth2": 0,
+      "temporal_windows_causally_connected_depth3": 507,
+      "temporal_windows_nonempty_depth2": 780,
+      "temporal_windows_nonempty_depth3": 741,
+      "temporal_windows_total": 780,
+      "temporal_windows_total_depth3": 741
+    },
+    "C2_automorphism_orbits": {
+      "a_glider": {
+        "largest_orbit": 10,
+        "num_events": 4200,
+        "orbit_count": 420,
+        "orbit_size_histogram": {
+          "10": 420
+        },
+        "orbits_meeting_defects": 18,
+        "orbits_mixing_defect_and_background": 0,
+        "orbits_wholly_defect": 18,
+        "translation_automorphism_count": 10,
+        "window": [
+          12,
+          42
+        ]
+      },
+      "collision": {
+        "largest_orbit": 2,
+        "num_events": 9800,
+        "orbit_count": 4900,
+        "orbit_size_histogram": {
+          "2": 4900
+        },
+        "orbits_meeting_defects": 238,
+        "orbits_mixing_defect_and_background": 0,
+        "orbits_wholly_defect": 238,
+        "translation_automorphism_count": 2,
+        "window": [
+          0,
+          70
+        ]
+      },
+      "noise": {
+        "largest_orbit": 1,
+        "num_events": 5600,
+        "orbit_count": 5600,
+        "orbit_size_histogram": {
+          "1": 5600
+        },
+        "orbits_meeting_defects": 1615,
+        "orbits_mixing_defect_and_background": 0,
+        "orbits_wholly_defect": 1615,
+        "translation_automorphism_count": 1,
+        "window": [
+          2,
+          42
+        ]
+      },
+      "pure_ether": {
+        "largest_orbit": 210,
+        "num_events": 2940,
+        "orbit_count": 14,
+        "orbit_size_histogram": {
+          "210": 14
+        },
+        "orbits_meeting_defects": 0,
+        "orbits_mixing_defect_and_background": 0,
+        "orbits_wholly_defect": 0,
+        "translation_automorphism_count": 210,
+        "window": [
+          0,
+          21
+        ]
+      },
+      "random": {
+        "largest_orbit": 1,
+        "num_events": 5600,
+        "orbit_count": 5600,
+        "orbit_size_histogram": {
+          "1": 5600
+        },
+        "orbits_meeting_defects": 2355,
+        "orbits_mixing_defect_and_background": 0,
+        "orbits_wholly_defect": 2355,
+        "translation_automorphism_count": 1,
+        "window": [
+          2,
+          42
+        ]
+      }
+    },
+    "C2_interpretation": "Translation automorphisms of the full finite fabric give an orbit structure relative to the whole periodic presentation, not an object extractor.  Pure ether collapses to few large orbits (no localized object); a glider produces many small orbits, but the background is also a union of orbits, and arbitrary unions of orbits form automorphism-invariant candidates.  Random noise has trivial translation symmetry (all singleton orbits), exactly like a generic non-symmetric configuration.",
+    "C3_periodic_causal_motif": {
+      "a_glider": {
+        "bounded_localized_motif": true,
+        "defect_width_max": 11,
+        "defect_width_min": 8,
+        "periodic_translation_motif": [
+          {
+            "p": 3,
+            "q": 2
+          }
+        ]
+      },
+      "collision": {
+        "bounded_localized_motif": false,
+        "defect_width_max": 107,
+        "defect_width_min": 76,
+        "periodic_translation_motif": []
+      },
+      "interpretation": "The naive 'traveling configuration' test exists(p,q): F^p(x)=shift_q(x) is satisfied by pure ether with (1,10) and by the glider with (3,2); it does not distinguish an object from its background.  Adding a bounded defect-width condition removes the ether but is defined only relative to a chosen background.",
+      "noise": {
+        "bounded_localized_motif": false,
+        "defect_width_max": 126,
+        "defect_width_min": 96,
+        "periodic_translation_motif": []
+      },
+      "pure_ether": {
+        "bounded_localized_motif": false,
+        "defect_width_max": 0,
+        "defect_width_min": 0,
+        "periodic_translation_motif": [
+          {
+            "p": 1,
+            "q": 10
+          }
+        ]
+      },
+      "random": {
+        "bounded_localized_motif": false,
+        "defect_width_max": 133,
+        "defect_width_min": 117,
+        "periodic_translation_motif": []
+      }
+    },
+    "C4_interface_boundary": {
+      "a_glider_boundary_components": 34,
+      "a_glider_boundary_connected": false,
+      "a_glider_defect_boundary_events": 300,
+      "a_glider_defect_connected": false,
+      "glider_phase_jumps": {
+        "a_glider_t10": 2,
+        "a_glider_t20": 4,
+        "a_glider_t30": 10
+      },
+      "interface_reports": {
+        "a_glider_t10": {
+          "defects": [
+            68,
+            69,
+            70,
+            71,
+            74,
+            75,
+            78
+          ],
+          "left_at": 77,
+          "left_delta": 12,
+          "phase_domains": [
+            0,
+            2,
+            12
+          ],
+          "phase_jump_mod14": 2,
+          "right_at": 79,
+          "right_delta": 0,
+          "t": 10
+        },
+        "a_glider_t20": {
+          "defects": [
+            78,
+            79,
+            82,
+            83,
+            84,
+            85
+          ],
+          "left_at": 81,
+          "left_delta": 10,
+          "phase_domains": [
+            0,
+            10
+          ],
+          "phase_jump_mod14": 4,
+          "right_at": 86,
+          "right_delta": 0,
+          "t": 20
+        },
+        "a_glider_t30": {
+          "defects": [
+            83,
+            86,
+            87,
+            90,
+            91
+          ],
+          "left_at": 89,
+          "left_delta": 4,
+          "phase_domains": [
+            0,
+            4,
+            8
+          ],
+          "phase_jump_mod14": 10,
+          "right_at": 92,
+          "right_delta": 0,
+          "t": 30
+        },
+        "collision_t10": {
+          "defects": [
+            54,
+            55,
+            68,
+            69,
+            124,
+            125,
+            138,
+            139
+          ],
+          "left_at": 53,
+          "left_delta": 0,
+          "phase_domains": [
+            0,
+            6
+          ],
+          "phase_jump_mod14": 6,
+          "right_at": 56,
+          "right_delta": 6,
+          "t": 10
+        },
+        "collision_t22": {
+          "defects": [
+            6,
+            7,
+            48,
+            49,
+            76,
+            77,
+            118,
+            119
+          ],
+          "left_at": 5,
+          "left_delta": 6,
+          "phase_domains": [
+            0,
+            6
+          ],
+          "phase_jump_mod14": 8,
+          "right_at": 8,
+          "right_delta": 0,
+          "t": 22
+        },
+        "collision_t42": {
+          "defects": [
+            18,
+            19,
+            20,
+            38,
+            39,
+            88,
+            89,
+            90,
+            108,
+            109
+          ],
+          "left_at": 17,
+          "left_delta": 6,
+          "phase_domains": [
+            0,
+            6
+          ],
+          "phase_jump_mod14": 8,
+          "right_at": 21,
+          "right_delta": 0,
+          "t": 42
+        },
+        "collision_t52": {
+          "defects": [
+            26,
+            27,
+            34,
+            36,
+            96,
+            97,
+            104,
+            106
+          ],
+          "left_at": 25,
+          "left_delta": 6,
+          "phase_domains": [
+            0,
+            2,
+            6
+          ],
+          "phase_jump_mod14": 8,
+          "right_at": 28,
+          "right_delta": 0,
+          "t": 52
+        },
+        "collision_t57": {
+          "defects": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104
+          ],
+          "left_at": 27,
+          "left_delta": 6,
+          "phase_domains": [
+            6
+          ],
+          "phase_jump_mod14": 0,
+          "right_at": 35,
+          "right_delta": 6,
+          "t": 57
+        },
+        "collision_t60": {
+          "defects": [],
+          "left_delta": null,
+          "phase_domains": [
+            6
+          ],
+          "phase_jump_mod14": null,
+          "right_delta": null,
+          "t": 60
+        }
+      },
+      "interpretation": "On pure ether the coordinate-referenced ether offset delta=r-(x-10t) mod 14 is 0 at every event.  In the glider spacetime, most events still have delta=0, while some nondefect events inside the defect halo locally match a shifted ether pattern; the adjacent offset across the defect varies with time (2,4,10 at t=10,20,30) and additional shifted residues appear inside the halo. Thus the local background phase does not give a clean two-domain partition at depth 2; 'interface' is interdefined with the defect criterion, and its location and offset depend on lightcone depth and on which locally matched patches are accepted.  The causal boundary of the depth-2 defect worldtube has 300 events in 34 components, so it is not even a single connected candidate.",
+      "phase_lookup_size": 14
+    },
+    "C5_background_relative_defect": {
+      "a_glider": {
+        "ether": {
+          "count": 240,
+          "fraction": 0.042857
+        },
+        "self": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "uniform_0": {
+          "count": 5600,
+          "fraction": 1.0
+        },
+        "uniform_1": {
+          "count": 5227,
+          "fraction": 0.933393
+        }
+      },
+      "collision": {
+        "ether": {
+          "count": 476,
+          "fraction": 0.05
+        },
+        "self": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "uniform_0": {
+          "count": 9520,
+          "fraction": 1.0
+        },
+        "uniform_1": {
+          "count": 8858,
+          "fraction": 0.930462
+        }
+      },
+      "noise": {
+        "ether": {
+          "count": 1615,
+          "fraction": 0.288393
+        },
+        "self": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "uniform_0": {
+          "count": 5518,
+          "fraction": 0.985357
+        },
+        "uniform_1": {
+          "count": 5138,
+          "fraction": 0.9175
+        }
+      },
+      "pure_ether": {
+        "ether": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "self": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "uniform_0": {
+          "count": 5600,
+          "fraction": 1.0
+        },
+        "uniform_1": {
+          "count": 5200,
+          "fraction": 0.928571
+        }
+      },
+      "random": {
+        "ether": {
+          "count": 2355,
+          "fraction": 0.420536
+        },
+        "self": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "uniform_0": {
+          "count": 5404,
+          "fraction": 0.965
+        },
+        "uniform_1": {
+          "count": 5024,
+          "fraction": 0.897143
+        }
+      }
+    }
+  },
+  "definitions": {
+    "C1_causal_connectedness": "Event set S is causally connected iff the undirected graph with edges between (x,t) and (x+dx,t+1), |dx|<=1, induced on S is connected. This uses the syntactic radius-1 causal preorder; it is not effective dependence.",
+    "C2_automorphism_orbits": "Automorphisms are label-preserving spacetime translations (dx,dt) of the finite cyclic spacetime window; orbits are their event orbits. (Rule 110 is chiral, so reflection is not a label-preserving automorphism for generic scenarios.)",
+    "C3_periodic_causal_motif": "A bounded-width worldtube monotone under a spacetime translation (q,p), detected by F^p(row)=shift_q(row) plus bounded background-relative defect width.",
+    "C4_interface_boundary": "An interface is a domain of events where the local past-cone pattern matches no ether pattern; equivalently the boundary of a phase-offset island delta = r-(x-10t) mod14. Also tested as the causal boundary of a defect region. Both are relative to the supplied ether reference and lightcone depth.",
+    "C5_background_relative_defect": "Events whose depth-d past-lightcone pattern is absent from a supplied reference background's pattern set. Supplied reference, not intrinsic."
+  },
+  "experiment": "L3_objects_gliders",
+  "interaction": {
+    "annihilation_to_background": true,
+    "defect_events_total": 476,
+    "defect_free_from_t": 58,
+    "early_time_4_components_example": {
+      "10": [
+        [
+          54,
+          55
+        ],
+        [
+          68,
+          69
+        ],
+        [
+          124,
+          125
+        ],
+        [
+          138,
+          139
+        ]
+      ],
+      "22": [
+        [
+          6,
+          7
+        ],
+        [
+          48,
+          49
+        ],
+        [
+          76,
+          77
+        ],
+        [
+          118,
+          119
+        ]
+      ]
+    },
+    "first_defect_free_after_50": 58,
+    "full_spacetime_defect_components": 5,
+    "last_time_with_defects": 57,
+    "merged_examples": {
+      "55": [
+        [
+          28,
+          33
+        ],
+        [
+          98,
+          103
+        ]
+      ],
+      "57": [
+        [
+          28,
+          34
+        ],
+        [
+          98,
+          104
+        ]
+      ]
+    },
+    "n_components_at": {
+      "10": 4,
+      "2": 2,
+      "22": 4,
+      "32": 4,
+      "42": 4,
+      "52": 4,
+      "55": 2,
+      "57": 2,
+      "60": 0,
+      "62": 0,
+      "69": 0
+    },
+    "note": "Each 4-bit seed emits two outgoing gliders (four asymptotically distinct localized defects).  Incoming branches approach, merge (2 compound clusters at t=55-57), and the whole spacetime becomes defect-free pure ether by t=60: two collisions annihilate."
+  },
+  "lane": "computation_as_spacetime/wave2/L3_objects_gliders",
+  "limitations": [
+    "The finite ring and finite time window are declared specializations; the complete infinite fabric is not constructed.",
+    "Causal connectedness uses syntactic radius-1 dependency edges, not effective/interventional dependence; the experiment therefore demonstrates criteria behaviour on F_syn, not F_eff.",
+    "Background-relative defect (C5) presupposes a supplied regular background; the experiment shows the dependence explicitly rather than eliminating it.",
+    "Automorphism orbits are computed for label-preserving spacetime translations of the cyclic spacetime window; this is a subgroup of the full automorphism group of the finite causal fabric, and no claim is made about canonical object extraction from arbitrary automorphisms.",
+    "Rule 110 is chiral; reflection is not treated as a symmetry.  The ether has temporal period 7 in this orientation, and the analysis uses t>=2 (depth-2 cones) and t>=12 where stated to avoid the seed transient.",
+    "Defect counts depend on the past-cone depth (2 vs 3) and on the temporal gap convention (<=5 cells) used to count time-local clusters; these are declared, not derived.",
+    "No claim is made that these criteria are the only possible ones or that the glider labels are canonical."
+  ],
+  "rule": {
+    "name": "Rule 110",
+    "neighborhood": "radius-1 (left, centre, right), standard Wolfram ordering",
+    "ring_N": 140,
+    "table_indexed_by_4L+2C+R": [
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+    ],
+    "wolfram_code": 110
+  },
+  "scalar_proxy_failure": {
+    "conclusion": "No single scalar in this table separates background, glider, interaction and noise in the way the conceptual question requires; objecthood is a multi-criterion, background- and window-relative matter, not a threshold on one proxy.",
+    "failure_witnesses": [
+      "Defect fraction ranks random noise (high) above the glider (low); a larger scalar cannot mean 'more object' or 'better object'.",
+      "Mean row entropy is nearly identical for pure ether and glider (background dominates both) and close to random; entropy cannot detect the presence of a localized object.",
+      "The naive traveling-wave predicate is true for pure ether (p=1,q=10) and for the glider (p=3,q=2); it counts an unbounded homogeneous background as a glider.",
+      "Temporal activity is comparable across ordered ether, glider and random, and is 0 for a frozen structure; it rewards noise without persistence.",
+      "A single scalar 'number of defect events' vanishes on pure ether, is small on glider, is large on random noise, and counts the collision as 0 after annihilation despite the interaction having occurred."
+    ],
+    "table": {
+      "a_glider": {
+        "defect_components": 4,
+        "defect_fraction": 0.042857,
+        "defect_per_time_max": 7,
+        "mean_row_entropy": 0.979793,
+        "naive_traveling_wave": [
+          {
+            "p": 3,
+            "q": 2
+          }
+        ],
+        "temporal_activity_fraction": 0.433449,
+        "translation_automorphisms": 10
+      },
+      "collision": {
+        "defect_components": 5,
+        "defect_fraction": 0.05,
+        "defect_per_time_max": 14,
+        "mean_row_entropy": 0.982017,
+        "naive_traveling_wave": [],
+        "temporal_activity_fraction": 0.430642,
+        "translation_automorphisms": 2
+      },
+      "noise": {
+        "defect_components": 32,
+        "defect_fraction": 0.288393,
+        "defect_per_time_max": 55,
+        "mean_row_entropy": 0.983748,
+        "naive_traveling_wave": [],
+        "temporal_activity_fraction": 0.418467,
+        "translation_automorphisms": 1
+      },
+      "pure_ether": {
+        "defect_components": 0,
+        "defect_fraction": 0.0,
+        "defect_per_time_max": 0,
+        "mean_row_entropy": 0.985228,
+        "naive_traveling_wave": [
+          {
+            "p": 1,
+            "q": 10
+          }
+        ],
+        "temporal_activity_fraction": 0.428571,
+        "translation_automorphisms": 210
+      },
+      "random": {
+        "defect_components": 84,
+        "defect_fraction": 0.420536,
+        "defect_per_time_max": 84,
+        "mean_row_entropy": 0.989342,
+        "naive_traveling_wave": [],
+        "temporal_activity_fraction": 0.40331,
+        "translation_automorphisms": 1
+      }
+    }
+  },
+  "scenarios": {
+    "a_glider": {
+      "N": 140,
+      "T": 42,
+      "defect_component_sizes": [
+        216,
+        11,
+        8,
+        5
+      ],
+      "defect_components": 4,
+      "defect_events": 240,
+      "defect_fraction": 0.042857,
+      "defect_nonempty_times": 40,
+      "defect_per_time_max": 7,
+      "defect_per_time_mean": 6.0,
+      "defect_per_time_min": 5,
+      "description": "ether plus 4-bit seed 0111 at relative offset 12; local phase-defect glider",
+      "final_row_entropy": 0.982113,
+      "final_row_sha256": "488bf56496954f6a845531fac67c50421c0a52db2e17991e6c3acaa49691cb8e",
+      "initial_row_sha256": "fc47145706ac72ab38eb769fe5786b003ddf103669d7fc643412baa377ea5a4c",
+      "mean_row_entropy": 0.979793,
+      "naive_traveling_wave": [
+        {
+          "p": 3,
+          "q": 2
+        }
+      ],
+      "seed": {
+        "offset_mod14": 12,
+        "pos": 68,
+        "word": "0111"
+      },
+      "temporal_activity_fraction": 0.433449
+    },
+    "collision": {
+      "N": 140,
+      "T": 70,
+      "defect_component_sizes": [
+        126,
+        126,
+        112,
+        91,
+        21
+      ],
+      "defect_components": 5,
+      "defect_events": 476,
+      "defect_fraction": 0.05,
+      "defect_nonempty_times": 56,
+      "defect_per_time_max": 14,
+      "defect_per_time_mean": 7.0,
+      "defect_per_time_min": 0,
+      "description": "two 4-bit seeds at offset 2, separated by 70 cells; emitted gliders collide and annihilate",
+      "final_row_entropy": 0.985228,
+      "final_row_sha256": "abe98abeb02d586cdb2728f65bb4d97424b05aed4a505872a0e2732a33d69aa5",
+      "initial_row_sha256": "d131873c8c50f9cd6ad8b741b92b9e1826d7293cb6dd3a2b9bf3bdc976297ae0",
+      "mean_row_entropy": 0.982017,
+      "naive_traveling_wave": [],
+      "seeds": [
+        {
+          "pos": 58,
+          "word": "0111"
+        },
+        {
+          "pos": 128,
+          "word": "0111"
+        }
+      ],
+      "temporal_activity_fraction": 0.430642
+    },
+    "noise": {
+      "N": 140,
+      "T": 42,
+      "defect_component_sizes": [
+        512,
+        376,
+        163,
+        127,
+        115,
+        111,
+        60,
+        40,
+        22,
+        13,
+        13,
+        13,
+        12,
+        7,
+        6,
+        3,
+        3,
+        3,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "defect_components": 32,
+      "defect_events": 1615,
+      "defect_fraction": 0.288393,
+      "defect_nonempty_times": 40,
+      "defect_per_time_max": 55,
+      "defect_per_time_mean": 40.375,
+      "defect_per_time_min": 22,
+      "description": "ether plus 8 random bit flips (deterministic seed 110)",
+      "final_row_entropy": 0.990558,
+      "final_row_sha256": "c777361142f0e024782068791217ce48f2448d663176ff4777a5989613f2bde7",
+      "flip_positions": [
+        19,
+        63,
+        70,
+        99,
+        105,
+        123,
+        138,
+        139
+      ],
+      "initial_row_sha256": "aeb0fffd11cae7d96f6712e34133b82a0326e8c6bbe22d0765980c8a3ed8f478",
+      "mean_row_entropy": 0.983748,
+      "naive_traveling_wave": [],
+      "temporal_activity_fraction": 0.418467
+    },
+    "pure_ether": {
+      "N": 140,
+      "T": 42,
+      "defect_component_sizes": [],
+      "defect_components": 0,
+      "defect_events": 0,
+      "defect_fraction": 0.0,
+      "defect_nonempty_times": 0,
+      "defect_per_time_max": 0,
+      "defect_per_time_mean": 0.0,
+      "defect_per_time_min": 0,
+      "description": "periodic Rule-110 ether; no localized defect",
+      "final_row_entropy": 0.985228,
+      "final_row_sha256": "fc8918905a75c5c61eb3e4778646ebf27257fb19eddb2b096aa887f97d32ddaf",
+      "initial_row_sha256": "bb4e3999824139a42b6847cf7470b25e3da00ae32fc5d67bff50a7ecb539204d",
+      "mean_row_entropy": 0.985228,
+      "naive_traveling_wave": [
+        {
+          "p": 1,
+          "q": 10
+        }
+      ],
+      "temporal_activity_fraction": 0.428571
+    },
+    "random": {
+      "N": 140,
+      "T": 42,
+      "defect_component_sizes": [
+        950,
+        342,
+        179,
+        96,
+        87,
+        80,
+        78,
+        64,
+        45,
+        44,
+        38,
+        26,
+        26,
+        22,
+        22,
+        21,
+        21,
+        19,
+        18,
+        17,
+        15,
+        13,
+        11,
+        9,
+        9,
+        9,
+        9,
+        7,
+        5,
+        5,
+        5,
+        4,
+        3,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "defect_components": 84,
+      "defect_events": 2355,
+      "defect_fraction": 0.420536,
+      "defect_nonempty_times": 40,
+      "defect_per_time_max": 84,
+      "defect_per_time_mean": 58.875,
+      "defect_per_time_min": 42,
+      "description": "uniform random initial row (deterministic seed 20270101)",
+      "final_row_entropy": 0.996317,
+      "final_row_sha256": "04adefa6ba973d762f435b29bb3c4c272504db73674c51968398ace9ecfdf09d",
+      "initial_row_sha256": "ffb994d94725bfe2ca5c0ea82aa80fe9ed6d93aa3819d7ff80dbdafd00342e1a",
+      "mean_row_entropy": 0.989342,
+      "naive_traveling_wave": [],
+      "temporal_activity_fraction": 0.40331
+    }
+  },
+  "sources": [
+    "Cook, M. (2004). Universality in Elementary Cellular Automata. Complex Systems 15(1):1-40. Ether period 14; Rule 110 gliders; width mod 14.",
+    "Hanson, J. E. and Crutchfield, J. P. (1997). Computational mechanics of cellular automata: An example. Physica D 103:169-189. Regular domains and particles as domain boundaries.",
+    "Hordijk, W., Shalizi, C. R. and Crutchfield, J. P. (2001). Upper bound on the products of particle interactions in cellular automata. Physica D 154:240-258. Particle definition relative to domains.",
+    "Rupe, M. and Crutchfield, J. P. (2018). Local causal states and discrete coherent structures. arXiv:1801.00515. Local causal state / broken-symmetry coherent structures.",
+    "B1 extended objects note, notes/computation_as_spacetime/wave1/B1-extended-objects.md (internal prior wave; Rule 110 ether and width remarks).",
+    "Round 11 Rule-110 species/collision laboratory, experiments/round11_rule110_catalog and experiments/round11_collisions (internal prior computations used only as orientation; all numbers here are independently recomputed)."
+  ]
+}

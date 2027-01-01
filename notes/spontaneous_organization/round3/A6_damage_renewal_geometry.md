@@ -324,16 +324,39 @@ verified against all `2^n` labelled micro transition rates for `N=4`.
 Theorem 2.1 Eq. (2.1) gives, for `x∈{0,1}×[εN,N]`,
 `E_x τ = δ^{−1} κ_λ N^{−1/(1+2λ)} ((1+λ)²/(1+2λ))^N (1+o(1))` and
 `(1/N)log E_x τ → c_λ = 2log(1+λ)−log(1+2λ)>0` (Eq. (2.2)).
-The theorem is stated for macroscopic leaf occupancy; an elementary bridge to
-single seeds: from hub seed `(1,0)`, suppressing leaf deaths (which only makes
-reaching `K` easier), the probability of reaching `K=⌊λN/(λ+1)⌋` leaves before
-hub recovery is lower-bounded by
-`∏_{k<K} λ(N−k)/(λ(N−k)+1) ≥ exp(−Σ_{k<K} 1/(λ(N−k))) ≥ e^{−1}` (using
-`K/(N−K+1)≤λ`); on that event the strong Markov property and Jo's uniform
-estimates give the same exponential factor. From a leaf seed, the hub is
-infected before leaf recovery with probability `λ/(λ+1)`; monotonicity in the
-initial set gives the matching bounds. Hence the single-seed and uniform-seed
-means have the same log rate `c_λ`. **[elementary bridge + read Jo Thm 2.1]**
+The theorem is stated for macroscopic leaf occupancy; the single-seed bridge
+needs a subexponential, not constant, hitting probability. Let
+`q_N(K)=P_{(1,0)}(reach K active leaves before first hub recovery)`,
+`K=⌊λN/(λ+1)⌋`, `p_*=λ/(1+λ)`. First-step equations give the exact recurrence
+`(λN+1)q_0=λN q_1`,
+`(λ(N−k)+k+1)q_k=λ(N−k)q_{k+1}+k q_{k−1}` (`1≤k<K`, `q_K=1`).
+Suppressing leaf deaths yields the pure-birth probability
+`U_N(K)=∏_{k=0}^{K−1} λ(N−k)/(λ(N−k)+1)`. Because suppressing
+downward moves only makes reaching `K` easier, monotone coupling gives
+`q_N(K) ≤ U_N(K)`: this is an exact **upper** bound, not a lower bound
+(equality at `K=1`). At `N=32`, `λ=1`, `K=16`, `U_N(K)=17/33≈0.5152`
+while the exact recurrence gives
+`q_N(K)=9502720/27544209≈0.344999<25/68<e^{−1}≈0.367879` (exact rational
+certificate `e<68/25` by a finite Taylor sum); the earlier claimed `e^{−1}`
+lower bound is therefore false.
+
+A valid lower bound is subexponential. With `T_K` the pure leaf-process hitting
+time of `K` leaves and `p(t)=p_*(1−e^{−(1+λ)δt})`, `L_t~Bin(N,p(t))`, we have
+`q_N(K)=E[e^{−δT_K}] ≥ e^{−δt}P(L_t≥K)` for every `t>0`. Choosing
+`e^{−(1+λ)δt_N}=1/(2p_*√N)` gives `Np(t_N)=Np_*−√N/2`, hence
+`P(L_{t_N}≥K)≥P(Bin(N,p(t_N))≥Np_*)→1−Φ(1/(2√(p_*(1−p_*))))=:a_λ>0` (CLT),
+so `q_N(K) ≥ a_λ(2p_*√N)^{−1/(1+λ)} = c'_λ N^{−1/(2(1+λ))} = e^{−o(N)}`.
+Since `q_N(K)≥e^{−o(N)}`, strong Markov at `T_K` together with Jo's uniform
+lower estimate from the macroscopic state `(1,K)` gives
+`E_{(1,0)}τ≥exp(N(c_λ−o(1)))`; monotonicity gives the matching upper bound
+`E_{(1,0)}τ≤E_{(1,K)}τ`. From a leaf seed, the hub is
+infected before leaf recovery with probability `λ/(λ+1)`; the resulting
+hub-plus-one-leaf state lies between the hub-seed and macroscopic states, so
+monotonicity and the same bridge give matching bounds. Hence the single-seed
+and uniform-seed means have the same log rate `c_λ`. Exact probabilities and
+the upper-bound comparison for several `(N,λ,K)` are stored in
+`data/results.json` (`star_single_seed_bridge`) and independently recomputed in
+`verify.py`. **[elementary bridge + read Jo Thm 2.1]**
 
 *Sparse-budget star.* Huang–Durrett (2020) Lemma 4 / §1.4: with `N` leaves and
 `λ=α/√N`, `E_{K,1}T_{0,0} ≤ e^{2α²} log N` at `K≈λN/(λ+1)`, and the time to
@@ -477,7 +500,7 @@ asymptotic theorems):
   with the rate comparison `g(4)>c_2` above.
 - Star hub versus leaf seed at `n=8, B=2`: hub `9.658`, leaf `6.195`, uniform
   average `6.627`; initial-site heterogeneity is real but both orbital seeds
-  have the same exponential log rate (bridge in §3.1).
+  have the same exponential log rate (single-seed bridge in §3.1).
 - Exact small-`n` values do not determine asymptotic class; the classification
   comes from exact formulas plus cited theorems, and the tables are consistency
   and boundary illustrations. This repeats the Round-2 A4 caution.
@@ -556,7 +579,8 @@ delta-distribution on full occupancy.
   event, not "the infinite complete graph survives".
 - **Star fixed `β>0`.** Every finite `S_N` absorbs a.s.; Jo's Theorem 2.1 gives
   finite but exponentially large expectation for macroscopic initial states,
-  and our bridge gives the same log rate for single seeds. There is no standard
+  and our subexponential-probability bridge gives the same log rate for single
+  seeds. There is no standard
   locally finite infinite star graph: with infinitely many leaves an active hub
   has unbounded total activation rate. A declared infinite construction is
   required before any "infinite star persistence" claim. The legitimate
@@ -649,17 +673,20 @@ and this note.
 
 - `python3 study.py` → writes deterministic `data/results.json` (~10 s);
   self-consistency failures: 0.
-- `python3 verify.py` → `VERIFY A6 PASS`, 20 exact check groups: independent
+- `python3 verify.py` → `VERIFY A6 PASS`, 21 exact check groups: independent
   product-sum/dense birth–death recomputation of all monomial and basal rows,
   exact boundedness/domination certificates, symbolic/exact subcritical-limit
   factor verification, critical-threshold initial-law boundary recomputation,
+  exact star single-seed bridge recomputation (independent dense first-step
+  solves; suppressed-death product verified as an upper bound, not a lower
+  bound; exact `N=32, λ=1, K=16` probability `9502720/27544209<25/68<e^{−1}`),
   matched-budget identity, full recomputation of stored geometry rows
   (ring/path/grid quotient, complete product formula, star local dense
   equations), orbit-invariance on every micro state, star lumping on all 32
   labelled N=4 micro states, independent `2^6=64`-state full micro solves for
   all five geometries (time and UES events), rate-rescaling identities,
   measure-distinction check, numeric flags.
-- `python3 -m pytest -q -p no:cacheprovider test_a6.py` → 11 passed.
+- `python3 -m pytest -q -p no:cacheprovider test_a6.py` → 12 passed.
 
 **Exact vs numeric.** All expectations, tables, lumping/orbit checks and
 residual identities use `Fraction`/sympy `QQ`. Decimals are renderings.
@@ -686,8 +713,12 @@ load-bearing.
   p.164). Pemantle (1992) original PDF was blocked (HTTP 403); tree thresholds
   are read from Mountford et al. §1 and Huang–Durrett p.160.
 - The star single-seed bridge is asymptotic and elementary; Jo's theorem is
-  stated for macroscopic leaf occupancy. We claim only the exponential log rate
-  for single seeds, not the sharp polynomial prefactor.
+  stated for macroscopic leaf occupancy. Suppressed leaf deaths give only an
+  upper bound, not a lower bound; the valid lower bound uses the exact
+  recurrence and a binomial-time estimate giving a polynomial probability
+  `q_N(K)≥c N^{−1/(2(1+λ))}=e^{−o(N)}`, sufficient for the exponential log
+  rate. We claim only the exponential log rate for single seeds, not the sharp
+  polynomial prefactor.
 - `m` basal channels are supplied external maintenance, not self-maintained
   structure; `B` matching is one natural budget choice, not the only possible
   one. Adaptive/heterogeneous geometry under matched cost remains open.

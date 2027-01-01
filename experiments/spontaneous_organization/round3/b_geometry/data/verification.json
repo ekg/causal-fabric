@@ -6,13 +6,14 @@
     "own exhaustive subgraph frontier enumeration (vs Bitmask enumeration)",
     "own tuple-state endogenous BFS and per-state repair BFS (vs bitmask BFS + monotone DP)",
     "own product-BFS trace equivalence (vs b6_core observation_equivalence)",
-    "own exact Fraction Gaussian solve with exact residual assertion"
+    "own raw-event reachability and single-reset interleaved-cycle BFS for observer worlds",
+    "own exact Fraction Gaussian solve with exact residual assertion and p=1/16 drift checks"
   ],
-  "n_caught": 12,
-  "n_checks": 250,
+  "n_caught": 15,
+  "n_checks": 276,
   "n_errors": 0,
-  "n_ok": 250,
-  "n_tamper": 12,
+  "n_ok": 276,
+  "n_tamper": 15,
   "ok": true,
   "tamper_probes": [
     {
@@ -116,6 +117,32 @@
       ],
       "n_failed_checks": 1,
       "probe": "wagner kappa 3->2"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "all_live_reachable:direct",
+        "all_live_maintenance:direct"
+      ],
+      "n_failed_checks": 2,
+      "probe": "direct all-live/maintenance 4 hardcode"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "max_reachable_live_bits:relay",
+        "max_support_maintenance:relay"
+      ],
+      "n_failed_checks": 2,
+      "probe": "relay max live support/maintenance 5->4"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "penultimate_direction_p_1_16"
+      ],
+      "n_failed_checks": 1,
+      "probe": "p=1/16 M=20 penultimate direction flip"
     }
   ]
 }

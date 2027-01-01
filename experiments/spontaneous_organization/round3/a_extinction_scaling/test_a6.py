@@ -6,6 +6,7 @@ Run from this directory:
 """
 from __future__ import annotations
 
+import math
 from fractions import Fraction as F
 
 import pytest
@@ -212,3 +213,35 @@ def test_discrete_threshold_class_labels():
     assert M.monomial_class(0, 0, F(1)) == "polynomial_critical"
     assert M.monomial_class(2, 2, F(1)) == "bounded_critical"
     assert M.monomial_class(1, 1, F(2)) == "exponential_supercritical"
+
+
+def test_star_hit_probability_exact_and_suppressed_upper_bound_direction():
+    # Exact auditor example: N=32 leaves, lambda=1, K=16.
+    p = M.star_hit_probability(32, 16, 1, 1)
+    assert p == F(9502720, 27544209)
+    u = M.star_suppressed_death_product(32, 16, 1, 1)
+    assert u == F(17, 33)
+    # Suppressing leaf deaths makes reaching K easier: U is an upper bound,
+    # not a lower bound.  Thus the exact value is below e^{-1}.
+    assert p < u
+    assert p < F(25, 68)
+    # Exact rational certificate 25/68 < e^{-1}, from e < 68/25:
+    # sum_{n=0}^8 1/n! + (10/9)/9! < 68/25.
+    taylor = sum((F(1, math.factorial(n)) for n in range(9)), F(0))
+    assert taylor + F(1, math.factorial(9)) * F(10, 9) < F(68, 25)
+    # K=1: no leaf death can occur before the first leaf, so equality holds.
+    assert M.star_hit_probability(8, 1, F(3, 2), 1) == F(3, 2) * 8 / (F(3, 2) * 8 + 1)
+    assert M.star_suppressed_death_product(8, 1, F(3, 2), 1) == M.star_hit_probability(
+        8, 1, F(3, 2), 1
+    )
+    # Probability decreases in K and depends on beta,delta only through lambda.
+    for N in (8, 16):
+        vals = [M.star_hit_probability(N, K, F(3, 2), 1) for K in range(1, N + 1)]
+        assert all(vals[i] > vals[i + 1] for i in range(len(vals) - 1))
+    assert M.star_hit_probability(16, 8, F(3), F(2)) == M.star_hit_probability(
+        16, 8, F(3, 2), 1
+    )
+    with pytest.raises(ValueError):
+        M.star_hit_probability(4, 0, 1, 1)
+    with pytest.raises(ValueError):
+        M.star_hit_probability(4, 5, 1, 1)

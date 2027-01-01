@@ -451,6 +451,100 @@ def geometry_study() -> Dict[str, Any]:
     }
 
 
+def star_bridge_study() -> Dict[str, Any]:
+    """Exact single-seed bridge probabilities for the star (auditor correction).
+
+    q(N,K,lambda) is the exact probability, from hub seed (1,0), of reaching K
+    active leaves before the first hub recovery.  The suppressed-leaf-death
+    product U(N,K,lambda) is an exact upper bound q <= U by monotone coupling,
+    not a lower bound.  K=floor(lambda*N/(1+lambda)) is the macroscopic
+    equilibrium leaf count used in the asymptotic bridge to Jo (2025).
+    """
+    specs = [
+        (8, F(1), 4),
+        (16, F(1), 8),
+        (32, F(1), 16),
+        (32, F(1, 2), 10),
+        (32, F(2), 21),
+    ]
+    rows: List[Dict[str, Any]] = []
+    for N, lam, K in specs:
+        assert K == int(F(lam * N, lam + 1))  # floor(lambda*N/(1+lambda))
+        p = M.star_hit_probability(N, K, lam, 1)
+        u = M.star_suppressed_death_product(N, K, lam, 1)
+        rows.append(
+            {
+                "N_leaves": N,
+                "lambda": str(lam),
+                "lambda_decimal_approx": frac_dec(lam),
+                "K": K,
+                "K_definition": "floor(lambda*N/(1+lambda))",
+                "P_exact": exact(p),
+                "P_decimal_approx": frac_dec(p),
+                "suppressed_death_product_exact": exact(u),
+                "suppressed_death_product_decimal_approx": frac_dec(u),
+                "P_le_suppressed": bool(p <= u),
+                "P_lt_suppressed": bool(p < u),
+            }
+        )
+    example = None
+    for r in rows:
+        if r["N_leaves"] == 32 and r["lambda"] == "1" and r["K"] == 16:
+            p = M.fraction_from_json(r["P_exact"])
+            u = M.fraction_from_json(r["suppressed_death_product_exact"])
+            example = {
+                "N_leaves": 32,
+                "lambda": "1",
+                "K": 16,
+                "P_exact": r["P_exact"],
+                "P_decimal_approx": r["P_decimal_approx"],
+                "suppressed_death_product_exact": r["suppressed_death_product_exact"],
+                "suppressed_death_product_decimal_approx": r[
+                    "suppressed_death_product_decimal_approx"
+                ],
+                "P_le_suppressed": bool(p <= u),
+                "P_lt_suppressed": bool(p < u),
+                "P_lt_25_over_68": bool(p < F(25, 68)),
+                "e_inv_rational_lower_bound": "25/68",
+                "e_inv_rational_lower_bound_decimal_approx": frac_dec(F(25, 68)),
+                "e_inv_reference_decimal_approx": "0.367879441171",
+                "P_lt_e_inv": bool(p < F(25, 68)),
+                "ratio_P_over_suppressed_decimal_approx": frac_dec(p / u),
+            }
+    return {
+        "definition": (
+            "Star S_N with N leaves, hub seed (1,0), delta=1 normalization; "
+            "q(N,K,lambda)=P(reach K infected leaves before first hub recovery) "
+            "with lambda=beta/delta."
+        ),
+        "recurrence": (
+            "(lambda*N+1)q_0=lambda*N*q_1; "
+            "(lambda*(N-k)+k+1)q_k=lambda*(N-k)q_{k+1}+k*q_{k-1} for "
+            "1<=k<K; q_K=1; q_0=1/a_K with a_0=1, "
+            "a_1=(lambda*N+1)/(lambda*N) and the same ratio recurrence."
+        ),
+        "inequality_note": (
+            "U_N(K)=prod_{k=0}^{K-1} lambda*(N-k)/(lambda*(N-k)+1) is the "
+            "exact pure-birth hitting probability after suppressing leaf "
+            "deaths.  Suppressing deaths only makes reaching K easier, so "
+            "q_N(K) <= U_N(K) is an exact UPPER bound, not a lower bound "
+            "(equality at K=1; strict in the K>=2 rows here)."
+        ),
+        "rows": rows,
+        "exact_N32_lambda1_K16_example": example,
+        "lower_bound_note": (
+            "A valid lower bound is subexponential: with p*=lambda/(1+lambda), "
+            "T_K the pure leaf-process hitting time of K=floor(p*N) leaves, and "
+            "L_t~Bin(N,p(t)), p(t)=p*(1-exp(-(1+lambda)*delta*t)), "
+            "q_N(K)=E[exp(-delta*T_K)] >= exp(-delta*t)P(L_t>=K). Choosing "
+            "exp(-(1+lambda)*delta*t_N)=1/(2*p*sqrt(N)) gives Np(t_N)=Np*-sqrt(N)/2 "
+            "and q_N(K) >= c_lambda (2*p*sqrt(N))^(-1/(1+lambda)) = "
+            "c_lambda' N^(-1/(2(1+lambda))) = exp(-o(N)), which suffices for the "
+            "exponential log-rate transfer from Jo's macroscopic theorem."
+        ),
+    }
+
+
 def numeric_diagnostics() -> Dict[str, Any]:
     """Explicitly numeric (floating point) cross-checks; not load-bearing."""
     out: Dict[str, Any] = {"label": "numeric_diagnostic_float_not_exact"}
@@ -532,6 +626,7 @@ def main() -> None:
         "initial_law_boundary": initial_law_boundary_study(),
         "basal": basal_study(),
         "geometry": geometry_study(),
+        "star_single_seed_bridge": star_bridge_study(),
         "numeric_diagnostics": numeric_diagnostics(),
     }
     path = DATA_DIR / "results.json"
@@ -547,6 +642,9 @@ def main() -> None:
             bad += 1
     for r in results["geometry"]["matched_budget_rows"]:
         if not r["matched_B_check_ok"]:
+            bad += 1
+    for r in results["star_single_seed_bridge"]["rows"]:
+        if not r["P_le_suppressed"]:
             bad += 1
     print("self-consistency failures:", bad)
 

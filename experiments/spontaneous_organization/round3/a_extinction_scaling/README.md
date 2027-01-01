@@ -17,8 +17,8 @@ Governing documents read first: `AGENTS.md`, `DIRECTION.md`,
 |---|---|
 | `models.py` | exact `Fraction`/sympy-QQ models: monomial count chain, basal chain, complete-graph contact chain, star lumped chain, graph orbit-quotient chains, full micro solver |
 | `study.py` | deterministic generation of `data/results.json` (all exact tables + labelled numeric diagnostics) |
-| `verify.py` | independent exact verification (20 checks, no floating point in pass/fail) |
-| `test_a6.py` | 11 pytest contract tests |
+| `verify.py` | independent exact verification (21 checks, no floating point in pass/fail) |
+| `test_a6.py` | 12 pytest contract tests |
 | `data/results.json` | generated exact results (Fractions stored as numerator/denominator) |
 | `LITERATURE.md` | primary-source ledger with exact equations/theorems/pages and evidence labels |
 | `README.md` | this file |
@@ -60,6 +60,12 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider test_a6.py
    (`data/results.json` `initial_law_boundary`, `n=8,16,32,64`): single-seed
    and full-occupancy values are both exact and their ratio increases, matching
    the distinct cited critical asymptotics `~(1/2)log n` versus `Theta(sqrt(n))`.
+6. Star single-seed bridge (`data/results.json` `star_single_seed_bridge`):
+   exact `P(reach K leaves before hub recovery)` from the hub seed via the
+   first-step recurrence, with the suppressed-leaf-death product as an exact
+   upper bound (not a lower bound).  Exact `N=32, lambda=1, K=16` probability is
+   `9502720/27544209 < 25/68 < e^{-1}`; the subexponential lower bound for the
+   single-seed log-rate transfer is derived in the note.
 
 ## Threshold summary (proved/cited in note)
 

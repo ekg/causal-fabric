@@ -11,6 +11,7 @@ used in a pass/fail decision.
 from __future__ import annotations
 
 import json
+import math
 import sys
 from fractions import Fraction as F
 from pathlib import Path
@@ -206,6 +207,37 @@ def local_star_micro_rates_match(N: int, beta: F, delta: F) -> bool:
         if micro_nonzero != expected:
             return False
     return True
+
+
+def local_star_hit_probability_dense(N: int, K: int, beta: F, delta: F) -> F:
+    """Independent dense first-step solve for P(reach K before hub recovery)."""
+    lam = F(beta) / F(delta)
+    rows = [[F(0)] * K for _ in range(K)]
+    rhs = [F(0)] * K
+    for k in range(K):
+        if k == 0:
+            rows[0][0] = lam * F(N) + 1
+            if K == 1:
+                rhs[0] = lam * F(N)
+            else:
+                rows[0][1] = -lam * F(N)
+        else:
+            rows[k][k] = lam * F(N - k) + F(k) + 1
+            rows[k][k - 1] = -F(k)
+            if k < K - 1:
+                rows[k][k + 1] = -lam * F(N - k)
+            else:
+                rhs[k] = lam * F(N - k)
+    return local_solve(rows, [rhs])[0][0]
+
+
+def local_suppressed_death_product(N: int, K: int, beta: F, delta: F) -> F:
+    """Independent product for the leaf-death-suppressed pure-birth chain."""
+    prod = F(1)
+    for k in range(K):
+        b = F(beta) * F(N - k)
+        prod *= b / (b + F(delta))
+    return prod
 
 
 def make_edges(name: str, n: int):
@@ -445,6 +477,61 @@ def check_initial_law_boundary(D) -> None:
     ok("critical-threshold initial-law boundary: complete-graph B=1 exact values reproduced for n=8,16,32,64; full-occupancy/single-seed ratio strictly increases (4.92/2.04 -> 15.24/2.88), so critical scaling is initial-law dependent")
 
 
+def check_star_bridge(D) -> None:
+    sec = D.get("star_single_seed_bridge")
+    assert sec is not None, "missing star_single_seed_bridge section"
+    rows = sec["rows"]
+    assert len(rows) == 5
+    for r in rows:
+        N = r["N_leaves"]
+        K = r["K"]
+        lam = F(r["lambda"])
+        p_stored = decode(r["P_exact"])
+        u_stored = decode(r["suppressed_death_product_exact"])
+        p_local = local_star_hit_probability_dense(N, K, lam, F(1))
+        u_local = local_suppressed_death_product(N, K, lam, F(1))
+        assert p_stored == p_local, f"star hit probability mismatch N={N} K={K} lam={lam}"
+        assert u_stored == u_local
+        assert F(0) < p_stored <= F(1)
+        assert p_stored <= u_stored
+        assert r["P_le_suppressed"] is True
+        assert r["P_lt_suppressed"] == (p_stored < u_stored)
+        if K >= 2:
+            assert p_stored < u_stored
+
+    # K=1 boundary: no leaf death is possible before the first leaf, so the
+    # suppressed-death chain agrees exactly with the true chain.
+    p_k1 = local_star_hit_probability_dense(8, 1, F(3, 2), F(1))
+    u_k1 = local_suppressed_death_product(8, 1, F(3, 2), F(1))
+    assert p_k1 == u_k1 == F(3, 2) * 8 / (F(3, 2) * 8 + 1)
+
+    ex = sec.get("exact_N32_lambda1_K16_example")
+    assert ex is not None
+    assert ex["N_leaves"] == 32 and ex["K"] == 16 and F(ex["lambda"]) == 1
+    p32 = decode(ex["P_exact"])
+    u32 = decode(ex["suppressed_death_product_exact"])
+    assert p32 == F(9502720, 27544209)
+    assert p32 == local_star_hit_probability_dense(32, 16, F(1), F(1))
+    assert u32 == F(17, 33)
+    assert p32 < u32
+    assert ex["P_le_suppressed"] is True and ex["P_lt_suppressed"] is True
+
+    # Exact rational certificate that P < e^{-1}: P < 25/68 < e^{-1}.
+    # The upper bound e < 68/25 follows from the finite Taylor sum plus a
+    # geometric bound on the tail from n=9 onward.
+    taylor = sum((F(1, math.factorial(n)) for n in range(9)), F(0))
+    tail = F(1, math.factorial(9)) * F(10, 9)
+    assert taylor + tail < F(68, 25)
+    assert p32 < F(25, 68)
+    assert ex["P_lt_25_over_68"] is True and ex["P_lt_e_inv"] is True
+    ok(
+        "star single-seed bridge: exact hit probabilities match independent dense first-step solves; "
+        "suppressed-leaf-death product verified as an upper bound (not lower); "
+        "N=32, lambda=1, K=16 exact P=9502720/27544209 < 17/33 and < 25/68 < e^{-1} "
+        "(exact Taylor certificate e<68/25)"
+    )
+
+
 def check_geometry_tables(D) -> None:
     g = D["geometry"]
     rows = g["matched_budget_rows"]
@@ -655,6 +742,7 @@ def main() -> None:
     check_meta_and_monomial(D)
     check_subcritical_limit(D)
     check_initial_law_boundary(D)
+    check_star_bridge(D)
     check_geometry_tables(D)
     check_ues_and_measure_distinction(D)
     check_numeric_flags(D)

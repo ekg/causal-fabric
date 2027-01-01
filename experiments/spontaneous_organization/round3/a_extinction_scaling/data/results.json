@@ -5492,6 +5492,132 @@
    }
   ]
  },
+ "star_single_seed_bridge": {
+  "definition": "Star S_N with N leaves, hub seed (1,0), delta=1 normalization; q(N,K,lambda)=P(reach K infected leaves before first hub recovery) with lambda=beta/delta.",
+  "exact_N32_lambda1_K16_example": {
+   "K": 16,
+   "N_leaves": 32,
+   "P_decimal_approx": "0.344998834419",
+   "P_exact": {
+    "denominator": 27544209,
+    "numerator": 9502720
+   },
+   "P_le_suppressed": true,
+   "P_lt_25_over_68": true,
+   "P_lt_e_inv": true,
+   "P_lt_suppressed": true,
+   "e_inv_rational_lower_bound": "25/68",
+   "e_inv_rational_lower_bound_decimal_approx": "0.367647058824",
+   "e_inv_reference_decimal_approx": "0.367879441171",
+   "lambda": "1",
+   "ratio_P_over_suppressed_decimal_approx": "0.669703619755",
+   "suppressed_death_product_decimal_approx": "0.515151515152",
+   "suppressed_death_product_exact": {
+    "denominator": 33,
+    "numerator": 17
+   }
+  },
+  "inequality_note": "U_N(K)=prod_{k=0}^{K-1} lambda*(N-k)/(lambda*(N-k)+1) is the exact pure-birth hitting probability after suppressing leaf deaths.  Suppressing deaths only makes reaching K easier, so q_N(K) <= U_N(K) is an exact UPPER bound, not a lower bound (equality at K=1; strict in the K>=2 rows here).",
+  "lower_bound_note": "A valid lower bound is subexponential: with p*=lambda/(1+lambda), T_K the pure leaf-process hitting time of K=floor(p*N) leaves, and L_t~Bin(N,p(t)), p(t)=p*(1-exp(-(1+lambda)*delta*t)), q_N(K)=E[exp(-delta*T_K)] >= exp(-delta*t)P(L_t>=K). Choosing exp(-(1+lambda)*delta*t_N)=1/(2*p*sqrt(N)) gives Np(t_N)=Np*-sqrt(N)/2 and q_N(K) >= c_lambda (2*p*sqrt(N))^(-1/(1+lambda)) = c_lambda' N^(-1/(2(1+lambda))) = exp(-o(N)), which suffices for the exponential log-rate transfer from Jo's macroscopic theorem.",
+  "recurrence": "(lambda*N+1)q_0=lambda*N*q_1; (lambda*(N-k)+k+1)q_k=lambda*(N-k)q_{k+1}+k*q_{k-1} for 1<=k<K; q_K=1; q_0=1/a_K with a_0=1, a_1=(lambda*N+1)/(lambda*N) and the same ratio recurrence.",
+  "rows": [
+   {
+    "K": 4,
+    "K_definition": "floor(lambda*N/(1+lambda))",
+    "N_leaves": 8,
+    "P_decimal_approx": "0.484848484848",
+    "P_exact": {
+     "denominator": 33,
+     "numerator": 16
+    },
+    "P_le_suppressed": true,
+    "P_lt_suppressed": true,
+    "lambda": "1",
+    "lambda_decimal_approx": "1",
+    "suppressed_death_product_decimal_approx": "0.555555555556",
+    "suppressed_death_product_exact": {
+     "denominator": 9,
+     "numerator": 5
+    }
+   },
+   {
+    "K": 8,
+    "K_definition": "floor(lambda*N/(1+lambda))",
+    "N_leaves": 16,
+    "P_decimal_approx": "0.409438744125",
+    "P_exact": {
+     "denominator": 40641,
+     "numerator": 16640
+    },
+    "P_le_suppressed": true,
+    "P_lt_suppressed": true,
+    "lambda": "1",
+    "lambda_decimal_approx": "1",
+    "suppressed_death_product_decimal_approx": "0.529411764706",
+    "suppressed_death_product_exact": {
+     "denominator": 17,
+     "numerator": 9
+    }
+   },
+   {
+    "K": 16,
+    "K_definition": "floor(lambda*N/(1+lambda))",
+    "N_leaves": 32,
+    "P_decimal_approx": "0.344998834419",
+    "P_exact": {
+     "denominator": 27544209,
+     "numerator": 9502720
+    },
+    "P_le_suppressed": true,
+    "P_lt_suppressed": true,
+    "lambda": "1",
+    "lambda_decimal_approx": "1",
+    "suppressed_death_product_decimal_approx": "0.515151515152",
+    "suppressed_death_product_exact": {
+     "denominator": 33,
+     "numerator": 17
+    }
+   },
+   {
+    "K": 10,
+    "K_definition": "floor(lambda*N/(1+lambda))",
+    "N_leaves": 32,
+    "P_decimal_approx": "0.350404119195",
+    "P_exact": {
+     "denominator": 324190367,
+     "numerator": 113597640
+    },
+    "P_le_suppressed": true,
+    "P_lt_suppressed": true,
+    "lambda": "1/2",
+    "lambda_decimal_approx": "0.5",
+    "suppressed_death_product_decimal_approx": "0.491978609626",
+    "suppressed_death_product_exact": {
+     "denominator": 187,
+     "numerator": 92
+    }
+   },
+   {
+    "K": 21,
+    "K_definition": "floor(lambda*N/(1+lambda))",
+    "N_leaves": 32,
+    "P_decimal_approx": "0.454563936218",
+    "P_exact": {
+     "denominator": 31078281174020027,
+     "numerator": 14127065821347840
+    },
+    "P_le_suppressed": true,
+    "P_lt_suppressed": true,
+    "lambda": "2",
+    "lambda_decimal_approx": "2",
+    "suppressed_death_product_decimal_approx": "0.599040314113",
+    "suppressed_death_product_exact": {
+     "denominator": 675447494081745,
+     "numerator": 404620279021568
+    }
+   }
+  ]
+ },
  "subcritical_limit_checks": {
   "correct_limit": "(1/(delta*lambda))*Li_alpha(lambda)",
   "definition": "gamma=0 (alpha=beta), 0<lambda<1: E_1(n)=(1/delta)*sum_{j=1}^n lambda^{j-1}/j^alpha",

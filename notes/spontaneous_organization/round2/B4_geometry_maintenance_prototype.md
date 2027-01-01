@@ -8,16 +8,32 @@ Artifacts: `experiments/spontaneous_organization/round2/b_endogenous_geometry/`
 `notes/spontaneous_organization/round2/{orientation.md,OPERATOR_DIRECTIVE.md}`
 and `notes/spontaneous_organization/round3/orientation.md`.
 
-**Independent-auditor correction record.** An independent audit found that
+**Independent-auditor correction record (two corrections).** An earlier
+independent audit found that
 Round-2 B4 (i) equated abstract graph distance in the realized active-pathway
 graph with executable propagation cost, reporting distance 1 for an intact
 pair even though no `conduct` event was enabled on any of the four topologies,
 and (ii) compared prevented controls computed with restricted event alphabets
-against full-alphabet intact/removed controls. This note and the B4 artifacts
-were revised: potential graph, realized active-pathway graph hop metrics, and
-executable conduct-based operational accessibility are now separate exact
-objects; every matched control declares and evaluates the same full six-kind
-alphabet; and zero enabled conduct events are reported explicitly. All numbers
+against full-alphabet intact/removed controls. Those artifacts were revised:
+potential graph, realized active-pathway graph hop metrics, and executable
+conduct-based operational accessibility are separate exact objects; every
+matched control declares and evaluates the same full six-kind alphabet; and
+zero enabled conduct events are reported explicitly.
+
+A second independent audit found that the revised `seed_i` guard was still
+gated globally only on "no active site", which allowed global reseeding after
+extinction contrary to the declared first-distinction-only rule: the word
+`seed_0, form_01, decay_node_0, seed_1, conduct_1_to_0, renew_01` was accepted
+on all four topologies. This note and the B4 artifacts were revised again:
+`seed_i` actions for any site are enabled only on the empty event history from
+the all-zero initial state. Replay and BFS carry an explicit empty-history
+`first_distinction_available` phase (state-only evaluation defaults it to
+false), so after any event — including decay back to physical all-zero or to
+all sites inactive with a positive pathway lifetime — every seed action is
+disabled. `seed_1` is enabled at the initial all-zero state and disabled after
+`seed_0, form_01, decay_node_0` and after full extinction; the auditor word is
+rejected at its fourth event `seed_1` on every topology. Conduct-only
+accessibility and the full six-kind event alphabet are preserved. All numbers
 below are regenerated from `b4_results.json` and independently checked by
 `b4_verify.py` (`b4_verification.json`).
 
@@ -45,7 +61,9 @@ Round-2 orientation and operator directive, and Round-3 orientation.
    (`ring6`, `grid2x3` geometric; `star6`, `complete6` low-diameter); binary
    site activity; per-potential-edge pathway lifetime `l_e in {0,1,2}`; all
    events cost exactly 1 and write exactly one site; all-zero initial state;
-   homogeneous `seed_i` as declared external first distinction; endogenous
+   homogeneous `seed_i` as the one-time declared external first-distinction
+   initialization (enabled only on the empty event history from all-zero; no
+   reseeding after extinction); endogenous
    maintenance uses only `form`, `renew`, `conduct`; all matched controls
    declare and evaluate the same full six-kind event alphabet `KINDS`, with
    prevented controls implemented as explicitly counterfactual withheld-event
@@ -88,7 +106,7 @@ State `(a_0,...,a_5, l_{e_0},...,l_{e_{E-1}})`, `a_i in {0,1}`,
 
 | event | enabled when | write |
 |---|---|---|
-| `seed_i` | all sites inactive (first distinction only) | `a_i := 1` |
+| `seed_i` | empty event history at the all-zero initial state only (first-distinction-only; no reseeding after extinction) | `a_i := 1` |
 | `form_e`, `e={u,v}` | `l_e=0` and exactly one endpoint active | `l_e := 1` |
 | `renew_e` | `0<l_e<2` and both endpoints active | `l_e := 2` |
 | `decay_edge_e` | `l_e>0` | `l_e := l_e-1` |
@@ -97,9 +115,13 @@ State `(a_0,...,a_5, l_{e_0},...,l_{e_{E-1}})`, `a_i in {0,1}`,
 
 Rootless declaration: no event kind, guard, or predicate names a root, index
 order, target shape or preferred site; `seed_i` is one uniform family over
-sites; the all-zero state is fixed by every graph automorphism. All events read
-only declared local sites/registers and change at most the declared write site
-(checked during every replay and in tests).
+sites, enabled only on the empty history at the all-zero initial state and
+never again, so extinction back to physical all-zero is absorbing; the
+all-zero state is fixed by every graph automorphism. All endogenous events read
+only declared local sites/registers and change at most the declared write site;
+the external first-distinction channel is conditioned on the declared all-zero
+initial state and empty-history phase and also changes at most its declared
+write site (checked during every replay and in tests).
 
 Predicates: `closed_collective` = at least two active sites, every active
 pathway has both endpoints active (no boundary/orphan pathway), and active
@@ -281,8 +303,8 @@ already-active sites.
 
 All controls declare the same full six-kind alphabet
 `KINDS=(seed,form,renew,decay_edge,decay_node,conduct)` and evaluate enabled
-actions with full guards; no control omits action kinds from the alphabet.
-Prevented controls are counterfactual history classes that withhold selected
+actions with full guards, including the first-distinction-only seed phase; no
+control omits action kinds from the alphabet. Prevented controls are counterfactual history classes that withhold selected
 kinds from execution while reporting how many withheld-kind actions remain
 enabled under the full alphabet. External ablations are one declared register
 assignment and are explicitly **not** counted as rule events (an endogenous
@@ -290,15 +312,26 @@ two-step `decay_edge, decay_edge` route adds 2 rule events). The `CONSTRUCTIVE`
 subset (`seed,form,renew,conduct`) appears only as an explicitly labeled
 diagnostic, never as a matched full-alphabet comparison.
 
-- **Prevented first distinction (no seed).** At the all-zero state with the
-  full alphabet, exactly 6 actions are enabled and all are `seed` actions
-  (6 seed, 0 non-seed) for every topology. The counterfactual zero-seed history
-  class stays at all-zero (1 state, max active sites 0, 0 closed and 0 renewed
-  collectives) within budget `B=20`; the 6 seed actions remain enabled under
-  the full alphabet (`withheld_kinds_were_enabled_under_full_alphabet=true`).
-  Without a seed event no other event is enabled. The full-alphabet intact
-  pair witness `seed_0, form_01, conduct_0_to_1, renew_01` reaches a renewed
-  collective in 4 events (final enabled conduct count 0).
+- **Prevented first distinction (no seed) and no-reseeding boundary.** On the
+  empty history at the all-zero initial state with the full alphabet, exactly
+  6 actions are enabled and all are `seed` actions (6 seed, 0 non-seed) for
+  every topology; in the ongoing phase at physical all-zero no action is
+  enabled. The counterfactual zero-seed history class stays at all-zero
+  (1 state, max active sites 0, 0 closed and 0 renewed collectives) within
+  budget `B=20`; the 6 seed actions remain enabled under the full alphabet at
+  the initial phase (`withheld_kinds_were_enabled_under_full_alphabet=true`).
+  Without a seed event no other event is enabled. After any first event, all
+  seed actions are disabled forever even if the physical state returns to
+  all-zero: `seed_1` is disabled after `seed_0, form_01, decay_node_0` (all
+  sites inactive, `l_01=1`; the full alphabet then enables only
+  `decay_edge_01`), after `decay_edge_01` reaches physical all-zero (0 enabled
+  actions), and after `seed_0, decay_node_0` reaches physical all-zero
+  (0 enabled actions). The auditor-reproduced word `seed_0, form_01,
+  decay_node_0, seed_1, conduct_1_to_0, renew_01` is therefore rejected at its
+  fourth event `seed_1` on all four topologies. The intact pair witness
+  `seed_0, form_01, conduct_0_to_1, renew_01` starts with the permitted initial
+  seed and reaches a renewed collective in 4 events (final enabled conduct
+  count 0).
 - **Prevented pathway formation/renewal.** Under the full alphabet, from a
   single-active state (one of the 6 sites; one seed event applied) the enabled
   actions are `decay_node` (1) plus `form` on every incident potential edge:
@@ -308,7 +341,11 @@ diagnostic, never as a matched full-alphabet comparison.
   full alphabet and is not disabled by the state. The counterfactual
   no-`form`/no-`renew` history class (kinds withheld from execution; alphabet
   still full) reaches exactly all-zero plus the 6 single-active states
-  (7 states), max active sites 1, 0 closed and 0 renewed; the withheld `form`
+  (7 physical states; 8 history-phase nodes: initial all-zero, six
+  single-active states, and the extinct all-zero reached after one
+  `decay_node` with first distinction already used), max active sites 1,
+  0 closed and 0 renewed; the extinct all-zero phase node has no enabled action
+  and cannot reseed. The withheld `form`
   actions remain enabled under the full alphabet at all 6 single-active states
   (12/14/10/30 enabled form actions observed for ring/grid/star/complete,
   equal to `2|E|`). Conduct cannot alter propagation without an active
@@ -363,7 +400,10 @@ invariance checked on the same samples (`240`, `88`, `1,920`, `14,400` checks);
 one-site-write locality checked on 33–87 enabled events over those samples. All
 checks passed with 0 mismatches. Sample states include all-zero, all single-site
 states, seed-orbit witness finals, full-potential finals and matched-budget
-witness finals. The all-zero state is automorphism-fixed; no rule or predicate
+witness finals. The all-zero sample is evaluated in the initial first-distinction
+phase so seed actions are included in symmetry checks; no nonzero state or
+post-event all-zero state enables seed. The all-zero state is
+automorphism-fixed; no rule or predicate
 names a site. Exhaustive predicate/formula checks are on `n=4` constructive BFS reachable
 states; `n=6` symmetry checks are structural plus declared samples, not all
 state-space samples.
@@ -375,13 +415,16 @@ Commands run from
 
 ```bash
 python3 b4_study.py        # writes b4_results.json (exact finite study)
-python3 b4_verify.py       # PASS 1568 independent checks, 0 errors; writes b4_verification.json
+python3 b4_verify.py       # PASS 1666 independent checks, 0 errors; writes b4_verification.json
 PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider test_b4.py
-# 13 passed
+# 14 passed
 ```
 
 `b4_verify.py` is a separate re-implementation (no import of `b4_core`) of edge
-constructors, event semantics, predicates, connected-subgraph enumeration,
+constructors, event semantics with the empty-history first-distinction phase,
+first-distinction-only auditor-word rejection (action names for all six kinds
+roundtrip to actions and the auditor word replays to rejection at `seed_1`),
+predicates, connected-subgraph enumeration,
 bridge/diameter/pair-sum metrics, n=4 constructive BFS, witness replay, the
 independent executable-conduct operational accessibility BFS, and full-alphabet
 prevented/removed control replay; it recomputes all reported budget
@@ -392,7 +435,7 @@ are reproducibility scaffolding, not progress claims.
 
 Files: `b4_core.py` (semantics, symmetries, enumeration, histories, controls),
 `b4_study.py` (study driver), `b4_verify.py` (independent verifier),
-`test_b4.py` (13 pytest contract tests), `b4_results.json` (exact machine
+`test_b4.py` (14 pytest contract tests), `b4_results.json` (exact machine
 results including every witness history), `b4_verification.json` (independent
 verifier summary and results hash). No other repository file was changed by
 this B4 work.
@@ -462,6 +505,13 @@ qualification and model design, not transfer of theorems.
 - Finite deterministic binary local-event worlds, n=6 except n=4 calibration;
   no stochastic process, typicality, fair-schedule analysis, asymptotic or
   infinite-site result, or QSD/lifetime claim.
+- First-distinction-only semantics: `seed` is a one-time external initialization
+  available only on the empty history from the all-zero initial state; after
+  any event, including extinction back to physical all-zero, no seed action is
+  enabled. Extinction is absorbing under this declared rule; no restart,
+  reseeding, or endogenous re-origination mechanism is claimed. State-only
+  `enabled_actions` defaults `first_distinction_available=false`; replay and
+  BFS carry the empty-history phase explicitly.
 - Topology is a declared potential adjacency specialization; no claim that
   "ring/grid" is physical space or that diameter is dimension. Potential edges
   are supplied opportunities; only active pathway registers are endogenously

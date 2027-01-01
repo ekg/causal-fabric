@@ -70,14 +70,22 @@ def split_action(name: str):
     return name.split("_", 1)
 
 
-def apply_event(state, name: str, n: int, edges) -> Optional[Tuple[int, ...]]:
+def apply_event(
+    state,
+    name: str,
+    n: int,
+    edges,
+    first_distinction_available: bool = False,
+) -> Optional[Tuple[int, ...]]:
     kind, rest = split_action(name)
     vals = list(state)
     E = len(edges)
     if kind in ("seed", "decay_node"):
         i = int(rest)
         if kind == "seed":
-            if any(state[j] for j in range(n)) or state[i] != 0:
+            # First-distinction-only: seed requires the empty-history phase and
+            # the all-zero initial state (sites and edge lifetimes all zero).
+            if not first_distinction_available or any(state):
                 return None
             vals[i] = 1
         else:
@@ -114,10 +122,15 @@ def apply_event(state, name: str, n: int, edges) -> Optional[Tuple[int, ...]]:
 
 
 def replay(actions: Sequence[str], n: int, edges, start=None):
-    s = (0,) * (n + len(edges)) if start is None else tuple(start)
+    zero = (0,) * (n + len(edges))
+    s = zero if start is None else tuple(start)
     counts: Dict[str, int] = {}
+    first_distinction_available = s == zero
     for a in actions:
-        ns = apply_event(s, a, n, edges)
+        ns = apply_event(
+            s, a, n, edges,
+            first_distinction_available=first_distinction_available,
+        )
         if ns is None:
             return None, counts
         # one-site write: exactly one or zero changed, and identify site from action
@@ -134,6 +147,7 @@ def replay(actions: Sequence[str], n: int, edges, start=None):
             return None, counts
         counts[kind] = counts.get(kind, 0) + 1
         s = ns
+        first_distinction_available = False
     return s, counts
 
 
@@ -155,11 +169,16 @@ def candidate_event_names(n, edges):
     return names
 
 
-def enabled_event_names(state, n, edges):
+def enabled_event_names(
+    state, n, edges, first_distinction_available: bool = False
+):
     return [
         name
         for name in candidate_event_names(n, edges)
-        if apply_event(state, name, n, edges) is not None
+        if apply_event(
+            state, name, n, edges,
+            first_distinction_available=first_distinction_available,
+        ) is not None
     ]
 
 
@@ -392,14 +411,17 @@ def aut_count(n, edges):
 
 def reachable_withheld(zero, n, edges, withheld, budget):
     withheld = set(withheld)
-    dist = {zero: 0}
-    q = deque([zero])
+    start_node = (zero, True)
+    node_dist = {start_node: 0}
+    q = deque([start_node])
     withheld_obs = 0
     states_with = 0
     while q:
-        s = q.popleft()
-        d = dist[s]
-        full = enabled_event_names(s, n, edges)
+        s, first_phase = q.popleft()
+        d = node_dist[(s, first_phase)]
+        full = enabled_event_names(
+            s, n, edges, first_distinction_available=first_phase
+        )
         wh = [a for a in full if split_action(a)[0] in withheld]
         withheld_obs += len(wh)
         if wh:
@@ -409,17 +431,39 @@ def reachable_withheld(zero, n, edges, withheld, budget):
         for a in full:
             if split_action(a)[0] in withheld:
                 continue
-            ns = apply_event(s, a, n, edges)
-            if ns is not None and ns not in dist:
-                dist[ns] = d + 1
-                q.append(ns)
-    return dist, withheld_obs, states_with
+            ns = apply_event(
+                s, a, n, edges,
+                first_distinction_available=first_phase,
+            )
+            node = (ns, False)
+            if ns is not None and node not in node_dist:
+                node_dist[node] = d + 1
+                q.append(node)
+    unique_states = {s for s, _ in node_dist}
+    extinct_after = any(s == zero and not first_phase for s, first_phase in node_dist)
+    return (
+        unique_states,
+        len(node_dist),
+        extinct_after,
+        withheld_obs,
+        states_with,
+    )
 
 
 def verify() -> None:
     data = json.loads(RESULTS.read_text())
     check(data["model"]["event_alphabet"] == list(ALL_KINDS),
           "model: full declared event alphabet")
+    check(
+        "first_distinction_rule" in data["model"]
+        and "no global reseeding after extinction"
+        in data["model"]["first_distinction_rule"],
+        "model: first-distinction-only no-reseeding rule declared",
+    )
+    check(
+        "empty event history" in data["model"]["event_kinds"]["seed"],
+        "model: seed event description is first-distinction-only",
+    )
     check("metric_layers" in data["model"]
           and "realized_execution" in data["model"]["metric_layers"],
           "model: metric layers declared")
@@ -616,7 +660,11 @@ def verify() -> None:
         pc = rep["prevented_controls"]
         zero = (0,) * (n + len(edges))
         check(pc["event_alphabet"] == list(ALL_KINDS), f"{name}: prevented full alphabet")
-        full_zero = enabled_event_names(zero, n, edges)
+        full_zero = enabled_event_names(
+            zero, n, edges, first_distinction_available=True
+        )
+        check(len(enabled_event_names(zero, n, edges)) == 0,
+              f"{name}: ongoing-phase all-zero enables nothing")
         zero_counts = {k: 0 for k in ALL_KINDS}
         for a in full_zero:
             zero_counts[split_action(a)[0]] += 1
@@ -669,12 +717,17 @@ def verify() -> None:
             ("no_formation_history_class", ("form", "renew")),
         ):
             hc = pc[hc_key]
-            dist, wobs, wstates = reachable_withheld(
+            dist, phase_nodes, extinct_after, wobs, wstates = reachable_withheld(
                 zero, n, edges, withheld, pc["budget"]
             )
             check(hc["withheld_kinds"] == list(withheld), f"{name}: {hc_key} kinds")
             check(hc["reachable_states_within_budget"] == len(dist),
                   f"{name}: {hc_key} reachable")
+            check(hc["reachable_history_phase_nodes_within_budget"] == phase_nodes,
+                  f"{name}: {hc_key} phase nodes")
+            check(hc["extinct_all_zero_after_first_distinction_reachable"]
+                  == extinct_after,
+                  f"{name}: {hc_key} extinct phase reachable")
             check(hc["closed_states"] == sum(1 for s in dist if closed(s, n, edges)),
                   f"{name}: {hc_key} closed")
             check(hc["renewed_states"] == sum(1 for s in dist if renewed(s, n, edges)),
@@ -690,6 +743,70 @@ def verify() -> None:
                   f"{name}: {hc_key} withheld enabled flag")
             check(hc["reachable_state_count_matches_n_plus_one"] == (len(dist) == n + 1),
                   f"{name}: {hc_key} n+1 flag")
+        # first-distinction-only probe: auditor word rejected, no reseeding
+        pr = pc["first_distinction_only_probe"]
+        eu, ev = edges[0]
+        check((eu, ev) == (0, 1), f"{name}: probe edge is 0-1")
+        expected_forbidden = [
+            f"seed_{eu}",
+            f"form_{eu}{ev}",
+            f"decay_node_{eu}",
+            f"seed_{ev}",
+            f"conduct_{ev}_to_{eu}",
+            f"renew_{eu}{ev}",
+        ]
+        check(pr["forbidden_word"] == expected_forbidden,
+              f"{name}: probe forbidden word exact")
+        check(pr["seed_1_enabled_at_initial_all_zero"] is True,
+              f"{name}: probe seed_1 enabled initially")
+        check(pr["seed_1_enabled_after_seed_form_decay"] is False,
+              f"{name}: probe seed_1 disabled after prefix")
+        check(pr["forbidden_word_replay_accepted"] is False,
+              f"{name}: probe auditor word rejected")
+        check(pr["forbidden_word_first_disabled_step_index"] == 3,
+              f"{name}: probe failure step seed_1")
+        check(pr["forbidden_word_first_disabled_action"] == f"seed_{ev}",
+              f"{name}: probe failure action seed_1")
+        prefix_names = expected_forbidden[:3]
+        prefix_state, _ = replay(prefix_names, n, edges)
+        check(prefix_state is not None
+              and tuple(pr["post_seed_form_decay_prefix_state"])
+              == prefix_state,
+              f"{name}: probe prefix replays exactly")
+        check(pr["post_seed_form_decay_prefix_actions"] == prefix_names,
+              f"{name}: probe prefix names")
+        independent_post = sorted(enabled_event_names(prefix_state, n, edges))
+        check(pr["full_alphabet_enabled_actions_after_seed_form_decay"]
+              == independent_post,
+              f"{name}: probe post-prefix enabled actions exact")
+        check(all(not a.startswith("seed_") for a in independent_post),
+              f"{name}: no seed enabled after prefix")
+        full_ext_names = expected_forbidden[:3] + [f"decay_edge_{eu}{ev}"]
+        extinct_state, _ = replay(full_ext_names, n, edges)
+        check(extinct_state == zero
+              and tuple(pr["full_extinction_state"]) == zero,
+              f"{name}: probe full extinction reaches all-zero")
+        independent_extinct = sorted(enabled_event_names(extinct_state, n, edges))
+        check(pr["full_alphabet_enabled_actions_after_full_extinction"]
+              == independent_extinct == [],
+              f"{name}: probe extinct all-zero enables nothing")
+        check(pr["seed_1_enabled_after_full_extinction"] is False,
+              f"{name}: probe seed_1 disabled after full extinction")
+        zero_after_names = [f"seed_{eu}", f"decay_node_{eu}"]
+        physical_zero, _ = replay(zero_after_names, n, edges)
+        check(physical_zero == zero,
+              f"{name}: probe seed-decay reaches physical all-zero")
+        check(pr["physical_all_zero_after_seed_decay_is_absorbing"] is True,
+              f"{name}: probe physical all-zero absorbing")
+        check(pr["full_alphabet_enabled_actions_at_physical_all_zero_after_first_distinction"]
+              == sorted(enabled_event_names(physical_zero, n, edges)) == [],
+              f"{name}: probe no enabled actions at extinct zero")
+        check(pr["seed_1_enabled_at_physical_all_zero_after_first_distinction"]
+              is False,
+              f"{name}: probe no seed at extinct physical zero")
+        forbidden_replay_state, _ = replay(expected_forbidden, n, edges)
+        check(forbidden_replay_state is None,
+              f"{name}: independent auditor word replay rejected")
         ipw = pc["intact_full_alphabet_pair_witness"]
         s_pair, pair_counts = replay(ipw["actions"], n, edges)
         check(s_pair is not None and closed(s_pair, n, edges)
@@ -885,14 +1002,16 @@ def verify() -> None:
         n, edges = edges_for(cname)
         E = len(edges)
         start = (0,) * (n + E)
+        node_dist = {(start, True): 0}
         dist = {start: 0}
-        q = deque([start])
-        # independent constructive action enumeration
+        q = deque([(start, True)])
+        # independent constructive action enumeration with empty-history phase
         while q:
-            s = q.popleft()
-            d = dist[s]
+            s, first_phase = q.popleft()
+            d = node_dist[(s, first_phase)]
             acts = []
-            if not any(s[:n]):
+            if first_phase:
+                assert not any(s)
                 acts += [("seed", i) for i in range(n)]
             for k, (u, v) in enumerate(edges):
                 if s[n + k] == 0 and s[u] + s[v] == 1:
@@ -915,9 +1034,12 @@ def verify() -> None:
                 elif a[0] == "conduct":
                     vals[a[2]] = 1
                 ns = tuple(vals)
-                if ns not in dist:
-                    dist[ns] = d + 1
-                    q.append(ns)
+                node = (ns, False)
+                if node not in node_dist:
+                    node_dist[node] = d + 1
+                    q.append(node)
+                    if ns not in dist or d + 1 < dist[ns]:
+                        dist[ns] = d + 1
         cal = data["calibration_n4_constructive_bfs"][cname]
         check(cal["reachable_constructive_states"] == len(dist), f"{cname}: BFS count")
         closed_d = [d for s, d in dist.items() if closed(s, n, edges)]
@@ -951,9 +1073,10 @@ def main() -> None:
         "errors": errors,
         "results_sha256": hashlib.sha256(RESULTS.read_bytes()).hexdigest(),
         "method": (
-            "independent local-event semantics, executable conduct-only BFS "
-            "accessibility, full-alphabet prevented and removed control replay, "
-            "exact architecture enumeration, n=4 constructive BFS"
+            "independent local-event semantics with empty-history first-distinction "
+            "phase, executable conduct-only BFS accessibility, full-alphabet "
+            "prevented and removed control replay, exact architecture enumeration, "
+            "n=4 constructive BFS"
         ),
     }
     out = HERE / "b4_verification.json"

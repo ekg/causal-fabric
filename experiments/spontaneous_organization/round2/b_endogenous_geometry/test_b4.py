@@ -40,6 +40,14 @@ def test_topology_declarations_and_no_root():
             assert core.permute_state(topo.zero_state(), topo, p) == topo.zero_state()
         # no event or predicate names a root/index; schema is uniform
         assert all(a[0] in core.KINDS for a in core.enabled_actions(topo.zero_state(), topo))
+        # first-distinction-only: seeds only at initial empty-history phase;
+        # ongoing phase at all-zero enables nothing
+        assert core.enabled_actions(topo.zero_state(), topo) == []
+        initial = core.enabled_actions(
+            topo.zero_state(), topo, first_distinction_available=True
+        )
+        assert sorted(a[1] for a in initial) == list(range(topo.n))
+        assert all(a[0] == "seed" for a in initial)
     # star center and leaves are distinct topology orbits, not a rule privilege
     star_inv = core.topology_invariants(core.TOPOGRAPHIES["star6"])
     assert star_inv["vertex_orbits"] == [[0], [1, 2, 3, 4, 5]]
@@ -57,8 +65,13 @@ def test_event_locality_one_site_write():
         states.append(core.state_with_architecture(topo, [u, v], {0: 1}))
         checked = 0
         for s in states:
-            for a in core.enabled_actions(s, topo):
-                ns = core.apply_action(s, a, topo)
+            first_phase = s == topo.zero_state()
+            for a in core.enabled_actions(
+                s, topo, first_distinction_available=first_phase
+            ):
+                ns = core.apply_action(
+                    s, a, topo, first_distinction_available=first_phase
+                )
                 assert ns is not None
                 changed = [j for j in range(topo.state_len) if ns[j] != s[j]]
                 # only the declared write site can change
@@ -67,6 +80,76 @@ def test_event_locality_one_site_write():
                 assert pushed[0] in (0, 1)
                 checked += 1
         assert checked > 0
+
+
+def test_first_distinction_only_no_reseeding_after_extinction(topologies):
+    for name, topo in topologies.items():
+        zero = topo.zero_state()
+        e = topo.edge_of(0, 1)
+        assert topo.edges[e] == (0, 1)
+        # Seeds are permitted for any site only in the initial empty-history phase.
+        initial = core.enabled_actions(
+            zero, topo, first_distinction_available=True
+        )
+        assert initial == [("seed", i) for i in range(topo.n)]
+        for i in range(topo.n):
+            assert core.apply_action(
+                zero, ("seed", i), topo, first_distinction_available=True
+            ) is not None
+            assert core.apply_action(zero, ("seed", i), topo) is None
+        # first_distinction_available on a non-initial state is rejected
+        after_seed = core.replay_history(topo, [("seed", 0)])["final"]
+        with pytest.raises(ValueError):
+            core.enabled_actions(after_seed, topo, first_distinction_available=True)
+
+        # Auditor-reproduced word is rejected at seed_1 on every topology.
+        forbidden = [
+            ("seed", 0),
+            ("form", e),
+            ("decay_node", 0),
+            ("seed", 1),
+            ("conduct", e, 0),
+            ("renew", e),
+        ]
+        with pytest.raises(ValueError, match="seed_1.*step 3"):
+            core.replay_history(topo, forbidden)
+
+        # Prefix: all sites inactive but one positive pathway lifetime.
+        prefix = [("seed", 0), ("form", e), ("decay_node", 0)]
+        prefix_state = core.replay_history(topo, prefix)["final"]
+        assert core.active_sites(prefix_state, topo) == ()
+        assert prefix_state[topo.n + e] == 1
+        prefix_enabled = core.enabled_actions(prefix_state, topo)
+        assert all(a[0] != "seed" for a in prefix_enabled)
+        assert ("seed", 1) not in prefix_enabled
+        assert core.apply_action(prefix_state, ("seed", 1), topo) is None
+        assert prefix_enabled == [("decay_edge", e)]
+
+        # Full extinction back to physical all-zero: no action and no reseed.
+        full_ext_state = core.replay_history(
+            topo, prefix + [("decay_edge", e)]
+        )["final"]
+        assert full_ext_state == zero
+        assert core.enabled_actions(full_ext_state, topo) == []
+        assert core.apply_action(full_ext_state, ("seed", 1), topo) is None
+        with pytest.raises(ValueError, match="seed_1.*step 4"):
+            core.replay_history(
+                topo, prefix + [("decay_edge", e), ("seed", 1)]
+            )
+
+        # Physical all-zero reached by seed-decay without any pathway also
+        # cannot reseed: the empty-history phase was consumed by seed_0.
+        seed_decay = [("seed", 0), ("decay_node", 0)]
+        assert core.replay_history(topo, seed_decay)["final"] == zero
+        assert core.enabled_actions(zero, topo) == []
+        with pytest.raises(ValueError, match="seed_1.*step 2"):
+            core.replay_history(topo, seed_decay + [("seed", 1)])
+
+        # Once a site is active, further seeds are disabled as well.
+        single = core.replay_history(topo, [("seed", 0)])["final"]
+        assert all(
+            a[0] != "seed" for a in core.enabled_actions(single, topo)
+        )
 
 
 def test_automorphism_equivariance_and_predicate_invariance():
@@ -323,6 +406,8 @@ def test_prevented_controls_full_alphabet(topologies):
         ns = pc["no_seed_history_class"]
         assert ns["withheld_kinds"] == ["seed"]
         assert ns["reachable_states_within_budget"] == 1
+        assert ns["reachable_history_phase_nodes_within_budget"] == 1
+        assert ns["extinct_all_zero_after_first_distinction_reachable"] is False
         assert ns["closed_states"] == 0 and ns["renewed_states"] == 0
         assert ns["max_active_sites"] == 0
         assert ns["withheld_kinds_were_enabled_under_full_alphabet"] is True
@@ -330,6 +415,8 @@ def test_prevented_controls_full_alphabet(topologies):
         nf = pc["no_formation_history_class"]
         assert nf["withheld_kinds"] == ["form", "renew"]
         assert nf["reachable_states_within_budget"] == topo.n + 1
+        assert nf["reachable_history_phase_nodes_within_budget"] == topo.n + 2
+        assert nf["extinct_all_zero_after_first_distinction_reachable"] is True
         assert nf["closed_states"] == 0 and nf["renewed_states"] == 0
         assert nf["max_active_sites"] == 1
         assert nf["withheld_kinds_were_enabled_under_full_alphabet"] is True
@@ -337,6 +424,47 @@ def test_prevented_controls_full_alphabet(topologies):
         assert (
             nf["full_alphabet_withheld_kinds_enabled_action_count_observed"]
             == 2 * len(topo.edges)
+        )
+        pr = pc["first_distinction_only_probe"]
+        assert pr["forbidden_word"] == [
+            "seed_0",
+            "form_01",
+            "decay_node_0",
+            "seed_1",
+            "conduct_1_to_0",
+            "renew_01",
+        ]
+        # action-name roundtrip and direct replayed-word rejection
+        for nm in pr["forbidden_word"]:
+            assert core.action_name(core.parse_action_name(nm, topo), topo) == nm
+        parsed_word = [
+            core.parse_action_name(nm, topo) for nm in pr["forbidden_word"]
+        ]
+        with pytest.raises(ValueError, match="seed_1.*step 3"):
+            core.replay_history(topo, parsed_word)
+        assert pr["seed_1_enabled_at_initial_all_zero"] is True
+        assert pr["seed_1_enabled_after_seed_form_decay"] is False
+        assert pr["forbidden_word_replay_accepted"] is False
+        assert pr["forbidden_word_first_disabled_step_index"] == 3
+        assert pr["forbidden_word_first_disabled_action"] == "seed_1"
+        assert pr["full_alphabet_enabled_actions_after_seed_form_decay"] == [
+            "decay_edge_01"
+        ]
+        assert pr["full_extinction_state"] == list(topo.zero_state())
+        assert (
+            pr["full_alphabet_enabled_actions_after_full_extinction"] == []
+        )
+        assert pr["seed_1_enabled_after_full_extinction"] is False
+        assert pr["physical_all_zero_after_seed_decay_is_absorbing"] is True
+        assert (
+            pr[
+                "full_alphabet_enabled_actions_at_physical_all_zero_after_first_distinction"
+            ]
+            == []
+        )
+        assert (
+            pr["seed_1_enabled_at_physical_all_zero_after_first_distinction"]
+            is False
         )
         ipw = pc["intact_full_alphabet_pair_witness"]
         assert ipw["events"] == 4
@@ -424,6 +552,14 @@ def test_verify_json_consistency_if_present():
         "formula_mismatch_count"
     ] == 0
     assert data["model"]["event_alphabet"] == list(core.KINDS)
+    assert "first_distinction_rule" in data["model"]
+    assert "no global reseeding after extinction" in data["model"][
+        "first_distinction_rule"
+    ]
+    for rep in data["topology_reports"].values():
+        pr = rep["prevented_controls"]["first_distinction_only_probe"]
+        assert pr["forbidden_word_replay_accepted"] is False
+        assert pr["forbidden_word_first_disabled_action"] == "seed_1"
     verification = HERE / "b4_verification.json"
     if verification.exists():
         import hashlib

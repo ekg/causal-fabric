@@ -15,9 +15,16 @@ edge ``e={u,v} in E`` carries a pathway-lifetime register ``l_e in {0,1,2}``
 Events (each reads only declared local sites/registers and writes exactly one
 site; all costs are the exact integer 1):
 
-* ``seed_i``: enabled only from the all-zero state (all a_i=0). Writes a_i:=1.
-  This is the homogeneous, rootless first-distinction channel; all seed_i are
-  one rule family under site relabeling.
+* ``seed_i``: enabled only on the empty event history from the all-zero initial
+  state (first-distinction-only; all a_i=0 and all l_e=0). Writes a_i:=1.
+  This is the homogeneous, rootless external first-distinction channel; all
+  seed_i are one rule family under site relabeling.  After any event has
+  occurred, every seed action is disabled forever: extinction back to all-zero
+  is absorbing and there is no global reseeding after extinction.  Because the
+  physical all-zero state cannot by itself distinguish initial empty history
+  from post-extinction return, replay/BFS carry an explicit empty-history
+  ``first_distinction_available`` phase; state-only evaluation defaults that
+  phase to false.
 * ``form_e``: enabled when l_e=0 and exactly one endpoint of e is active.
   Writes l_e:=1 (a boundary pathway can only form at an active/inactive edge).
 * ``renew_e``: enabled when 0<l_e<2 and both endpoints are active.
@@ -30,10 +37,12 @@ site; all costs are the exact integer 1):
 Rootless/no-privileged-site declaration: no event kind, guard, or success
 predicate names a root, index order, target shape, or preferred site.  The
 initial state is all-zero and is fixed by every graph automorphism.  ``seed``
-is the declared external first distinction only; maintenance and ablation use
-the endogenous constructive events ``form, renew, conduct``.  Star center/leaf
-are different automorphism orbits of the declared topology, not a rule
-privilege.
+is the declared external first-distinction-only initialization channel: it is
+available uniformly for every site on the empty history at the all-zero
+initial state and never again, including after extinction; maintenance and
+ablation use the endogenous constructive events ``form, renew, conduct``.
+Star center/leaf are different automorphism orbits of the declared topology,
+not a rule privilege.
 
 Predicates (all site-relabeling / automorphism invariant):
 
@@ -224,21 +233,30 @@ def enabled_actions(
     state: State,
     topo: Topology,
     allowed_kinds: Optional[Sequence[str]] = None,
+    first_distinction_available: bool = False,
 ) -> List[Action]:
-    """All locally enabled actions (sorted for deterministic enumerations)."""
+    """All locally enabled actions under the declared first-distinction rule.
+
+    ``seed_i`` actions are the external first-distinction channel and are
+    enabled only when ``first_distinction_available`` is true on the all-zero
+    initial state.  Replay/BFS set the flag only for the empty history before
+    the first event; after any event it is false forever, so extinction back to
+    all-zero cannot reseed.  State-only callers default to false.
+    """
     kinds = set(KINDS if allowed_kinds is None else allowed_kinds)
-    allowed = set(range(topo.n))
     if any(state[i] not in (0, 1) for i in range(topo.n)):
         raise ValueError("invalid site value")
     for k in range(len(topo.edges)):
         if state[topo.n + k] not in (0, 1, 2):
             raise ValueError("invalid lifetime value")
     acts: List[Action] = []
-    any_active = any(state[i] == 1 for i in range(topo.n))
-    if "seed" in kinds and not any_active:
+    if "seed" in kinds and first_distinction_available:
+        if tuple(state) != topo.zero_state():
+            raise ValueError(
+                "first_distinction_available=True requires the all-zero initial state"
+            )
         for i in range(topo.n):
-            if state[i] == 0:
-                acts.append(("seed", i))
+            acts.append(("seed", i))
     if "form" in kinds:
         for k, (u, v) in enumerate(topo.edges):
             if state[topo.n + k] == 0 and state[u] + state[v] == 1:
@@ -265,9 +283,16 @@ def enabled_actions(
     return sorted(acts)
 
 
-def apply_action(state: State, action: Action, topo: Topology) -> Optional[State]:
+def apply_action(
+    state: State,
+    action: Action,
+    topo: Topology,
+    first_distinction_available: bool = False,
+) -> Optional[State]:
     """Apply one local event; return None if the event is not enabled."""
-    if action not in enabled_actions(state, topo):
+    if action not in enabled_actions(
+        state, topo, first_distinction_available=first_distinction_available
+    ):
         return None
     vals = list(state)
     kind = action[0]
@@ -304,13 +329,30 @@ def action_name(action: Action, topo: Topology) -> str:
 
 
 def parse_action_name(name: str, topo: Topology) -> Action:
-    kind, rest = name.split("_", 1)
-    if kind in ("seed", "decay_node"):
-        return (kind, int(rest))
-    if kind in ("form", "renew", "decay_edge"):
+    if name.startswith("seed_"):
+        return ("seed", int(name[len("seed_"):]))
+    if name.startswith("decay_node_"):
+        return ("decay_node", int(name[len("decay_node_"):]))
+    if name.startswith("decay_edge_"):
+        rest = name[len("decay_edge_"):]
+        if len(rest) != 2:
+            raise ValueError(name)
         u, v = int(rest[0]), int(rest[1])
-        return (kind, topo.edge_of(u, v))
-    if kind == "conduct":
+        return ("decay_edge", topo.edge_of(u, v))
+    if name.startswith("form_"):
+        rest = name[len("form_"):]
+        if len(rest) != 2:
+            raise ValueError(name)
+        u, v = int(rest[0]), int(rest[1])
+        return ("form", topo.edge_of(u, v))
+    if name.startswith("renew_"):
+        rest = name[len("renew_"):]
+        if len(rest) != 2:
+            raise ValueError(name)
+        u, v = int(rest[0]), int(rest[1])
+        return ("renew", topo.edge_of(u, v))
+    if name.startswith("conduct_"):
+        rest = name[len("conduct_"):]
         src_s, dst_s = rest.split("_to_")
         src, dst = int(src_s), int(dst_s)
         return ("conduct", topo.edge_of(src, dst), dst)
@@ -331,7 +373,9 @@ def action_write_site(action: Action, topo: Topology) -> int:
 def action_read_sites(action: Action, topo: Topology) -> Tuple[int, ...]:
     kind = action[0]
     if kind == "seed":
-        return tuple(i for i in range(topo.n) if i != action[1]) + (action[1],)
+        # The first-distinction channel is conditioned on the declared
+        # all-zero initial state (and empty-history phase) as a whole.
+        return tuple(range(topo.state_len))
     if kind in ("form", "renew"):
         u, v = topo.edges[action[1]]
         return (topo.n + action[1], u, v)
@@ -356,16 +400,26 @@ def replay_history(
     actions: Sequence[Action],
     state: Optional[State] = None,
 ) -> Dict[str, object]:
-    """Replay a finite local-event history with exact state/action accounting."""
+    """Replay a finite local-event history with exact state/action accounting.
+
+    The first-distinction phase is true only before the first event when the
+    start state is the declared all-zero initial state; it becomes false after
+    any event and never returns, so a history that decays back to all-zero
+    cannot reseed.
+    """
     cur = topo.zero_state() if state is None else tuple(state)
     trace: List[State] = [cur]
     counts: Counter = Counter()
+    first_distinction_available = cur == topo.zero_state()
     for idx, a in enumerate(actions):
-        nxt = apply_action(cur, a, topo)
+        nxt = apply_action(
+            cur, a, topo, first_distinction_available=first_distinction_available
+        )
         if nxt is None:
             raise ValueError(
                 f"action {action_name(a, topo)!r} at step {idx} not enabled "
-                f"in state {cur}"
+                f"in state {cur} (first_distinction_available="
+                f"{first_distinction_available})"
             )
         # one-site write check: at most the declared write site changed
         changed = [j for j in range(topo.state_len) if nxt[j] != cur[j]]
@@ -374,6 +428,7 @@ def replay_history(
             raise AssertionError("local event changed more than its write site")
         counts[a[0]] += 1
         cur = nxt
+        first_distinction_available = False
         trace.append(cur)
     return {
         "initial": trace[0],
@@ -823,14 +878,25 @@ def equivariance_checks(
             closure_checks += 1
         for s in sample_states:
             ps = permute_state(s, topo, p)
-            for a in enabled_actions(s, topo):
+            first_phase = s == topo.zero_state()
+            for a in enabled_actions(
+                s, topo, first_distinction_available=first_phase
+            ):
                 ma = map_action(a, topo, p)
-                if ma not in enabled_actions(ps, topo):
+                if ma not in enabled_actions(
+                    ps, topo, first_distinction_available=first_phase
+                ):
                     raise AssertionError(
                         f"mapped action {ma!r} not enabled on mapped state"
                     )
-                lhs = apply_action(ps, ma, topo)
-                rhs = permute_state(apply_action(s, a, topo), topo, p)
+                lhs = apply_action(
+                    ps, ma, topo, first_distinction_available=first_phase
+                )
+                rhs = permute_state(
+                    apply_action(s, a, topo, first_distinction_available=first_phase),
+                    topo,
+                    p,
+                )
                 if lhs != rhs:
                     raise AssertionError("transition equivariance failed")
                 transition_checks += 1
@@ -1093,17 +1159,25 @@ def bfs_constructive_calibration(topo: Topology) -> Dict[str, object]:
     closed-collective state.
     """
     start = topo.zero_state()
+    node_dist: Dict[Tuple[State, bool], int] = {(start, True): 0}
     dist: Dict[State, int] = {start: 0}
-    q = deque([start])
+    q = deque([(start, True)])
     while q:
-        s = q.popleft()
-        d = dist[s]
-        for a in enabled_actions(s, topo, CONSTRUCTIVE):
-            ns = apply_action(s, a, topo)
+        s, first_phase = q.popleft()
+        d = node_dist[(s, first_phase)]
+        for a in enabled_actions(
+            s, topo, CONSTRUCTIVE, first_distinction_available=first_phase
+        ):
+            ns = apply_action(
+                s, a, topo, first_distinction_available=first_phase
+            )
             assert ns is not None
-            if ns not in dist:
-                dist[ns] = d + 1
-                q.append(ns)
+            node = (ns, False)
+            if node not in node_dist:
+                node_dist[node] = d + 1
+                q.append(node)
+                if ns not in dist or d + 1 < dist[ns]:
+                    dist[ns] = d + 1
     closed_d = [d for s, d in dist.items() if closed_collective(s, topo)]
     renewed_d = [d for s, d in dist.items() if renewed_collective(s, topo)]
     full_closed = [
@@ -1296,14 +1370,19 @@ def prevented_controls(topo: Topology, budget: int) -> Dict[str, object]:
     """Full-alphabet prevented-first-distinction and prevented-pathway controls.
 
     Every enabled-action computation uses the declared full alphabet ``KINDS``
-    and the ordinary state guards.  Prevention is represented as a counterfactual
+    and the declared guards, including the first-distinction-only rule: at the
+    initial all-zero state in the empty-history phase all ``seed_i`` are
+    enabled; after any event no seed action is enabled, including after
+    extinction back to all-zero.  Prevention is represented as a counterfactual
     history class that withholds selected action kinds from execution; the full
     alphabet remains declared and its enabled actions are reported at each
-    initial state.  No restricted-alphabet model is compared to the intact
-    full-alphabet model.
+    reachable history-phase state.  No restricted-alphabet model is compared to
+    the intact full-alphabet model.
     """
     zero = topo.zero_state()
-    full_zero_actions = enabled_actions(zero, topo)
+    full_zero_actions = enabled_actions(
+        zero, topo, first_distinction_available=True
+    )
     zero_counts = action_kind_counts(full_zero_actions)
     deg = {i: 0 for i in range(topo.n)}
     for u, v in topo.edges:
@@ -1331,16 +1410,23 @@ def prevented_controls(topo: Topology, budget: int) -> Dict[str, object]:
     ]
 
     def history_class(withheld_kinds: Sequence[str]) -> Dict[str, object]:
-        """Exact bounded BFS under full alphabet with selected kinds withheld."""
+        """Exact bounded BFS over (state, first-distinction phase) nodes.
+
+        Only the initial all-zero node has the first-distinction phase true;
+        every successor has it false, so extinction to all-zero is revisited
+        as a distinct phase node with no seed action enabled.
+        """
         withheld = set(withheld_kinds)
-        dist: Dict[State, int] = {zero: 0}
-        q = deque([zero])
+        node_dist: Dict[Tuple[State, bool], int] = {(zero, True): 0}
+        q = deque([(zero, True)])
         withheld_enabled_observed = 0
         states_with_withheld_enabled = 0
         while q:
-            s = q.popleft()
-            d = dist[s]
-            full_acts = enabled_actions(s, topo)
+            s, first_phase = q.popleft()
+            d = node_dist[(s, first_phase)]
+            full_acts = enabled_actions(
+                s, topo, first_distinction_available=first_phase
+            )
             wh = [a for a in full_acts if a[0] in withheld]
             withheld_enabled_observed += len(wh)
             if wh:
@@ -1350,20 +1436,33 @@ def prevented_controls(topo: Topology, budget: int) -> Dict[str, object]:
             for a in full_acts:
                 if a[0] in withheld:
                     continue
-                ns = apply_action(s, a, topo)
+                ns = apply_action(
+                    s, a, topo, first_distinction_available=first_phase
+                )
                 assert ns is not None
-                if ns not in dist:
-                    dist[ns] = d + 1
-                    q.append(ns)
-        closed_states = [s for s in dist if closed_collective(s, topo)]
-        renewed_states = [s for s in dist if renewed_collective(s, topo)]
+                node = (ns, False)
+                if node not in node_dist:
+                    node_dist[node] = d + 1
+                    q.append(node)
+        unique_states = {s for s, _ in node_dist}
+        extinct_zero_phases = [
+            first_phase
+            for s, first_phase in node_dist
+            if s == zero
+        ]
+        closed_states = [s for s in unique_states if closed_collective(s, topo)]
+        renewed_states = [s for s in unique_states if renewed_collective(s, topo)]
         return {
             "withheld_kinds": list(withheld_kinds),
-            "reachable_states_within_budget": len(dist),
+            "reachable_states_within_budget": len(unique_states),
+            "reachable_history_phase_nodes_within_budget": len(node_dist),
+            "extinct_all_zero_after_first_distinction_reachable": (
+                False in extinct_zero_phases
+            ),
             "closed_states": len(closed_states),
             "renewed_states": len(renewed_states),
             "max_active_sites": max(
-                (len(active_sites(s, topo)) for s in dist), default=0
+                (len(active_sites(s, topo)) for s in unique_states), default=0
             ),
             "full_alphabet_withheld_kinds_enabled_action_count_observed": (
                 withheld_enabled_observed
@@ -1375,7 +1474,7 @@ def prevented_controls(topo: Topology, budget: int) -> Dict[str, object]:
                 withheld_enabled_observed > 0
             ),
             "reachable_state_count_matches_n_plus_one": (
-                len(dist) == topo.n + 1 if budget >= 1 else None
+                len(unique_states) == topo.n + 1 if budget >= 1 else None
             ),
         }
 
@@ -1393,14 +1492,118 @@ def prevented_controls(topo: Topology, budget: int) -> Dict[str, object]:
     ]
     intrinsic_pair_rep = replay_history(topo, intrinsic_pair_actions)
 
+    # First-distinction-only regression probe for the auditor-reproduced word
+    # seed_0, form_01, decay_node_0, seed_1, conduct_1_to_0, renew_01.
+    assert (u, v) == (0, 1), "auditor probe assumes edge 0 is 0-1"
+    prefix_actions = [("seed", u), ("form", e), ("decay_node", u)]
+    prefix_names = [action_name(a, topo) for a in prefix_actions]
+    prefix_rep = replay_history(topo, prefix_actions)
+    prefix_state = prefix_rep["final"]
+    post_prefix_enabled = enabled_actions(prefix_state, topo)
+    post_prefix_enabled_names = [
+        action_name(a, topo) for a in post_prefix_enabled
+    ]
+    forbidden_actions = prefix_actions + [
+        ("seed", v),
+        ("conduct", e, u),
+        ("renew", e),
+    ]
+    forbidden_names = [action_name(a, topo) for a in forbidden_actions]
+    failure_idx: Optional[int] = None
+    failure_name: Optional[str] = None
+    cur = zero
+    first_phase = True
+    for idx, a in enumerate(forbidden_actions):
+        nxt = apply_action(
+            cur, a, topo, first_distinction_available=first_phase
+        )
+        if nxt is None:
+            failure_idx = idx
+            failure_name = action_name(a, topo)
+            break
+        cur = nxt
+        first_phase = False
+    forbidden_accepted = failure_idx is None
+    try:
+        replay_history(topo, forbidden_actions)
+        replay_accepted = True
+    except ValueError:
+        replay_accepted = False
+    assert replay_accepted == forbidden_accepted
+
+    full_extinction_actions = prefix_actions + [("decay_edge", e)]
+    full_extinction_rep = replay_history(topo, full_extinction_actions)
+    full_extinction_state = full_extinction_rep["final"]
+    full_extinction_enabled = enabled_actions(full_extinction_state, topo)
+
+    physical_zero_actions = [("seed", u), ("decay_node", u)]
+    physical_zero_rep = replay_history(topo, physical_zero_actions)
+    physical_zero_state = physical_zero_rep["final"]
+    physical_zero_enabled = enabled_actions(physical_zero_state, topo)
+
+    seed_v_name = action_name(("seed", v), topo)
+    first_distinction_probe = {
+        "rule": (
+            "seed actions for any site enabled only on the empty event history "
+            "from the all-zero initial state; after any event all seed "
+            "actions are disabled forever (no reseeding after extinction)"
+        ),
+        "edge": [u, v],
+        "initial_all_zero_seed_actions": [
+            action_name(a, topo) for a in full_zero_actions
+        ],
+        "seed_1_enabled_at_initial_all_zero": (
+            ("seed", v) in full_zero_actions
+        ),
+        "post_seed_form_decay_prefix_actions": prefix_names,
+        "post_seed_form_decay_prefix_state": list(prefix_state),
+        "full_alphabet_enabled_actions_after_seed_form_decay": (
+            post_prefix_enabled_names
+        ),
+        "seed_1_enabled_after_seed_form_decay": (
+            ("seed", v) in post_prefix_enabled
+        ),
+        "forbidden_word": forbidden_names,
+        "forbidden_word_replay_accepted": forbidden_accepted,
+        "forbidden_word_first_disabled_step_index": failure_idx,
+        "forbidden_word_first_disabled_action": failure_name,
+        "full_extinction_from_prefix_actions": [
+            action_name(a, topo) for a in full_extinction_actions
+        ],
+        "full_extinction_state": list(full_extinction_state),
+        "full_alphabet_enabled_actions_after_full_extinction": [
+            action_name(a, topo) for a in full_extinction_enabled
+        ],
+        "seed_1_enabled_after_full_extinction": (
+            ("seed", v) in full_extinction_enabled
+        ),
+        "physical_all_zero_after_seed_decay_actions": [
+            action_name(a, topo) for a in physical_zero_actions
+        ],
+        "physical_all_zero_after_seed_decay_state": list(
+            physical_zero_state
+        ),
+        "physical_all_zero_after_seed_decay_is_absorbing": (
+            len(physical_zero_enabled) == 0
+        ),
+        "full_alphabet_enabled_actions_at_physical_all_zero_after_first_distinction": [
+            action_name(a, topo) for a in physical_zero_enabled
+        ],
+        "seed_1_enabled_at_physical_all_zero_after_first_distinction": (
+            ("seed", v) in physical_zero_enabled
+        ),
+        "seed_1_name": seed_v_name,
+    }
+
     return {
         "topology": topo.name,
         "budget": budget,
         "event_alphabet": list(KINDS),
         "controlled_alphabet_note": (
             "full KINDS evaluated by guarded enabled_actions in every control; "
-            "prevented history classes withhold action kinds from execution "
-            "rather than removing kinds from the declared alphabet"
+            "first-distinction-only seed phase tracked by replay/BFS; prevented "
+            "history classes withhold action kinds from execution rather than "
+            "removing kinds from the declared alphabet"
         ),
         "full_alphabet_at_zero": {
             "enabled_action_count": len(full_zero_actions),
@@ -1411,7 +1614,12 @@ def prevented_controls(topo: Topology, budget: int) -> Dict[str, object]:
             "enabled_kinds_with_positive_count": sorted(
                 k for k, c in zero_counts.items() if c > 0
             ),
+            "phase_note": (
+                "evaluated on the empty history at the all-zero initial state; "
+                "ongoing-phase enabled_actions at all-zero is empty"
+            ),
         },
+        "first_distinction_only_probe": first_distinction_probe,
         "single_active_full_alphabet": {
             "per_site": single_active,
             "form_enabled_count_by_site": form_counts,

@@ -289,6 +289,7 @@
         }
       },
       "m_edges": 10,
+      "maintenance_cycle_assumption": "interleaved single-site reset/repair with a live enabler remaining; simultaneous reset of all live bits disables every constructive event (kill all unreachable)",
       "maintenance_writes_full_reset_cycle": 9,
       "min_formation_cost": 8,
       "n": 5,
@@ -370,6 +371,7 @@
         }
       },
       "m_edges": 5,
+      "maintenance_cycle_assumption": "interleaved single-site reset/repair with a live enabler remaining; simultaneous reset of all live bits disables every constructive event (kill all unreachable)",
       "maintenance_writes_full_reset_cycle": 9,
       "min_formation_cost": 8,
       "n": 5,
@@ -447,6 +449,7 @@
         }
       },
       "m_edges": 4,
+      "maintenance_cycle_assumption": "interleaved single-site reset/repair with a live enabler remaining; simultaneous reset of all live bits disables every constructive event (kill all unreachable)",
       "maintenance_writes_full_reset_cycle": 9,
       "min_formation_cost": 8,
       "n": 5,
@@ -524,6 +527,7 @@
         }
       },
       "m_edges": 4,
+      "maintenance_cycle_assumption": "interleaved single-site reset/repair with a live enabler remaining; simultaneous reset of all live bits disables every constructive event (kill all unreachable)",
       "maintenance_writes_full_reset_cycle": 9,
       "min_formation_cost": 8,
       "n": 5,
@@ -613,6 +617,7 @@
         }
       },
       "m_edges": 9,
+      "maintenance_cycle_assumption": "interleaved single-site reset/repair with a live enabler remaining; simultaneous reset of all live bits disables every constructive event (kill all unreachable)",
       "maintenance_writes_full_reset_cycle": 11,
       "min_formation_cost": 10,
       "n": 6,
@@ -702,6 +707,7 @@
         }
       },
       "m_edges": 6,
+      "maintenance_cycle_assumption": "interleaved single-site reset/repair with a live enabler remaining; simultaneous reset of all live bits disables every constructive event (kill all unreachable)",
       "maintenance_writes_full_reset_cycle": 11,
       "min_formation_cost": 10,
       "n": 6,
@@ -791,6 +797,7 @@
         }
       },
       "m_edges": 7,
+      "maintenance_cycle_assumption": "interleaved single-site reset/repair with a live enabler remaining; simultaneous reset of all live bits disables every constructive event (kill all unreachable)",
       "maintenance_writes_full_reset_cycle": 11,
       "min_formation_cost": 10,
       "n": 6,
@@ -876,6 +883,7 @@
         }
       },
       "m_edges": 5,
+      "maintenance_cycle_assumption": "interleaved single-site reset/repair with a live enabler remaining; simultaneous reset of all live bits disables every constructive event (kill all unreachable)",
       "maintenance_writes_full_reset_cycle": 11,
       "min_formation_cost": 10,
       "n": 6,
@@ -961,6 +969,7 @@
         }
       },
       "m_edges": 5,
+      "maintenance_cycle_assumption": "interleaved single-site reset/repair with a live enabler remaining; simultaneous reset of all live bits disables every constructive event (kill all unreachable)",
       "maintenance_writes_full_reset_cycle": 11,
       "min_formation_cost": 10,
       "n": 6,
@@ -1297,9 +1306,15 @@
     },
     "layer_separation_brief": {
       "dead_supplied_link_equivalent": true,
+      "direct_all_live_reachable": false,
+      "direct_interleaved_cycle_writes_max_support": 3,
+      "direct_max_reachable_live_bits": 3,
       "direct_registers": 1,
       "direct_vs_relay_equivalent": true,
       "direct_vs_relay_relation_size": 6,
+      "relay_all_live_reachable": true,
+      "relay_interleaved_cycle_writes_max_support": 5,
+      "relay_max_reachable_live_bits": 5,
       "relay_registers": 2,
       "same_realized_path_worlds": [
         "path8",
@@ -1313,18 +1328,118 @@
     "maintenance_identity": {
       "n6_minimum_writes_per_cycle": 11,
       "n8_minimum_writes_per_cycle": 15,
-      "statement": "writes per full-reset maintenance cycle = n + e where e is the number of realized link registers; minimum e = n-1 (spanning tree), so minimum = 2n-1, attained in every connected supplied world."
+      "statement": "writes per interleaved full-reset maintenance cycle (each live bit reset individually with a live enabler remaining) = n + e where e is the number of realized link registers; minimum e = n-1 (spanning tree), so minimum = 2n-1, attained in every connected supplied world. Simultaneous reset of all live bits leaves no live enabler and is the absorbing loss class."
     }
   },
   "layer_separation": {
     "direct_vs_relay": {
       "direct": {
+        "all_live_reachable": false,
+        "all_live_state": [
+          1,
+          1,
+          1,
+          1
+        ],
         "internal_propagation_distance_0_to_2": 1,
-        "maintenance_writes_per_cycle_all_live": 4,
+        "maintenance_cycle_report_all_live": {
+          "all_single_resets_repairable": false,
+          "exact_interleaved_cycle_writes": null,
+          "interleaved_reset_lower_bound_writes": 4,
+          "n_live_sites": 4,
+          "note": "each live site reset individually (interleaved) and repaired; lower bound is one write per reset live site",
+          "sequential_immediate_repair_upper_bound_writes": null,
+          "single_reset_repair_costs": {
+            "0": 1,
+            "1": null,
+            "2": 1,
+            "3": 1
+          },
+          "single_reset_repair_witness_words": {
+            "0": [
+              "d_set0"
+            ],
+            "1": null,
+            "2": [
+              "d_prop"
+            ],
+            "3": [
+              "d_install"
+            ]
+          },
+          "target_reachable_from_initial": false,
+          "target_state": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "maintenance_cycle_report_max_reachable_live_support": {
+          "all_single_resets_repairable": true,
+          "exact_interleaved_cycle_writes": 3,
+          "interleaved_reset_lower_bound_writes": 3,
+          "n_live_sites": 3,
+          "note": "each live site reset individually (interleaved) and repaired; lower bound is one write per reset live site",
+          "sequential_immediate_repair_upper_bound_writes": 3,
+          "single_reset_repair_costs": {
+            "0": 1,
+            "2": 1,
+            "3": 1
+          },
+          "single_reset_repair_witness_words": {
+            "0": [
+              "d_set0"
+            ],
+            "2": [
+              "d_prop"
+            ],
+            "3": [
+              "d_install"
+            ]
+          },
+          "target_reachable_from_initial": true,
+          "target_state": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        "maintenance_writes_per_cycle_all_live": null,
+        "maintenance_writes_per_cycle_max_reachable_live_support": 3,
+        "max_reachable_live_bits": 3,
+        "max_reachable_live_state_witness": [
+          1,
+          0,
+          1,
+          1
+        ],
         "n_registers": 1,
         "n_required_live_bits_for_pulse": 3,
+        "n_signal_sites": 3,
         "n_sites": 4,
-        "pulse_event_count": 3
+        "pulse_event_cost": 3,
+        "pulse_event_count": 3,
+        "pulse_final_state": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "pulse_install_event_count": 1,
+        "pulse_propagation_event_count": 1,
+        "reachable_state_count": 8,
+        "sites_ever_live": [
+          0,
+          2,
+          3
+        ],
+        "sites_written_by_some_event": [
+          0,
+          2,
+          3
+        ]
       },
       "enriched_equivalence": {
         "equivalent": false,
@@ -1351,12 +1466,135 @@
         "toggle"
       ],
       "relay": {
+        "all_live_reachable": true,
+        "all_live_state": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
         "internal_propagation_distance_0_to_2": 2,
+        "maintenance_cycle_report_all_live": {
+          "all_single_resets_repairable": true,
+          "exact_interleaved_cycle_writes": 5,
+          "interleaved_reset_lower_bound_writes": 5,
+          "n_live_sites": 5,
+          "note": "each live site reset individually (interleaved) and repaired; lower bound is one write per reset live site",
+          "sequential_immediate_repair_upper_bound_writes": 5,
+          "single_reset_repair_costs": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 1,
+            "4": 1
+          },
+          "single_reset_repair_witness_words": {
+            "0": [
+              "r_set0"
+            ],
+            "1": [
+              "r_copy01"
+            ],
+            "2": [
+              "r_copy12"
+            ],
+            "3": [
+              "r_install_a"
+            ],
+            "4": [
+              "r_install_b"
+            ]
+          },
+          "target_reachable_from_initial": true,
+          "target_state": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "maintenance_cycle_report_max_reachable_live_support": {
+          "all_single_resets_repairable": true,
+          "exact_interleaved_cycle_writes": 5,
+          "interleaved_reset_lower_bound_writes": 5,
+          "n_live_sites": 5,
+          "note": "each live site reset individually (interleaved) and repaired; lower bound is one write per reset live site",
+          "sequential_immediate_repair_upper_bound_writes": 5,
+          "single_reset_repair_costs": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 1,
+            "4": 1
+          },
+          "single_reset_repair_witness_words": {
+            "0": [
+              "r_set0"
+            ],
+            "1": [
+              "r_copy01"
+            ],
+            "2": [
+              "r_copy12"
+            ],
+            "3": [
+              "r_install_a"
+            ],
+            "4": [
+              "r_install_b"
+            ]
+          },
+          "target_reachable_from_initial": true,
+          "target_state": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
         "maintenance_writes_per_cycle_all_live": 5,
+        "maintenance_writes_per_cycle_max_reachable_live_support": 5,
+        "max_reachable_live_bits": 5,
+        "max_reachable_live_state_witness": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
         "n_registers": 2,
         "n_required_live_bits_for_pulse": 5,
+        "n_signal_sites": 3,
         "n_sites": 5,
-        "pulse_event_count": 5
+        "pulse_event_cost": 5,
+        "pulse_event_count": 5,
+        "pulse_final_state": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "pulse_install_event_count": 2,
+        "pulse_propagation_event_count": 2,
+        "reachable_state_count": 24,
+        "sites_ever_live": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "sites_written_by_some_event": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
       },
       "signal_reads": [
         0,
@@ -1573,10 +1811,10 @@
       "verified_exact_on_M_5_9_15": true
     },
     "geometry_irrelevance": {
-      "M_for_direct_observer_world": 4,
+      "M_for_direct_observer_world_max_reachable_live_support": 3,
       "M_for_n8_complete_diameter1_realization": 36,
       "M_for_n8_tree_realization": 15,
-      "M_for_relay_observer_world": 5,
+      "M_for_relay_observer_world_all_live": 5,
       "statement": "The chain depends on the realized organization only through M = number of required live bits (signal sites + realized link registers); the supplied graph and the realized diameter do not enter."
     },
     "grid": {
@@ -2410,6 +2648,31 @@
         "p_times_M_15": 0.75,
         "p_times_M_36": 1.8
       }
+    },
+    "penultimate_direction_example_p_1_16": {
+      "M_15_tree_e7": {
+        "M": 15,
+        "all_nonfull_positive": true,
+        "n_registers_e": 7,
+        "penultimate_drift": "9007199254740991/72057594037927936",
+        "penultimate_drift_float": 0.12499999999999999,
+        "penultimate_drift_positive": true,
+        "penultimate_k": 14
+      },
+      "M_20_wagner_e12": {
+        "M": 20,
+        "all_nonfull_positive": false,
+        "n_registers_e": 12,
+        "penultimate_drift": "-14167099448608935641089/75557863725914323419136",
+        "penultimate_drift_float": -0.1875,
+        "penultimate_drift_positive": false,
+        "penultimate_k": 19
+      },
+      "direction": "larger M (additional realized registers) lowers the decay probability p tolerable in the non-full region",
+      "k_cap": 15,
+      "more_registers_lowers_tolerable_p": true,
+      "p": "1/16",
+      "threshold_M_all_nonfull_positive": 16
     },
     "register_cost_sensitivity_n8": {
       "1/10": {

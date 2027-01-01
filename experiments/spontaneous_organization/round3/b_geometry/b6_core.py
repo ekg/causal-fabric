@@ -27,7 +27,11 @@ Three declared finite models are used:
 3. ``observer`` -- two finite local-event worlds (direct vs relay) with
    identical signal-interface trace semantics on all finite words (exact
    product BFS, same trace convention as Round-2 B3) but different realized
-   register counts, install costs and internal causal distance.
+   register counts, reachable live support, install costs and internal causal
+   distance.  Propagation events require an active link register and install
+   events require a live endpoint (matching the endogenous model); reachability
+   and maintenance summaries are computed from the declared raw transition
+   system, never hardcoded.
 
 A fourth exact object is a declared finite stochastic maintenance chain: a
 step is one constructive event slot; each live required bit decodes
@@ -719,18 +723,197 @@ def observation_equivalence(
     return {"equivalent": True, "relation_size": len(seen), "witness_word": None, "minimal_depth": None}
 
 
+def live_count(state: State) -> int:
+    return sum(1 for v in state if v == 1)
+
+
+def reachable_raw_states(w: OWorld) -> Set[State]:
+    """Exact reachability under the world's declared raw event alphabet."""
+    start = w.initial
+    seen: Set[State] = {start}
+    q: deque[State] = deque([start])
+    names = sorted(w.events)
+    while q:
+        st = q.popleft()
+        for nm in names:
+            nxt = apply_raw_event(w, st, nm)
+            if nxt is not None and nxt not in seen:
+                seen.add(nxt)
+                q.append(nxt)
+    return seen
+
+
+def shortest_raw_word(w: OWorld, start: State, target: State) -> Tuple[Optional[int], Optional[List[str]]]:
+    """Shortest raw-event word from start to target (exact BFS), else (None, None)."""
+    if start == target:
+        return 0, []
+    dist: Dict[State, int] = {start: 0}
+    parent: Dict[State, Tuple[State, str]] = {}
+    q: deque[State] = deque([start])
+    names = sorted(w.events)
+    while q:
+        st = q.popleft()
+        for nm in names:
+            nxt = apply_raw_event(w, st, nm)
+            if nxt is None or nxt in dist:
+                continue
+            dist[nxt] = dist[st] + 1
+            parent[nxt] = (st, nm)
+            if nxt == target:
+                word: List[str] = []
+                cur = target
+                while cur != start:
+                    prev, ev = parent[cur]
+                    word.append(ev)
+                    cur = prev
+                word.reverse()
+                return dist[target], word
+            q.append(nxt)
+    return None, None
+
+
+def interleaved_reset_cycle_report(w: OWorld, target: State) -> Dict[str, Any]:
+    """Computed single-site interleaved reset/repair cycle cost for ``target``.
+
+    For every live site of ``target``, reset that site alone and compute the
+    shortest raw-event repair word back to ``target`` by exact BFS.  A cycle
+    in which each live site is reset once and repaired before the next reset
+    costs the sum of these per-site costs; each reset live site must be
+    written at least once after its last reset, so the lower bound is the
+    number of live sites (one write per event).  If every single-site repair
+    costs one event the lower and sequential-repair upper bounds coincide.
+    """
+    target = tuple(target)
+    reach = reachable_raw_states(w)
+    live_sites = [i for i, v in enumerate(target) if v == 1]
+    costs: Dict[str, Optional[int]] = {}
+    words: Dict[str, Optional[List[str]]] = {}
+    for i in live_sites:
+        damaged = list(target)
+        damaged[i] = 0
+        cost, word = shortest_raw_word(w, tuple(damaged), target)
+        costs[str(i)] = cost
+        words[str(i)] = word
+    feasible = all(c is not None for c in costs.values())
+    lower = len(live_sites)
+    upper = sum(c for c in costs.values() if c is not None) if feasible else None
+    return {
+        "target_state": list(target),
+        "target_reachable_from_initial": target in reach,
+        "n_live_sites": lower,
+        "single_reset_repair_costs": costs,
+        "single_reset_repair_witness_words": words,
+        "all_single_resets_repairable": feasible,
+        "interleaved_reset_lower_bound_writes": lower,
+        "sequential_immediate_repair_upper_bound_writes": upper,
+        "exact_interleaved_cycle_writes": lower if (feasible and upper == lower) else None,
+        "note": "each live site reset individually (interleaved) and repaired; "
+                "lower bound is one write per reset live site",
+    }
+
+
+def oworld_link_distance(w: OWorld, src: int, dst: int) -> Optional[int]:
+    """Shortest-path distance on the declared potential link graph."""
+    nbrs: Dict[int, Set[int]] = {s: set() for s in w.signal_sites}
+    for u, v in w.potential_links:
+        nbrs.setdefault(u, set()).add(v)
+        nbrs.setdefault(v, set()).add(u)
+    if src == dst:
+        return 0
+    dist: Dict[int, int] = {src: 0}
+    q: deque[int] = deque([src])
+    while q:
+        x = q.popleft()
+        for y in sorted(nbrs.get(x, ())):
+            if y not in dist:
+                dist[y] = dist[x] + 1
+                if y == dst:
+                    return dist[y]
+                q.append(y)
+    return None
+
+
+def oworld_pulse_summary(w: OWorld, label: str = "pulse") -> Dict[str, Any]:
+    """Exact result and composition of one declared protocol action."""
+    seq = w.protocols.get(label)
+    if seq is None:
+        return {"label": label, "exists": False}
+    cur: Optional[State] = w.initial
+    written: List[int] = []
+    for nm in seq:
+        if cur is None:
+            break
+        ev = w.events.get(nm)
+        if ev is None:
+            cur = None
+            break
+        written.append(ev.write)
+        cur = apply_raw_event(w, cur, nm)
+    final = apply_action(w, w.initial, label)
+    reg_sites = set(w.link_registers.values())
+    return {
+        "label": label,
+        "exists": True,
+        "event_count": len(seq),
+        "event_cost": action_cost(w, label),
+        "final_state": None if final is None else list(final),
+        "final_live_bits": None if final is None else live_count(final),
+        "distinct_sites_written": sorted(set(written)),
+        "n_distinct_sites_written": len(set(written)),
+        "install_event_names": [nm for nm in seq if w.events[nm].write in reg_sites],
+        "propagation_event_names": [nm for nm in seq
+                                     if any(r in reg_sites for r in w.events[nm].reads)],
+    }
+
+
+def observer_world_summary(w: OWorld) -> Dict[str, Any]:
+    """Computed reachability and resource summary for an observer world."""
+    reach = reachable_raw_states(w)
+    all_live = tuple([1] * w.n)
+    max_live = max(live_count(s) for s in reach)
+    witnesses = sorted(s for s in reach if live_count(s) == max_live)
+    sites_written = sorted({ev.write for ev in w.events.values()})
+    sites_ever_live = sorted({i for s in reach for i, val in enumerate(s) if val == 1})
+    pulse = oworld_pulse_summary(w, "pulse")
+    return {
+        "n_sites": w.n,
+        "n_signal_sites": len(w.signal_sites),
+        "n_registers": len(w.link_registers),
+        "reachable_state_count": len(reach),
+        "all_live_state": list(all_live),
+        "all_live_reachable": all_live in reach,
+        "max_reachable_live_bits": max_live,
+        "max_reachable_live_state_witness": list(witnesses[0]),
+        "n_max_reachable_live_state_witnesses": len(witnesses),
+        "sites_written_by_some_event": sites_written,
+        "sites_ever_live": sites_ever_live,
+        "link_distance_0_to_2": oworld_link_distance(w, 0, 2),
+        "pulse": pulse,
+    }
+
+
 def build_direct_relay_worlds() -> Dict[str, OWorld]:
     """Direct (1 register) vs hidden-relay (2 registers) endogenous worlds.
 
     Observer interface: read signal sites {0,2}; actions pulse, reset1, toggle.
-    Both worlds have identical traces on every finite observer word, while the
-    relay world must maintain 2 link registers and 1 extra internal signal site.
+    Propagation events require an active link register (and a live enabler);
+    install events require at least one live endpoint, as in the endogenous
+    model.  The relay world has one extra internal signal site and one extra
+    register.  In the direct world site 1 is a declared signal site that no
+    event writes, so its all-live state is unreachable; all reachability and
+    maintenance claims are computed from the raw transition system.
     """
     def const(v: int):
         return lambda reads, old: v
 
-    def copy_first(reads, old):
-        return reads[-1]
+    def propagate(reads, old):
+        # reads = (link_register, live_enabler); writes the target live iff both are 1
+        if reads[0] != 1 or reads[-1] != 1:
+            return None
+        return 1
+
+    def install_if_live_endpoint(reads, old):
+        return 1 if any(x == 1 for x in reads) else None
 
     def toggle(reads, old):
         return 1 - old
@@ -742,8 +925,8 @@ def build_direct_relay_worlds() -> Dict[str, OWorld]:
         events={
             "d_set0": Event("d_set0", (), 0, const(1), 1),
             "d_clear0": Event("d_clear0", (), 0, const(0), 1),
-            "d_install": Event("d_install", (), 3, const(1), 1),
-            "d_prop": Event("d_prop", (3, 0), 2, copy_first, 1),
+            "d_install": Event("d_install", (0, 2), 3, install_if_live_endpoint, 1),
+            "d_prop": Event("d_prop", (3, 0), 2, propagate, 1),
             "d_reset": Event("d_reset", (), 2, const(0), 1),
             "d_toggle": Event("d_toggle", (), 2, toggle, 1),
         },
@@ -763,15 +946,16 @@ def build_direct_relay_worlds() -> Dict[str, OWorld]:
         events={
             "r_set0": Event("r_set0", (), 0, const(1), 1),
             "r_clear0": Event("r_clear0", (), 0, const(0), 1),
-            "r_install_a": Event("r_install_a", (), 3, const(1), 1),
-            "r_install_b": Event("r_install_b", (), 4, const(1), 1),
-            "r_copy01": Event("r_copy01", (3, 0), 1, copy_first, 1),
-            "r_copy12": Event("r_copy12", (4, 1), 2, copy_first, 1),
+            "r_install_a": Event("r_install_a", (0, 1), 3, install_if_live_endpoint, 1),
+            "r_install_b": Event("r_install_b", (1, 2), 4, install_if_live_endpoint, 1),
+            "r_copy01": Event("r_copy01", (3, 0), 1, propagate, 1),
+            "r_copy12": Event("r_copy12", (4, 1), 2, propagate, 1),
             "r_reset": Event("r_reset", (), 2, const(0), 1),
             "r_toggle": Event("r_toggle", (), 2, toggle, 1),
         },
         protocols={
-            "pulse": ("r_set0", "r_install_a", "r_install_b", "r_copy01", "r_copy12"),
+            # r_install_b requires live endpoint site 1, so it follows r_copy01.
+            "pulse": ("r_set0", "r_install_a", "r_copy01", "r_install_b", "r_copy12"),
             "reset1": ("r_clear0", "r_reset"),
             "toggle": ("r_toggle",),
         },

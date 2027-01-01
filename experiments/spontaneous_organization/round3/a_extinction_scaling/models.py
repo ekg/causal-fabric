@@ -482,6 +482,79 @@ class StarChain:
         return table[(1, self.N)]
 
 
+def star_hit_probability(N: int, K: int, beta, delta) -> Fraction:
+    """Exact probability from hub seed (1,0) of reaching K leaves before hub recovery.
+
+    Star ``S_N`` with ``N`` leaves.  While the hub is active the leaf count is a
+    birth-death chain with birth rate ``beta*(N-k)``, leaf-death rate
+    ``delta*k``, and hub-recovery (failure) rate ``delta``.  Let
+    ``q_k = P(reach K active leaves before first hub recovery | hub active, k
+    leaves)``.  First-step equations, with ``lambda = beta/delta``, are
+
+        (lambda*N + 1) q_0 = lambda*N q_1,
+        (lambda*(N-k) + k + 1) q_k
+            = lambda*(N-k) q_{k+1} + k q_{k-1}   (1 <= k < K),
+        q_K = 1.
+
+    Writing ``a_k = q_k / q_0`` gives ``a_0 = 1``,
+    ``a_1 = (lambda*N+1)/(lambda*N)`` and the same tridiagonal recurrence for
+    ``a_k``; therefore ``q_0 = 1 / a_K``, computed exactly below.  The
+    probability depends on ``beta, delta`` only through ``lambda = beta/delta``.
+    """
+    N = int(N)
+    K = int(K)
+    if N < 1:
+        raise ValueError("star needs at least one leaf")
+    if not (1 <= K <= N):
+        raise ValueError("K must satisfy 1 <= K <= N")
+    lam = as_fraction(beta) / as_fraction(delta)
+    if lam <= 0:
+        raise ValueError("rates must be positive")
+    a_prev = F(1)
+    a_cur = (lam * F(N) + 1) / (lam * F(N))
+    if K == 1:
+        return F(1) / a_cur
+    for k in range(1, K):
+        a_next = (
+            (lam * F(N - k) + F(k) + 1) * a_cur - F(k) * a_prev
+        ) / (lam * F(N - k))
+        a_prev, a_cur = a_cur, a_next
+    return F(1) / a_cur
+
+
+def star_suppressed_death_product(N: int, K: int, beta, delta) -> Fraction:
+    """Pure-birth hitting probability obtained by suppressing leaf deaths.
+
+    In the modified chain with leaf deaths removed, the only events while the
+    hub is active are birth at rate ``beta*(N-k)`` and hub recovery at rate
+    ``delta``.  Starting from (1,0), the exact probability of reaching ``K``
+    leaves before hub recovery is
+
+        U_N(K) = prod_{k=0}^{K-1} beta*(N-k) / (beta*(N-k) + delta)
+               = prod_{k=0}^{K-1} lambda*(N-k) / (lambda*(N-k) + 1).
+
+    Suppressing leaf deaths removes downward moves and therefore only makes
+    reaching ``K`` easier, so by monotone coupling of the active leaf sets
+    ``star_hit_probability(N,K,beta,delta) <= U_N(K)``.  This is an exact
+    **upper** bound, not a lower bound (equality at K=1; it is strictly larger
+    in the K>=2 computed examples).
+    """
+    N = int(N)
+    K = int(K)
+    if N < 1:
+        raise ValueError("star needs at least one leaf")
+    if not (1 <= K <= N):
+        raise ValueError("K must satisfy 1 <= K <= N")
+    lam = as_fraction(beta) / as_fraction(delta)
+    if lam <= 0:
+        raise ValueError("rates must be positive")
+    prod = F(1)
+    for k in range(K):
+        val = lam * F(N - k)
+        prod *= val / (val + 1)
+    return prod
+
+
 # ---------------------------------------------------------------------------
 # 3c. Generic graph orbit-quotient chain (ring, path, grid, small micro checks)
 # ---------------------------------------------------------------------------

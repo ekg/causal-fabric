@@ -168,8 +168,12 @@ DOI 10.1214/25-EJP1393; arXiv:2405.09501.
   `lim_N sup_x (1/N) log E_x tau_(0,0) = 2 log(1+lambda) - log(1+2 lambda)`.
 - Used for: star exponential log-rate `c_lambda` and finite-star metastability
   boundary. Note initial condition is macroscopic (`>= eps N` leaves); A6
-  supplies an elementary constant-probability bridge to single-seed and uniform
-  single-seed initial conditions (note §3.3).
+  supplies an elementary subexponential-probability bridge to single-seed and
+  uniform single-seed initial conditions (note §3.1): exact hit-probability
+  recurrence, suppressed-leaf-death product only as an upper bound, and a
+  polynomial `e^{-o(N)}` lower bound sufficient for the log-rate transfer.
+  The exact `N=32, lambda=1, K=16` hit probability is `9502720/27544209`
+  (below `e^{-1}` and below the suppressed-death upper bound `17/33`).
 
 ## 3. Critical extinction and elementary full-occupancy boundary
 

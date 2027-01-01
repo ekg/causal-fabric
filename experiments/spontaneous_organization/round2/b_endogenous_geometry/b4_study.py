@@ -236,8 +236,13 @@ def build_topology_report(topo: core.Topology) -> Dict[str, Any]:
     sample_states = list(dict.fromkeys(sample_states))
     locality_checks = 0
     for s in sample_states:
-        for a in core.enabled_actions(s, topo):
-            ns = core.apply_action(s, a, topo)
+        first_phase = s == topo.zero_state()
+        for a in core.enabled_actions(
+            s, topo, first_distinction_available=first_phase
+        ):
+            ns = core.apply_action(
+                s, a, topo, first_distinction_available=first_phase
+            )
             assert ns is not None
             changed = [j for j in range(topo.state_len) if ns[j] != s[j]]
             w = core.action_write_site(a, topo)
@@ -341,7 +346,11 @@ def main() -> None:
                 "registers l_e in {0,1,2}; tuple length n+|E|"
             ),
             "event_kinds": {
-                "seed": "all sites inactive -> write one site active (first distinction only)",
+                "seed": (
+                    "enabled only on the empty event history from the all-zero "
+                    "initial state (first-distinction-only; no reseeding after "
+                    "extinction) -> write one site active"
+                ),
                 "form": "l_e=0 and exactly one endpoint active -> write l_e=1",
                 "renew": "0<l_e<2 and both endpoints active -> write l_e=2",
                 "decay_edge": "l_e>0 -> write l_e:=l_e-1",
@@ -351,11 +360,23 @@ def main() -> None:
             "event_cost": 1,
             "cost_model": "all local events cost exactly 1; no clock, no metric",
             "event_alphabet": list(core.KINDS),
+            "first_distinction_rule": (
+                "first-distinction-only: seed_i actions are the declared external "
+                "initialization channel and are enabled uniformly for any site "
+                "only on the empty event history at the all-zero initial state; "
+                "after any event all seed actions are disabled forever, so "
+                "extinction back to physical all-zero is absorbing and there is "
+                "no global reseeding after extinction. Replay/BFS track the "
+                "empty-history phase explicitly; state-only evaluation defaults "
+                "first_distinction_available=false."
+            ),
             "rootless_declaration": (
                 "no event kind, guard, or predicate names a root/site order/"
                 "target shape; all-zero initial state fixed by all graph "
-                "automorphisms; seed_i is one homogeneous external-first-"
-                "distinction family; maintenance uses endogenous form/renew/"
+                "automorphisms; seed_i is one homogeneous external first-"
+                "distinction-only initialization family available only on the "
+                "empty history at the all-zero initial state (never after any "
+                "event or extinction); maintenance uses endogenous form/renew/"
                 "conduct only"
             ),
             "predicates": {
@@ -459,23 +480,30 @@ def main() -> None:
             "realize both hop diameter<=2 and bridge-free (180 architectures)."
         ),
         "control_boundary": (
-            "All controls evaluate the same full declared six-kind alphabet. "
-            "At all-zero only the 6 seed actions are enabled; zero-seed histories "
-            "stay at all-zero (1 state, 0 collectives). From any single-active "
-            "state the full alphabet enables form on all incident potential edges "
+            "All controls evaluate the same full declared six-kind alphabet "
+            "under the first-distinction-only rule. On the empty history at the "
+            "all-zero initial state exactly the 6 seed actions are enabled; "
+            "after any event (including decay to physical all-zero) all seed "
+            "actions are disabled, so extinction is absorbing and there is no "
+            "global reseeding. The auditor-reproduced word seed_0, form_01, "
+            "decay_node_0, seed_1, conduct_1_to_0, renew_01 is rejected at "
+            "step 4 seed_1 on every topology. Zero-seed histories stay at "
+            "all-zero (1 state, 0 collectives). From any single-active state "
+            "the full alphabet enables form on all incident potential edges "
             "(degree 2 ring, 2-3 grid, 1/5 star, 5 complete) plus one decay_node; "
             "the no-form/no-renew counterfactual history class (kinds withheld, "
-            "alphabet still full) reaches n+1=7 states with at most one active "
-            "site and 0 collectives. Removed pathway to lifetime 0 is not "
-            "constructively restorable (CONSTRUCTIVE-subset diagnostic: 0 cases; "
-            "both endpoints active, form disabled, renew disabled at 0); with "
-            "decay allowed as repair under the full alphabet exact restoration "
-            "costs 4 events for every edge, matching the 4-write lower bound. "
-            "One decrement 2->1 is repairable by one renew for every edge. "
-            "Intact renewed pair reports 0 enabled conduct events and operational "
-            "min conduct count 0 (target already active in causal closure; not "
-            "distance 1); after one decay_node of the target, intact enables 1 "
-            "conduct witness while removed enables 0."
+            "alphabet still full) reaches 7 physical states (8 phase nodes, "
+            "including extinct all-zero with first distinction used) with at "
+            "most one active site and 0 collectives. Removed pathway to lifetime "
+            "0 is not constructively restorable (CONSTRUCTIVE-subset diagnostic: "
+            "0 cases; both endpoints active, form disabled, renew disabled at 0); "
+            "with decay allowed as repair under the full alphabet exact "
+            "restoration costs 4 events for every edge, matching the 4-write "
+            "lower bound. One decrement 2->1 is repairable by one renew for "
+            "every edge. Intact renewed pair reports 0 enabled conduct events "
+            "and operational min conduct count 0 (target already active in "
+            "causal closure; not distance 1); after one decay_node of the target, "
+            "intact enables 1 conduct witness while removed enables 0."
         ),
     }
 

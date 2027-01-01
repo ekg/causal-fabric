@@ -225,6 +225,9 @@ def endogenous_study(specs: Dict[str, Tuple[int, List[Tuple[int, int]]]]) -> Dic
             "break_all_tree_registers_cost": break_all_cost,
             "kill_by_size": kill_sizes,
             "maintenance_writes_full_reset_cycle": n + (n - 1),
+            "maintenance_cycle_assumption": "interleaved single-site reset/repair with a "
+            "live enabler remaining; simultaneous reset of all live bits disables every "
+            "constructive event (kill all unreachable)",
             "extra_non_tree_register": extra,
         }
     return out
@@ -284,35 +287,56 @@ def layer_separation_study(struct8: Dict[str, Any]) -> Dict[str, Any]:
             }
     out["same_realized_path_different_supplied"] = same_p8
 
-    # (c) direct vs relay observer equivalence + resource difference
+    # (c) direct vs relay observer equivalence + computed resource difference
     ws = C.build_direct_relay_worlds()
     D, R = ws["direct"], ws["relay"]
     eq = C.observation_equivalence(D, D.initial, R, R.initial, reads=(0, 2),
                                    actions=("pulse", "reset1", "toggle"))
     enriched = C.observation_equivalence(D, D.initial, R, R.initial, reads=(0, 1, 2),
                                          actions=("pulse", "reset1", "toggle"))
+    Dsum = C.observer_world_summary(D)
+    Rsum = C.observer_world_summary(R)
+    D_cycle_all = C.interleaved_reset_cycle_report(D, tuple(Dsum["all_live_state"]))
+    R_cycle_all = C.interleaved_reset_cycle_report(R, tuple(Rsum["all_live_state"]))
+    D_cycle_max = C.interleaved_reset_cycle_report(
+        D, tuple(Dsum["max_reachable_live_state_witness"]))
+    R_cycle_max = C.interleaved_reset_cycle_report(
+        R, tuple(Rsum["max_reachable_live_state_witness"]))
+
+    def _observer_resource_record(summary, cycle_all, cycle_max):
+        return {
+            "n_sites": summary["n_sites"],
+            "n_signal_sites": summary["n_signal_sites"],
+            "n_registers": summary["n_registers"],
+            "reachable_state_count": summary["reachable_state_count"],
+            "sites_written_by_some_event": summary["sites_written_by_some_event"],
+            "sites_ever_live": summary["sites_ever_live"],
+            "all_live_state": summary["all_live_state"],
+            "all_live_reachable": summary["all_live_reachable"],
+            "max_reachable_live_bits": summary["max_reachable_live_bits"],
+            "max_reachable_live_state_witness": summary["max_reachable_live_state_witness"],
+            "n_required_live_bits_for_pulse": summary["pulse"]["final_live_bits"],
+            "pulse_event_count": summary["pulse"]["event_count"],
+            "pulse_event_cost": summary["pulse"]["event_cost"],
+            "pulse_install_event_count": len(summary["pulse"]["install_event_names"]),
+            "pulse_propagation_event_count": len(summary["pulse"]["propagation_event_names"]),
+            "pulse_final_state": summary["pulse"]["final_state"],
+            "internal_propagation_distance_0_to_2": summary["link_distance_0_to_2"],
+            "maintenance_writes_per_cycle_all_live": cycle_all["exact_interleaved_cycle_writes"],
+            "maintenance_cycle_report_all_live": cycle_all,
+            "maintenance_writes_per_cycle_max_reachable_live_support": (
+                cycle_max["exact_interleaved_cycle_writes"]),
+            "maintenance_cycle_report_max_reachable_live_support": cycle_max,
+        }
+
     out["direct_vs_relay"] = {
         "signal_reads": [0, 2],
         "observer_actions": ["pulse", "reset1", "toggle"],
         "equivalence": eq,
         "enriched_reads": [0, 1, 2],
         "enriched_equivalence": enriched,
-        "direct": {
-            "n_sites": D.n,
-            "n_registers": len(D.link_registers),
-            "n_required_live_bits_for_pulse": 3,  # site0, site2, register3
-            "pulse_event_count": C.action_cost(D, "pulse"),
-            "internal_propagation_distance_0_to_2": 1,
-            "maintenance_writes_per_cycle_all_live": 4,
-        },
-        "relay": {
-            "n_sites": R.n,
-            "n_registers": len(R.link_registers),
-            "n_required_live_bits_for_pulse": 5,  # site0, site1, site2, reg3, reg4
-            "pulse_event_count": C.action_cost(R, "pulse"),
-            "internal_propagation_distance_0_to_2": 2,
-            "maintenance_writes_per_cycle_all_live": 5,
-        },
+        "direct": _observer_resource_record(Dsum, D_cycle_all, D_cycle_max),
+        "relay": _observer_resource_record(Rsum, R_cycle_all, R_cycle_max),
     }
 
     # (d) supplied dead-link unobservability
@@ -438,8 +462,8 @@ def stochastic_study() -> Dict[str, Any]:
                      "registers); the supplied graph and the realized diameter do not enter.",
         "M_for_n8_tree_realization": 8 + 7,
         "M_for_n8_complete_diameter1_realization": 8 + 28,
-        "M_for_direct_observer_world": 4,
-        "M_for_relay_observer_world": 5,
+        "M_for_direct_observer_world_max_reachable_live_support": 3,
+        "M_for_relay_observer_world_all_live": 5,
     }
 
     # M = 15 (n=8 tree) vs M = 36 (n=8 complete diameter-1 realization), p = 1/10, 1/20
@@ -489,6 +513,45 @@ def stochastic_study() -> Dict[str, Any]:
             "highest_positive_drift_state_note": "k = M-1 is the highest state that can have positive drift; k = M always has strictly negative drift",
         }
     out["capacity_threshold"] = capacity
+
+    # Direction illustration: additional registers (larger M) lower the tolerable
+    # decay probability p.  At p=1/16, k_cap(1/16)=15, so M=15 has penultimate
+    # k=14 with D(14)>0, whereas M=20 has penultimate k=19 with D(19)<0.
+    p_ex = Fraction(1, 16)
+    kcap_ex = C.capacity_k(p_ex)
+    assert kcap_ex == 15
+    dr15 = C.expected_drift(15, p_ex)
+    dr20 = C.expected_drift(20, p_ex)
+    assert dr15[14] > 0 and dr20[19] < 0
+    assert dr15[14] == C.interior_drift_formula(14, p_ex)
+    assert dr20[19] == C.interior_drift_formula(19, p_ex)
+    out["penultimate_direction_example_p_1_16"] = {
+        "p": "1/16",
+        "k_cap": kcap_ex,
+        "threshold_M_all_nonfull_positive": kcap_ex + 1,
+        "M_15_tree_e7": {
+            "M": 15,
+            "n_registers_e": 7,
+            "penultimate_k": 14,
+            "penultimate_drift": frac_str(dr15[14]),
+            "penultimate_drift_float": float(dr15[14]),
+            "penultimate_drift_positive": bool(dr15[14] > 0),
+            "all_nonfull_positive": all(dr15[k] > 0 for k in range(1, 15)),
+        },
+        "M_20_wagner_e12": {
+            "M": 20,
+            "n_registers_e": 12,
+            "penultimate_k": 19,
+            "penultimate_drift": frac_str(dr20[19]),
+            "penultimate_drift_float": float(dr20[19]),
+            "penultimate_drift_positive": bool(dr20[19] > 0),
+            "all_nonfull_positive": all(dr20[k] > 0 for k in range(1, 20)),
+        },
+        "more_registers_lowers_tolerable_p": bool(
+            dr15[14] > 0 and dr20[19] < 0 and 20 > kcap_ex + 1 >= 15),
+        "direction": "larger M (additional realized registers) lowers the decay "
+                     "probability p tolerable in the non-full region",
+    }
 
     # threshold location for n=8 realizations: all non-full states positive iff
     # (M-1)*p + p**(M-1) < 1, i.e. p below the root near 1/(M-1), strictly
@@ -596,10 +659,12 @@ def main() -> Dict[str, Any]:
             "n5_spanning_tree_count": {k: v["spanning_tree_count"] for k, v in endo5.items()},
         },
         "maintenance_identity": {
-            "statement": "writes per full-reset maintenance cycle = n + e where e is "
+            "statement": "writes per interleaved full-reset maintenance cycle (each live bit "
+                         "reset individually with a live enabler remaining) = n + e where e is "
                          "the number of realized link registers; minimum e = n-1 "
                          "(spanning tree), so minimum = 2n-1, attained in every "
-                         "connected supplied world.",
+                         "connected supplied world. Simultaneous reset of all live bits "
+                         "leaves no live enabler and is the absorbing loss class.",
             "n6_minimum_writes_per_cycle": 2 * 6 - 1,
             "n8_minimum_writes_per_cycle": 2 * 8 - 1,
         },
@@ -636,6 +701,12 @@ def main() -> Dict[str, Any]:
             "direct_vs_relay_relation_size": layers["direct_vs_relay"]["equivalence"]["relation_size"],
             "direct_registers": layers["direct_vs_relay"]["direct"]["n_registers"],
             "relay_registers": layers["direct_vs_relay"]["relay"]["n_registers"],
+            "direct_all_live_reachable": layers["direct_vs_relay"]["direct"]["all_live_reachable"],
+            "relay_all_live_reachable": layers["direct_vs_relay"]["relay"]["all_live_reachable"],
+            "direct_max_reachable_live_bits": layers["direct_vs_relay"]["direct"]["max_reachable_live_bits"],
+            "relay_max_reachable_live_bits": layers["direct_vs_relay"]["relay"]["max_reachable_live_bits"],
+            "direct_interleaved_cycle_writes_max_support": layers["direct_vs_relay"]["direct"]["maintenance_writes_per_cycle_max_reachable_live_support"],
+            "relay_interleaved_cycle_writes_max_support": layers["direct_vs_relay"]["relay"]["maintenance_writes_per_cycle_max_reachable_live_support"],
             "same_realized_path_worlds": list(layers["same_realized_path_different_supplied"].keys()),
             "dead_supplied_link_equivalent": layers["supplied_dead_link_unobservable"]["equivalence_reads_0_2"]["equivalent"],
         },

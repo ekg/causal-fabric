@@ -353,12 +353,13 @@ def ind_repair_costs(n, edges, tree_edges):
 # ---------------------------------------------------------------------------
 
 class MiniWorld:
-    def __init__(self, n, initial, events, protocols, regs):
+    def __init__(self, n, initial, events, protocols, regs, links=()):
         self.n = n
         self.initial = initial
         self.events = events  # name -> (reads, write, fn)
         self.protocols = protocols
         self.regs = regs
+        self.links = tuple(links)
 
     def apply_event(self, st, nm):
         reads, write, fn = self.events[nm]
@@ -384,26 +385,36 @@ class MiniWorld:
 def ind_direct_relay_worlds():
     one = lambda r, o: 1
     zero = lambda r, o: 0
-    cp = lambda r, o: r[-1]
     tg = lambda r, o: 1 - o
+
+    def gated_prop(reads, old):
+        # reads = (link_register, live_enabler); propagation needs both equal to 1
+        return 1 if (reads[0] == 1 and reads[-1] == 1) else None
+
+    def install_live(reads, old):
+        return 1 if any(x == 1 for x in reads) else None
+
     direct = MiniWorld(
         4, (0, 0, 0, 0),
-        {"d_set0": ((), 0, one), "d_clear0": ((), 0, zero), "d_install": ((), 3, one),
-         "d_prop": ((3, 0), 2, cp), "d_reset": ((), 2, zero), "d_toggle": ((), 2, tg)},
+        {"d_set0": ((), 0, one), "d_clear0": ((), 0, zero),
+         "d_install": ((0, 2), 3, install_live), "d_prop": ((3, 0), 2, gated_prop),
+         "d_reset": ((), 2, zero), "d_toggle": ((), 2, tg)},
         {"pulse": ("d_set0", "d_install", "d_prop"), "reset1": ("d_clear0", "d_reset"),
-         "toggle": ("d_toggle",)}, {(0, 2): 3},
+         "toggle": ("d_toggle",)}, {(0, 2): 3}, links=((0, 2),),
     )
     relay = MiniWorld(
         5, (0, 0, 0, 0, 0),
-        {"r_set0": ((), 0, one), "r_clear0": ((), 0, zero), "r_install_a": ((), 3, one),
-         "r_install_b": ((), 4, one), "r_copy01": ((3, 0), 1, cp), "r_copy12": ((4, 1), 2, cp),
+        {"r_set0": ((), 0, one), "r_clear0": ((), 0, zero),
+         "r_install_a": ((0, 1), 3, install_live), "r_install_b": ((1, 2), 4, install_live),
+         "r_copy01": ((3, 0), 1, gated_prop), "r_copy12": ((4, 1), 2, gated_prop),
          "r_reset": ((), 2, zero), "r_toggle": ((), 2, tg)},
-        {"pulse": ("r_set0", "r_install_a", "r_install_b", "r_copy01", "r_copy12"),
+        {"pulse": ("r_set0", "r_install_a", "r_copy01", "r_install_b", "r_copy12"),
          "reset1": ("r_clear0", "r_reset"), "toggle": ("r_toggle",)},
-        {(0, 1): 3, (1, 2): 4},
+        {(0, 1): 3, (1, 2): 4}, links=((0, 1), (1, 2)),
     )
     dead = MiniWorld(6, (0, 0, 0, 0, 0, 0), dict(relay.events), relay.protocols,
-                     {(0, 1): 3, (1, 2): 4, (0, 2): 5})
+                     {(0, 1): 3, (1, 2): 4, (0, 2): 5},
+                     links=((0, 1), (1, 2), (0, 2)))
     return {"direct": direct, "relay": relay, "dead": dead}
 
 
@@ -434,6 +445,85 @@ def ind_trace_equiv(w1, s1, w2, s2, reads, actions):
                 seen.add(pr)
                 q.append((pr, word + (lab,)))
     return {"equivalent": True, "relation_size": len(seen), "witness_word": None}
+
+
+def ind_raw_reachable(w):
+    """Independent BFS over the raw event alphabet of a MiniWorld."""
+    start = w.initial
+    seen = {start}
+    q = deque([start])
+    while q:
+        st = q.popleft()
+        for nm in sorted(w.events):
+            nxt = w.apply_event(st, nm)
+            if nxt is not None and nxt not in seen:
+                seen.add(nxt)
+                q.append(nxt)
+    return seen
+
+
+def ind_shortest_raw(w, start, target):
+    """Independent raw-event BFS distance from start to target."""
+    if start == target:
+        return 0
+    dist = {start: 0}
+    q = deque([start])
+    while q:
+        st = q.popleft()
+        for nm in sorted(w.events):
+            nxt = w.apply_event(st, nm)
+            if nxt is None or nxt in dist:
+                continue
+            if nxt == target:
+                return dist[st] + 1
+            dist[nxt] = dist[st] + 1
+            q.append(nxt)
+    return None
+
+
+def ind_interleaved_cycle(w, target):
+    """Independent single-site interleaved reset-cycle computation."""
+    reach = ind_raw_reachable(w)
+    live_sites = [i for i, v in enumerate(target) if v == 1]
+    costs = {}
+    for i in live_sites:
+        damaged = list(target)
+        damaged[i] = 0
+        costs[i] = ind_shortest_raw(w, tuple(damaged), target)
+    feasible = all(c is not None for c in costs.values())
+    lower = len(live_sites)
+    upper = sum(c for c in costs.values() if c is not None) if feasible else None
+    exact = lower if (feasible and upper == lower) else None
+    return {
+        "target_reachable_from_initial": target in reach,
+        "n_live_sites": lower,
+        "single_reset_costs": costs,
+        "all_single_resets_repairable": feasible,
+        "lower": lower,
+        "upper": upper,
+        "exact": exact,
+    }
+
+
+def ind_link_distance(w, src, dst):
+    """Independent shortest-path distance on a MiniWorld's declared links."""
+    nbrs = {}
+    for u, v in w.links:
+        nbrs.setdefault(u, set()).add(v)
+        nbrs.setdefault(v, set()).add(u)
+    if src == dst:
+        return 0
+    dist = {src: 0}
+    q = deque([src])
+    while q:
+        x = q.popleft()
+        for y in sorted(nbrs.get(x, ())):
+            if y not in dist:
+                dist[y] = dist[x] + 1
+                if y == dst:
+                    return dist[y]
+                q.append(y)
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -642,6 +732,87 @@ def run_checks(R: Dict[str, Any]) -> List[Dict[str, Any]]:
     add("dead_supplied_link_equivalent",
         dead["equivalent"] and L["supplied_dead_link_unobservable"]["equivalence_reads_0_2"]["equivalent"],
         str(dead))
+    # observer-world transition semantics: propagation requires active link
+    # registers, installs require a live endpoint, and all resource claims are
+    # computed from the raw transition system (direct all-live is unreachable).
+    D_w, R_w = ws["direct"], ws["relay"]
+    gate_ok = (
+        D_w.apply_event((1, 0, 0, 0), "d_prop") is None
+        and D_w.apply_event((1, 0, 0, 1), "d_prop") == (1, 0, 1, 1)
+        and D_w.apply_event((0, 0, 1, 1), "d_prop") is None
+        and D_w.apply_event((0, 0, 0, 0), "d_install") is None
+        and D_w.apply_event((1, 0, 0, 0), "d_install") == (1, 0, 0, 1)
+        and R_w.apply_event((1, 0, 0, 0, 0), "r_copy01") is None
+        and R_w.apply_event((1, 0, 0, 1, 0), "r_copy01") == (1, 1, 0, 1, 0)
+        and R_w.apply_event((0, 1, 0, 1, 0), "r_copy01") is None
+        and R_w.apply_event((1, 1, 0, 1, 0), "r_copy12") is None
+        and R_w.apply_event((1, 1, 0, 1, 1), "r_copy12") == (1, 1, 1, 1, 1)
+        and R_w.apply_event((1, 0, 0, 1, 1), "r_copy12") is None
+        and R_w.apply_event((0, 0, 0, 0, 0), "r_install_a") is None
+        and R_w.apply_event((0, 1, 0, 0, 0), "r_install_a") == (0, 1, 0, 1, 0)
+    )
+    add("observer_propagation_requires_active_register", gate_ok)
+
+    for label, data, mw in (("direct", L["direct_vs_relay"]["direct"], D_w),
+                            ("relay", L["direct_vs_relay"]["relay"], R_w)):
+        reach = ind_raw_reachable(mw)
+        all_live = tuple([1] * mw.n)
+        max_live = max(sum(s) for s in reach)
+        max_state = max(sorted(reach), key=sum)
+        pulse_final = mw.apply(mw.initial, "pulse")
+        pulse_live = sum(1 for v in pulse_final if v == 1)
+        add(f"all_live_reachable:{label}",
+            data["all_live_reachable"] == (all_live in reach),
+            f"{data['all_live_reachable']} vs {all_live in reach}")
+        add(f"reachable_state_count:{label}",
+            data["reachable_state_count"] == len(reach),
+            f"{data['reachable_state_count']} vs {len(reach)}")
+        add(f"max_reachable_live_bits:{label}",
+            data["max_reachable_live_bits"] == max_live,
+            f"{data['max_reachable_live_bits']} vs {max_live}")
+        add(f"max_reachable_live_witness:{label}",
+            tuple(data["max_reachable_live_state_witness"]) == max_state)
+        add(f"pulse_final_state:{label}",
+            tuple(data["pulse_final_state"]) == pulse_final)
+        add(f"pulse_live_bits:{label}",
+            data["n_required_live_bits_for_pulse"] == pulse_live,
+            f"{data['n_required_live_bits_for_pulse']} vs {pulse_live}")
+        add(f"pulse_event_count:{label}",
+            data["pulse_event_count"] == len(mw.protocols["pulse"]))
+        add(f"pulse_install_events:{label}",
+            data["pulse_install_event_count"] ==
+            sum(1 for nm in mw.protocols["pulse"]
+                if mw.events[nm][1] in set(mw.regs.values())))
+        add(f"pulse_propagation_events:{label}",
+            data["pulse_propagation_event_count"] ==
+            sum(1 for nm in mw.protocols["pulse"]
+                if any(r in set(mw.regs.values()) for r in mw.events[nm][0])))
+        add(f"link_distance_0_2:{label}",
+            data["internal_propagation_distance_0_to_2"] == ind_link_distance(mw, 0, 2),
+            f"{data['internal_propagation_distance_0_to_2']} vs {ind_link_distance(mw, 0, 2)}")
+        cyc_all = ind_interleaved_cycle(mw, all_live)
+        stored_all_costs = {
+            int(k): v for k, v in
+            data["maintenance_cycle_report_all_live"]["single_reset_repair_costs"].items()
+        }
+        add(f"all_live_maintenance:{label}",
+            data["maintenance_writes_per_cycle_all_live"] == cyc_all["exact"]
+            and data["maintenance_cycle_report_all_live"]["target_reachable_from_initial"]
+            == cyc_all["target_reachable_from_initial"]
+            and stored_all_costs == cyc_all["single_reset_costs"],
+            f"{data['maintenance_writes_per_cycle_all_live']} vs {cyc_all['exact']}")
+        cyc_max = ind_interleaved_cycle(mw, max_state)
+        stored_max_costs = {
+            int(k): v for k, v in
+            data["maintenance_cycle_report_max_reachable_live_support"]["single_reset_repair_costs"].items()
+        }
+        add(f"max_support_maintenance:{label}",
+            data["maintenance_writes_per_cycle_max_reachable_live_support"] == cyc_max["exact"]
+            and data["maintenance_cycle_report_max_reachable_live_support"]["interleaved_reset_lower_bound_writes"] == cyc_max["lower"]
+            and data["maintenance_cycle_report_max_reachable_live_support"]["sequential_immediate_repair_upper_bound_writes"] == cyc_max["upper"]
+            and data["maintenance_cycle_report_max_reachable_live_support"]["all_single_resets_repairable"] == cyc_max["all_single_resets_repairable"]
+            and stored_max_costs == cyc_max["single_reset_costs"],
+            f"{data['maintenance_writes_per_cycle_max_reachable_live_support']} vs {cyc_max['exact']}")
     # same realized path claim
     for name, rec in L["same_realized_path_different_supplied"].items():
         n, edges = E[name]
@@ -706,6 +877,38 @@ def run_checks(R: Dict[str, Any]) -> List[Dict[str, Any]]:
         add(f"capacity:{p_str}", grid_ok and cap_ok and drift_record_ok
             and row15["max_interior_positive_drift_k"] == min(kcap, 14),
             detail or f"{row15['max_interior_positive_drift_k']} vs {min(kcap, 14)}; k_cap={kcap}")
+    # direction example: at p=1/16 additional registers lower tolerable p:
+    # M=15 penultimate k=14 positive; M=20 penultimate k=19 negative
+    ex = st["penultimate_direction_example_p_1_16"]
+    p16 = Fraction(1, 16)
+    tr15 = ind_chain_transitions(15, p16)
+    tr20 = ind_chain_transitions(20, p16)
+    dr15 = [sum(pr * (k2 - k) for k2, pr in tr15[k]) for k in range(16)]
+    dr20 = [sum(pr * (k2 - k) for k2, pr in tr20[k]) for k in range(21)]
+    ex_ok = (
+        ex["p"] == "1/16"
+        and ex["k_cap"] == out_kcap(p16) == 15
+        and ex["threshold_M_all_nonfull_positive"] == 16
+        and ex["M_15_tree_e7"]["M"] == 15
+        and ex["M_15_tree_e7"]["penultimate_k"] == 14
+        and ex["M_15_tree_e7"]["penultimate_drift"]
+        == f"{dr15[14].numerator}/{dr15[14].denominator}"
+        and dr15[14] > 0
+        and ex["M_15_tree_e7"]["penultimate_drift_positive"] is True
+        and ex["M_15_tree_e7"]["all_nonfull_positive"]
+        == all(dr15[k] > 0 for k in range(1, 15))
+        and ex["M_20_wagner_e12"]["M"] == 20
+        and ex["M_20_wagner_e12"]["penultimate_k"] == 19
+        and ex["M_20_wagner_e12"]["penultimate_drift"]
+        == f"{dr20[19].numerator}/{dr20[19].denominator}"
+        and dr20[19] < 0
+        and ex["M_20_wagner_e12"]["penultimate_drift_positive"] is False
+        and ex["M_20_wagner_e12"]["all_nonfull_positive"]
+        == all(dr20[k] > 0 for k in range(1, 20))
+        and ex["more_registers_lowers_tolerable_p"] is True
+    )
+    add("penultimate_direction_p_1_16", ex_ok,
+        f"D15[14]={dr15[14]} D20[19]={dr20[19]}")
     # exact expectations vs independent solver on selected (M,p)
     for M, p_str in ((5, "1/4"), (7, "1/10"), (9, "1/10"), (15, "1/10"), (11, "1/6")):
         p = Fraction(p_str)
@@ -790,6 +993,16 @@ def tamper_probes(R: Dict[str, Any]) -> List[Dict[str, Any]]:
     def m10(r): r["stochastic"]["lifetime_vs_M_saturation"]["p=1/10"][0]["strictly_larger_than_previous"] = False
     def m11(r): r["layer_separation"]["same_realized_path_different_supplied"]["complete8"]["supplied_diameter"] = 2
     def m12(r): r["structural8"]["wagner_M8"]["vertex_connectivity"] = 2
+    def m13(r):
+        r["layer_separation"]["direct_vs_relay"]["direct"]["all_live_reachable"] = True
+        r["layer_separation"]["direct_vs_relay"]["direct"]["maintenance_writes_per_cycle_all_live"] = 4
+    def m14(r):
+        r["layer_separation"]["direct_vs_relay"]["relay"]["max_reachable_live_bits"] = 4
+        r["layer_separation"]["direct_vs_relay"]["relay"]["maintenance_writes_per_cycle_max_reachable_live_support"] = 4
+    def m15(r):
+        ex = r["stochastic"]["penultimate_direction_example_p_1_16"]
+        ex["M_20_wagner_e12"]["penultimate_drift_positive"] = True
+        ex["more_registers_lowers_tolerable_p"] = False
 
     try_probe("star8 diameter 2->3", m1)
     try_probe("grid2x4 frontier e=8 4->9", m2)
@@ -803,6 +1016,9 @@ def tamper_probes(R: Dict[str, Any]) -> List[Dict[str, Any]]:
     try_probe("saturation strict-increase flip", m10)
     try_probe("complete8 supplied diameter 1->2", m11)
     try_probe("wagner kappa 3->2", m12)
+    try_probe("direct all-live/maintenance 4 hardcode", m13)
+    try_probe("relay max live support/maintenance 5->4", m14)
+    try_probe("p=1/16 M=20 penultimate direction flip", m15)
     return probes
 
 
@@ -830,7 +1046,8 @@ def main() -> int:
             "own exhaustive subgraph frontier enumeration (vs Bitmask enumeration)",
             "own tuple-state endogenous BFS and per-state repair BFS (vs bitmask BFS + monotone DP)",
             "own product-BFS trace equivalence (vs b6_core observation_equivalence)",
-            "own exact Fraction Gaussian solve with exact residual assertion",
+            "own raw-event reachability and single-reset interleaved-cycle BFS for observer worlds",
+            "own exact Fraction Gaussian solve with exact residual assertion and p=1/16 drift checks",
         ],
     }
     with open(os.path.join(DATA, "verification.json"), "w") as fh:

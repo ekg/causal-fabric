@@ -170,6 +170,75 @@ def test_layer_separation():
     assert len({v[0] for v in struct8.values()}) == 5  # supplied diameters 7,4,4,1,3,2
 
 
+def test_observer_propagation_requires_active_registers():
+    ws = C.build_direct_relay_worlds()
+    D, R = ws["direct"], ws["relay"]
+    # direct: d_prop needs link register site 3 active and live enabler site 0
+    assert C.apply_raw_event(D, (1, 0, 0, 0), "d_prop") is None
+    assert C.apply_raw_event(D, (1, 0, 0, 1), "d_prop") == (1, 0, 1, 1)
+    assert C.apply_raw_event(D, (0, 0, 1, 1), "d_prop") is None  # register active, enabler dead
+    # relay: r_copy01 needs register site 3 and live site 0; r_copy12 needs site 4 and live site 1
+    assert C.apply_raw_event(R, (1, 0, 0, 0, 0), "r_copy01") is None
+    assert C.apply_raw_event(R, (1, 0, 0, 1, 0), "r_copy01") == (1, 1, 0, 1, 0)
+    assert C.apply_raw_event(R, (0, 1, 0, 1, 0), "r_copy01") is None
+    assert C.apply_raw_event(R, (1, 1, 0, 1, 0), "r_copy12") is None
+    assert C.apply_raw_event(R, (1, 1, 0, 1, 1), "r_copy12") == (1, 1, 1, 1, 1)
+    assert C.apply_raw_event(R, (1, 0, 0, 1, 1), "r_copy12") is None
+    # install events require at least one live endpoint
+    assert C.apply_raw_event(D, D.initial, "d_install") is None
+    assert C.apply_raw_event(D, (1, 0, 0, 0), "d_install") == (1, 0, 0, 1)
+    assert C.apply_raw_event(R, R.initial, "r_install_a") is None
+    assert C.apply_raw_event(R, (0, 1, 0, 0, 0), "r_install_a") == (0, 1, 0, 1, 0)
+    # pulse remains enabled and reaches the same visible outcome sites
+    assert C.apply_action(D, D.initial, "pulse") == (1, 0, 1, 1)
+    assert C.apply_action(R, R.initial, "pulse") == (1, 1, 1, 1, 1)
+
+
+def test_direct_relay_reachable_support_and_computed_maintenance():
+    ws = C.build_direct_relay_worlds()
+    D, R = ws["direct"], ws["relay"]
+    Dsum = C.observer_world_summary(D)
+    Rsum = C.observer_world_summary(R)
+    assert Dsum["all_live_reachable"] is False
+    assert Rsum["all_live_reachable"] is True
+    assert Dsum["sites_written_by_some_event"] == [0, 2, 3]
+    assert Rsum["sites_written_by_some_event"] == [0, 1, 2, 3, 4]
+    assert Dsum["max_reachable_live_bits"] == 3
+    assert Rsum["max_reachable_live_bits"] == 5
+    dmax = tuple(Dsum["max_reachable_live_state_witness"])
+    rmax = tuple(Rsum["max_reachable_live_state_witness"])
+    assert dmax == (1, 0, 1, 1)
+    assert rmax == (1, 1, 1, 1, 1)
+    dmax_cycle = C.interleaved_reset_cycle_report(D, dmax)
+    rmax_cycle = C.interleaved_reset_cycle_report(R, rmax)
+    assert dmax_cycle["exact_interleaved_cycle_writes"] == 3
+    assert rmax_cycle["exact_interleaved_cycle_writes"] == 5
+    assert set(dmax_cycle["single_reset_repair_costs"].values()) == {1}
+    assert set(rmax_cycle["single_reset_repair_costs"].values()) == {1}
+    # direct all-live state is unreachable: no all-live maintenance claim exists
+    dall_cycle = C.interleaved_reset_cycle_report(D, tuple(Dsum["all_live_state"]))
+    assert dall_cycle["target_reachable_from_initial"] is False
+    assert dall_cycle["exact_interleaved_cycle_writes"] is None
+    assert dall_cycle["single_reset_repair_costs"]["1"] is None
+    # relay all-live state is reachable and its computed interleaved cycle is 5
+    rall_cycle = C.interleaved_reset_cycle_report(R, tuple(Rsum["all_live_state"]))
+    assert rall_cycle["target_reachable_from_initial"] is True
+    assert rall_cycle["exact_interleaved_cycle_writes"] == 5
+
+
+def test_penultimate_direction_p_1_16():
+    p = Fraction(1, 16)
+    assert C.capacity_k(p) == 15
+    d15 = C.expected_drift(15, p)
+    d20 = C.expected_drift(20, p)
+    assert d15[14] == C.interior_drift_formula(14, p) > 0
+    assert d20[19] == C.interior_drift_formula(19, p) < 0
+    assert all(d15[k] > 0 for k in range(1, 15))
+    assert not all(d20[k] > 0 for k in range(1, 20))
+    # more registers (larger M) lower the tolerable decay probability
+    assert 15 <= C.capacity_k(p) + 1 < 20
+
+
 def test_stochastic_chain_exact():
     p = Fraction(1, 10)
     M = 15
@@ -251,3 +320,18 @@ def test_results_and_verification_consistency():
     assert h["fault_tolerance_registers"]["complete8"]["min_edges_kappa_ge_3"] == 12
     assert h["layer_separation_brief"]["direct_vs_relay_equivalent"] is True
     assert h["layer_separation_brief"]["direct_vs_relay_relation_size"] == 6
+    dvr = R["layer_separation"]["direct_vs_relay"]
+    assert dvr["direct"]["all_live_reachable"] is False
+    assert dvr["relay"]["all_live_reachable"] is True
+    assert dvr["direct"]["maintenance_writes_per_cycle_all_live"] is None
+    assert dvr["relay"]["maintenance_writes_per_cycle_all_live"] == 5
+    assert dvr["direct"]["maintenance_writes_per_cycle_max_reachable_live_support"] == 3
+    assert dvr["relay"]["maintenance_writes_per_cycle_max_reachable_live_support"] == 5
+    assert dvr["direct"]["max_reachable_live_bits"] == 3
+    assert dvr["relay"]["max_reachable_live_bits"] == 5
+    ex = R["stochastic"]["penultimate_direction_example_p_1_16"]
+    assert ex["k_cap"] == 15
+    assert ex["M_15_tree_e7"]["penultimate_drift_positive"] is True
+    assert ex["M_20_wagner_e12"]["penultimate_drift_positive"] is False
+    assert ex["more_registers_lowers_tolerable_p"] is True
+    assert R["headline"]["maintenance_identity"]["n8_minimum_writes_per_cycle"] == 15

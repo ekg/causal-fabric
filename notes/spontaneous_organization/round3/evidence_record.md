@@ -9,16 +9,19 @@ operator acceptance recorded in
 
 - A5: 11 tests passed; verify 629/0.
 - A6: 15 tests passed; `verify.py` PASS 24 check groups; current regenerated
-  data sha `8bfafeca…` (note sha `c258025b…`; README sha `9c330e01…`;
-  superseding `e55a6e2b…`/`635c7b2c…`). Corrected statements:
+  data sha `8bfafeca…` (note sha `d14c7dc6…`; README sha `71ce6e3c…`;
+  superseding `c258025b…`/`9c330e01…`). Corrected statements:
   full-occupancy `Z^d` has `P^V(tau=inf)=1` for every `lambda>=0`; fixed-site
-  infection probability tends to 0 for `lambda<=lambda_c`, while for
-  `lambda>lambda_c` the full-occupancy law converges to a nontrivial stationary
-  distribution with positive fixed-site density (not necessarily full
-  occupancy). The `K_n` caution is preserved: finite-`n` statements only, no
-  locally finite infinite `K_n` limit, and the mean-field ODE/density is a
-  moment closure, not a probability measure. Star initial-law correction: hub
-  seed `(1,0)` has first-event extinction `1/(N+1)` at unit rates
+  infection probability tends to 0 for `lambda<=lambda_c(Z^d)`, while for
+  `lambda>lambda_c(Z^d)` the full-occupancy law converges to a nontrivial
+  stationary distribution with positive fixed-site density (not necessarily
+  full occupancy); general lattice statements use dimension-indexed
+  `lambda_c(Z^d)` for all `d>=1`, with `lambda_c(Z)` explicitly the `d=1`
+  path/ring specialization. The `K_n` caution is preserved: finite-`n`
+  statements only, no locally finite infinite `K_n` limit, and the mean-field
+  ODE/density is a moment closure, not a probability measure. Star initial-law
+  correction: hub seed `(1,0)` has first-event extinction `1/(N+1)` at unit
+  rates
   (`1/(1+lambda*N)` general) vs leaf seed `(0,1)` `1/2` (`1/(1+lambda)`
   general), independent of `N`; conditional on hub survival over any fixed
   positive interval `[0,t]`, `L_t ~ Bin(N,p_t)` with
@@ -29,12 +32,21 @@ operator acceptance recorded in
   `1/(1+lambda)` precludes unconditional `P_n(tau>e^{bn})->1` (Jo's Theorem 2.1
   is stated for macroscopic leaf occupancy). Preserved: `1/lambda` mean factor,
   `alpha=beta=0,delta=1,lambda=1/2` limit `2(1-2^{-n})->2`, single-seed
-  `lambda_c(Z)` a.s. extinction, exact star bound
-  `9502720/27544209<25/68<e^{-1}`.
+  `lambda_c(Z^d)` a.s. extinction for `d>=1` (path/ring `d=1` specialization
+  `lambda_c(Z)`), exact star bound `9502720/27544209<25/68<e^{-1}`, and matched
+  degree/budget accounting `B=2*beta*|E|/n=beta*average_degree` (average
+  per-node capacity/uniform-seed initial activation rate, not average degree or
+  degree distribution: n=8 ring `C_8` avg degree `2`, `beta=B/2` vs star `S_7`
+  avg degree `7/4`, `beta=4B/7`, ratio `8/7`; path `P_8` matches star in avg
+  degree `7/4` and `beta=4B/7` but not degree distribution/diameter). Path/ring
+  matched thresholds are `b_c=2*lambda_c(Z)` (`d=1`); ring `beta=b/2`
+  size-independent; path `beta_n=b*n/(2(n-1))` size-dependent, finite-n
+  critical budget `2*lambda_c(n-1)/n<b_c`, only monotone full-occupancy lower
+  bound transferring.
 - A7: 11 tests passed; verify_qsd 3557/0.
-- B6: 16 tests passed; `verify_b6.py` 326/326 checks, 32/32 tamper probes;
-  results sha `bf0cd873…`; verification sha `b3315da2…` (superseding
-  `4e8c55be…`/`b51523c0…`). Corrections verified:
+- B6: 16 tests passed; `verify_b6.py` 327/327 checks, 33/33 tamper probes;
+  results sha `bf0cd873…`; verification sha `1f47d768…`; note sha `b2f2ee0b…`;
+  README sha `24deaf73…` (superseding `b3315da2…`). Corrections verified:
   observer worlds require active link registers and live enablers for
   propagation and live endpoints for installation; direct all-live
   `(1,1,1,1)` is unreachable (`maintenance_writes_per_cycle_all_live=null`;
@@ -44,9 +56,11 @@ operator acceptance recorded in
   resets and is **exact restoration**; predicate recovery has lower bound
   `n+(n-1)=2n-1` (five-site cycle exact Dijkstra 10 exact vs 9 predicate, 5
   signal propagations + 4 register reinstalls; spanning tree 9 vs 9);
-  simultaneous reset is absorbing; capacity direction shows extra
-  registers lower tolerable decay (`p=1/16`: `D(14)>0` at `M=15`, `D(19)<0`
-  at `M=20`); complete5 two reachable five-register goal states both
+  simultaneous reset is absorbing; capacity direction shows additional
+  registers (larger `M`) lower tolerable decay `p` (threshold root of
+  `(M-1)p+p^{M-1}=1` decreases with `M`; `p=1/16`: penultimate `k=14` at
+  `M=15` has `D(14)>0`, `k=19` at `M=20` has `D(19)<0`); complete5 two
+  reachable five-register goal states both
   constructed in 9 events require 0 vs 1 repair after breaking edge (3,4)
   (non-bridge vs bridge); effective propagation distance is measured from the
   current live source set `L(s)`: `D_prop(s,v)=min_{u in L(s)} d_H(u,v)`,
@@ -57,11 +71,16 @@ operator acceptance recorded in
   4 / prop-only 4 / constructive 2 via `install:3,prop:3:4`; live sites
   `{0,3}` graph `d_H(0,4)=4` / prop-only and constructive 1 via `prop:9:4`;
   frozen registers alone are insufficient; diameter-frontier and Hamiltonian
-  diameters are frozen-register
-  realized-subgraph diameters; executable propagation distance by 0-1 BFS over
-  link-install/propagation events (direct 1, relay 2; dead supplied link
-  potential hop 2->1, executable remains 2); hardcoded 4-vs-5 all-live claim
-  removed from README.
+  diameters are frozen-register realized-subgraph diameters. Moore scope: the
+  Moore bound constrains `(n,Delta,D)` by `n<=M_{Delta,D}`; at n=8, `Delta=3`
+  it permits `D=2` (`M_{3,2}=10`) and excludes only `D=1` (`M_{3,1}=4<8`), so
+  degree alone does not exclude diameter 2: `wagner_M8` has max degree 3 and
+  supplied diameter 2 and realizes diameter 2 at all 12 registers (`M=20`),
+  while path8/cycle8/grid2x4/cube_Q3 cannot reach diameter 2 by subgraph
+  monotonicity (supplied diam 7,4,4,3). Executable propagation distance by
+  0-1 BFS over link-install/propagation events (direct 1, relay 2; dead supplied
+  link potential hop 2->1, executable remains 2); hardcoded 4-vs-5 all-live
+  claim removed from README.
 - C6: 8 unit OK; verify_c6 275/0.
 - C7: 10 tests passed; verify_c7 16/16; commitment bundle sha `ce2c703f…d82343`.
 - D6: 13 tests passed; study check PASS `8f29e0b6…6deb17`; verify 26/26;
@@ -69,24 +88,47 @@ operator acceptance recorded in
   single-input-guard MGR gives SED=MD 90/90; AND-guard seeding fails 9/64,
   1080/4096.
 - D7: partial; 13 tests passed; study rc0; no verifier/data/README.
-- E3 (Round-2, current corrected): 13 tests passed; `check_e3.py` 427/0;
-  data sha `bad63d30…`; E3_README sha `411441f3…`; manifest sha `9896f67d…`;
+- E3 (Round-2, current corrected): 15 tests passed; `check_e3.py` 471/0;
+  data sha `f6a5f521…`; E3_README sha `0764a9f1…`; manifest sha `61e63d24…`;
   manifest hashes match. Verified: feasibility, combined-cost diamonds
   (`c(a)+c(b)<=r`), endpoints, remaining budget and causal classes preserved
-  on feasible slice; only `P_UH`/`P_UC` equal conditioned unrestricted laws;
-  for feasible word `w` the sequential/conditioned weight ratio is
-  `rho(w) Z_R` with `rho(w)=prod_t |E|/|A|`, so equality holds iff `rho` is
-  constant on the feasible slice (affordable-set change necessary but not
-  sufficient); exact counterexample four independent one-shot events costs
-  `1,1,2,2`, budget 3, horizon 2 gives budgeted `P_UE=P_US=1/6` vs
-  conditioned unrestricted `1/5` (`P_UH=P_UC=1/5`, nonconstant `rho` 1 vs
-  3/2); Counterexample 1/2 vs 1/2 (roots `a,b`, continuations `c,d` both
-  enabled after either root, costs `1,1,1,2`, budget 2, horizon 2) removes
-  `d` from every branch but has constant `rho=2`, `Z_R=1/2`, so both laws
-  assign `1/2` to `ac,bc` (`TV=0`). Selection-information proof corrected to
+  on feasible slice; only `P_UH`/`P_UC` equal conditioned unrestricted laws.
+  For feasible words `w=e_0...e_{L-1}` with base prefixes `s_t` and budgeted
+  prefixes `(s_t,r_t)`, `q_UE(w)=prod_t 1/|A(s_t,r_t)|`,
+  `q_US(w)=prod_t 1/(|S_A(s_t,r_t)|*|A_{e_t}(s_t,r_t)|)`, completion masses
+  `Q_UE,Q_US<=1` (`Q<1` exactly when positive mass terminates early), ratios
+  `rho_UE=prod_t |E(s_t)|/|A(s_t,r_t)|`,
+  `rho_site=prod_t |S(s_t)|/|S_A(s_t,r_t)|`,
+  `rho_within=prod_t |E_{e_t}(s_t)|/|A_{e_t}(s_t,r_t)|`,
+  `rho_US=rho_site*rho_within`, `Z_UE=sum_w P_UE(w)`, `Z_US=sum_w P_US(w)`,
+  `q_UE=P_UE*rho_UE`, `q_US=P_US*rho_US`. Raw equality
+  `q_L=P_L/Z_L` on every feasible word iff `rho_L=1/Z_L` identically (hence
+  `Q_L=1`); normalized equality `q_L/Q_L=P_L/Z_L` iff `rho_L` is constant
+  (then `rho_L=Q_L/Z_L`, `Q_L=rho_L Z_L`). Conditions separate for `UE`/`US`;
+  constant `rho_UE` or `rho_site` does not imply constant `rho_US` because
+  `rho_within` is site-dependent. C10 (1/6 vs 1/5): four independent one-shot
+  events costs `1,1,2,2`, budget 3, horizon 2 gives budgeted `P_UE=P_US=1/6`
+  vs conditioned `1/5` (`P_UH=P_UC=1/5`, `Q=1`, `Z=5/6`, nonconstant `rho` 1 vs
+  3/2). C11 (1/2 vs 1/2): roots `a,b`, continuations `c,d` both enabled after
+  either root, costs `1,1,1,2`, budget 2, horizon 2 removes `d` from every
+  branch yet `Q=1`, `Z=1/2`, constant `rho_UE=rho_US=2` (`rho_site=2`,
+  `rho_within=1`) gives both laws `1/2` on `ac,bc` (`TV=0`). C12 site
+  branching: site 0 events `a` cost 1, `b` cost 2 mutually exclusive and site 1
+  event `c` cost 1, budget 1, horizon 1; `Q=1`, constant `rho_UE=3/2` and
+  `rho_site=1` but `rho_within` is `2` on `a`, `1` on `c`, so `rho_US` is 2 vs
+  1; budgeted `P_US` `(1/2,1/2)` on `{a,c}` vs conditioned `(1/3,2/3)`, `P_UE`
+  agrees `(1/2,1/2)` (`Z_UE=2/3`, `Z_US=3/4`). C13 early termination:
+  independent one-shot `a,b` cost 1 and `c` cost 2, budget 2, horizon 2;
+  feasible `{ab,ba}`, `Z=1/3`, conditioned `(1/2,1/2)`; budgeted raw
+  `(1/3,1/3)`, `Q=2/3<1` (`c` first terminates at length 1 with mass `1/3`),
+  constant `rho_UE=rho_site=rho_US=2` (`rho_within=1`, equals `Q/Z=2` not
+  `1/Z=3`); raw weights differ from conditioned while normalized `q/Q`
+  `(1/2,1/2)` matches conditioned. Selection-information proof corrected to
   `2^{-c} <= p <= N_G 2^{-c}`, equivalently `1 <= p*b_min <= N_G`
   (`b_min=2^c`); path growth L6 `1/64 <= 7/32 <= 35/64`; cycle growth L6
-  `1/512 <= 11/32 <= 53/128`.
+  `1/512 <= 11/32 <= 53/128`; path full L6
+  `1/250880 <= 639417/1254400000 <= 45/50176`; cycle full L6
+  `1/490000 <= 99899/88200000 <= 353/245000`.
 - E6: 11 tests passed; check_e6 302/0. E7: 10 tests; verify_e7 143/0.
 - F5: 11 tests passed; check_f5 56/0. F6: 10 tests; check_f6 275/0, 6 tamper.
 - F7: 9 tests; verify 13/13.
@@ -121,7 +163,7 @@ operator acceptance recorded in
   variants (no-resource, additive, nonadditive).
 - Verification total snapshot: 213 tests passed (2027-01-01 12:12 snapshot);
   current corrected lane reruns A6 15, B4 15, B6 16, B1 12 passed, with E3's
-  13 Round-2 tests separate; no unified re-snapshotted total is asserted. The
+  15 Round-2 tests separate; no unified re-snapshotted total is asserted. The
   preserved `VERIFICATION_ROUND3.md` file is a 2027-01-01 report (in-file
   snapshots through 14:41 UTC) and was not edited in this docs-sync step; its
   A6/B4/B6/E3 counts and hashes are superseded by the current reruns above.
@@ -156,15 +198,25 @@ simultaneous all-live reset is absorbing; capacity statements concern non-full
 states only; effective propagation distance is measured from the current live
 source set `L(s)` as `D_prop(s,v)=min_{u in L(s)} d_H(u,v)`; source-specific
 equality requires a nearest live source and executable equality additionally
-requires no install shortcut (frozen registers alone are insufficient). B1
+requires no install shortcut (frozen registers alone are insufficient); Moore
+scope is `n<=M_{Delta,D}` only (at n=8 `Delta=3` permits `D=2`, `M_{3,2}=10`;
+`wagner_M8` max degree 3 realizes diameter 2 at 12 registers, not a blanket
+bounded-degree exclusion); B1
 distinguishes allowed from active links (rootless fixed allowed minimum 4,
 rootless active minimum 3; `F_K4_common_cap3` reaches `O_common` at 16
 identically to `A_cap3`; CE2 only accessibility/repair tie). A6 star hub-seed
 survival does not require macroscopic initialization (conditional binomial
 leaf formation); only the leaf seed has fixed positive early-extinction
-probability `1/(1+lambda)`. E3 additive preservation covers
+probability `1/(1+lambda)` (thresholds dimension-indexed `lambda_c(Z^d)`;
+path/ring `d=1` use `lambda_c(Z)`). E3 additive preservation covers
 feasibility/diamonds/endpoints/remaining budget/causal classes, not
-`P_UE`/`P_US` restriction; `P_UE`/`P_US` equal conditioned unrestricted laws
-iff `rho=prod_t |E|/|A|` is constant on the feasible slice; its
-selection-information proof inequality is `2^{-c} <= p <= N_G 2^{-c}`
-equivalently `1 <= p*b_min <= N_G`.
+`P_UE`/`P_US` restriction: `q_UE=P_UE*rho_UE`, `q_US=P_US*rho_US` with
+completion masses `Q_UE,Q_US<=1`; raw equality on every feasible word iff
+`rho_L=1/Z_L` identically (hence `Q_L=1`), normalized `q/Q` equality iff
+`rho_L` is constant (then `Q_L/Z_L`); `rho_UE`, `rho_site`, `rho_within` and
+`rho_US=rho_site*rho_within` are distinct, and constant event/site ratios do
+not determine `P_US` (site-branching `P_US 1/2,1/2` vs conditioned `1/3,2/3`);
+early termination `Q=2/3<1` separates raw `(1/3,1/3)` from conditioned
+`(1/2,1/2)` while normalized `(1/2,1/2)` agrees; selection-information proof
+inequality is `2^{-c} <= p <= N_G 2^{-c}` equivalently
+`1 <= p*b_min <= N_G`.

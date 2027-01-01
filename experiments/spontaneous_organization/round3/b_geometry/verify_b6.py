@@ -104,6 +104,10 @@ def ind_diameter(n, edges):
     return max(max(row) for row in ds)
 
 
+def ind_max_degree(n, edges):
+    return max(len(x) for x in ind_nbrs(n, edges))
+
+
 def ind_connected(n, edges):
     return n <= 1 or all(x != -1 for x in ind_dist(n, edges, 0))
 
@@ -950,6 +954,7 @@ def run_checks(R: Dict[str, Any]) -> List[Dict[str, Any]]:
     S6 = R["structural6"]
 
     # ---- structural invariants ----
+    ind_frontiers: Dict[str, Dict[int, int]] = {}
     for name, (n, edges) in E.items():
         rec = S8.get(name) or S6.get(name)
         if rec is None:
@@ -973,10 +978,36 @@ def run_checks(R: Dict[str, Any]) -> List[Dict[str, Any]]:
             add(f"frontier_by_diameter:{name}",
                 {int(k): v for k, v in fr["by_diameter"].items()} == indf["by_diameter"],
                 f"{fr['by_diameter']} vs {indf['by_diameter']}")
+        ind_frontiers[name] = indf["by_diameter"]
         for kk in ("1", "2", "3"):
             add(f"kappa_ge:{name}:{kk}",
                 rec["min_edges_kappa_ge"][kk] == ind_kappa_conn(n, edges, int(kk)),
                 f"{rec['min_edges_kappa_ge'][kk]} vs {ind_kappa_conn(n, edges, int(kk))}")
+
+    # ---- Moore scope: degree 3 permits diameter 2 at n=8 (M_{3,2}=10) ----
+    # wagner_M8 is bounded-degree (max degree 3) and realizes diameter 2 at all
+    # 12 registers; supplied-diameter>2 bounded-degree geometric worlds cannot.
+    w_n, w_edges = E["wagner_M8"]
+    w_rec = S8["wagner_M8"]
+    w_min_e2 = min([e for d, e in ind_frontiers["wagner_M8"].items() if d <= 2], default=None)
+    bd_names = ("path8", "cycle8", "grid2x4", "cube_Q3")
+    bd_ok = all(
+        S8[nm]["max_degree"] == ind_max_degree(*E[nm]) <= 3
+        and S8[nm]["diameter"] == ind_diameter(*E[nm]) > 2
+        and S8[nm]["min_registers_for_diameter_le_2"] is None
+        and all(d > 2 for d in ind_frontiers[nm])
+        for nm in bd_names
+    )
+    moore_ok = (
+        w_rec["max_degree"] == ind_max_degree(w_n, w_edges) == 3
+        and w_rec["diameter"] == ind_diameter(w_n, w_edges) == 2
+        and w_rec["min_registers_for_diameter_le_2"] == w_min_e2 == 12
+        and ind_frontiers["wagner_M8"].get(2) == 12
+        and bd_ok
+    )
+    add("moore_scope_degree3_diameter2", moore_ok,
+        f"wagner deg={w_rec['max_degree']} diam={w_rec['diameter']} "
+        f"min_e_d2={w_rec['min_registers_for_diameter_le_2']}; bd_ok={bd_ok}")
 
     # ---- frontier monotonicity and witness validity ----
     for name, rec in S8.items():
@@ -1695,6 +1726,9 @@ def tamper_probes(R: Dict[str, Any]) -> List[Dict[str, Any]]:
     def m27(r):
         r["headline"]["maintenance_identity"]["cycle5_predicate_recovery_writes"] = 10
         r["headline"]["constructive_distance_brief"]["executable_constructive_distance_0_to_4"] = 4
+    def m28(r):
+        r["structural8"]["wagner_M8"]["max_degree"] = 4
+        r["structural8"]["wagner_M8"]["min_registers_for_diameter_le_2"] = None
 
     try_probe("star8 diameter 2->3", m1)
     try_probe("grid2x4 frontier e=8 4->9", m2)
@@ -1728,6 +1762,7 @@ def tamper_probes(R: Dict[str, Any]) -> List[Dict[str, Any]]:
     try_probe("cycle5 exact restoration 10->9", m25)
     try_probe("cycle5 tree predicate recovery 9->10", m26)
     try_probe("headline cycle5/constructive distance flipped", m27)
+    try_probe("wagner degree-3 diameter-2 Moore scope", m28)
     return probes
 
 
@@ -1761,6 +1796,7 @@ def main() -> int:
             "own tuple-state constructive distance BFS and complete5 damaged P5 recomputation",
             "own live-source-set counterexample recomputation ({0,3} live path: d_H(0,4)=4, prop-only/constructive 1 via prop:9:4)",
             "own tuple-state Dijkstra for interleaved reset cycles (exact restoration vs O recovery)",
+            "own degree check and Moore-scope witness (wagner_M8 max degree 3, diameter 2, min 12 registers; supplied-diam>2 worlds None)",
             "own exact Fraction Gaussian solve with exact residual assertion and p=1/16 drift checks",
         ],
     }

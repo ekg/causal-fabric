@@ -15,11 +15,12 @@ reruns below). Current corrected lane reruns: B4 15
 tests passed (`b4_verify` 1715 checks/0 errors; current explicit-history-phase
 worktree results sha `325e6fd2…`; committed correction baseline `1ae988a5…`),
 A6 15 tests passed (`verify.py` PASS 24 check groups; data sha `8bfafeca…`;
-note sha `c258025b…`), B6 16 tests passed (`verify_b6` 326/326, 32/32 tamper;
-results sha `bf0cd873…`; verification sha `b3315da2…`), B1 12 tests passed
-(`b1_verify` 693/0 checks, 12/12 probes; results sha `0031c65d…`), E3
-(Round-2) 13 tests passed (`check_e3` 427/0; data sha `bad63d30…`; E3_README
-sha `411441f3…`; manifest sha `9896f67d…`; manifest hashes match).
+note sha `d14c7dc6…`; README sha `71ce6e3c…`), B6 16 tests passed (`verify_b6`
+327/327 checks, 33/33 tamper probes; results sha `bf0cd873…`; verification sha
+`1f47d768…`; note sha `b2f2ee0b…`; README sha `24deaf73…`), B1 12 tests
+passed (`b1_verify` 693/0 checks, 12/12 probes; results sha `0031c65d…`), E3
+(Round-2) 15 tests passed (`check_e3` 471/0; data sha `f6a5f521…`; E3_README
+sha `0764a9f1…`; manifest sha `61e63d24…`; manifest hashes match).
 `Round2Central`, `LaneCExtinction`, `Round3Lean` compile rc0 with standard
 axioms only (Round3Lean sha `e038e79a…`); its one-shot bit-setting model
 matches `e3_core` (`aa`/`bb` disabled, `r>=1`), and the Python witness
@@ -39,13 +40,23 @@ matches `e3_core` (`aa`/`bb` disabled, `r>=1`), and the Python witness
   Li_alpha(lambda)/(delta lambda)` for `lambda<1`; at
   `alpha=beta=0,delta=1,lambda=1/2` this gives `2(1-2^{-n})->2`, not `1`.
   Critical transfer is restricted to full-occupancy boxes; a single finite
-  seed at `lambda_c(Z)` dies a.s., and critical complete-graph scaling is
-  single-seed `~(1/2)log n` versus full-occupancy `Theta(sqrt n)`. Infinite
-  volume boundaries: full-occupancy `Z^d` has `P^V(tau=inf)=1` for every
-  `lambda>=0`, with fixed-site infection probability tending to 0 for
-  `lambda<=lambda_c`, while for `lambda>lambda_c` the full-occupancy law
-  converges to a nontrivial stationary distribution with positive fixed-site
-  density (not necessarily full occupancy). The `K_n` caution is preserved:
+  seed at `lambda=lambda_c(Z^d)` dies a.s. for all `d>=1` (path/ring `d=1`
+  specialization `lambda_c(Z)=lambda_c(Z^1)`), and critical complete-graph
+  scaling is single-seed `~(1/2)log n` versus full-occupancy `Theta(sqrt n)`.
+  Infinite volume boundaries: full-occupancy `Z^d` has `P^V(tau=inf)=1` for
+  every `lambda>=0`, with fixed-site infection probability tending to 0 for
+  `lambda<=lambda_c(Z^d)`, while for `lambda>lambda_c(Z^d)` the full-occupancy
+  law converges to a nontrivial stationary distribution with positive
+  fixed-site density (not necessarily full occupancy). Matched-budget degree
+  accounting is preserved: `B=2*beta*|E|/n=beta*average_degree` matches average
+  per-node capacity/uniform-seed initial activation rate, not average degree or
+  degree distribution (n=8: ring `C_8` avg degree `2`, `beta=B/2`; star `S_7`
+  avg degree `7/4`, `beta=4B/7`, ratio `8/7`; path `P_8` matches star in avg
+  degree `7/4` and `beta=4B/7` but not degree distribution/diameter).
+  Path/ring matched thresholds are `b_c=2*lambda_c(Z)` (`d=1`); ring
+  `beta=b/2` is size-independent; path `beta_n=b*n/(2(n-1))` is
+  size-dependent, with finite-n critical budget `2*lambda_c(n-1)/n<b_c` and
+  only the monotone full-occupancy lower bound transferring. The `K_n` caution is preserved:
   finite-`n` statements only, no locally finite infinite `K_n` limit, and the
   mean-field ODE/density is a moment closure, not a probability measure. On
   the star, initial law is seed-location dependent: a single hub seed `(1,0)`
@@ -120,10 +131,18 @@ matches `e3_core` (`aa`/`bb` disabled, `r>=1`), and the Python witness
   `d_H(0,4)=4` but `d_H(3,4)=1` and `prop:9:4` makes site 4 live in one step,
   so prop-only and constructive distance are both **1**; frozen registers
   alone are insufficient. The diameter/register frontier and Hamiltonian-path
-  diameters are frozen-register realized-subgraph diameters. Capacity direction is corrected:
-  additional realized registers lower the tolerable decay probability, not
-  raise it; at `p=1/16` (`k_cap=15`), `D(14)>0` at `M=15` but `D(19)<0` at
-  `M=20`. Geometry is not universally idle under writable damage: on complete5
+  diameters are frozen-register realized-subgraph diameters. Moore scope: the
+  Moore bound constrains `(n,Delta,D)` by `n<=M_{Delta,D}`; at n=8,
+  `Delta=3` it permits `D=2` (`M_{3,2}=10`) and excludes only `D=1`
+  (`M_{3,1}=4<8`), so it is not a blanket exclusion of diameter 2 for bounded
+  degree: `wagner_M8` has max degree 3 and supplied diameter 2 and realizes
+  diameter 2 at all 12 registers (`M=20`), while path8/cycle8/grid2x4/cube_Q3
+  cannot reach diameter 2 by subgraph monotonicity (supplied diam 7,4,4,3).
+  Capacity direction is corrected: additional realized registers (larger `M`)
+  lower the tolerable decay probability `p` (threshold root of
+  `(M-1)p+p^{M-1}=1` decreases with `M`); at `p=1/16` (`k_cap=15`),
+  penultimate `k=14` at `M=15` has `D(14)>0` while `k=19` at `M=20` has
+  `D(19)<0`. Geometry is not universally idle under writable damage: on complete5
   two reachable five-register goal states, both constructed in 9 events,
   require 0 vs 1 repair events after breaking edge (3,4) (non-bridge vs
   bridge). Executable propagation distance is computed by exact 0-1 BFS over
@@ -158,27 +177,47 @@ matches `e3_core` (`aa`/`bb` disabled, `r>=1`), and the Python witness
   Fixed-horizon `P_UH` and `P_UC` equal the unrestricted laws conditioned on
   the feasible slice; `P_UE` and `P_US` do not, because sequential
   resource-feasible selection re-normalises over the currently affordable
-  enabled events/sites. For a feasible word `w`, the ratio of sequential to
-  conditioned unrestricted weight is `rho(w) Z_R` with
-  `rho(w)=prod_t |E(s_t)|/|A(s_t,r_t)|`; the two laws coincide iff `rho(w)` is
-  constant on the feasible slice (then `rho=1/Z_R`), so an affordable-set
-  change is necessary but not sufficient for a discrepancy. **Counterexample
-  1/6 vs 1/5**: four independent one-shot events costs `1,1,2,2`, budget `3`,
-  horizon `2` give budgeted `P_UE=P_US=1/6` versus `1/5` conditioned
-  unrestricted (`P_UH=P_UC=1/5`), with nonconstant `rho` (`1` vs `3/2`).
-  **Counterexample 1/2 vs 1/2**: actions `a,b` alternate roots (`a:0->1`,
-  `b:0->2`) and continuations `c,d` are both enabled after either root, costs
-  `1,1,1,2`, budget `2`, horizon `2`; affordability removes `d` from each
-  branch, yet `rho(ac)=rho(bc)=2` is constant and `Z_R=1/2`, so both laws
-  assign `1/2` to each remaining word `ac,bc` (`TV=0`). E3's
-  selection-information proof is corrected to
+  enabled events/sites. For feasible words `w=e_0...e_{L-1}` with base prefixes
+  `s_t` and budgeted prefixes `(s_t,r_t)`, let
+  `q_UE(w)=prod_t 1/|A(s_t,r_t)|`,
+  `q_US(w)=prod_t 1/(|S_A(s_t,r_t)|*|A_{e_t}(s_t,r_t)|)`, with completion
+  masses `Q_UE,Q_US<=1` (`Q<1` exactly when positive mass terminates early),
+  and ratios `rho_UE=prod_t |E(s_t)|/|A(s_t,r_t)|`,
+  `rho_site=prod_t |S(s_t)|/|S_A(s_t,r_t)|`,
+  `rho_within=prod_t |E_{e_t}(s_t)|/|A_{e_t}(s_t,r_t)|`,
+  `rho_US=rho_site*rho_within`; with `Z_UE=sum_w P_UE(w)`, `Z_US=sum_w P_US(w)`,
+  `q_UE=P_UE*rho_UE` and `q_US=P_US*rho_US`. Then raw equality
+  `q_L(w)=P_L(w)/Z_L` on every feasible word iff `rho_L=1/Z_L` identically
+  (hence `Q_L=1`); normalized equality `q_L(w)/Q_L=P_L(w)/Z_L` iff `rho_L` is
+  constant (then `rho_L=Q_L/Z_L` and `Q_L=rho_L Z_L`). Conditions separate for
+  `L=UE` and `L=US`; constant `rho_UE` or `rho_site` does not imply constant
+  `rho_US` because `rho_within` is site-dependent. **C10 (1/6 vs 1/5)**:
+  independent one-shot events costs `1,1,2,2`, budget `3`, horizon `2` give
+  budgeted `P_UE=P_US=1/6` vs conditioned `1/5` (`P_UH=P_UC=1/5`), `Q=1`,
+  `Z=5/6`, nonconstant `rho` (`1` vs `3/2`). **C11 (1/2 vs 1/2)**: roots
+  `a,b` (`a:0->1`, `b:0->2`), continuations `c,d` both enabled after either
+  root, costs `1,1,1,2`, budget `2`, horizon `2`; affordability removes `d`
+  from each branch, yet `Q=1`, `Z=1/2`, `rho_UE=rho_US=2` constant
+  (`rho_site=2`, `rho_within=1`), both laws assign `1/2` to `ac,bc` (`TV=0`).
+  **C12 site branching**: site 0 events `a` (cost 1), `b` (cost 2) mutually
+  exclusive and site 1 event `c` (cost 1), budget `1`, horizon `1`; `Q=1`,
+  `rho_UE=3/2` constant and `rho_site=1` constant, but `rho_within` is `2` on
+  `a` and `1` on `c`, so `rho_US` is `2` vs `1`; budgeted `P_US` gives
+  `(1/2,1/2)` on `{a,c}` vs conditioned `(1/3,2/3)`, while `P_UE` agrees at
+  `(1/2,1/2)` (`Z_UE=2/3`, `Z_US=3/4`). **C13 early termination**: independent
+  one-shot `a,b` cost 1 and `c` cost 2, budget `2`, horizon `2`; feasible
+  `{ab,ba}`, `Z=1/3`, conditioned `(1/2,1/2)`; budgeted raw weights
+  `(1/3,1/3)`, `Q=2/3<1` (`c` first terminates at length 1 with mass `1/3`),
+  `rho_UE=rho_site=rho_US=2` constant (`rho_within=1`), equal to `Q/Z=2` not
+  `1/Z=3`; raw weights differ from conditioned while normalized `q/Q=(1/2,1/2)`
+  matches conditioned. E3's selection-information proof is corrected to
   `2^{-c} <= p <= N_G 2^{-c}`, equivalently `1 <= p*b_min <= N_G`
   (`b_min=2^c`); path growth L6 (`p=7/32`, `b_min=64`, `N_G=35`) gives
   `1/64 <= 7/32 <= 35/64`, and cycle growth L6 (`p=11/32`, `b_min=512`,
-  `N_G=212`) gives `1/512 <= 11/32 <= 53/128`. Round3Lean's
-  one-shot bit-setting model matches `e3_core` (`aa`/`bb` disabled, `r>=1`),
-  compiles rc0 with standard axioms only, and the Python witness `ab`,`ba` is
-  legal in all variants (no-resource, additive, nonadditive).
+  `N_G=212`) gives `1/512 <= 11/32 <= 53/128`. Round3Lean's one-shot bit-setting
+  model matches `e3_core` (`aa`/`bb` disabled, `r>=1`), compiles rc0 with
+  standard axioms only, and the Python witness `ab`,`ba` is legal in all
+  variants (no-resource, additive, nonadditive).
   E6 gives UE/US/UH law separations, selection-attribution and state-feedback
   bounds, and unbounded reuse credit from accumulated structure; E7 gives exact
   finite counterexamples separating GF/event/site/WF fairness across
@@ -206,12 +245,15 @@ matches `e3_core` (`aa`/`bb` disabled, `r>=1`), and the Python witness
   `b1_verify` 693/0 checks, 12/12 probes, results sha `0031c65d…`; B4
   corrected: 1715/0 verifier checks, 15 tests, explicit history phase, current
   worktree results sha `325e6fd2…`, committed correction baseline `1ae988a5…`);
-  E3 README corrected with Counterexamples 1/6 vs 1/5 and 1/2 vs 1/2, the
-  exact constant-`rho` condition and the corrected `2^{-c} <= p <= N_G 2^{-c}`
-  sandwich proof (13 tests, `check_e3` 427/0, data sha `bad63d30…`, E3_README
-  sha `411441f3…`, manifest sha `9896f67d…`, manifest hashes match; Round-2 E3
-  note remains the earlier short summary); G2 code verified without note (13
-  tests, verify 343/0).
+  E3 README corrected with Counterexamples 1/6 vs 1/5, 1/2 vs 1/2, site
+  branching (`P_US 1/2,1/2` vs conditioned `1/3,2/3`, `P_UE` agrees), and
+  early termination (`rho=2`, `Q=2/3`, raw `1/3,1/3` vs conditioned
+  `1/2,1/2`, normalized agrees), the corrected separate
+  `rho_UE/rho_site/rho_within/rho_US` and `Q_L` condition, and the corrected
+  `2^{-c} <= p <= N_G 2^{-c}` sandwich proof (15 tests, `check_e3` 471/0, data
+  sha `f6a5f521…`, E3_README sha `0764a9f1…`, manifest sha `61e63d24…`, manifest
+  hashes match; Round-2 E3 note remains the earlier short summary); G2 code
+  verified without note (13 tests, verify 343/0).
 
 ## Adversarial boundary and next obligations
 

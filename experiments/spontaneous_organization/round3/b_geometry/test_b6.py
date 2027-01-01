@@ -46,10 +46,20 @@ def test_frontier_monotonicity_and_witnesses():
                 assert len(w) == int(e_str)
                 assert all(x in [tuple(sorted(y)) for y in edges] for x in w)
                 assert C.diameter(n, w) == by_e[int(e_str)]
-    # a bounded-degree geometric world can never realize diameter 2
+    # these bounded-degree geometric worlds have supplied diameter > 2, so they
+    # cannot realize diameter 2 at any register budget.  This is not a blanket
+    # bounded-degree exclusion: wagner_M8 is degree 3 and realizes diameter 2
+    # at all 12 registers (Moore bound M_{3,2}=10 >= 8 permits it).
     for name in ("path8", "cycle8", "grid2x4", "cube_Q3"):
         fr = C.diameter_register_frontier(*C.world_specs8()[name])
         assert 2 not in {int(k) for k in fr["by_diameter"]}, name
+    n_w, w_edges = C.world_specs8()["wagner_M8"]
+    max_deg_w = max(sum(1 for e in w_edges if v in e) for v in range(n_w))
+    assert max_deg_w == 3, max_deg_w
+    assert C.diameter(n_w, w_edges) == 2
+    fr_w = C.diameter_register_frontier(n_w, w_edges)
+    assert fr_w["by_diameter"]["2"] == 12
+    assert fr_w["by_diameter_le"]["2"] == 12
 
 
 def test_kappa_register_lower_bound():
@@ -527,6 +537,14 @@ def test_results_and_verification_consistency():
     assert wdb["complete5_same_cost_break_counterexample"]["repair_event_values"] == [0, 1]
     assert h["diameter_register_frontier_brief"]["wagner_M8"]["min_registers_diameter_le_2"] == 12
     assert h["diameter_register_frontier_brief"]["grid2x4"]["min_registers_diameter_le_2"] is None
+    # Moore scope: wagner_M8 is degree 3 with diameter 2; the supplied diameter>2
+    # bounded-degree worlds cannot realize diameter 2 at any budget.
+    assert R["structural8"]["wagner_M8"]["max_degree"] == 3
+    assert R["structural8"]["wagner_M8"]["diameter"] == 2
+    assert R["structural8"]["wagner_M8"]["min_registers_for_diameter_le_2"] == 12
+    for nm in ("path8", "cycle8", "grid2x4", "cube_Q3"):
+        assert R["structural8"][nm]["max_degree"] <= 3
+        assert R["structural8"][nm]["min_registers_for_diameter_le_2"] is None
     assert h["fault_tolerance_registers"]["complete8"]["min_edges_kappa_ge_3"] == 12
     assert h["layer_separation_brief"]["direct_vs_relay_equivalent"] is True
     assert h["layer_separation_brief"]["direct_vs_relay_relation_size"] == 6

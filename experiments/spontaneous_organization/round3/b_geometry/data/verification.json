@@ -12,13 +12,14 @@
     "own tuple-state constructive distance BFS and complete5 damaged P5 recomputation",
     "own live-source-set counterexample recomputation ({0,3} live path: d_H(0,4)=4, prop-only/constructive 1 via prop:9:4)",
     "own tuple-state Dijkstra for interleaved reset cycles (exact restoration vs O recovery)",
+    "own degree check and Moore-scope witness (wagner_M8 max degree 3, diameter 2, min 12 registers; supplied-diam>2 worlds None)",
     "own exact Fraction Gaussian solve with exact residual assertion and p=1/16 drift checks"
   ],
-  "n_caught": 32,
-  "n_checks": 326,
+  "n_caught": 33,
+  "n_checks": 327,
   "n_errors": 0,
-  "n_ok": 326,
-  "n_tamper": 32,
+  "n_ok": 327,
+  "n_tamper": 33,
   "ok": true,
   "tamper_probes": [
     {
@@ -295,6 +296,14 @@
       ],
       "n_failed_checks": 2,
       "probe": "headline cycle5/constructive distance flipped"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "moore_scope_degree3_diameter2"
+      ],
+      "n_failed_checks": 1,
+      "probe": "wagner degree-3 diameter-2 Moore scope"
     }
   ]
 }

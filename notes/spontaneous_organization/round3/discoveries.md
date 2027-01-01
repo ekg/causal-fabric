@@ -10,13 +10,23 @@
   lambda^{j-1}/j^alpha -> Li_alpha(lambda)/(delta lambda)` for `lambda<1`;
   `alpha=beta=0,delta=1,lambda=1/2` gives `2(1-2^{-n})->2`, not `1`. Critical
   transfer is restricted to full-occupancy boxes; a single finite seed at
-  `lambda_c(Z)` dies a.s., and critical complete-graph scaling is single-seed
-  `~(1/2)log n` vs full-occupancy `Theta(sqrt n)`. Infinite-volume claims are
-  initial-law explicit: full-occupancy `Z^d` has `P^V(tau=inf)=1` for every
-  `lambda>=0`; fixed-site infection probability tends to 0 for
-  `lambda<=lambda_c`, while for `lambda>lambda_c` the full-occupancy law
-  converges to a nontrivial stationary distribution with positive fixed-site
-  density (not necessarily full occupancy). The `K_n` caution is preserved:
+  `lambda=lambda_c(Z^d)` dies a.s. for all `d>=1` (path/ring `d=1`
+  specialization `lambda_c(Z)=lambda_c(Z^1)`), and critical complete-graph
+  scaling is single-seed `~(1/2)log n` vs full-occupancy `Theta(sqrt n)`.
+  Infinite-volume claims are initial-law explicit: full-occupancy `Z^d` has
+  `P^V(tau=inf)=1` for every `lambda>=0`; fixed-site infection probability
+  tends to 0 for `lambda<=lambda_c(Z^d)`, while for `lambda>lambda_c(Z^d)` the
+  full-occupancy law converges to a nontrivial stationary distribution with
+  positive fixed-site density (not necessarily full occupancy). Matched-budget
+  degree accounting is preserved: `B=2*beta*|E|/n=beta*average_degree` matches
+  average per-node capacity/uniform-seed initial activation rate, not average
+  degree or degree distribution (n=8 ring `C_8` avg degree `2`, `beta=B/2` vs
+  star `S_7` avg degree `7/4`, `beta=4B/7`, ratio `8/7`; path `P_8` matches
+  star in avg degree `7/4` and `beta=4B/7` but not degree distribution/
+  diameter); path/ring matched thresholds are `b_c=2*lambda_c(Z)` (`d=1`), ring
+  `beta=b/2` size-independent, path `beta_n=b*n/(2(n-1))` size-dependent with
+  finite-n critical budget `2*lambda_c(n-1)/n<b_c` and only the monotone
+  full-occupancy lower bound transferring. The `K_n` caution is preserved:
   finite-`n` statements only, no locally finite infinite `K_n` limit, and the
   mean-field ODE/density is a moment closure, not a probability measure. On
   the star, initial law is seed-location dependent: hub seed `(1,0)` has
@@ -77,7 +87,13 @@
   `install:3,prop:3:4`; live sites `{0,3}` graph `d_H(0,4)=4` / prop-only
   and constructive 1 via `prop:9:4`; frozen registers alone are insufficient.
   Diameter-frontier and Hamiltonian diameters are frozen-register
-  realized-subgraph diameters. Geometry is not
+  realized-subgraph diameters. Moore scope: the Moore bound constrains
+  `(n,Delta,D)` by `n<=M_{Delta,D}`; at n=8, `Delta=3` it permits `D=2`
+  (`M_{3,2}=10`) and excludes only `D=1` (`M_{3,1}=4<8`), so degree alone does
+  not exclude diameter 2: `wagner_M8` has max degree 3 and supplied diameter 2
+  and realizes diameter 2 at all 12 registers (`M=20`), while
+  path8/cycle8/grid2x4/cube_Q3 cannot reach diameter 2 by subgraph monotonicity
+  (supplied diam 7,4,4,3). Geometry is not
   universally idle under writable damage: on complete5 two reachable
   five-register goal states both constructed in 9 events require 0 vs 1 repair
   after breaking edge (3,4) (non-bridge vs bridge). Executable propagation
@@ -87,11 +103,13 @@
   applies to non-full states `1<=k<=M-1`: interior `D(k)=1-pk-p^k` for
   `1<=k<M`; all non-full states have positive drift iff
   `(M-1)p+p^{M-1}<1` (~`p<1/(M-1)`); full occupancy always has
-  `D(M)=1-pM-p^M-(1-p)^M<=-p^M<0`. Additional registers lower the tolerable
-  decay probability (at `p=1/16`, `D(14)>0` at `M=15` but `D(19)<0` at
-  `M=20`). The current "self-built" models still activate registers on
-  supplied potential edges. B6 verification: 326/326 checks, 32/32 tamper
-  probes, 16 tests; results sha `bf0cd873…`, verification sha `b3315da2…`.
+  `D(M)=1-pM-p^M-(1-p)^M<=-p^M<0`. Additional registers (larger `M`) lower the
+  tolerable decay probability `p` (threshold root of `(M-1)p+p^{M-1}=1`
+  decreases with `M`; at `p=1/16`, penultimate `k=14` at `M=15` has `D(14)>0`
+  while `k=19` at `M=20` has `D(19)<0`). The current "self-built" models still
+  activate registers on supplied potential edges. B6 verification: 327/327
+  checks, 33/33 tamper probes, 16 tests; results sha `bf0cd873…`, verification
+  sha `1f47d768…`, note sha `b2f2ee0b…`, README sha `24deaf73…`.
 - **Blinded discovery produced honest negatives and measurement boundaries.**
   C6 out-of-sample n=7/8 finds the Round-2 DYN target rare (`320/5760`;
   `P_DYNAMIC_CORE=0/5936`) and definition-dependent; C7 finds an 18-feature
@@ -108,26 +126,45 @@
   subtle.** E3's corrected additive-resource theorem preserves feasibility,
   combined-cost diamonds, endpoints, remaining budget and causal classes on
   the feasible slice, with only `P_UH`/`P_UC` equal to conditioned unrestricted
-  laws; for a feasible word `w` the sequential/conditioned weight ratio is
-  `rho(w) Z_R` with `rho(w)=prod_t |E|/|A|`, so `P_UE`/`P_US` equal the
-  conditioned unrestricted laws iff `rho` is constant on the feasible slice
-  (an affordable-set change is necessary but not sufficient). `P_UE`/`P_US`
-  do not restrict in general, refuted by four independent one-shot events
-  costs `1,1,2,2`, budget 3, horizon 2 giving budgeted `P_UE=P_US=1/6` vs
-  conditioned unrestricted `1/5` (`P_UH=P_UC=1/5`, nonconstant `rho` 1 vs
-  3/2); Counterexample 1/2 vs 1/2 (roots `a,b`, continuations `c,d` both
-  enabled after either root; costs `1,1,1,2`, budget 2, horizon 2) removes
-  `d` from each branch yet has constant `rho=2`, `Z_R=1/2`, so both laws
-  assign `1/2` to `ac,bc` (`TV=0`). The E3
-  selection-information proof is corrected to
+  laws. For feasible words `w=e_0...e_{L-1}` with base prefixes `s_t` and
+  budgeted prefixes `(s_t,r_t)`, `q_UE=prod_t 1/|A(s_t,r_t)|`,
+  `q_US=prod_t 1/(|S_A(s_t,r_t)|*|A_{e_t}(s_t,r_t)|)`, completion masses
+  `Q_UE,Q_US<=1` (`Q<1` exactly when positive mass terminates early), ratios
+  `rho_UE=prod_t |E(s_t)|/|A(s_t,r_t)|`,
+  `rho_site=prod_t |S(s_t)|/|S_A(s_t,r_t)|`,
+  `rho_within=prod_t |E_{e_t}(s_t)|/|A_{e_t}(s_t,r_t)|`,
+  `rho_US=rho_site*rho_within`, `Z_UE=sum_w P_UE(w)`, `Z_US=sum_w P_US(w)`,
+  `q_UE=P_UE*rho_UE`, `q_US=P_US*rho_US`. Raw equality `q_L=P_L/Z_L` on every
+  feasible word iff `rho_L=1/Z_L` identically (hence `Q_L=1`); normalized
+  equality `q_L/Q_L=P_L/Z_L` iff `rho_L` is constant (then `rho_L=Q_L/Z_L`,
+  `Q_L=rho_L Z_L`); conditions separate for `UE`/`US`, and constant `rho_UE` or
+  `rho_site` does not imply constant `rho_US` because `rho_within` is
+  site-dependent. C10 (1/6 vs 1/5): four independent one-shot events costs
+  `1,1,2,2`, budget 3, horizon 2 gives budgeted `P_UE=P_US=1/6` vs conditioned
+  `1/5` (`P_UH=P_UC=1/5`, `Q=1`, `Z=5/6`, nonconstant `rho` 1 vs 3/2). C11
+  (1/2 vs 1/2): roots `a,b`, continuations `c,d` both enabled after either
+  root; costs `1,1,1,2`, budget 2, horizon 2 removes `d` from each branch yet
+  `Q=1`, `Z=1/2`, constant `rho_UE=rho_US=2` (`rho_site=2`, `rho_within=1`),
+  so both laws assign `1/2` to `ac,bc` (`TV=0`). C12 site branching: site 0
+  events `a` cost 1, `b` cost 2 mutually exclusive and site 1 event `c` cost 1,
+  budget 1, horizon 1; `Q=1`, constant `rho_UE=3/2` and `rho_site=1` but
+  `rho_within` is `2` on `a`, `1` on `c`, so `rho_US` is 2 vs 1; budgeted
+  `P_US` `(1/2,1/2)` on `{a,c}` vs conditioned `(1/3,2/3)`, `P_UE` agrees
+  `(1/2,1/2)` (`Z_UE=2/3`, `Z_US=3/4`). C13 early termination: independent
+  one-shot `a,b` cost 1 and `c` cost 2, budget 2, horizon 2; feasible
+  `{ab,ba}`, `Z=1/3`, conditioned `(1/2,1/2)`; budgeted raw `(1/3,1/3)`,
+  `Q=2/3<1` (`c` first terminates at length 1 with mass `1/3`), constant
+  `rho_UE=rho_site=rho_US=2` (`rho_within=1`, equals `Q/Z=2` not `1/Z=3`); raw
+  weights differ from conditioned while normalized `q/Q=(1/2,1/2)` matches
+  conditioned. The E3 selection-information proof is corrected to
   `2^{-c} <= p <= N_G 2^{-c}`, equivalently `1 <= p*b_min <= N_G`
   (`b_min=2^c`); path growth L6 reads `1/64 <= 7/32 <= 35/64` and cycle
   growth L6 reads `1/512 <= 11/32 <= 53/128`. Round3Lean's one-shot
   bit-setting model matches `e3_core` (`aa`/`bb` disabled, `r>=1`), compiles
   rc0 with standard axioms only, and the Python witness `ab`,`ba` is legal in
-  all variants (no-resource, additive, nonadditive). E3 verified: 13 tests,
-  check_e3 427/0, data sha `bad63d30…`, E3_README sha `411441f3…`, manifest
-  sha `9896f67d…`. E6 separates UE/US/UH laws and shows unbounded credit from reuse of accumulated
+  all variants (no-resource, additive, nonadditive). E3 verified: 15 tests,
+  check_e3 471/0, data sha `f6a5f521…`, E3_README sha `0764a9f1…`, manifest
+  sha `61e63d24…`. E6 separates UE/US/UH laws and shows unbounded credit from reuse of accumulated
   state; E7 gives exact finite counterexamples separating GF, event/site and
   WF fairness across linearizations (W_GF2: 6 linearizations, 2 GF-fair, 4
   not), resolving Round-2 T7.
@@ -152,8 +189,10 @@
 - Writable damage can make causal geometry operationally idle on canonical
   spanning trees, but not universally: same construction cost and register
   count can yield 0 vs 1 repair after the same edge break, and additional
-  registers lower rather than raise tolerable decay in the maintenance chain.
-  Effective propagation distance is measured from the current live source set
+  registers (larger `M`) lower rather than raise tolerable decay in the
+  maintenance chain (threshold root of `(M-1)p+p^{M-1}=1` decreases with `M`;
+  at `p=1/16`, `D(14)>0` at `M=15` vs `D(19)<0` at `M=20`). Effective
+  propagation distance is measured from the current live source set
   `L(s)` (`D_prop=min_{u in L(s)}d_H(u,v)`); source-specific equality needs a
   nearest live source and executable equality additionally no install shortcut
   (complete5 `P_5`: unique-live-source graph/prop-only 4 vs constructive 2;
@@ -171,8 +210,16 @@
   cost; handled/potential/realized/effective geometry must be kept separate.
 - Adding a feasible-slice resource budget leaves `P_UH`/`P_UC` equal to the
   conditioned unrestricted laws but not `P_UE`/`P_US` in general (`1/6` vs
-  `1/5`, nonconstant `rho`); an affordable-set change alone is not sufficient
-  (`1/2` vs `1/2`, constant `rho=2`, `Z_R=1/2`).
+  `1/5`, `Q=1`, nonconstant `rho` 1 vs 3/2); an affordable-set change alone is
+  not sufficient (`1/2` vs `1/2`, constant `rho=2`, `Z_R=1/2`), constant
+  `rho_UE`/`rho_site` does not determine `P_US` (site branching `P_US
+  1/2,1/2` vs conditioned `1/3,2/3`, `P_UE` agrees), and early termination
+  `Q=2/3<1` with constant `rho=2` separates raw `(1/3,1/3)` from conditioned
+  `(1/2,1/2)` while normalized `(1/2,1/2)` agrees.
+- The Moore bound is a degree/diameter constraint `n<=M_{Delta,D}`, not a
+  blanket exclusion of diameter 2 for bounded degree: `wagner_M8` (max degree
+  3) realizes diameter 2 at all 12 registers (M=20), since `M_{3,2}=10>=8`
+  permits it.
 
 ## Open questions / Round-4 priorities
 

@@ -17,9 +17,15 @@ from e3_core import (  # noqa: E402
     AFFORDABLE_BRANCH_BUDGET,
     AFFORDABLE_BRANCH_COSTS,
     AFFORDABLE_BRANCH_HORIZON,
+    EARLY_TERMINATION_BUDGET,
+    EARLY_TERMINATION_BUDGET_COSTS,
+    EARLY_TERMINATION_HORIZON,
     FOUR_EVENT_BUDGET,
     FOUR_EVENT_BUDGET_COSTS,
     FOUR_EVENT_HORIZON,
+    SITE_BRANCHING_BUDGET,
+    SITE_BRANCHING_BUDGET_COSTS,
+    SITE_BRANCHING_HORIZON,
     GlobalBudgetWorld,
     LocalBudgetWorld,
     LocalWorld,
@@ -27,11 +33,14 @@ from e3_core import (  # noqa: E402
     TwoSiteBitWorld,
     class_partition,
     fixed_length_summary,
+    law_ratio_terms,
     legal_words_with_data,
     make_affordable_branch_world,
+    make_early_termination_budget_world,
     make_enabling_vacuity_world,
     make_four_event_budget_world,
     make_generational_world,
+    make_site_branching_budget_world,
     operational_independent,
     partition_refines,
     trace_class_analysis,
@@ -201,6 +210,10 @@ def test_counterexample_1_2_vs_1_2_affordable_set_change_not_sufficient():
     assert ce["comparison"]["renormalisation_ratios_rho_word"] == {
         "ac": "2", "bc": "2"
     }
+    assert ce["ratio_diagnostics"]["rho_UE_by_word"] == {"ac": "2", "bc": "2"}
+    assert ce["ratio_diagnostics"]["rho_US_by_word"] == {"ac": "2", "bc": "2"}
+    assert ce["ratio_diagnostics"]["Q_UE"] == "1"
+    assert ce["ratio_diagnostics"]["Q_US"] == "1"
     # Direct recomputation.
     base = make_affordable_branch_world()
     budgeted = GlobalBudgetWorld(
@@ -228,6 +241,122 @@ def test_counterexample_1_2_vs_1_2_affordable_set_change_not_sufficient():
     assert ce15["comparison"][
         "budgeted_P_UE_equals_conditioned_unrestricted_P_UE"
     ] is False
+
+
+def test_counterexample_site_branching_omits_within_site_selection():
+    ce = RESULTS["site_branching_law_ratio_counterexample"]
+    assert ce["name"].startswith("Counterexample site branching")
+    assert ce["event_costs"] == {"a": 1, "b": 2, "c": 1}
+    assert ce["budget"] == 1 and ce["horizon"] == 1
+    assert ce["unrestricted"]["word_weights_P_UE"] == {
+        "a": "1/3", "b": "1/3", "c": "1/3"
+    }
+    assert ce["unrestricted"]["word_weights_P_US"] == {
+        "a": "1/4", "b": "1/4", "c": "1/2"
+    }
+    assert ce["feasible_slice"]["conditioned_word_weights_P_US"] == {
+        "a": "1/3", "c": "2/3"
+    }
+    assert ce["feasible_slice"]["conditioned_word_weights_P_UE"] == {
+        "a": "1/2", "c": "1/2"
+    }
+    assert ce["budgeted_sequential"]["raw_word_weights_P_US"] == {
+        "a": "1/2", "c": "1/2"
+    }
+    assert ce["ratio_diagnostics"]["rho_UE_by_word"] == {
+        "a": "3/2", "c": "3/2"
+    }
+    assert ce["ratio_diagnostics"]["rho_site_by_word"] == {
+        "a": "1", "c": "1"
+    }
+    assert ce["ratio_diagnostics"]["rho_within_by_word"] == {
+        "a": "2", "c": "1"
+    }
+    assert ce["ratio_diagnostics"]["rho_US_by_word"] == {
+        "a": "2", "c": "1"
+    }
+    assert ce["comparison"]["raw_P_UE_equals_conditioned"] is True
+    assert ce["comparison"]["raw_P_US_equals_conditioned"] is False
+    assert ce["comparison"]["normalized_P_US_equals_conditioned"] is False
+    assert ce["comparison"]["TV_raw_P_US_vs_conditioned"] == "1/6"
+
+    base = make_site_branching_budget_world()
+    budgeted = GlobalBudgetWorld(
+        base, SITE_BRANCHING_BUDGET, SITE_BRANCHING_BUDGET_COSTS
+    )
+    base_recs = legal_words_with_data(base, SITE_BRANCHING_HORIZON)
+    budget_recs = legal_words_with_data(budgeted, SITE_BRANCHING_HORIZON)
+    assert {"".join(w): str(pu) for w, _s, pu, _ps, _pr in base_recs} == {
+        "a": "1/3", "b": "1/3", "c": "1/3"
+    }
+    assert {"".join(w): str(ps) for w, _s, _pu, ps, _pr in base_recs} == {
+        "a": "1/4", "b": "1/4", "c": "1/2"
+    }
+    assert {"".join(w): str(ps) for w, _s, _pu, ps, _pr in budget_recs} == {
+        "a": "1/2", "c": "1/2"
+    }
+    ra = law_ratio_terms(base, budgeted, ("a",))
+    rc = law_ratio_terms(base, budgeted, ("c",))
+    assert ra["rho_UE"] == Fraction(3, 2) and rc["rho_UE"] == Fraction(3, 2)
+    assert ra["rho_site"] == Fraction(1) and rc["rho_site"] == Fraction(1)
+    assert ra["rho_within"] == Fraction(2) and rc["rho_within"] == Fraction(1)
+    assert ra["rho_US"] == Fraction(2) and rc["rho_US"] == Fraction(1)
+    assert ra["q_UE"] == Fraction(1, 2) and ra["q_US"] == Fraction(1, 2)
+    summary = fixed_length_summary(budgeted, SITE_BRANCHING_HORIZON)
+    assert summary["P_UE_goal"] == "1/2" and summary["P_US_goal"] == "1/2"
+
+
+def test_counterexample_early_termination_separates_raw_and_normalized():
+    ce = RESULTS["early_termination_mass_counterexample"]
+    assert ce["name"].startswith("Counterexample early termination")
+    assert ce["event_costs"] == {"a": 1, "b": 1, "c": 2}
+    assert ce["budget"] == 2 and ce["horizon"] == 2
+    assert ce["feasible_slice"]["conditioned_word_weights_P_UE"] == {
+        "ab": "1/2", "ba": "1/2"
+    }
+    assert ce["budgeted_sequential"]["raw_word_weights_P_UE"] == {
+        "ab": "1/3", "ba": "1/3"
+    }
+    assert ce["budgeted_sequential"]["normalized_word_weights_P_UE"] == {
+        "ab": "1/2", "ba": "1/2"
+    }
+    assert ce["budgeted_sequential"]["completion_mass_Q_P_UE"] == "2/3"
+    assert ce["ratio_diagnostics"]["rho_UE_by_word"] == {"ab": "2", "ba": "2"}
+    assert ce["ratio_diagnostics"]["rho_US_by_word"] == {"ab": "2", "ba": "2"}
+    assert ce["ratio_diagnostics"]["rho_equals_reciprocal_Z_UE"] is False
+    assert ce["comparison"]["raw_P_UE_equals_conditioned"] is False
+    assert ce["comparison"]["normalized_P_UE_equals_conditioned"] is True
+    assert ce["comparison"]["TV_raw_P_UE_vs_conditioned"] == "1/6"
+    assert ce["comparison"]["TV_normalized_P_UE_vs_conditioned"] == "0"
+
+    base = make_early_termination_budget_world()
+    budgeted = GlobalBudgetWorld(
+        base, EARLY_TERMINATION_BUDGET, EARLY_TERMINATION_BUDGET_COSTS
+    )
+    base_recs = legal_words_with_data(base, EARLY_TERMINATION_HORIZON)
+    budget_recs = legal_words_with_data(budgeted, EARLY_TERMINATION_HORIZON)
+    assert len(base_recs) == 6 and len(budget_recs) == 2
+    assert { "".join(w): str(pu) for w, _s, pu, _ps, _pr in base_recs } == {
+        "ab": "1/6", "ac": "1/6", "ba": "1/6",
+        "bc": "1/6", "ca": "1/6", "cb": "1/6",
+    }
+    budget_weights = {
+        "".join(w): ps for w, _s, _pu, ps, _pr in budget_recs
+    }
+    assert budget_weights == {"ab": Fraction(1, 3), "ba": Fraction(1, 3)}
+    assert sum(budget_weights.values(), Fraction(0)) == Fraction(2, 3)
+    assert Fraction(1) - sum(budget_weights.values(), Fraction(0)) == Fraction(1, 3)
+    r = law_ratio_terms(base, budgeted, ("a", "b"))
+    assert r["rho_UE"] == Fraction(2) and r["rho_site"] == Fraction(2)
+    assert r["rho_within"] == Fraction(1) and r["rho_US"] == Fraction(2)
+    after_c = budgeted.apply(budgeted.initial, "c")
+    assert after_c is not None and after_c[1] == 0
+    assert budgeted.enabled(after_c) == ()
+    summary = fixed_length_summary(budgeted, EARLY_TERMINATION_HORIZON)
+    assert summary["legal_word_count"] == 2
+    assert summary["goal_word_count"] == 2
+    # The summary's P_UE_goal is the raw product sum (2/3), not normalized by Q.
+    assert summary["P_UE_goal"] == "2/3"
 
 
 def test_nonadditive_resource_splits_class():

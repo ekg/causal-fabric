@@ -31,6 +31,16 @@ Contents
       site;
     - ``P_UH`` uniform over legal fixed-length histories (words);
     - ``P_UC`` uniform over causal-equivalence classes of legal words.
+* Audit counterexample worlds for Theorem 1(4):
+    - ``make_site_branching_budget_world``: constant event-count ``rho_UE`` and
+      site-count ``rho_site`` but site-dependent within-site factor, so P_US
+      differs from conditioned while P_UE agrees;
+    - ``make_early_termination_budget_world``: constant ``rho`` with early
+      termination mass Q<1, separating raw sequential weights from conditioned
+      weights while normalized weights agree;
+    - ``law_ratio_terms``: exact prefix ratio products rho_UE, rho_site,
+      rho_within, rho_US and the identities q_UE=P_UE*rho_UE,
+      q_US=P_US*rho_US for a resource-feasible word.
 * Causal equivalence: union-find over legal fixed-length words, merging words
   that differ by an adjacent swap of two event occurrences that are
   *operationally independent* at the actual prefix state: both orders are
@@ -297,6 +307,27 @@ AFFORDABLE_BRANCH_COSTS: Dict[str, int] = {"a": 1, "b": 1, "c": 1, "d": 2}
 AFFORDABLE_BRANCH_BUDGET = 2
 AFFORDABLE_BRANCH_HORIZON = 2
 
+# Costs and geometry of the audit counterexample for within-site P_US branching
+# (README C12): two events a (cost 1) and b (cost 2) at site 0, one event c
+# (cost 1) at site 1; budget 1, horizon 1.  Event-count ratio is constant 3/2
+# and site-count ratio is constant 1 on the feasible words {a,c}, but P_US
+# differs (sequential 1/2,1/2 vs conditioned 1/3,2/3) because the within-site
+# factor at site 0 is 2/1 while at site 1 it is 1/1.
+SITE_BRANCHING_BUDGET_COSTS: Dict[str, int] = {"a": 1, "b": 2, "c": 1}
+SITE_BRANCHING_BUDGET = 1
+SITE_BRANCHING_HORIZON = 1
+
+# Costs and geometry of the audit counterexample for early termination mass
+# (README C13): three independent one-shot events a,b (cost 1 each) and c
+# (cost 2); budget 2, horizon 2.  The event-count ratio rho_UE=2 is constant on
+# the feasible words {ab,ba}, yet raw sequential weights (1/3,1/3) differ from
+# conditioned unrestricted weights (1/2,1/2) because after c first the budget is
+# exhausted and the process terminates at length 1 with mass 1/3.  Completion
+# mass Q=2/3 and Z_R=1/3, so the constant rho is Q/Z_R, not 1/Z_R.
+EARLY_TERMINATION_BUDGET_COSTS: Dict[str, int] = {"a": 1, "b": 1, "c": 2}
+EARLY_TERMINATION_BUDGET = 2
+EARLY_TERMINATION_HORIZON = 2
+
 
 def make_four_event_budget_world() -> LocalWorld:
     """Four independent one-shot events on four sites for Counterexample 1/6 vs 1/5.
@@ -370,6 +401,73 @@ def make_affordable_branch_world() -> LocalWorld:
         description=(
             "four-action branching world: root a,b (cost 1 each), continuations "
             "c (cost 1), d (cost 2); budget 2 removes d from each branch"
+        ),
+    )
+
+
+def make_site_branching_budget_world() -> LocalWorld:
+    """Two events at site 0 and one event at site 1 (README C12).
+
+    Events ``a`` (cost 1) and ``b`` (cost 2) write site 0 and are mutually
+    exclusive (``a: 0->1``, ``b: 0->2``, enabled only at site value 0); event
+    ``c`` (cost 1) writes site 1 independently (``c: 0->1``).  Initial state
+    ``(0, 0)``; budget 1, horizon 1; goal = site 0 value 1 (``a`` fired).
+    Feasible words are ``a`` and ``c``.  On them the event-count ratio
+    ``rho_UE=3/2`` and site-count ratio ``rho_site=1`` are both constant, but
+    the within-site ratio is 2 on ``a`` and 1 on ``c``, so ``rho_US`` is
+    nonconstant and budgeted P_US puts 1/2 on each of ``a,c`` while conditioned
+    unrestricted P_US puts 1/3 on ``a`` and 2/3 on ``c``.
+    """
+    events: Dict[str, EventSpec] = {
+        "a": EventSpec("a", (0,), 0, lambda reads, old: 1 if old == 0 else None),
+        "b": EventSpec("b", (0,), 0, lambda reads, old: 2 if old == 0 else None),
+        "c": EventSpec("c", (1,), 1, lambda reads, old: 1 if old == 0 else None),
+    }
+    return LocalWorld(
+        n=2,
+        initial=(0, 0),
+        events=events,
+        goal=lambda s: s[0] == 1,
+        description=(
+            "site 0 has events a (cost 1), b (cost 2); site 1 has event c "
+            "(cost 1); budget 1, horizon 1, goal = a fired"
+        ),
+    )
+
+
+def make_early_termination_budget_world() -> LocalWorld:
+    """Three independent one-shot events a,b (cost 1), c (cost 2) (README C13).
+
+    Events ``a,b,c`` write sites 0,1,2 and are one-shot (enabled iff their site
+    is 0).  Initial state ``(0,0,0)``; budget 2, horizon 2; goal = sites 0 and
+    1 both active (``a`` and ``b`` fired).  Unrestricted length-2 words are all
+    six ordered pairs of distinct events (each P_UE=P_US=1/6); the feasible
+    slice (cost <= 2) is ``{ab, ba}`` with unrestricted mass Z_R=1/3 and
+    conditioned weights 1/2 each.  Under sequential budgeted selection ``a``,
+    ``b``, ``c`` are all initially affordable, so ``ab`` and ``ba`` each get raw
+    weight 1/3, while ``c`` first exhausts the budget (remaining 0) and
+    terminates at length 1 with mass 1/3; completion mass Q_R=2/3.  The ratio
+    ``rho_UE=rho_US=2`` is constant on the feasible words, but raw sequential
+    weights (1/3,1/3) differ from conditioned weights (1/2,1/2); normalized
+    sequential weights (1/2,1/2) coincide with conditioned.
+    """
+    events: Dict[str, EventSpec] = {}
+    for name, site in (("a", 0), ("b", 1), ("c", 2)):
+        events[name] = EventSpec(
+            name,
+            (site,),
+            site,
+            lambda reads, old: 1 if old == 0 else None,
+        )
+    return LocalWorld(
+        n=3,
+        initial=(0, 0, 0),
+        events=events,
+        goal=lambda s: s[0] == 1 and s[1] == 1,
+        description=(
+            "three independent one-shot events a,b (cost 1) and c (cost 2); "
+            "budget 2, horizon 2, goal = sites 0 and 1 active; c first "
+            "terminates early with mass 1/3"
         ),
     )
 
@@ -764,6 +862,81 @@ def prefix_site_probability(world: ScheduledWorld, word: Sequence[str]) -> Fract
         p *= Fraction(1, len(by_site) * len(by_site[site]))
         state = world.apply(state, a)
     return p
+
+
+def law_ratio_terms(
+    base: LocalWorld,
+    budgeted: ScheduledWorld,
+    word: Sequence[str],
+) -> Dict[str, Fraction]:
+    """Exact prefix ratio products for a resource-feasible word.
+
+    Walks the base world and a resource wrapper in parallel along ``word`` and
+    returns the unrestricted per-word weights ``P_UE``, ``P_US``, the sequential
+    budgeted products ``q_UE``, ``q_US``, and the ratio products
+
+    - ``rho_UE`` = prod_t |E(s_t)| / |A(s_t,r_t)|,
+    - ``rho_site`` = prod_t |S(s_t)| / |S_A(s_t,r_t)|,
+    - ``rho_within`` = prod_t |E_{e_t}(s_t)| / |A_{e_t}(s_t,r_t)|,
+    - ``rho_US`` = ``rho_site`` * ``rho_within``.
+
+    The identities ``q_UE = P_UE * rho_UE`` and ``q_US = P_US * rho_US`` are
+    asserted exactly.  ``word`` must be legal in ``base`` and affordable/legal
+    in ``budgeted`` (e.g. a feasible word of the additive-budget slice).
+    """
+    bstate: Any = base.initial
+    rstate: Any = budgeted.initial
+    p_ue = Fraction(1)
+    p_us = Fraction(1)
+    q_ue = Fraction(1)
+    q_us = Fraction(1)
+    rho_ue = Fraction(1)
+    rho_site = Fraction(1)
+    rho_within = Fraction(1)
+    for a in word:
+        ben = base.enabled(bstate)
+        aen = budgeted.enabled(rstate)
+        if a not in ben:
+            raise ValueError(f"word not legal in base world: {a}")
+        if a not in aen:
+            raise ValueError(f"word not legal in budgeted world: {a}")
+        b_by_site: Dict[int, List[str]] = defaultdict(list)
+        for e in ben:
+            b_by_site[base.site(e)].append(e)
+        a_by_site: Dict[int, List[str]] = defaultdict(list)
+        for e in aen:
+            a_by_site[budgeted.site(e)].append(e)
+        site = base.site(a)
+        if budgeted.site(a) != site:
+            raise AssertionError("base and budgeted site assignment differ")
+        b_site_events = b_by_site[site]
+        a_site_events = a_by_site[site]
+        p_ue *= Fraction(1, len(ben))
+        q_ue *= Fraction(1, len(aen))
+        p_us *= Fraction(1, len(b_by_site) * len(b_site_events))
+        q_us *= Fraction(1, len(a_by_site) * len(a_site_events))
+        rho_ue *= Fraction(len(ben), len(aen))
+        rho_site *= Fraction(len(b_by_site), len(a_by_site))
+        rho_within *= Fraction(len(b_site_events), len(a_site_events))
+        bstate = base.apply(bstate, a)
+        rstate = budgeted.apply(rstate, a)
+        if bstate is None or rstate is None:
+            raise AssertionError("feasible word became illegal")
+    rho_us = rho_site * rho_within
+    if p_ue * rho_ue != q_ue:
+        raise AssertionError("P_UE * rho_UE != q_UE")
+    if p_us * rho_us != q_us:
+        raise AssertionError("P_US * rho_US != q_US")
+    return {
+        "P_UE": p_ue,
+        "P_US": p_us,
+        "q_UE": q_ue,
+        "q_US": q_us,
+        "rho_UE": rho_ue,
+        "rho_site": rho_site,
+        "rho_within": rho_within,
+        "rho_US": rho_us,
+    }
 
 
 def _causal_partition_indices(

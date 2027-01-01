@@ -16,10 +16,13 @@ Generates ``data/e3_results.json`` with exact rational/integer results for:
     constraints raising goal probability, shared additive budgets preserving
     operational classes/P_UC on the feasible slice (but NOT preserving P_UE/P_US
     by restriction: exact Counterexample 1/6 vs 1/5; affordability-set change
-    alone is not sufficient: Counterexample 1/2 vs 1/2), serialisation collapsing
-    classes and trapping on no-op disrupts, non-additive resource updates
-    splitting classes, single-site budget deficits with equal total budget but
-    unequal viability;
+    alone is not sufficient: Counterexample 1/2 vs 1/2; event-count and
+    site-count ratio constancy omits within-site P_US selection: exact
+    Counterexample site branching; constant ratio with early termination mass
+    separates raw from normalized sequential weights: exact Counterexample
+    early termination), serialisation collapsing classes and trapping on no-op
+    disrupts, non-additive resource updates splitting classes, single-site
+    budget deficits with equal total budget but unequal viability;
   * selection-information (UE sandwich) accounting for every goal-bearing
     scenario.
 
@@ -49,9 +52,15 @@ from e3_core import (  # noqa: E402
     AFFORDABLE_BRANCH_BUDGET,
     AFFORDABLE_BRANCH_COSTS,
     AFFORDABLE_BRANCH_HORIZON,
+    EARLY_TERMINATION_BUDGET,
+    EARLY_TERMINATION_BUDGET_COSTS,
+    EARLY_TERMINATION_HORIZON,
     FOUR_EVENT_BUDGET,
     FOUR_EVENT_BUDGET_COSTS,
     FOUR_EVENT_HORIZON,
+    SITE_BRANCHING_BUDGET,
+    SITE_BRANCHING_BUDGET_COSTS,
+    SITE_BRANCHING_HORIZON,
     GlobalBudgetWorld,
     LocalBudgetWorld,
     LocalWorld,
@@ -60,13 +69,16 @@ from e3_core import (  # noqa: E402
     TwoSiteBitWorld,
     class_partition,
     fixed_length_summary,
+    law_ratio_terms,
     legal_words,
     legal_words_with_data,
     log2_approx,
     make_affordable_branch_world,
+    make_early_termination_budget_world,
     make_enabling_vacuity_world,
     make_four_event_budget_world,
     make_generational_world,
+    make_site_branching_budget_world,
     operational_independent,
     partition_refines,
     terminal_histories,
@@ -637,6 +649,22 @@ def main() -> None:
     ce_cond_weight_values = sorted(
         {v for v in ce_cond_weights_by_word.values()}
     )
+    ce_ratio_by_word = {
+        "".join(r[0]): law_ratio_terms(ce_base, ce_budgeted_world, r[0])
+        for r in ce_feasible_recs
+    }
+    ce_q_ue = sum((r[2] for r in ce_budget_recs), Fraction(0))
+    ce_q_us = sum((r[3] for r in ce_budget_recs), Fraction(0))
+    if ce_q_ue != Fraction(1) or ce_q_us != Fraction(1):
+        raise AssertionError("counterexample 1/6 vs 1/5 completion mass should be 1")
+    if {t["rho_UE"] for t in ce_ratio_by_word.values()} != {
+        Fraction(1), Fraction(3, 2)
+    }:
+        raise AssertionError("counterexample 1/6 vs 1/5 rho_UE values should be 1,3/2")
+    if {t["rho_US"] for t in ce_ratio_by_word.values()} != {
+        Fraction(1), Fraction(3, 2)
+    }:
+        raise AssertionError("counterexample 1/6 vs 1/5 rho_US values should be 1,3/2")
     if ce_unrestricted_pue_all != Fraction(1, 6):
         raise AssertionError("unrestricted target P_UE should be 1/6")
     if ce_cond_pue_target != Fraction(1, 5):
@@ -739,6 +767,42 @@ def main() -> None:
                 "feasible word (1/12)/(5/6)=1/10 instead."
             ),
         },
+        "ratio_diagnostics": {
+            "rho_UE_by_word": {
+                w: fstr(t["rho_UE"]) for w, t in ce_ratio_by_word.items()
+            },
+            "rho_site_by_word": {
+                w: fstr(t["rho_site"]) for w, t in ce_ratio_by_word.items()
+            },
+            "rho_within_by_word": {
+                w: fstr(t["rho_within"]) for w, t in ce_ratio_by_word.items()
+            },
+            "rho_US_by_word": {
+                w: fstr(t["rho_US"]) for w, t in ce_ratio_by_word.items()
+            },
+            "rho_UE_values": sorted(
+                {fstr(t["rho_UE"]) for t in ce_ratio_by_word.values()},
+                key=Fraction,
+            ),
+            "rho_US_values": sorted(
+                {fstr(t["rho_US"]) for t in ce_ratio_by_word.values()},
+                key=Fraction,
+            ),
+            "rho_UE_constant": False,
+            "rho_US_constant": False,
+            "Z_UE": fstr(ce_feasible_pue_mass),
+            "Z_US": fstr(ce_feasible_pus_mass),
+            "Q_UE": fstr(ce_q_ue),
+            "Q_US": fstr(ce_q_us),
+            "reciprocal_Z_UE": fstr(Fraction(1) / ce_feasible_pue_mass),
+            "reciprocal_Z_US": fstr(Fraction(1) / ce_feasible_pus_mass),
+            "rho_equals_reciprocal_Z_UE": False,
+            "rho_US_equals_reciprocal_Z_US": False,
+            "raw_UE_equals_conditioned": False,
+            "raw_US_equals_conditioned": False,
+            "normalized_UE_equals_conditioned": False,
+            "normalized_US_equals_conditioned": False,
+        },
     }
 
     # ------------------------------------------------------------------
@@ -834,6 +898,18 @@ def main() -> None:
         raise AssertionError("conditional and budgeted scalar goal probabilities should both be 1")
     if ce2_tv != Fraction(0):
         raise AssertionError("budgeted and conditioned laws should coincide exactly")
+    ce2_ratio_by_word = {
+        "".join(r[0]): law_ratio_terms(ce2_base, ce2_budgeted, r[0])
+        for r in ce2_budget_recs
+    }
+    ce2_q_ue = sum((r[2] for r in ce2_budget_recs), Fraction(0))
+    ce2_q_us = sum((r[3] for r in ce2_budget_recs), Fraction(0))
+    if ce2_q_ue != Fraction(1) or ce2_q_us != Fraction(1):
+        raise AssertionError("counterexample 1/2 vs 1/2 completion mass should be 1")
+    if {t["rho_UE"] for t in ce2_ratio_by_word.values()} != {Fraction(2)}:
+        raise AssertionError("counterexample 1/2 vs 1/2 rho_UE should be constant 2")
+    if {t["rho_US"] for t in ce2_ratio_by_word.values()} != {Fraction(2)}:
+        raise AssertionError("counterexample 1/2 vs 1/2 rho_US should be constant 2")
     results["affordable_set_change_law_equality_counterexample"] = {
         "id": "counterexample_1_2_vs_1_2_affordable_set_change_not_sufficient",
         "name": "Counterexample 1/2 vs 1/2",
@@ -895,16 +971,703 @@ def main() -> None:
             },
             "feasible_unrestricted_mass_Z_R": fstr(ce2_feasible_pue_mass),
         },
+        "ratio_diagnostics": {
+            "rho_UE_by_word": {
+                w: fstr(t["rho_UE"]) for w, t in ce2_ratio_by_word.items()
+            },
+            "rho_site_by_word": {
+                w: fstr(t["rho_site"]) for w, t in ce2_ratio_by_word.items()
+            },
+            "rho_within_by_word": {
+                w: fstr(t["rho_within"]) for w, t in ce2_ratio_by_word.items()
+            },
+            "rho_US_by_word": {
+                w: fstr(t["rho_US"]) for w, t in ce2_ratio_by_word.items()
+            },
+            "rho_UE_constant": True,
+            "rho_US_constant": True,
+            "Z_UE": fstr(ce2_feasible_pue_mass),
+            "Z_US": "1/2",
+            "Q_UE": fstr(ce2_q_ue),
+            "Q_US": fstr(ce2_q_us),
+            "reciprocal_Z_UE": fstr(Fraction(1) / ce2_feasible_pue_mass),
+            "reciprocal_Z_US": "2",
+            "rho_equals_reciprocal_Z_UE": True,
+            "rho_US_equals_reciprocal_Z_US": True,
+            "raw_UE_equals_conditioned": True,
+            "raw_US_equals_conditioned": True,
+            "normalized_UE_equals_conditioned": True,
+            "normalized_US_equals_conditioned": True,
+        },
         "qualification": (
-            "For a feasible word w, budgeted P_UE(w) = prod_t 1/|A(s_t,r_t)| "
-            "and conditioned unrestricted P_UE(w) = (prod_t 1/|E(s_t)|)/Z_R, "
-            "so equality for every feasible word holds iff the ratio "
-            "rho(w) = prod_t |E(s_t)|/|A(s_t,r_t)| is constant over feasible "
-            "words (and then equals 1/Z_R). An affordable-set change makes "
-            "rho(w)>1 on some word but can still be constant: here rho(ac)=" 
-            "rho(bc)=2 and Z_R=1/2, so both laws assign 1/2 to ac and bc. "
-            "Counterexample 1/6 vs 1/5 has nonconstant rho (1 vs 3/2), which "
-            "is why its conditioned law differs."
+            "Exact condition (corrected): for a feasible word w, budgeted "
+            "q_UE(w) = prod_t 1/|A(s_t,r_t)| = P_UE(w)*rho_UE(w) with "
+            "rho_UE(w)=prod_t |E(s_t)|/|A(s_t,r_t)|; similarly budgeted "
+            "q_US(w) = P_US(w)*rho_US(w) where rho_US(w)=prod_t "
+            "[|S(s_t)|*|E_{e_t}(s_t)|]/[|S_A(s_t,r_t)|*|A_{e_t}(s_t,r_t)|] "
+            "= rho_site(w)*rho_within(w). Raw sequential weights equal "
+            "conditioned weights P(w)/Z_R iff rho(w)=1/Z_R on the feasible "
+            "slice (so completion mass Q_R=1); normalized fixed-horizon weights "
+            "q(w)/Q_R equal conditioned weights iff rho(w) is constant over "
+            "feasible words (then the constant is Q_R/Z_R, not necessarily "
+            "1/Z_R). Here rho_UE=rho_US=2 is constant, Q_UE=Q_US=1 and "
+            "Z_R=1/2, so raw and normalized budgeted laws both assign 1/2 to "
+            "ac and bc. Counterexample 1/6 vs 1/5 has nonconstant rho_UE="
+            "rho_US (1 vs 3/2), Q=1, and differs; Counterexample site "
+            "branching has constant rho_UE and rho_site but nonconstant "
+            "rho_US; Counterexample early termination has constant rho but "
+            "Q=2/3<1, separating raw from normalized equality."
+        ),
+    }
+
+    # ------------------------------------------------------------------
+    # D4. Counterexample site branching: constant event-count and site-count
+    # ratios omit within-site P_US selection.  Two events a (cost 1), b
+    # (cost 2) at site 0 and one event c (cost 1) at site 1; budget 1,
+    # horizon 1; goal = a fired.  Feasible words {a,c}; rho_UE=3/2 and
+    # rho_site=1 are constant, but rho_US differs (2 on a, 1 on c).
+    # ------------------------------------------------------------------
+    ce3_base = make_site_branching_budget_world()
+    ce3_costs = dict(SITE_BRANCHING_BUDGET_COSTS)
+    ce3_budget = SITE_BRANCHING_BUDGET
+    ce3_horizon = SITE_BRANCHING_HORIZON
+    ce3_budgeted = GlobalBudgetWorld(ce3_base, ce3_budget, ce3_costs)
+    ce3_base_recs = legal_words_with_data(ce3_base, ce3_horizon)
+    ce3_budget_recs = legal_words_with_data(ce3_budgeted, ce3_horizon)
+
+    def ce3_word_cost(word: Tuple[str, ...]) -> int:
+        return sum(ce3_costs[a] for a in word)
+
+    def ce3_base_goal(states: Tuple[Any, ...]) -> bool:
+        return ce3_base.goal(states[-1])
+
+    def ce3_budget_goal(states: Tuple[Any, ...]) -> bool:
+        return ce3_budgeted.goal(states[-1])
+
+    ce3_feasible_recs = [
+        r for r in ce3_base_recs if ce3_word_cost(r[0]) <= ce3_budget
+    ]
+    ce3_feasible_words = [r[0] for r in ce3_feasible_recs]
+    ce3_budget_words = [r[0] for r in ce3_budget_recs]
+    if {tuple(w) for w in ce3_budget_words} != {
+        tuple(w) for w in ce3_feasible_words
+    }:
+        raise AssertionError(
+            "site-branching: resource-legal words differ from feasible slice"
+        )
+    ce3_feasible_keys = sorted("".join(w) for w in ce3_feasible_words)
+    ce3_base_pue_by_word = {
+        "".join(w): pu for w, _st, pu, _ps, _pr in ce3_base_recs
+    }
+    ce3_base_pus_by_word = {
+        "".join(w): ps for w, _st, _pu, ps, _pr in ce3_base_recs
+    }
+    ce3_budget_pue_by_word = {
+        "".join(w): pu for w, _st, pu, _ps, _pr in ce3_budget_recs
+    }
+    ce3_budget_pus_by_word = {
+        "".join(w): ps for w, _st, _pu, ps, _pr in ce3_budget_recs
+    }
+    ce3_z_ue = sum((r[2] for r in ce3_feasible_recs), Fraction(0))
+    ce3_z_us = sum((r[3] for r in ce3_feasible_recs), Fraction(0))
+    ce3_cond_pue_by_word = {
+        k: ce3_base_pue_by_word[k] / ce3_z_ue for k in ce3_feasible_keys
+    }
+    ce3_cond_pus_by_word = {
+        k: ce3_base_pus_by_word[k] / ce3_z_us for k in ce3_feasible_keys
+    }
+    ce3_q_ue = sum((r[2] for r in ce3_budget_recs), Fraction(0))
+    ce3_q_us = sum((r[3] for r in ce3_budget_recs), Fraction(0))
+    ce3_norm_pue_by_word = {
+        k: ce3_budget_pue_by_word[k] / ce3_q_ue for k in ce3_feasible_keys
+    }
+    ce3_norm_pus_by_word = {
+        k: ce3_budget_pus_by_word[k] / ce3_q_us for k in ce3_feasible_keys
+    }
+    ce3_ratio_by_word = {
+        "".join(w): law_ratio_terms(ce3_base, ce3_budgeted, w)
+        for w in ce3_budget_words
+    }
+    ce3_rho_ue_values = {
+        t["rho_UE"] for t in ce3_ratio_by_word.values()
+    }
+    ce3_rho_site_values = {
+        t["rho_site"] for t in ce3_ratio_by_word.values()
+    }
+    ce3_rho_within_values = {
+        t["rho_within"] for t in ce3_ratio_by_word.values()
+    }
+    ce3_rho_us_values = {
+        t["rho_US"] for t in ce3_ratio_by_word.values()
+    }
+    ce3_unrestricted_goal_word_count = sum(
+        1 for r in ce3_base_recs if ce3_base_goal(r[1])
+    )
+    ce3_unrestricted_goal_pue = sum(
+        (r[2] for r in ce3_base_recs if ce3_base_goal(r[1])), Fraction(0)
+    )
+    ce3_unrestricted_goal_pus = sum(
+        (r[3] for r in ce3_base_recs if ce3_base_goal(r[1])), Fraction(0)
+    )
+    ce3_cond_goal_pue = sum(
+        (r[2] for r in ce3_feasible_recs if ce3_base_goal(r[1])), Fraction(0)
+    ) / ce3_z_ue
+    ce3_cond_goal_pus = sum(
+        (r[3] for r in ce3_feasible_recs if ce3_base_goal(r[1])), Fraction(0)
+    ) / ce3_z_us
+    ce3_budget_goal_pue_raw = sum(
+        (r[2] for r in ce3_budget_recs if ce3_budget_goal(r[1])), Fraction(0)
+    )
+    ce3_budget_goal_pus_raw = sum(
+        (r[3] for r in ce3_budget_recs if ce3_budget_goal(r[1])), Fraction(0)
+    )
+    ce3_budget_goal_pue_norm = ce3_budget_goal_pue_raw / ce3_q_ue
+    ce3_budget_goal_pus_norm = ce3_budget_goal_pus_raw / ce3_q_us
+    ce3_tv_raw_pus = sum(
+        (
+            abs(ce3_budget_pus_by_word[k] - ce3_cond_pus_by_word[k])
+            for k in ce3_feasible_keys
+        ),
+        Fraction(0),
+    ) / 2
+    ce3_tv_norm_pus = sum(
+        (
+            abs(ce3_norm_pus_by_word[k] - ce3_cond_pus_by_word[k])
+            for k in ce3_feasible_keys
+        ),
+        Fraction(0),
+    ) / 2
+
+    if set(ce3_base_pue_by_word) != {"a", "b", "c"}:
+        raise AssertionError("site-branching: unexpected base words")
+    if ce3_base_pue_by_word != {
+        "a": Fraction(1, 3),
+        "b": Fraction(1, 3),
+        "c": Fraction(1, 3),
+    }:
+        raise AssertionError("site-branching: base P_UE weights mismatch")
+    if ce3_base_pus_by_word != {
+        "a": Fraction(1, 4),
+        "b": Fraction(1, 4),
+        "c": Fraction(1, 2),
+    }:
+        raise AssertionError("site-branching: base P_US weights mismatch")
+    if ce3_feasible_keys != ["a", "c"]:
+        raise AssertionError("site-branching: feasible slice should be a,c")
+    if ce3_z_ue != Fraction(2, 3) or ce3_z_us != Fraction(3, 4):
+        raise AssertionError("site-branching: feasible masses mismatch")
+    if ce3_cond_pue_by_word != {"a": Fraction(1, 2), "c": Fraction(1, 2)}:
+        raise AssertionError("site-branching: conditioned P_UE mismatch")
+    if ce3_cond_pus_by_word != {"a": Fraction(1, 3), "c": Fraction(2, 3)}:
+        raise AssertionError("site-branching: conditioned P_US mismatch")
+    if ce3_budget_pue_by_word != {"a": Fraction(1, 2), "c": Fraction(1, 2)}:
+        raise AssertionError("site-branching: budgeted P_UE mismatch")
+    if ce3_budget_pus_by_word != {"a": Fraction(1, 2), "c": Fraction(1, 2)}:
+        raise AssertionError("site-branching: budgeted P_US mismatch")
+    if ce3_q_ue != Fraction(1) or ce3_q_us != Fraction(1):
+        raise AssertionError("site-branching: completion mass should be 1")
+    if ce3_rho_ue_values != {Fraction(3, 2)}:
+        raise AssertionError("site-branching: rho_UE should be constant 3/2")
+    if ce3_rho_site_values != {Fraction(1)}:
+        raise AssertionError("site-branching: rho_site should be constant 1")
+    if ce3_rho_within_values != {Fraction(1), Fraction(2)}:
+        raise AssertionError("site-branching: rho_within should be 1 and 2")
+    if ce3_rho_us_values != {Fraction(1), Fraction(2)}:
+        raise AssertionError("site-branching: rho_US should be 1 and 2")
+    ce3_raw_ue_eq = all(
+        ce3_budget_pue_by_word[k] == ce3_base_pue_by_word[k] / ce3_z_ue
+        for k in ce3_feasible_keys
+    )
+    ce3_raw_us_eq = all(
+        ce3_budget_pus_by_word[k] == ce3_base_pus_by_word[k] / ce3_z_us
+        for k in ce3_feasible_keys
+    )
+    ce3_norm_ue_eq = all(
+        ce3_norm_pue_by_word[k] == ce3_cond_pue_by_word[k]
+        for k in ce3_feasible_keys
+    )
+    ce3_norm_us_eq = all(
+        ce3_norm_pus_by_word[k] == ce3_cond_pus_by_word[k]
+        for k in ce3_feasible_keys
+    )
+    if not (ce3_raw_ue_eq and ce3_norm_ue_eq):
+        raise AssertionError("site-branching: P_UE should agree")
+    if not (not ce3_raw_us_eq and not ce3_norm_us_eq):
+        raise AssertionError("site-branching: P_US should differ")
+    if (
+        ce3_unrestricted_goal_word_count != 1
+        or ce3_unrestricted_goal_pue != Fraction(1, 3)
+        or ce3_unrestricted_goal_pus != Fraction(1, 4)
+        or ce3_cond_goal_pue != Fraction(1, 2)
+        or ce3_cond_goal_pus != Fraction(1, 3)
+        or ce3_budget_goal_pue_raw != Fraction(1, 2)
+        or ce3_budget_goal_pus_raw != Fraction(1, 2)
+        or ce3_budget_goal_pue_norm != Fraction(1, 2)
+        or ce3_budget_goal_pus_norm != Fraction(1, 2)
+    ):
+        raise AssertionError("site-branching: goal probabilities mismatch")
+    if ce3_tv_raw_pus != Fraction(1, 6) or ce3_tv_norm_pus != Fraction(1, 6):
+        raise AssertionError("site-branching: P_US TV should be 1/6")
+
+    results["site_branching_law_ratio_counterexample"] = {
+        "id": "counterexample_site_branching_ratio_omits_within_site_selection",
+        "name": (
+            "Counterexample site branching (P_UE 1/2=1/2; P_US 1/2 vs 1/3,2/3)"
+        ),
+        "statement": (
+            "A constant event-count ratio rho_UE and a constant site-count "
+            "ratio rho_site do not imply P_US equals the conditioned "
+            "unrestricted law: the within-site factor depends on the chosen "
+            "site. On feasible words {a,c}, budgeted P_US gives (1/2,1/2) "
+            "while conditioned P_US gives (1/3,2/3); P_UE agrees at (1/2,1/2)."
+        ),
+        "event_costs": dict(ce3_costs),
+        "budget": ce3_budget,
+        "horizon": ce3_horizon,
+        "goal": "site 0 active via a (site 0 value 1)",
+        "unrestricted": {
+            "legal_word_count": len(ce3_base_recs),
+            "goal_word_count": ce3_unrestricted_goal_word_count,
+            "word_weights_P_UE": {
+                k: fstr(v) for k, v in ce3_base_pue_by_word.items()
+            },
+            "word_weights_P_US": {
+                k: fstr(v) for k, v in ce3_base_pus_by_word.items()
+            },
+            "goal_probability_P_UE": fstr(ce3_unrestricted_goal_pue),
+            "goal_probability_P_US": fstr(ce3_unrestricted_goal_pus),
+        },
+        "feasible_slice": {
+            "feasible_word_count": len(ce3_feasible_recs),
+            "feasible_words": ce3_feasible_keys,
+            "unrestricted_P_UE_mass_Z": fstr(ce3_z_ue),
+            "unrestricted_P_US_mass_Z": fstr(ce3_z_us),
+            "conditioned_word_weights_P_UE": {
+                k: fstr(v) for k, v in ce3_cond_pue_by_word.items()
+            },
+            "conditioned_word_weights_P_US": {
+                k: fstr(v) for k, v in ce3_cond_pus_by_word.items()
+            },
+            "conditioned_goal_probability_P_UE": fstr(ce3_cond_goal_pue),
+            "conditioned_goal_probability_P_US": fstr(ce3_cond_goal_pus),
+        },
+        "budgeted_sequential": {
+            "legal_word_count": len(ce3_budget_recs),
+            "raw_word_weights_P_UE": {
+                k: fstr(v) for k, v in ce3_budget_pue_by_word.items()
+            },
+            "raw_word_weights_P_US": {
+                k: fstr(v) for k, v in ce3_budget_pus_by_word.items()
+            },
+            "completion_mass_Q_P_UE": fstr(ce3_q_ue),
+            "completion_mass_Q_P_US": fstr(ce3_q_us),
+            "normalized_word_weights_P_UE": {
+                k: fstr(v) for k, v in ce3_norm_pue_by_word.items()
+            },
+            "normalized_word_weights_P_US": {
+                k: fstr(v) for k, v in ce3_norm_pus_by_word.items()
+            },
+            "goal_probability_raw_P_UE": fstr(ce3_budget_goal_pue_raw),
+            "goal_probability_raw_P_US": fstr(ce3_budget_goal_pus_raw),
+            "goal_probability_normalized_P_UE": fstr(ce3_budget_goal_pue_norm),
+            "goal_probability_normalized_P_US": fstr(ce3_budget_goal_pus_norm),
+        },
+        "ratio_diagnostics": {
+            "rho_UE_by_word": {
+                k: fstr(t["rho_UE"]) for k, t in ce3_ratio_by_word.items()
+            },
+            "rho_site_by_word": {
+                k: fstr(t["rho_site"]) for k, t in ce3_ratio_by_word.items()
+            },
+            "rho_within_by_word": {
+                k: fstr(t["rho_within"]) for k, t in ce3_ratio_by_word.items()
+            },
+            "rho_US_by_word": {
+                k: fstr(t["rho_US"]) for k, t in ce3_ratio_by_word.items()
+            },
+            "rho_UE_constant": True,
+            "rho_site_constant": True,
+            "rho_within_constant": False,
+            "rho_US_constant": False,
+            "Z_UE": fstr(ce3_z_ue),
+            "Z_US": fstr(ce3_z_us),
+            "Q_UE": fstr(ce3_q_ue),
+            "Q_US": fstr(ce3_q_us),
+            "reciprocal_Z_UE": fstr(Fraction(1) / ce3_z_ue),
+            "reciprocal_Z_US": fstr(Fraction(1) / ce3_z_us),
+            "rho_equals_reciprocal_Z_UE": (
+                ce3_rho_ue_values == {Fraction(1) / ce3_z_ue}
+            ),
+            "rho_US_equals_reciprocal_Z_US": (
+                ce3_rho_us_values == {Fraction(1) / ce3_z_us}
+            ),
+        },
+        "comparison": {
+            "raw_P_UE_equals_conditioned": ce3_raw_ue_eq,
+            "raw_P_US_equals_conditioned": ce3_raw_us_eq,
+            "normalized_P_UE_equals_conditioned": ce3_norm_ue_eq,
+            "normalized_P_US_equals_conditioned": ce3_norm_us_eq,
+            "TV_raw_P_US_vs_conditioned": fstr(ce3_tv_raw_pus),
+            "TV_normalized_P_US_vs_conditioned": fstr(ce3_tv_norm_pus),
+            "site_count_and_event_count_ratios_constant_but_P_US_differs": (
+                True
+            ),
+        },
+        "explanation": (
+            "At the single prefix: |E|=3, |A|=2 so rho_UE=3/2; enabled "
+            "sites S={0,1}=S_A so rho_site=1. For word a (site 0), "
+            "|E_0|=2 and |A_0|=1 so rho_within(a)=2; for c (site 1), "
+            "|E_1|=|A_1|=1 so rho_within(c)=1. Thus rho_US=2 on a and 1 "
+            "on c, and q_US(a)=P_US(a)*2=1/4*2=1/2, "
+            "q_US(c)=P_US(c)*1=1/2, whereas conditioning gives "
+            "(1/4)/(3/4)=1/3 and (1/2)/(3/4)=2/3. P_UE has constant "
+            "rho_UE=3/2=1/Z_UE (Z_UE=2/3) and Q_UE=1, so it agrees."
+        ),
+    }
+
+    # ------------------------------------------------------------------
+    # D5. Counterexample early termination: constant rho does not give raw
+    # equality when the sequential product loses probability mass before
+    # the horizon.  Three independent one-shot events a,b (cost 1), c
+    # (cost 2); budget 2, horizon 2; goal = both cheap sites active.
+    # Feasible words {ab,ba}: rho_UE=rho_US=2 constant, Z=1/3, raw weights
+    # (1/3,1/3), Q=2/3, conditioned and normalized weights (1/2,1/2).
+    # ------------------------------------------------------------------
+    ce4_base = make_early_termination_budget_world()
+    ce4_costs = dict(EARLY_TERMINATION_BUDGET_COSTS)
+    ce4_budget = EARLY_TERMINATION_BUDGET
+    ce4_horizon = EARLY_TERMINATION_HORIZON
+    ce4_budgeted = GlobalBudgetWorld(ce4_base, ce4_budget, ce4_costs)
+    ce4_base_recs = legal_words_with_data(ce4_base, ce4_horizon)
+    ce4_budget_recs = legal_words_with_data(ce4_budgeted, ce4_horizon)
+
+    def ce4_word_cost(word: Tuple[str, ...]) -> int:
+        return sum(ce4_costs[a] for a in word)
+
+    def ce4_base_goal(states: Tuple[Any, ...]) -> bool:
+        return ce4_base.goal(states[-1])
+
+    def ce4_budget_goal(states: Tuple[Any, ...]) -> bool:
+        return ce4_budgeted.goal(states[-1])
+
+    ce4_feasible_recs = [
+        r for r in ce4_base_recs if ce4_word_cost(r[0]) <= ce4_budget
+    ]
+    ce4_feasible_words = [r[0] for r in ce4_feasible_recs]
+    ce4_budget_words = [r[0] for r in ce4_budget_recs]
+    if {tuple(w) for w in ce4_budget_words} != {
+        tuple(w) for w in ce4_feasible_words
+    }:
+        raise AssertionError(
+            "early-termination: resource-legal words differ from feasible slice"
+        )
+    ce4_feasible_keys = sorted("".join(w) for w in ce4_feasible_words)
+    ce4_base_pue_by_word = {
+        "".join(w): pu for w, _st, pu, _ps, _pr in ce4_base_recs
+    }
+    ce4_base_pus_by_word = {
+        "".join(w): ps for w, _st, _pu, ps, _pr in ce4_base_recs
+    }
+    ce4_budget_pue_by_word = {
+        "".join(w): pu for w, _st, pu, _ps, _pr in ce4_budget_recs
+    }
+    ce4_budget_pus_by_word = {
+        "".join(w): ps for w, _st, _pu, ps, _pr in ce4_budget_recs
+    }
+    ce4_z_ue = sum((r[2] for r in ce4_feasible_recs), Fraction(0))
+    ce4_z_us = sum((r[3] for r in ce4_feasible_recs), Fraction(0))
+    ce4_cond_pue_by_word = {
+        k: ce4_base_pue_by_word[k] / ce4_z_ue for k in ce4_feasible_keys
+    }
+    ce4_cond_pus_by_word = {
+        k: ce4_base_pus_by_word[k] / ce4_z_us for k in ce4_feasible_keys
+    }
+    ce4_q_ue = sum((r[2] for r in ce4_budget_recs), Fraction(0))
+    ce4_q_us = sum((r[3] for r in ce4_budget_recs), Fraction(0))
+    ce4_norm_pue_by_word = {
+        k: ce4_budget_pue_by_word[k] / ce4_q_ue for k in ce4_feasible_keys
+    }
+    ce4_norm_pus_by_word = {
+        k: ce4_budget_pus_by_word[k] / ce4_q_us for k in ce4_feasible_keys
+    }
+    ce4_ratio_by_word = {
+        "".join(w): law_ratio_terms(ce4_base, ce4_budgeted, w)
+        for w in ce4_budget_words
+    }
+    ce4_rho_ue_values = {
+        t["rho_UE"] for t in ce4_ratio_by_word.values()
+    }
+    ce4_rho_site_values = {
+        t["rho_site"] for t in ce4_ratio_by_word.values()
+    }
+    ce4_rho_within_values = {
+        t["rho_within"] for t in ce4_ratio_by_word.values()
+    }
+    ce4_rho_us_values = {
+        t["rho_US"] for t in ce4_ratio_by_word.values()
+    }
+    ce4_unrestricted_goal_word_count = sum(
+        1 for r in ce4_base_recs if ce4_base_goal(r[1])
+    )
+    ce4_unrestricted_goal_pue = sum(
+        (r[2] for r in ce4_base_recs if ce4_base_goal(r[1])), Fraction(0)
+    )
+    ce4_unrestricted_goal_pus = sum(
+        (r[3] for r in ce4_base_recs if ce4_base_goal(r[1])), Fraction(0)
+    )
+    ce4_cond_goal_pue = sum(
+        (r[2] for r in ce4_feasible_recs if ce4_base_goal(r[1])), Fraction(0)
+    ) / ce4_z_ue
+    ce4_cond_goal_pus = sum(
+        (r[3] for r in ce4_feasible_recs if ce4_base_goal(r[1])), Fraction(0)
+    ) / ce4_z_us
+    ce4_budget_goal_pue_raw = sum(
+        (r[2] for r in ce4_budget_recs if ce4_budget_goal(r[1])), Fraction(0)
+    )
+    ce4_budget_goal_pus_raw = sum(
+        (r[3] for r in ce4_budget_recs if ce4_budget_goal(r[1])), Fraction(0)
+    )
+    ce4_budget_goal_pue_norm = ce4_budget_goal_pue_raw / ce4_q_ue
+    ce4_budget_goal_pus_norm = ce4_budget_goal_pus_raw / ce4_q_us
+    ce4_tv_raw_pue = sum(
+        (
+            abs(ce4_budget_pue_by_word[k] - ce4_cond_pue_by_word[k])
+            for k in ce4_feasible_keys
+        ),
+        Fraction(0),
+    ) / 2
+    ce4_tv_norm_pue = sum(
+        (
+            abs(ce4_norm_pue_by_word[k] - ce4_cond_pue_by_word[k])
+            for k in ce4_feasible_keys
+        ),
+        Fraction(0),
+    ) / 2
+    ce4_after_c = ce4_budgeted.apply(ce4_budgeted.initial, "c")
+    if ce4_after_c is None:
+        raise AssertionError("early-termination: c must be affordable initially")
+    if ce4_after_c[1] != 0:
+        raise AssertionError("early-termination: c should exhaust budget")
+    if ce4_budgeted.enabled(ce4_after_c) != ():
+        raise AssertionError("early-termination: no affordable event should remain")
+    ce4_base_after_c = ce4_base.apply(ce4_base.initial, "c")
+    if ce4_base_after_c is None or ce4_base.enabled(ce4_base_after_c) != ("a", "b"):
+        raise AssertionError("early-termination: base world still enables a,b after c")
+    if len(ce4_budgeted.enabled(ce4_budgeted.initial)) != 3:
+        raise AssertionError("early-termination: all three events affordable initially")
+    ce4_early_termination_mass = Fraction(1, 3)
+    if 1 - ce4_q_ue != ce4_early_termination_mass:
+        raise AssertionError("early-termination: P_UE loss mass should be 1/3")
+    if 1 - ce4_q_us != ce4_early_termination_mass:
+        raise AssertionError("early-termination: P_US loss mass should be 1/3")
+
+    if set(ce4_base_pue_by_word) != {"ab", "ac", "ba", "bc", "ca", "cb"}:
+        raise AssertionError("early-termination: unexpected base words")
+    if set(ce4_base_pue_by_word.values()) != {Fraction(1, 6)}:
+        raise AssertionError("early-termination: base P_UE should be 1/6 each")
+    if ce4_base_pus_by_word != ce4_base_pue_by_word:
+        raise AssertionError("early-termination: base P_US should equal P_UE")
+    if ce4_feasible_keys != ["ab", "ba"]:
+        raise AssertionError("early-termination: feasible slice should be ab,ba")
+    if ce4_z_ue != Fraction(1, 3) or ce4_z_us != Fraction(1, 3):
+        raise AssertionError("early-termination: Z should be 1/3")
+    if ce4_cond_pue_by_word != {
+        "ab": Fraction(1, 2), "ba": Fraction(1, 2)
+    } or ce4_cond_pus_by_word != {
+        "ab": Fraction(1, 2), "ba": Fraction(1, 2)
+    }:
+        raise AssertionError("early-termination: conditioned weights should be 1/2")
+    if ce4_budget_pue_by_word != {
+        "ab": Fraction(1, 3), "ba": Fraction(1, 3)
+    } or ce4_budget_pus_by_word != {
+        "ab": Fraction(1, 3), "ba": Fraction(1, 3)
+    }:
+        raise AssertionError("early-termination: raw weights should be 1/3")
+    if ce4_q_ue != Fraction(2, 3) or ce4_q_us != Fraction(2, 3):
+        raise AssertionError("early-termination: Q should be 2/3")
+    if ce4_norm_pue_by_word != {
+        "ab": Fraction(1, 2), "ba": Fraction(1, 2)
+    } or ce4_norm_pus_by_word != {
+        "ab": Fraction(1, 2), "ba": Fraction(1, 2)
+    }:
+        raise AssertionError("early-termination: normalized weights should be 1/2")
+    if ce4_rho_ue_values != {Fraction(2)}:
+        raise AssertionError("early-termination: rho_UE should be constant 2")
+    if ce4_rho_site_values != {Fraction(2)}:
+        raise AssertionError("early-termination: rho_site should be constant 2")
+    if ce4_rho_within_values != {Fraction(1)}:
+        raise AssertionError("early-termination: rho_within should be constant 1")
+    if ce4_rho_us_values != {Fraction(2)}:
+        raise AssertionError("early-termination: rho_US should be constant 2")
+    ce4_raw_ue_eq = all(
+        ce4_budget_pue_by_word[k] == ce4_base_pue_by_word[k] / ce4_z_ue
+        for k in ce4_feasible_keys
+    )
+    ce4_raw_us_eq = all(
+        ce4_budget_pus_by_word[k] == ce4_base_pus_by_word[k] / ce4_z_us
+        for k in ce4_feasible_keys
+    )
+    ce4_norm_ue_eq = all(
+        ce4_norm_pue_by_word[k] == ce4_cond_pue_by_word[k]
+        for k in ce4_feasible_keys
+    )
+    ce4_norm_us_eq = all(
+        ce4_norm_pus_by_word[k] == ce4_cond_pus_by_word[k]
+        for k in ce4_feasible_keys
+    )
+    if ce4_raw_ue_eq or ce4_raw_us_eq:
+        raise AssertionError("early-termination: raw weights should differ")
+    if not (ce4_norm_ue_eq and ce4_norm_us_eq):
+        raise AssertionError("early-termination: normalized weights should agree")
+    if (
+        ce4_unrestricted_goal_word_count != 2
+        or ce4_unrestricted_goal_pue != Fraction(1, 3)
+        or ce4_unrestricted_goal_pus != Fraction(1, 3)
+        or ce4_cond_goal_pue != Fraction(1)
+        or ce4_cond_goal_pus != Fraction(1)
+        or ce4_budget_goal_pue_raw != Fraction(2, 3)
+        or ce4_budget_goal_pus_raw != Fraction(2, 3)
+        or ce4_budget_goal_pue_norm != Fraction(1)
+        or ce4_budget_goal_pus_norm != Fraction(1)
+    ):
+        raise AssertionError("early-termination: goal probabilities mismatch")
+    if ce4_tv_raw_pue != Fraction(1, 6) or ce4_tv_norm_pue != Fraction(0):
+        raise AssertionError("early-termination: TV values should be 1/6 and 0")
+
+    results["early_termination_mass_counterexample"] = {
+        "id": (
+            "counterexample_early_termination_mass_constant_rho_not_sufficient_raw"
+        ),
+        "name": (
+            "Counterexample early termination (raw 1/3 vs 1/2; rho=2 constant, "
+            "Q=2/3, Z=1/3)"
+        ),
+        "statement": (
+            "On feasible words {ab,ba}, the event-count ratio rho_UE=2 and "
+            "P_US ratio rho_US=2 are constant and Z_R=1/3, but sequential raw "
+            "P_UE=P_US weights are (1/3,1/3) while conditioned unrestricted "
+            "weights are (1/2,1/2): c first exhausts the budget and terminates "
+            "at length 1 with mass 1/3, so completion mass Q_R=2/3 and the "
+            "constant rho is Q_R/Z_R=2, not 1/Z_R=3. Normalizing by Q_R gives "
+            "(1/2,1/2), which equals conditioned; raw equality also requires "
+            "Q_R=1."
+        ),
+        "event_costs": dict(ce4_costs),
+        "budget": ce4_budget,
+        "horizon": ce4_horizon,
+        "goal": "both cheap events a and b fired (sites 0 and 1 active)",
+        "unrestricted": {
+            "legal_word_count": len(ce4_base_recs),
+            "goal_word_count": ce4_unrestricted_goal_word_count,
+            "word_weights_P_UE": {
+                k: fstr(v) for k, v in ce4_base_pue_by_word.items()
+            },
+            "word_weights_P_US": {
+                k: fstr(v) for k, v in ce4_base_pus_by_word.items()
+            },
+            "goal_probability_P_UE": fstr(ce4_unrestricted_goal_pue),
+            "goal_probability_P_US": fstr(ce4_unrestricted_goal_pus),
+        },
+        "feasible_slice": {
+            "feasible_word_count": len(ce4_feasible_recs),
+            "feasible_words": ce4_feasible_keys,
+            "unrestricted_P_UE_mass_Z": fstr(ce4_z_ue),
+            "unrestricted_P_US_mass_Z": fstr(ce4_z_us),
+            "conditioned_word_weights_P_UE": {
+                k: fstr(v) for k, v in ce4_cond_pue_by_word.items()
+            },
+            "conditioned_word_weights_P_US": {
+                k: fstr(v) for k, v in ce4_cond_pus_by_word.items()
+            },
+            "conditioned_goal_probability_P_UE": fstr(ce4_cond_goal_pue),
+            "conditioned_goal_probability_P_US": fstr(ce4_cond_goal_pus),
+        },
+        "budgeted_sequential": {
+            "legal_word_count": len(ce4_budget_recs),
+            "raw_word_weights_P_UE": {
+                k: fstr(v) for k, v in ce4_budget_pue_by_word.items()
+            },
+            "raw_word_weights_P_US": {
+                k: fstr(v) for k, v in ce4_budget_pus_by_word.items()
+            },
+            "completion_mass_Q_P_UE": fstr(ce4_q_ue),
+            "completion_mass_Q_P_US": fstr(ce4_q_us),
+            "normalized_word_weights_P_UE": {
+                k: fstr(v) for k, v in ce4_norm_pue_by_word.items()
+            },
+            "normalized_word_weights_P_US": {
+                k: fstr(v) for k, v in ce4_norm_pus_by_word.items()
+            },
+            "goal_probability_raw_P_UE": fstr(ce4_budget_goal_pue_raw),
+            "goal_probability_raw_P_US": fstr(ce4_budget_goal_pus_raw),
+            "goal_probability_normalized_P_UE": fstr(ce4_budget_goal_pue_norm),
+            "goal_probability_normalized_P_US": fstr(ce4_budget_goal_pus_norm),
+            "early_termination": {
+                "prefix": "c",
+                "remaining_budget": ce4_after_c[1],
+                "unrestricted_enabled_after_prefix": list(
+                    ce4_base.enabled(ce4_base_after_c)
+                ),
+                "budgeted_affordable_enabled_after_prefix": list(
+                    ce4_budgeted.enabled(ce4_after_c)
+                ),
+                "termination_mass_P_UE": fstr(ce4_early_termination_mass),
+                "termination_mass_P_US": fstr(ce4_early_termination_mass),
+                "reason": (
+                    "c costs 2 and leaves budget 0; a and b remain enabled "
+                    "in the unrestricted world but are unaffordable, so the "
+                    "sequential process terminates at length 1 with mass 1/3."
+                ),
+            },
+        },
+        "ratio_diagnostics": {
+            "rho_UE_by_word": {
+                k: fstr(t["rho_UE"]) for k, t in ce4_ratio_by_word.items()
+            },
+            "rho_site_by_word": {
+                k: fstr(t["rho_site"]) for k, t in ce4_ratio_by_word.items()
+            },
+            "rho_within_by_word": {
+                k: fstr(t["rho_within"]) for k, t in ce4_ratio_by_word.items()
+            },
+            "rho_US_by_word": {
+                k: fstr(t["rho_US"]) for k, t in ce4_ratio_by_word.items()
+            },
+            "rho_UE_constant": True,
+            "rho_site_constant": True,
+            "rho_within_constant": True,
+            "rho_US_constant": True,
+            "Z_UE": fstr(ce4_z_ue),
+            "Z_US": fstr(ce4_z_us),
+            "Q_UE": fstr(ce4_q_ue),
+            "Q_US": fstr(ce4_q_us),
+            "reciprocal_Z_UE": fstr(Fraction(1) / ce4_z_ue),
+            "reciprocal_Z_US": fstr(Fraction(1) / ce4_z_us),
+            "rho_equals_reciprocal_Z_UE": (
+                ce4_rho_ue_values == {Fraction(1) / ce4_z_ue}
+            ),
+            "rho_equals_reciprocal_Z_US": (
+                ce4_rho_us_values == {Fraction(1) / ce4_z_us}
+            ),
+            "Q_equals_one": False,
+        },
+        "comparison": {
+            "raw_P_UE_equals_conditioned": ce4_raw_ue_eq,
+            "raw_P_US_equals_conditioned": ce4_raw_us_eq,
+            "normalized_P_UE_equals_conditioned": ce4_norm_ue_eq,
+            "normalized_P_US_equals_conditioned": ce4_norm_us_eq,
+            "TV_raw_P_UE_vs_conditioned": fstr(ce4_tv_raw_pue),
+            "TV_normalized_P_UE_vs_conditioned": fstr(ce4_tv_norm_pue),
+            "rho_constant_but_raw_differs_due_to_Q_lt_1": True,
+        },
+        "explanation": (
+            "At prefix 0, |E|=|A|=3 (factor 1); after a (or b), remaining "
+            "budget 1 leaves E={b,c} but A={b} (factor 2), so rho_UE=2 on "
+            "ab and ba; each site has one event so rho_site=2, rho_within=1, "
+            "rho_US=2. Raw q_UE(ab)=1/3*1=1/3 and q_UE(ba)=1/3 sum to "
+            "Q_R=2/3, while Z_R=2*(1/6)=1/3 and 1/Z_R=3. Constant rho=2 "
+            "equals Q_R/Z_R, not 1/Z_R. Dividing by Q_R gives 1/2 each, "
+            "matching the conditioned unrestricted weights."
         ),
     }
 
@@ -1196,13 +1959,27 @@ def main() -> None:
                 "additive_budget_law_restriction_counterexample refutes the "
                 "general restriction claim; P_UE/P_US are not restrictions, "
                 "while P_UH/P_UC are conditioned restrictions on the feasible "
-                "slice. An affordable-set change is necessary for a P_UE/P_US "
-                "discrepancy but not sufficient: Counterexample 1/2 vs 1/2 in "
-                "affordable_set_change_law_equality_counterexample has "
-                "affordability change (d removed from each branch) while "
-                "rho(w)=2 is constant on the feasible words, so both laws assign "
-                "1/2 to ac and bc. Equality holds iff rho(w)="
-                "prod_t |E_t|/|A_t| is constant over feasible words."
+                "slice. Exact condition (corrected): for feasible w, raw "
+                "sequential q_UE(w)=P_UE(w)*rho_UE(w) with rho_UE(w)="
+                "prod_t |E(s_t)|/|A(s_t,r_t)|, and q_US(w)=P_US(w)*rho_US(w) "
+                "with rho_US(w)=prod_t [|S(s_t)|*|E_{e_t}(s_t)|]/"
+                "[|S_A(s_t,r_t)|*|A_{e_t}(s_t,r_t)|]=rho_site(w)*rho_within(w). "
+                "Raw weights equal conditioned P(w)/Z_R iff rho(w)=1/Z_R on the "
+                "feasible slice (which implies completion mass Q_R=1); "
+                "normalized fixed-horizon weights q(w)/Q_R equal conditioned "
+                "iff rho(w) is constant over feasible words (then the constant "
+                "is Q_R/Z_R, not necessarily 1/Z_R). Constant event-count ratio "
+                "does not imply constant P_US ratio: Counterexample site "
+                "branching has rho_UE=3/2 and rho_site=1 constant while rho_US "
+                "is 2 vs 1 and P_US is (1/2,1/2) vs conditioned (1/3,2/3). "
+                "Constant rho with Q<1 leaves raw weights unequal but "
+                "normalized weights equal: Counterexample early termination "
+                "has rho=2 constant, Z=1/3, Q=2/3; raw weights (1/3,1/3) vs "
+                "conditioned (1/2,1/2), normalized (1/2,1/2). Counterexample "
+                "1/2 vs 1/2 has rho_UE=rho_US=2, Q=1, Z=1/2, so raw and "
+                "normalized laws both assign 1/2 to ac and bc; an "
+                "affordable-set change is not sufficient. Counterexample "
+                "1/6 vs 1/5 has nonconstant rho (1 vs 3/2), Q=1, and differs."
             ),
         },
     }
@@ -1217,10 +1994,20 @@ def main() -> None:
                 "operational causal classes, endpoints and remaining budget, and "
                 "P_UH/P_UC equal the unrestricted laws conditioned on that slice. "
                 "P_UE/P_US are NOT preserved by restriction in general: see "
-                "Counterexample 1/6 vs 1/5. An affordable-set change is "
-                "necessary but not sufficient for a discrepancy; equality holds "
-                "iff rho(w)=prod_t |E_t|/|A_t| is constant over feasible words, "
-                "as in Counterexample 1/2 vs 1/2. Round3Lean formalises only the "
+                "Counterexample 1/6 vs 1/5. Exact condition (corrected): separate "
+                "rho_UE(w)=prod_t |E_t|/|A_t| and rho_US(w)=rho_site(w)*"
+                "rho_within(w) with rho_site=prod_t |S_t|/|S_A_t| and "
+                "rho_within=prod_t |E_{e_t,t}|/|A_{e_t,t}|; raw sequential "
+                "weights equal conditioned weights iff rho=1/Z_R on the feasible "
+                "slice (hence completion mass Q=1), while normalized fixed-horizon "
+                "weights equal conditioned iff the relevant rho is constant "
+                "(constant Q/Z_R). Counterexample site branching has constant "
+                "rho_UE=3/2 and rho_site=1 but nonconstant rho_US (2 vs 1), so "
+                "P_US differs while P_UE agrees; Counterexample early termination "
+                "has constant rho=2 with Q=2/3<1, so raw weights differ while "
+                "normalized weights agree; Counterexample 1/2 vs 1/2 has "
+                "rho=2 constant, Q=1 and agrees; Counterexample 1/6 vs 1/5 has "
+                "nonconstant rho and differs. Round3Lean formalises only the "
                 "narrower feasibility/endpoint/cost/remaining-budget quotient "
                 "core."
             ),
@@ -1301,6 +2088,63 @@ def main() -> None:
         "counterexample_nonadditive_resource_splits_class": {
             "no_resource": two_site["no_resource"],
             "nonadditive": two_site["nonadditive"],
+        },
+        "counterexample_site_branching_ratio_omits_within_site_selection": {
+            "name": results["site_branching_law_ratio_counterexample"]["name"],
+            "rho_UE_by_word": results[
+                "site_branching_law_ratio_counterexample"
+            ]["ratio_diagnostics"]["rho_UE_by_word"],
+            "rho_site_by_word": results[
+                "site_branching_law_ratio_counterexample"
+            ]["ratio_diagnostics"]["rho_site_by_word"],
+            "rho_within_by_word": results[
+                "site_branching_law_ratio_counterexample"
+            ]["ratio_diagnostics"]["rho_within_by_word"],
+            "rho_US_by_word": results[
+                "site_branching_law_ratio_counterexample"
+            ]["ratio_diagnostics"]["rho_US_by_word"],
+            "conditioned_word_weights_P_US": results[
+                "site_branching_law_ratio_counterexample"
+            ]["feasible_slice"]["conditioned_word_weights_P_US"],
+            "budgeted_raw_word_weights_P_US": results[
+                "site_branching_law_ratio_counterexample"
+            ]["budgeted_sequential"]["raw_word_weights_P_US"],
+            "raw_P_UE_equals_conditioned": results[
+                "site_branching_law_ratio_counterexample"
+            ]["comparison"]["raw_P_UE_equals_conditioned"],
+            "raw_P_US_equals_conditioned": results[
+                "site_branching_law_ratio_counterexample"
+            ]["comparison"]["raw_P_US_equals_conditioned"],
+        },
+        "counterexample_early_termination_mass_constant_rho_not_sufficient_raw": {
+            "name": results["early_termination_mass_counterexample"]["name"],
+            "rho_UE_by_word": results[
+                "early_termination_mass_counterexample"
+            ]["ratio_diagnostics"]["rho_UE_by_word"],
+            "rho_US_by_word": results[
+                "early_termination_mass_counterexample"
+            ]["ratio_diagnostics"]["rho_US_by_word"],
+            "completion_mass_Q_P_UE": results[
+                "early_termination_mass_counterexample"
+            ]["budgeted_sequential"]["completion_mass_Q_P_UE"],
+            "raw_word_weights_P_UE": results[
+                "early_termination_mass_counterexample"
+            ]["budgeted_sequential"]["raw_word_weights_P_UE"],
+            "normalized_word_weights_P_UE": results[
+                "early_termination_mass_counterexample"
+            ]["budgeted_sequential"]["normalized_word_weights_P_UE"],
+            "conditioned_word_weights_P_UE": results[
+                "early_termination_mass_counterexample"
+            ]["feasible_slice"]["conditioned_word_weights_P_UE"],
+            "raw_P_UE_equals_conditioned": results[
+                "early_termination_mass_counterexample"
+            ]["comparison"]["raw_P_UE_equals_conditioned"],
+            "normalized_P_UE_equals_conditioned": results[
+                "early_termination_mass_counterexample"
+            ]["comparison"]["normalized_P_UE_equals_conditioned"],
+            "counterexample_statement": results[
+                "early_termination_mass_counterexample"
+            ]["statement"],
         },
         "counterexample_serialisation_collapses_classes_and_traps": {
             "path": cross_checks.get("path_priority_serial_trap"),

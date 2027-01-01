@@ -27,7 +27,7 @@ complete `1`, path/ring `2λ_c(Z)` in units of `δ`. Exact tables show
 finite-size crossings, and that per-edge comparisons confound geometry with
 total capacity. Boundaries separate finite-`n` metastability from declared
 infinite measures: finite graphs absorb a.s.; single-seed `ℤ^d` survival needs
-`λ>λ_c` and critical extinction is a.s.; full-occupancy `ℤ^d` has global
+`λ>λ_c(ℤ^d)` and critical extinction is a.s.; full-occupancy `ℤ^d` has global
 survival `P^V(τ=∞)=1` for every `λ≥0`, with vanishing local density for
 `λ≤λ_c(ℤ^d)` and convergence to a nontrivial stationary distribution with
 positive fixed-site density for `λ>λ_c(ℤ^d)` (not necessarily full occupancy).
@@ -78,7 +78,9 @@ No physical lift is claimed.
    (rate exponents and geometry/budget ratios), the exact matched-budget
    comparison, and the separation of finite metastability from declared
    infinite measures. No theorem count is presented as conceptual progress.
-5. **Unresolved and redirection.** Exact `λ_c(Z)` remains a numerical/nonclosed
+5. **Unresolved and redirection.** Exact `λ_c(ℤ^d)` (dimension-indexed;
+   `λ_c(Z)` is the `d=1` specialization used for the path/ring thresholds)
+   remains a numerical/nonclosed
    constant; critical exponents in finite boxes are quoted from prior art, not
    solved here; heterogeneous/adaptive geometry under matched cost and
    sharp large-deviation prefactors remain open. A6 redirects the next round
@@ -596,10 +598,10 @@ channel; that is a degenerate model boundary, not persistence under damage.
 
 ### 5.2 Infinite graph, finite seed (M3)
 
-On `ℤ^d`, Harris (1974) established `0<λ_c(Z^d)<∞`; from any finite nonempty
-seed `A`, `P^A(τ=∞)>0` iff `λ>λ_c(Z^d)`; at `λ=λ_c` extinction is a.s.
+On `ℤ^d`, Harris (1974) established `0<λ_c(ℤ^d)<∞`; from any finite nonempty
+seed `A`, `P^A(τ=∞)>0` iff `λ>λ_c(ℤ^d)`; at `λ=λ_c(ℤ^d)` extinction is a.s.
 (Bezuidenhout–Grimmett 1990; stated for all `d≥1` via Velasco 2026 §2.2).
-For `λ>λ_c`, survival is strong (`P(∀x,∀t,∃t'>t: x infected)>0`, Mountford
+For `λ>λ_c(ℤ^d)`, survival is strong (`P(∀x,∀t,∃t'>t: x infected)>0`, Mountford
 et al. §1). On the infinite `(d+1)`-regular tree with `d≥2` there are two
 thresholds `λ₁<λ₂`: `λ≤λ₁` dies out; `λ∈(λ₁,λ₂]` survives **weakly**
 (`P(τ=∞)>0` but each fixed site eventually permanently healthy a.s.);
@@ -612,21 +614,21 @@ extinction.
 
 **Claim.** On an infinite locally finite graph (e.g. `ℤ^d`), under the
 full-occupancy initial law `P^V`, `P^V(τ=∞)=1` for every `λ≥0`, while for
-`λ≤λ_c(Z^d)` the fixed-site infection probability tends to 0.
+`λ≤λ_c(ℤ^d)` the fixed-site infection probability tends to 0.
 
 *Proof.* At `λ=0`, each site recovers independently at rate 1: recovery times
 `T_x` are i.i.d. `Exp(1)`. For any `t≥0`, infinitely many sites have `T_x>t`
 a.s. (Borel–Cantelli), so the infected set at time `t` is infinite a.s. and
 `τ=∞` a.s. By monotonicity in `λ` (couple Harris systems by adding infection
-arrows), `P^V(τ=∞)=1` for every `λ≥0`. For `λ≤λ_c`, self-duality gives
+arrows), `P^V(τ=∞)=1` for every `λ≥0`. For `λ≤λ_c(ℤ^d)`, self-duality gives
 `P^V(x infected at time t) = P^{ {x} }(τ>t)`, which tends to 0 as `t→∞` because
-a finite seed dies out a.s. at and below `λ_c`. ∎ **[elementary]**
+a finite seed dies out a.s. at and below `λ_c(ℤ^d)`. ∎ **[elementary]**
 
 This is a **global** survival statement under a different (non-finite,
 translation-invariant) initial law; it is compatible with subcritical local
 extinction and with finite-box `τ/log n→const` (Mountford et al. §1). It must
 not be cited as localized persistence of an organization. Likewise, for
-`λ>λ_c` the full-occupancy law converges to a nontrivial stationary distribution
+`λ>λ_c(ℤ^d)` the full-occupancy law converges to a nontrivial stationary distribution
 (Harris 1974, as stated in Huang–Durrett p.160), not necessarily to a
 delta-distribution on full occupancy.
 
@@ -695,7 +697,7 @@ declares (i) an infinite locally finite graph or an explicit limiting
 sequence; (ii) the initial law (finite seed, full occupancy, product measure,
 etc.); (iii) the graph/parameter scaling if any; and (iv) whether persistence
 is global (`P(τ=∞)>0`), strong local, or stationary-measure persistence. Under
-those declarations the sharp thresholds available here are: `λ>λ_c(Z^d)` for
+those declarations the sharp thresholds available here are: `λ>λ_c(ℤ^d)` for
 single-seed `ℤ^d` (critical extinction a.s.); `λ>λ₂` for strong local survival
 on regular trees (`λ∈(λ₁,λ₂]` weak); and the finite-`n` exponential rates of
 `K_n`, star and path/ring are metastability only. No physical-lift claim is
@@ -725,7 +727,7 @@ Full ledger with URLs and equation/page locators: `LITERATURE.md`.
   statements for `λ_n↓λ_c` and are not directly transferred to the matched
   path rate `β_n=λ_c n/(n−1)>λ_c` (§3.3).
 - **[read]** Huang & Durrett (2020), ALEA 17:159–182 PDF: pp. 159–164
-  Harris `λ_c`, star state/rates, Lemma 4, sparse-star `λ=α/√n` upper bound,
+  Harris `λ_c(ℤ^d)`, star state/rates, Lemma 4, sparse-star `λ=α/√n` upper bound,
   Galton–Watson `λ₂=0`; pp. 164–166 finite-graph regimes and star crossover.
   Used for star sparse budget and infinite-tree boundary.
 - **[read]** Jo (2025), arXiv:2405.09501 HTML: §2 star model and Theorem 2.1
@@ -734,12 +736,14 @@ Full ledger with URLs and equation/page locators: `LITERATURE.md`.
 - **[secondary-read]** Bezuidenhout & Grimmett (1990), Ann. Probab.
   18:1462–1482 (scanned PDF not text-extractable); theorem statement read from
   Velasco (2026), ALEA 23:43–61 §2.2 p. 46 **[read]** and Huang–Durrett p.164
-  **[read]**. Used for extinction at `λ_c`.
+  **[read]**. Used for extinction at `λ_c(ℤ^d)` (all `d≥1`; `d=1`
+  specialization `λ_c(Z)`).
 - **[metadata + read statements]** Harris (1974), Ann. Probab. 2:969–988;
-  `0<λ_c<∞` and nontrivial stationary limit read in Huang–Durrett pp. 159–160.
+  `0<λ_c(ℤ^d)<∞` and nontrivial stationary limit read in Huang–Durrett pp. 159–160.
   Used for the `ℤ^d` threshold.
-- **[elementary]** full-occupancy `P^V(τ=∞)=1` argument; `λ_c(Z)≥1/2`
-  first-moment/branching bound; all exponent-class proofs; all exact tables and
+- **[elementary]** full-occupancy `P^V(τ=∞)=1` argument; `λ_c(ℤ^d)≥1/(2d)`
+  first-moment/branching bound (`d=1` specialization `λ_c(Z)≥1/2`); all
+  exponent-class proofs; all exact tables and
   lumping/orbit-quotient checks.
 
 **Novelty position.** The exact birth–death mean, SIS asymptotics, contact
@@ -800,7 +804,8 @@ load-bearing.
   initial-law boundary checks extend to `n≤64`. Asymptotic classes rest on
   cited theorems plus Theorem 1, not on small-`n` fits. Small-`n` tables show
   crossings and finite-size caution.
-- `λ_c(Z)` is not solved; thresholds are stated in terms of it (orientation
+- `λ_c(ℤ^d)` is not solved; thresholds are dimension-indexed, with the A6
+  path/ring (`d=1`) thresholds stated in terms of `λ_c(Z)` (orientation
   numeric `≈1.6489` is non-load-bearing). Critical finite-box exponents are
   quoted from Mountford et al.'s account of prior art, with citation keys not
   independently expanded; those critical bounds are full-occupancy statements

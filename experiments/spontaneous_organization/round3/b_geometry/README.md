@@ -15,7 +15,7 @@ rationals.
 |---|---|
 | `b6_core.py` | graph constructors and exact invariants; spanning trees; realized-subgraph diameter/register frontier; k-vertex-connectivity register minima; endogenous one-site-write link-register world (exact BFS + monotone-DP repair table); complete5 same-cost break-repair counterexample; executable constructive-distance BFS, prop-only BFS and live-source helpers (`live_source_set`, `live_source_min_graph_distance`); both complete5 damaged P5 examples (unique live source 4/4/2; live sites {0,3} graph 0->4=4 vs prop 1 via `prop:9:4`); exact interleaved reset-recovery Dijkstra (exact restoration vs organization-predicate recovery); direct/relay observation worlds with exact product-BFS trace equivalence and executable propagation distance; exact rational maintenance chain and linear solver |
 | `b6_study.py` | runs S1–S6 and writes `data/results.json` (including `constructive_distance_vs_realized_distance.live_source_set_counterexample` and corrected equality conditions) |
-| `verify_b6.py` | independent recomputation (own BFS/Bareiss determinant/subgraph enumeration/tuple-state endogenous and counterexample BFS/own product BFS/own 0-1 BFS executable propagation/own tuple-state constructive-distance, live-source-set counterexample and reset-recovery Dijkstra/own Fraction solve with residual assertions) and 32 tamper probes; writes `data/verification.json` |
+| `verify_b6.py` | independent recomputation (own BFS/Bareiss determinant/subgraph enumeration/tuple-state endogenous and counterexample BFS/own product BFS/own 0-1 BFS executable propagation/own tuple-state constructive-distance, live-source-set counterexample and reset-recovery Dijkstra/own Fraction solve with residual assertions/own degree and Moore-scope check) and 33 tamper probes; writes `data/verification.json` |
 | `test_b6.py` | 16 pytest contract tests |
 | `data/results.json` | exact results |
 | `data/verification.json` | verifier output |
@@ -82,8 +82,12 @@ python3 -m pytest -q test_b6.py
   diameters for `H <= G`:
   path8 cannot beat diam 7; cycle8 7->4 costs 8 registers; grid2x4 5->4 costs
   8; cube_Q3 5->4->3 costs 8 then 9; wagner_M8 4->3->2 costs 9 then all 12;
-  star8 diam 2 at 7; complete8 diam 2 at 7 and diam 1 only at 28. Bounded-degree
-  geometric worlds cannot reach diameter 2 at any budget (Moore bound).
+  star8 diam 2 at 7; complete8 diam 2 at 7 and diam 1 only at 28. Path8,
+  cycle8, grid2x4 and cube_Q3 (supplied diam 7,4,4,3) cannot reach diameter 2
+  at any budget by subgraph monotonicity. This is not a blanket bounded-degree
+  exclusion: wagner_M8 is also bounded-degree (max degree 3) and realizes
+  diameter 2 at all 12 registers; the Moore bound $M_{3,2}=10 \ge 8$ permits
+  this, so degree alone does not exclude diameter 2.
 - **Fault tolerance.** `k` blocked sites require realized `kappa(H) >= k+1`;
   exact minima (n=8): `kappa>=2` costs 8 registers in cycle/grid/cube/Wagner/
   complete, impossible in path/star; `kappa>=3` costs all 12 in cube/Wagner or
@@ -109,7 +113,10 @@ python3 -m pytest -q test_b6.py
   (3,5,9,19 for p=1/4,1/6,1/10,1/20); absorption a.s. with finite exact
   expected time for every finite M; lifetimes depend only on `M=n+e`, strictly
   increasing in M but saturating above capacity (p=1/10: E_15=872,209 vs
-  E_36=876,714).
+  E_36=876,714). Direction: additional registers (larger M) **lower** the
+  tolerable decay probability p (threshold root of (M-1)p+p^(M-1)=1 decreases
+  with M). At p=1/16 (k_cap=15), M=15 tree penultimate k=14 has D(14)>0 while
+  M=20 Wagner penultimate k=19 has D(19)<0.
 
 ## Scope limits
 

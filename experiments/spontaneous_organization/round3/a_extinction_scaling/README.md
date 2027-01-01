@@ -89,7 +89,9 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider test_a6.py
 
 ## Threshold summary (proved/cited in note)
 
-- Matched budget `b = B/delta`, contact process:
+- Matched budget `b = B/delta`, contact process (path/ring are the `d=1`
+  specialization, so their infinite-line thresholds use `lambda_c(Z) =
+  lambda_c(Z^1)`; general-lattice statements use `lambda_c(Z^d)`):
   - star `S_{n-1}`: threshold `b_c = 0` for exponential-in-n lifetime; sparse
     crossover at `beta ~ alpha/sqrt(N)` gives `O(log N)` lifetime;
   - complete `K_n`: `b_c = 1`;
@@ -119,13 +121,14 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider test_a6.py
 - Finite graphs always absorb a.s.; exponential finite-n lifetimes are
   metastability. True infinite persistence requires declared infinite graph,
   initial law and limit order: single-seed `Z^d` survives iff
-  `lambda > lambda_c(Z)`; at `lambda = lambda_c` extinction is a.s.
-  (Bezuidenhout-Grimmett); full-occupancy `Z^d` has `P^V(tau=inf)=1` for
+  `lambda > lambda_c(Z^d)`; at `lambda = lambda_c(Z^d)` extinction is a.s.
+  (Bezuidenhout-Grimmett, all d >= 1); full-occupancy `Z^d` has `P^V(tau=inf)=1` for
   every `lambda >= 0`. Its fixed-site infection probability tends to 0 for
   `lambda <= lambda_c(Z^d)`, while for `lambda > lambda_c(Z^d)` the
   full-occupancy law converges to a nontrivial stationary distribution with
   positive fixed-site density (Harris 1974; not necessarily full occupancy).
-  Critical finite-box scaling (`tau/n -> infinity`, `tau/n^4 -> 0`) is a
+  Critical finite-box scaling (`tau/n -> infinity`, `tau/n^4 -> 0`, at fixed
+  `lambda = lambda_c(Z^d)`; for path boxes `d=1`, `lambda_c(Z)`) is a
   full-occupancy statement (Mountford et al. define `tau = tau^{\underline{1}}`)
   and is not transferred to a single seed.
   No infinite-star contact process is declared (the star is not locally
@@ -142,6 +145,8 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider test_a6.py
 
 Finite graphs only for exact computations; infinite-volume statements are
 cited theorems plus an elementary full-occupancy proof, not new theorems.
+Infinite-lattice thresholds are dimension-indexed `lambda_c(Z^d)`; the A6
+path/ring (`d=1`) thresholds use the specialization `lambda_c(Z)`.
 No physical, quantum or gravitational lift is claimed. No Monte Carlo, no
 random seed. Decimal fields are renderings; only exact Fractions/QQ are
 load-bearing; numeric diagnostics are explicitly labelled. The matched

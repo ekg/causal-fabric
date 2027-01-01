@@ -84,9 +84,9 @@ arXiv:1203.2972.
 - Finite boxes `{0,...,n}^d` regimes recalled in §1:
   - `lambda < lambda_c(Z^d)`: `tau/log n` converges in probability to a
     constant [reference DL88 in Mountford et al. §1];
-  - `lambda = lambda_c`: `tau/n -> infinity` and `tau/n^4 -> 0` in probability
+  - `lambda = lambda_c(Z^d)`: `tau/n -> infinity` and `tau/n^4 -> 0` in probability
     [reference DST89 in Mountford et al. §1];
-  - `lambda > lambda_c`: `lim log E[tau]/n^d` exists and
+  - `lambda > lambda_c(Z^d)`: `lim log E[tau]/n^d` exists and
     `tau/E[tau] => Exp(1)` [references DS88, Mo93, Mo99 in Mountford et al.
     §1].
   All three are full-occupancy (`tau = tau^{\underline{1}}`) statements. In
@@ -102,7 +102,8 @@ arXiv:1203.2972.
   R. H. Schonmann, “The contact process on a finite set II,” Ann. Probab.
   16:1570–1583 (1988). The other bracketed keys [Mo93], [Mo99] remain as
   printed in the introduction and were not expanded here.)
-- Theorems 1.1–1.3: for `lambda > lambda_c(Z)`, uniformly over trees of bounded
+- Theorems 1.1–1.3: for `lambda > lambda_c(Z)` (the one-dimensional threshold
+  stated in the theorem hypothesis), uniformly over trees of bounded
   degree and graphs with a bounded-degree spanning tree:
   `inf_T log E[tau_T]/n >= c`, `tau/E[tau] => Exp(1)`,
   `P(tau_T >= e^{c n}) -> 1`. (A ring `C_n` has a spanning path `P_n`, hence is
@@ -131,7 +132,8 @@ Statistics* 17:159–182 (2020), DOI 10.30757/ALEA.v17-07; arXiv:1810.06040.
   (page numbers from extracted PDF; printed pages 159–182).
 - p. 159–160 Introduction: Harris (1974) defined
   `lambda_c = inf{lambda : P(xi^0_t != empty for all t) > 0}` and proved
-  `0 < lambda_c < infty` on `Z^d`; for `lambda > lambda_c`, all-infected law
+  `0 < lambda_c < infty` on `Z^d` (i.e. `lambda_c(Z^d)`); for `lambda >
+  lambda_c(Z^d)`, all-infected law
   converges to a nontrivial stationary distribution.
 - p. 160: star graph with `k` leaves, state `(i,j)` = infected leaves and hub
   indicator; two critical values on trees `lambda_1 < lambda_2` defined by
@@ -204,7 +206,8 @@ C. Bezuidenhout, G. Grimmett, "The critical contact process dies out,"
     Fetched/read `https://alea.impa.br/articles/v23/23-03.pdf` **[read]**.
   - Huang & Durrett (2020) p. 164: "Bezuidenhout and Grimmett (1990) ... showed
     that in `d>1` the contact process dies out at the critical value."
-- Used for: extinction a.s. at `lambda = lambda_c(Z)` from finite seeds.
+- Used for: extinction a.s. at `lambda = lambda_c(Z^d)` from finite seeds
+  (all `d >= 1`; `d=1` specialization `lambda_c(Z)`).
 
 ### Harris (1974)
 
@@ -214,17 +217,17 @@ T. E. Harris, "Contact interactions on a lattice," *Annals of Probability*
 - **[metadata]** plus statement read in Huang–Durrett (2020) pp. 159–160
   **[read]** and Velasco (2026) §2.2 **[read]**:
   `0 < lambda_c(Z^d) < infty`; survival from a single seed has positive
-  probability iff `lambda > lambda_c`.
+  probability iff `lambda > lambda_c(Z^d)`.
 - Used for: existence/finiteness of the `Z^d` threshold and
-  `lambda_c(Z) >= 1/2` first-moment/branching comparison (elementary bound,
-  also standard).
+  `lambda_c(Z^d) >= 1/(2d)` first-moment/branching comparison (elementary
+  bound; `d=1` specialization `lambda_c(Z) >= 1/2`, also standard).
 
 ### Full-occupancy infinite lattice (`P^V(tau = infty) = 1`)
 
 - **[elementary]** proof in A6 note §6: at `lambda=0`, sites recover
   independently at rate 1, so `sup_x T_x = infty` a.s. and every finite time
   has infinitely many infected sites a.s.; monotonicity in `lambda` extends
-  `tau = infty` a.s. to every `lambda >= 0`. For `lambda <= lambda_c`,
+  `tau = infty` a.s. to every `lambda >= 0`. For `lambda <= lambda_c(Z^d)`,
   self-duality gives `P^V(x infected at t) = P^{x}(tau > t) -> 0`, so global
   survival coexists with local extinction (vanishing fixed-site probability).
   This is not a local-survival claim and not a limit of finite-box extinction
@@ -246,10 +249,11 @@ T. E. Harris, "Contact interactions on a lattice," *Annals of Probability*
   consulted as lead only).
 - **[elementary]** `sum_{j=1}^n 1/j^beta` classes: `Theta(n^{1-beta})` for
   `0 <= beta < 1`, `log n` at `beta=1`, bounded for `beta>1`.
-- Standard numerical estimate `lambda_c(Z) ~= 1.6489` in the per-neighbour
-  convention (`lambda` per oriented edge, recovery 1) is used only as a
-  labelled non-load-bearing orientation; exact A6 thresholds are stated in
-  terms of `lambda_c(Z)`.
+- Standard numerical estimate `lambda_c(Z) ~= 1.6489` (the `d=1` value) in the
+  per-neighbour convention (`lambda` per oriented edge, recovery 1) is used only
+  as a labelled non-load-bearing orientation; exact A6 path/ring thresholds are
+  stated in terms of `lambda_c(Z)`, while general `Z^d` statements use
+  `lambda_c(Z^d)`.
 
 ## 4. Prior-art separation / novelty position
 

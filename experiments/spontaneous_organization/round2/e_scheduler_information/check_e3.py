@@ -27,18 +27,26 @@ from e3_core import (  # noqa: E402
     AFFORDABLE_BRANCH_BUDGET,
     AFFORDABLE_BRANCH_COSTS,
     AFFORDABLE_BRANCH_HORIZON,
+    EARLY_TERMINATION_BUDGET,
+    EARLY_TERMINATION_BUDGET_COSTS,
+    EARLY_TERMINATION_HORIZON,
     FOUR_EVENT_BUDGET,
     FOUR_EVENT_BUDGET_COSTS,
     FOUR_EVENT_HORIZON,
+    SITE_BRANCHING_BUDGET,
+    SITE_BRANCHING_BUDGET_COSTS,
+    SITE_BRANCHING_HORIZON,
     GlobalBudgetWorld,
     LocalBudgetWorld,
     LocalWorld,
     PrioritySerialWorld,
     TwoSiteBitWorld,
     make_affordable_branch_world,
+    make_early_termination_budget_world,
     make_enabling_vacuity_world,
     make_four_event_budget_world,
     make_generational_world,
+    make_site_branching_budget_world,
 )
 
 
@@ -578,6 +586,17 @@ def main() -> int:
     check(ce["unrestricted"]["target_probability_P_UE"] == "1/6"
           and ce["unrestricted"]["target_probability_P_UH"] == "1/6",
           "counterexample 1/6 vs 1/5 unrestricted target appears 1/6")
+    ce_rd = ce["ratio_diagnostics"]
+    check(ce_rd["rho_UE_by_word"].get("ab") == "1"
+          and ce_rd["rho_UE_by_word"].get("ca") == "3/2"
+          and ce_rd["rho_US_by_word"].get("ab") == "1"
+          and ce_rd["rho_US_by_word"].get("ca") == "3/2",
+          "counterexample 1/6 vs 1/5 rho_UE/rho_US 1 on cheap-first, 3/2 on expensive-first")
+    check(ce_rd["rho_UE_values"] == ["1", "3/2"]
+          and ce_rd["rho_US_values"] == ["1", "3/2"]
+          and ce_rd["Q_UE"] == "1" and ce_rd["Q_US"] == "1"
+          and ce_rd["Z_UE"] == "5/6" and ce_rd["Z_US"] == "5/6",
+          "counterexample 1/6 vs 1/5 nonconstant rho, Q=1, Z=5/6")
 
     # --- Counterexample 1/2 vs 1/2: affordable-set change is not sufficient ---
     ce2 = R["affordable_set_change_law_equality_counterexample"]
@@ -703,10 +722,264 @@ def main() -> int:
           "counterexample 1/2 vs 1/2 Z_R recorded 1/2")
     check(ce2_cmp["renormalisation_ratios_rho_word"] == {"ac": "2", "bc": "2"},
           "counterexample 1/2 vs 1/2 rho constant 2")
+    ce2_rd = ce2["ratio_diagnostics"]
+    check(ce2_rd["rho_UE_by_word"] == {"ac": "2", "bc": "2"}
+          and ce2_rd["rho_US_by_word"] == {"ac": "2", "bc": "2"}
+          and ce2_rd["rho_UE_constant"] is True
+          and ce2_rd["rho_US_constant"] is True,
+          "counterexample 1/2 vs 1/2 recorded rho_UE/rho_US constant 2")
+    check(ce2_rd["Q_UE"] == "1" and ce2_rd["Q_US"] == "1"
+          and ce2_rd["Z_UE"] == "1/2" and ce2_rd["Z_US"] == "1/2"
+          and ce2_rd["rho_equals_reciprocal_Z_UE"] is True,
+          "counterexample 1/2 vs 1/2 Q=1, Z=1/2, rho=1/Z=2")
     check(ce["comparison"]["budgeted_P_UE_equals_conditioned_unrestricted_P_UE"] is False
           and ce2_cmp["budgeted_P_UE_equals_conditioned_unrestricted_P_UE"] is True,
           "counterexample contrast: 1/6 vs 1/5 differs; 1/2 vs 1/2 agrees "
           "despite affordable-set change")
+
+    # --- Counterexample site branching: P_US within-site selection ---
+    def verify_word_prob(
+        world: Any, word: Tuple[str, ...], site_uniform: bool
+    ) -> Fraction:
+        st = world.initial
+        p = Fraction(1)
+        for a in word:
+            en = world.enabled(st)
+            if a not in en:
+                raise AssertionError(f"word not legal: {word}")
+            if site_uniform:
+                by_site: Dict[int, List[str]] = defaultdict(list)
+                for e in en:
+                    by_site[world.site(e)].append(e)
+                site = world.site(a)
+                p *= Fraction(1, len(by_site) * len(by_site[site]))
+            else:
+                p *= Fraction(1, len(en))
+            st = world.apply(st, a)
+            assert st is not None
+        return p
+
+    def verify_ratio_terms(
+        word: Tuple[str, ...], base_world: Any, budgeted_world: Any
+    ) -> Tuple[Fraction, Fraction, Fraction, Fraction]:
+        bs = base_world.initial
+        rs = budgeted_world.initial
+        rho_ue = Fraction(1)
+        rho_site = Fraction(1)
+        rho_within = Fraction(1)
+        for a in word:
+            ben = base_world.enabled(bs)
+            aen = budgeted_world.enabled(rs)
+            b_by: Dict[int, List[str]] = defaultdict(list)
+            for e in ben:
+                b_by[base_world.site(e)].append(e)
+            a_by: Dict[int, List[str]] = defaultdict(list)
+            for e in aen:
+                a_by[budgeted_world.site(e)].append(e)
+            site = base_world.site(a)
+            rho_ue *= Fraction(len(ben), len(aen))
+            rho_site *= Fraction(len(b_by), len(a_by))
+            rho_within *= Fraction(len(b_by[site]), len(a_by[site]))
+            bs = base_world.apply(bs, a)
+            rs = budgeted_world.apply(rs, a)
+            assert bs is not None and rs is not None
+        return rho_ue, rho_site, rho_within, rho_site * rho_within
+
+    ce3 = R["site_branching_law_ratio_counterexample"]
+    check(ce3["name"].startswith("Counterexample site branching"),
+          "counterexample site branching name matches")
+    check(ce3["event_costs"] == {"a": 1, "b": 2, "c": 1},
+          "counterexample site branching costs are 1,2,1")
+    check(ce3["budget"] == 1 and ce3["horizon"] == 1,
+          "counterexample site branching budget 1 horizon 1")
+    ce3_base = make_site_branching_budget_world()
+    ce3_budgeted = GlobalBudgetWorld(
+        ce3_base, SITE_BRANCHING_BUDGET, SITE_BRANCHING_BUDGET_COSTS
+    )
+    ce3_base_words = literal_word_list(ce3_base, SITE_BRANCHING_HORIZON)
+    ce3_budget_words = literal_word_list(ce3_budgeted, SITE_BRANCHING_HORIZON)
+    check({"".join(w) for w in ce3_base_words} == {"a", "b", "c"},
+          "counterexample site branching literal base words a,b,c")
+    check({"".join(w) for w in ce3_budget_words} == {"a", "c"},
+          "counterexample site branching literal budget words a,c")
+    ce3_bpue = {
+        "".join(w): verify_word_prob(ce3_base, w, False)
+        for w in ce3_base_words
+    }
+    ce3_bpus = {
+        "".join(w): verify_word_prob(ce3_base, w, True)
+        for w in ce3_base_words
+    }
+    ce3_rpue = {
+        "".join(w): verify_word_prob(ce3_budgeted, w, False)
+        for w in ce3_budget_words
+    }
+    ce3_rpus = {
+        "".join(w): verify_word_prob(ce3_budgeted, w, True)
+        for w in ce3_budget_words
+    }
+    check(ce3_bpue == {
+        "a": Fraction(1, 3), "b": Fraction(1, 3), "c": Fraction(1, 3)
+    }, "counterexample site branching unrestricted P_UE 1/3 each")
+    check(ce3_bpus == {
+        "a": Fraction(1, 4), "b": Fraction(1, 4), "c": Fraction(1, 2)
+    }, "counterexample site branching unrestricted P_US 1/4,1/4,1/2")
+    check(ce3_rpue == {"a": Fraction(1, 2), "c": Fraction(1, 2)}
+          and ce3_rpus == {"a": Fraction(1, 2), "c": Fraction(1, 2)},
+          "counterexample site branching budgeted P_UE=P_US a=c=1/2")
+    ce3_feasible = [
+        w for w in ce3_base_words
+        if sum(SITE_BRANCHING_BUDGET_COSTS[a] for a in w)
+        <= SITE_BRANCHING_BUDGET
+    ]
+    check({"".join(w) for w in ce3_feasible} == {"a", "c"},
+          "counterexample site branching feasible slice a,c")
+    ce3_z_ue = sum((verify_word_prob(ce3_base, w, False) for w in ce3_feasible), Fraction(0))
+    ce3_z_us = sum((verify_word_prob(ce3_base, w, True) for w in ce3_feasible), Fraction(0))
+    check(ce3_z_ue == Fraction(2, 3) and ce3_z_us == Fraction(3, 4),
+          "counterexample site branching Z_UE=2/3, Z_US=3/4")
+    ce3_cond_pue = {
+        "".join(w): verify_word_prob(ce3_base, w, False) / ce3_z_ue
+        for w in ce3_feasible
+    }
+    ce3_cond_pus = {
+        "".join(w): verify_word_prob(ce3_base, w, True) / ce3_z_us
+        for w in ce3_feasible
+    }
+    check(ce3_cond_pue == {"a": Fraction(1, 2), "c": Fraction(1, 2)},
+          "counterexample site branching conditioned P_UE 1/2,1/2")
+    check(ce3_cond_pus == {"a": Fraction(1, 3), "c": Fraction(2, 3)},
+          "counterexample site branching conditioned P_US 1/3,2/3")
+    ce3_ratios = {
+        "".join(w): verify_ratio_terms(w, ce3_base, ce3_budgeted)
+        for w in ce3_budget_words
+    }
+    check(all(t[0] == Fraction(3, 2) for t in ce3_ratios.values()),
+          "counterexample site branching rho_UE constant 3/2")
+    check(all(t[1] == Fraction(1) for t in ce3_ratios.values()),
+          "counterexample site branching rho_site constant 1")
+    check({t[2] for t in ce3_ratios.values()} == {Fraction(1), Fraction(2)}
+          and ce3_ratios["a"][3] == Fraction(2)
+          and ce3_ratios["c"][3] == Fraction(1),
+          "counterexample site branching rho_within/rho_US differ (a=2, c=1)")
+    check(ce3["feasible_slice"]["conditioned_word_weights_P_US"] == {
+        "a": "1/3", "c": "2/3"
+    }, "counterexample site branching recorded conditioned P_US weights")
+    check(ce3["budgeted_sequential"]["raw_word_weights_P_US"] == {
+        "a": "1/2", "c": "1/2"
+    }, "counterexample site branching recorded budgeted P_US weights")
+    check(ce3["ratio_diagnostics"]["rho_US_by_word"] == {
+        "a": "2", "c": "1"
+    }, "counterexample site branching recorded rho_US by word")
+    check(ce3["comparison"]["raw_P_UE_equals_conditioned"] is True
+          and ce3["comparison"]["raw_P_US_equals_conditioned"] is False
+          and ce3["comparison"]["normalized_P_US_equals_conditioned"] is False,
+          "counterexample site branching P_UE agrees, P_US differs")
+
+    # --- Counterexample early termination: constant rho, Q<1 raw gap ---
+    ce4 = R["early_termination_mass_counterexample"]
+    check(ce4["name"].startswith("Counterexample early termination"),
+          "counterexample early termination name matches")
+    check(ce4["event_costs"] == {"a": 1, "b": 1, "c": 2},
+          "counterexample early termination costs are 1,1,2")
+    check(ce4["budget"] == 2 and ce4["horizon"] == 2,
+          "counterexample early termination budget 2 horizon 2")
+    ce4_base = make_early_termination_budget_world()
+    ce4_budgeted = GlobalBudgetWorld(
+        ce4_base, EARLY_TERMINATION_BUDGET, EARLY_TERMINATION_BUDGET_COSTS
+    )
+    ce4_base_words = literal_word_list(ce4_base, EARLY_TERMINATION_HORIZON)
+    ce4_budget_words = literal_word_list(ce4_budgeted, EARLY_TERMINATION_HORIZON)
+    check({"".join(w) for w in ce4_base_words}
+          == {"ab", "ac", "ba", "bc", "ca", "cb"},
+          "counterexample early termination literal base words six pairs")
+    check({"".join(w) for w in ce4_budget_words} == {"ab", "ba"},
+          "counterexample early termination literal budget words ab,ba")
+    ce4_bpue = {
+        "".join(w): verify_word_prob(ce4_base, w, False)
+        for w in ce4_base_words
+    }
+    ce4_bpus = {
+        "".join(w): verify_word_prob(ce4_base, w, True)
+        for w in ce4_base_words
+    }
+    ce4_rpue = {
+        "".join(w): verify_word_prob(ce4_budgeted, w, False)
+        for w in ce4_budget_words
+    }
+    ce4_rpus = {
+        "".join(w): verify_word_prob(ce4_budgeted, w, True)
+        for w in ce4_budget_words
+    }
+    check(all(v == Fraction(1, 6) for v in ce4_bpue.values())
+          and ce4_bpue == ce4_bpus,
+          "counterexample early termination unrestricted P_UE=P_US=1/6 each")
+    check(ce4_rpue == {"ab": Fraction(1, 3), "ba": Fraction(1, 3)}
+          and ce4_rpus == {"ab": Fraction(1, 3), "ba": Fraction(1, 3)},
+          "counterexample early termination raw budgeted weights 1/3 each")
+    ce4_feasible = [
+        w for w in ce4_base_words
+        if sum(EARLY_TERMINATION_BUDGET_COSTS[a] for a in w)
+        <= EARLY_TERMINATION_BUDGET
+    ]
+    check({"".join(w) for w in ce4_feasible} == {"ab", "ba"},
+          "counterexample early termination feasible slice ab,ba")
+    ce4_z_ue = sum((verify_word_prob(ce4_base, w, False) for w in ce4_feasible), Fraction(0))
+    ce4_z_us = sum((verify_word_prob(ce4_base, w, True) for w in ce4_feasible), Fraction(0))
+    check(ce4_z_ue == Fraction(1, 3) and ce4_z_us == Fraction(1, 3),
+          "counterexample early termination Z_UE=Z_US=1/3")
+    ce4_cond_pue = {
+        "".join(w): verify_word_prob(ce4_base, w, False) / ce4_z_ue
+        for w in ce4_feasible
+    }
+    ce4_cond_pus = {
+        "".join(w): verify_word_prob(ce4_base, w, True) / ce4_z_us
+        for w in ce4_feasible
+    }
+    check(ce4_cond_pue == {"ab": Fraction(1, 2), "ba": Fraction(1, 2)}
+          and ce4_cond_pus == {"ab": Fraction(1, 2), "ba": Fraction(1, 2)},
+          "counterexample early termination conditioned weights 1/2 each")
+    ce4_q_ue = sum(ce4_rpue.values(), Fraction(0))
+    ce4_q_us = sum(ce4_rpus.values(), Fraction(0))
+    check(ce4_q_ue == Fraction(2, 3) and ce4_q_us == Fraction(2, 3),
+          "counterexample early termination completion mass Q=2/3")
+    ce4_norm_pue = {k: v / ce4_q_ue for k, v in ce4_rpue.items()}
+    check(ce4_norm_pue == {"ab": Fraction(1, 2), "ba": Fraction(1, 2)}
+          and ce4_norm_pue == ce4_cond_pue,
+          "counterexample early termination normalized P_UE equals conditioned")
+    ce4_ratios = {
+        "".join(w): verify_ratio_terms(w, ce4_base, ce4_budgeted)
+        for w in ce4_budget_words
+    }
+    check(all(t == (Fraction(2), Fraction(2), Fraction(1), Fraction(2))
+              for t in ce4_ratios.values()),
+          "counterexample early termination rho_UE=rho_site=rho_US=2, rho_within=1")
+    ce4_after_c = ce4_budgeted.apply(ce4_budgeted.initial, "c")
+    check(ce4_after_c is not None and ce4_after_c[1] == 0
+          and ce4_budgeted.enabled(ce4_after_c) == (),
+          "counterexample early termination c exhausts budget and terminates")
+    ce4_base_after_c = ce4_base.apply(ce4_base.initial, "c")
+    check(ce4_base_after_c is not None
+          and ce4_base.enabled(ce4_base_after_c) == ("a", "b"),
+          "counterexample early termination base world still enables a,b after c")
+    check(Fraction(1) - ce4_q_ue == Fraction(1, 3),
+          "counterexample early termination lost mass 1/3")
+    check(ce4["budgeted_sequential"]["raw_word_weights_P_UE"] == {
+        "ab": "1/3", "ba": "1/3"
+    }, "counterexample early termination recorded raw weights 1/3")
+    check(ce4["feasible_slice"]["conditioned_word_weights_P_UE"] == {
+        "ab": "1/2", "ba": "1/2"
+    }, "counterexample early termination recorded conditioned weights 1/2")
+    check(ce4["budgeted_sequential"]["completion_mass_Q_P_UE"] == "2/3"
+          and ce4["budgeted_sequential"]["completion_mass_Q_P_US"] == "2/3",
+          "counterexample early termination recorded Q=2/3")
+    check(ce4["ratio_diagnostics"]["rho_UE_by_word"] == {"ab": "2", "ba": "2"}
+          and ce4["ratio_diagnostics"]["rho_US_by_word"] == {"ab": "2", "ba": "2"}
+          and ce4["ratio_diagnostics"]["rho_equals_reciprocal_Z_UE"] is False,
+          "counterexample early termination recorded constant rho 2 != 1/Z=3")
+    check(ce4["comparison"]["raw_P_UE_equals_conditioned"] is False
+          and ce4["comparison"]["normalized_P_UE_equals_conditioned"] is True,
+          "counterexample early termination raw differs, normalized agrees")
 
     # --- negative-case exact witnesses ---
     ab = R["abstract_negative_cases"]

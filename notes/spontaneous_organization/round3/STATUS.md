@@ -1,26 +1,27 @@
 # Round 3 Status
 
-**Snapshot:** 2027-01-01, latest verification snapshot 18:03 UTC (main
-`dd130b23` plus 13 uncommitted Round-2/3 lane corrections; final E3/F6
-corrections sync).
+**Snapshot:** 2027-01-01, latest verification snapshot 19:05 UTC (HEAD
+`a90fd49d`, lane corrections committed; only the eight summary documents modified by this sync).
 **Governing vision:** `DIRECTION.md`; operator acceptance recorded in
 `notes/autonomous_organization/dialectic/stage1/OPERATOR_ACCEPTANCE_20261231.md`.
 **Verification report:** `VERIFICATION_ROUND3.md` (2027-01-01 preserved report;
-latest in-file snapshot 18:03 UTC supersedes earlier in-file counts). Latest
-corrected lane reruns: B4 15 tests passed (`b4_verify` 1715 checks/0 errors;
-current explicit-history-phase worktree results sha `325e6fd2…`; committed
+latest in-file snapshot 19:05 UTC supersedes earlier in-file counts). Latest
+corrected lane reruns: E3 (Round-2) 16 tests passed (`check_e3` 803/0; data sha
+`ceb0ae4b…`; E3_README sha `9402aa76…`; canonical run_study no-runtime JSON sha
+`821ce652…`; E3_MANIFEST.json matches 6/6 current artifact hashes, manifest sha
+`2c601a4a…`), E6 12 tests passed (`check_e6` 397 checks/0 failures, 21 display
+floats; data sha `4d3328dd…`; E6_README sha `e2072940…`; manifest sha
+`7dcff592…`, 6/6 hashes), F6 13 tests passed (`check_f6` 543/0, 13 tamper
+probes; results sha `bd14e152…`; note sha `0059f266…`). Other lanes last
+recorded: B4 15 tests passed (`b4_verify` 1715 checks/0 errors; current
+explicit-history-phase worktree results sha `325e6fd2…`; committed
 correction baseline `1ae988a5…`), A6 15 tests passed (`verify.py` PASS 24
 check groups; data sha `8bfafeca…`; note sha `d14c7dc6…`; README sha
 `71ce6e3c…`), B6 16 tests passed (`verify_b6` 327/327 checks, 33/33 tamper
 probes; results sha `bf0cd873…`; verification sha `1f47d768…`; note sha
 `b2f2ee0b…`; README sha `24deaf73…`), B1 12 tests passed (`b1_verify` 693/0
 checks, 12/12 probes; results sha `0031c65d…`), F5 13 tests passed (`check_f5`
-70/0; f5_results sha `97066352…`; F5_README sha `8c08fcd8…`), F6 11 tests
-passed (`check_f6` 473/0, 11 tamper probes; results sha `2fee3690…`), E3
-(Round-2) 15 tests passed (`check_e3` 757/0; data sha `ad22cf8f…`; E3_README
-sha `6ed22b4d…`; canonical run_study no-runtime JSON sha `759eb147…`;
-E3_MANIFEST.json matches 6/6 current artifact hashes, manifest sha
-`9c13e26d…`).
+70/0; f5_results sha `97066352…`; F5_README sha `8c08fcd8…`).
 `Round2Central`, `LaneCExtinction`, `Round3Lean` compile rc0 with standard
 axioms only (Round3Lean sha `e038e79a…`).
 **Adversarial report:** `ADVERSARIAL_REVIEW_ROUND3.md`.
@@ -138,68 +139,56 @@ potential hop 2->1 while executable stays 2). Blinded discovery audits produced
 honest negative/out-of-sample boundaries; ablation and scheduler-information
 theories have exact finite counterexamples (D6 `MD`/`SED` separation is enabled
 by damaged value 2; raw-reset shared-event single-input-guard MGR gives
-`SED=MD` in 90/90 worlds; AND-guard seeding fails 9/64 and 1080/4096). E3's
-corrected additive-resource theorem preserves feasibility, combined-cost
-diamonds, endpoints, remaining budget and causal classes on the feasible slice,
-with only `P_UH`/`P_UC` equal to conditioned unrestricted laws. For feasible
-words `w=e_0...e_{L-1}` with base prefixes `s_t` and budgeted prefixes
-`(s_t,r_t)`, let `q_UE(w)=prod_t 1/|A(s_t,r_t)|`,
-`q_US(w)=prod_t 1/(|S_A(s_t,r_t)|*|A_{e_t}(s_t,r_t)|)`, with completion masses
-`Q_UE,Q_US<=1` (`Q<1` exactly when positive mass terminates early), and ratios
-`rho_UE=prod_t |E(s_t)|/|A(s_t,r_t)|`,
-`rho_site=prod_t |S(s_t)|/|S_A(s_t,r_t)|`,
-`rho_within=prod_t |E_{e_t}(s_t)|/|A_{e_t}(s_t,r_t)|`,
-`rho_US=rho_site*rho_within`; with `Z_UE=sum_w P_UE(w)`, `Z_US=sum_w P_US(w)`,
-`q_UE=P_UE*rho_UE`, `q_US=P_US*rho_US`. Raw equality
-`q_L(w)=P_L(w)/Z_L` on every feasible word iff `rho_L=1/Z_L` identically
-(hence `Q_L=1`); normalized equality `q_L(w)/Q_L=P_L(w)/Z_L` iff `rho_L` is
-constant (then `rho_L=Q_L/Z_L` and `Q_L=rho_L Z_L`). Conditions separate for
-`L=UE` and `L=US`; constant `rho_UE` or `rho_site` does not imply constant
-`rho_US` because `rho_within` is site-dependent. Exact counterexample C10
-costs `1,1,2,2`, budget 3, horizon 2 gives budgeted `P_UE=P_US=1/6` vs
-conditioned unrestricted `1/5` (`P_UH=P_UC=1/5`, `Q=1`, `Z=5/6`, nonconstant
-`rho` 1 vs 3/2); C11 1/2 vs 1/2 (roots `a,b`, continuations `c,d` both enabled
-after either root; costs `1,1,1,2`, budget 2, horizon 2) removes `d` from every
-branch yet has `Q=1`, `Z=1/2`, constant `rho_UE=rho_US=2` (`rho_site=2`,
-`rho_within=1`), so both laws assign `1/2` to `ac,bc` (`TV=0`). C12 site
-branching: site 0 events `a` (cost 1), `b` (cost 2) mutually exclusive and
-site 1 event `c` (cost 1), budget 1, horizon 1; `Q=1`, constant `rho_UE=3/2`
-and `rho_site=1`, but `rho_within` is 2 on `a` and 1 on `c`, so `rho_US` is
-2 vs 1; budgeted `P_US` gives `(1/2,1/2)` on `{a,c}` vs conditioned
-`(1/3,2/3)`, while `P_UE` agrees at `(1/2,1/2)` (`Z_UE=2/3`, `Z_US=3/4`). C13
-early termination: independent one-shot `a,b` cost 1 and `c` cost 2, budget 2,
-horizon 2; feasible `{ab,ba}`, `Z=1/3`, conditioned `(1/2,1/2)`; budgeted raw
-weights `(1/3,1/3)`, `Q=2/3<1` (`c` first terminates at length 1 with mass
-`1/3`), constant `rho_UE=rho_site=rho_US=2` (`rho_within=1`, equal to `Q/Z=2`
-not `1/Z=3`); raw weights differ from conditioned while normalized
-`q/Q=(1/2,1/2)` matches conditioned. E3's selection-information theorem now
-uses the normalized fixed-horizon law `P_UE(w)=q_UE(w)/Q_UE`, with
-`I_UE(w)=-log2 P_UE(w)=log2(Q_UE*B_UE(w))` and
-`b_min=min_{w in G}1/P_UE(w)=Q_UE*min_{w in G}B_UE(w)`; the exact certificate
-is `1 <= p*b_min <= N_G` (equivalently `2^{-c} <= p <= N_G 2^{-c}` with
-`c=log2 b_min`; for `Q_UE=1` this reduces to the raw prefix branch product).
-Path growth L6 (`p=7/32`, `b_min=64`, `N_G=35`) reads
-`1/64 <= 7/32 <= 35/64`; cycle growth L6 (`p=11/32`, `b_min=512`, `N_G=212`)
-reads `1/512 <= 11/32 <= 53/128`. Fixed-horizon `P_UE`/`P_US` goal/hit
-probabilities and TV are normalized by completion mass `Q` at the horizon,
-with raw masses and `Q` reported separately (`P_UE_goal_raw`,
-`P_US_goal_raw`, `P_UE_hit_raw`, `P_US_hit_raw`, `completion_mass_Q_UE`,
-`completion_mass_Q_US`, `TV_raw_PUE_vs_PUH_word`,
-`TV_raw_PUE_vs_PUS_word`); C13 has normalized `P_UE_goal=P_US_goal=1`,
-`P_UE_goal_raw=P_US_goal_raw=2/3`, `Q=2/3`, normalized TV `0` and raw TV
-`1/6` (`Z=1/3`, constant `rho=2`). For C13, `Q_UE=2/3`, raw `B_min=3`,
-normalized `b_min=2`, `p=1`, `N_G=2`, so `p*b_min=2` satisfies the
-certificate; the raw-product diagnostic `p*3=3>2` is retained and flagged
-`raw_prefix_product_upper_bound_holds_exact=false`. README static-footprint
-soundness is qualified: `0` failures in all tested baseline scenarios, but
-priority growth-L6 has `32` (path6) and `40` (cycle6) static-footprint
-independence failures (`16`/`16` at L5). E3 verified 15 tests, `check_e3`
-757/0, data sha `ad22cf8f…`, E3_README sha `6ed22b4d…`, canonical run_study
-no-runtime JSON sha `759eb147…`; `E3_MANIFEST.json` now matches all 6/6
-current artifact hashes (manifest sha `9c13e26d…`), so the earlier
-stale-manifest caveat is withdrawn. Round3Lean's one-shot bit-setting model matches
-`e3_core` (`aa`/`bb` disabled, `r>=1`), compiles rc0 with standard axioms
-only, and the Python witness `ab`,`ba` is legal in all variants.
+`SED=MD` in 90/90 worlds; AND-guard seeding fails 9/64 and 1080/4096). E3's corrected additive-resource theorem preserves feasibility, combined-cost
+diamonds (`c(a)+c(b)<=r`), endpoints, remaining budget and causal classes on
+the feasible slice, with only `P_UH`/`P_UC` equal to the unrestricted laws
+conditioned on the feasible slice. Four fixed-horizon objects are
+distinguished: raw unrestricted weights `P^raw_L` with mass
+`Z_L=sum_w P^raw_L(w)`, normalized conditional `P^cond_L=P^raw_L/Z_L`, raw
+sequential budgeted weights `q_L` with completion mass `Q_L=sum_w q_L(w)`,
+and normalized sequential `q^norm_L=q_L/Q_L`. With
+`rho_UE=prod_t |E_t|/|A_t|`, `rho_site=prod_t |S_t|/|S_A,t|`,
+`rho_within=prod_t |E_{e_t,t}|/|A_{e_t,t}|`, `rho_US=rho_site*rho_within`,
+the exact identities are `q_UE=P^raw_UE*rho_UE`, `q_US=P^raw_US*rho_US` and
+`q^norm_L=P^cond_L*rho_L*(Z_L/Q_L)`; raw sequential equals conditioned iff
+`rho_L=1/Z_L` identically (hence `Q_L=1`), normalized sequential equals
+conditioned iff `rho_L` is constant (value `Q_L/Z_L`). Local event/site clocks
+implement only raw sequential selection up to stopping at the horizon or early
+termination; conditioning on completion `Q_L` or unrestricted mass `Z_L`
+requires global post-selection/renormalization (`P_UH`/`P_UC` likewise require
+global counting). C10 (1/6 vs 1/5), C11 (1/2 vs 1/2), C12 (site branching,
+`P_US 1/2,1/2` vs conditioned `1/3,2/3`, `P_UE` agrees) and C13 (early
+termination, `Q=2/3`, raw `(1/3,1/3)` vs conditioned `(1/2,1/2)`, normalized
+agrees) are preserved. **C14** restricted path6 horizon/budget 5 with action
+subset `{catalyze_3,grow_0,grow_2,nucleate_1,role_2,role_4}` has four legal
+goal words, dead-end prefixes of total mass `1/2`, `Q=Z=1/2`, `rho=1`, raw UE
+weights `{1/6,1/6,1/12,1/12}`, normalized/conditioned UE
+`{1/3,1/3,1/6,1/6}`, raw US `{1/4,1/8,1/16,1/16}`, normalized/conditioned US
+`{1/2,1/4,1/8,1/8}`; on a raw-`1/6` word `q_UE=1/6=(1/6)*1` and
+`q^norm_UE=1/3=(1/3)*1*(1/2)/(1/2)`, while mixing `q_raw=P^cond*rho` falsely
+asserts `1/6=1/3`. The normalized selection-information sandwich is preserved
+(`b_min=Q_UE*min B_UE`, `1<=p*b_min<=N_G`; C13 raw `p*3=3>2` and C14 raw
+`p*6=6>4` flagged false), as are fixed-horizon goal/hit/TV normalization by
+`Q` with raw masses and `Q` separated, baseline-only static-footprint
+soundness, and Round3Lean's narrower feasibility/quotient core. E3 verified 16
+tests, `check_e3` 803/0, data sha `ceb0ae4b…`, E3_README sha `9402aa76…`,
+canonical run_study no-runtime JSON sha `821ce652…`; `E3_MANIFEST.json`
+matches 6/6 current artifact hashes (manifest sha `2c601a4a…`). The Round-2 E3
+note remains the earlier historical short summary (hash `4e0b184d…`; no
+C10-C14/four-convention wording).
+E6 gives UE/US/UH separations with corrected ordering `q_UH < q_US < q_UE`
+everywhere (`W_tri`: `q_UH=3/5 < q_US=5/8 < q_UE=2/3`; forcing costs
+`log2(3/2) (UE) < log2(8/5) (US) < log2(5/3) (UH)`; `W_site` reverses to
+`q_US=1/2 > q_UE=q_UH=1/3`, so no universal site/event ordering),
+selection-attribution and state-feedback bounds, and unbounded reuse credit.
+`W_flag` has five executable states (three decision: initial `0`, first-event
+memory `1/2`; two terminal: goal `3`, fail `4`); the one-bit reading counts
+only the first-event memory distinction between states `1` and `2`, while the
+separate initial decision phase contributes `(1/3)log2(32/27)` bits, state `1`
+contributes `0`, and state `2` contributes `1/3` bit, totalling `log2(4/3)`.
+E6 verified 12 tests, `check_e6` 397 checks/0 failures (21 display floats);
+data sha `4d3328dd…`, README sha `e2072940…`, manifest sha `7dcff592…` (6/6
+artifact hashes), note sha `c655591b…`.
 Asymptotic corrections: F5's threshold equality `lambda*=0` is a neutral
 zero eigenvalue with negative trace, not linear instability (witness
 `beta=3,gamma=2,omega=0,delta_A=delta_B=1`, Jacobian `[[-4,4],[3,-3]]`,
@@ -207,27 +196,34 @@ trace `-7`, det `0`, eigenvalues `0,-7`), with mean-field-only and
 finite-chain-absorption caveats preserved. F6 explicitly separates
 event-indexed survival `FT_ev` (`P(T>h)>0` for every finite event horizon)
 from holding-time positivity `FT_ct` (`P(tau>t)>0` for every finite `t`);
-the two-state chain has `T=1` exactly (FT_ev fails) yet `tau~Exp(q_1)=Exp(1)`
-gives `P(tau>t)=e^{-t}>0` for all finite `t` (FT_ct holds). F6 also separates
-maximum simultaneous occupancy `K` (`P(K>=m)=u_m`, `E[K]=2` at `lambda=1/2`)
-from ever-active recruited range `L` (tails `1,1/2,3/10,41/230,697/6670,...`,
-first-five sum `302/145>2`, certified `E[L] in [2.21968,2.22652]`,
-supermartingale tail certificate and independent ordered-state checker), and
-gives the general initial-occupancy formulas for `lambda<1`:
-`E_k[tau]=(k+1)/(2(1-lambda))`, `E_k[events]=[k(1+lambda)+2lambda]/(1-lambda)`;
-at `lambda=1/2`, initial occupancy `k=2` gives `E_tau=3`, `E_events=8` (not
-infinity). Strict `(L2)->1` from one seed fails at `lambda=2` (first-event
-death `1/5` for every `N>1`, `P_N(T>h)<=4/5`); the coupling uses the
-corrected count that reaching `N` requires at least `N-1` recruitments, with
-recruitments bounded by a Poisson process of rate at most `2*lambda`, so
-`P(Poisson(2*lambda*t)>=N-1)->0` and `limsup_N P_N(tau_N>t_N)<=2/3<1`.
-Positive-probability diagonal survival, fixed-horizon positive limits,
-conditioning and noncommuting iterated limits (`2/3` vs `0`) remain;
-two-state jump returns are exactly `2` events versus continuous
-`1/(pi_i q_i)=(1+epsilon)/epsilon`. No
-physical/quantum/gravity lift is claimed, and no positive rootless
-autonomous cumulative-organization world has yet been demonstrated beyond
-calibration/constructed prototypes.
+the event-indexed jump chain, `T`, `FT_ev`, `E[T]` and recurrence are defined
+only for finite-state/finite-rate worlds with total exit rate `0<q(x)<∞`
+(next jump exists). Death-only full occupancy on `ℤ` has `q(x_0)=sum_{i in
+Z}1=∞`, undefined `p(x,y)=q(x,y)/q(x)`, no first event, and undefined
+`T`/FT_ev (not `=1`); only continuous-time survival is recorded (`P(tau>t)=1`
+for every finite `t`, `P(tau=∞)=1`, every fixed site dies a.s., finite-window
+`P(all sites in W inactive at ln2)=2^{-|W|}`). The finite-capacity `N`-site
+full-occupancy family is separate: finite total rate `N`, jump chain exists,
+`T_N=N` deterministically, `P(T_N>h)=1` for `h<N` and `0` for `h>=N`,
+`P(T_N=∞)=0`, `P(tau_N>ln2)=1-2^{-N}`, `E[tau_N]=H_N`; it realizes
+continuous-time `(L2)->1` separately, with no event-indexed infinite-system
+limit claimed. Preserved: two-state `T=1` FT_ev failure vs `tau~Exp(1)`,
+FT_ct holds (`P(tau>t)=e^{-t}>0`); `K` vs `L` separation (`P(K>=m)=u_m`,
+`E[K]=2` at `lambda=1/2`; tails `1,1/2,3/10,41/230,697/6670,...`, first-five
+sum `302/145>2`, certified `E[L] in [2.21968,2.22652]`, supermartingale tail
+certificate and independent ordered-state checker); general initial-occupancy
+formulas for `lambda<1`: `E_k[tau]=(k+1)/(2(1-lambda))`,
+`E_k[events]=[k(1+lambda)+2lambda]/(1-lambda)` (at `lambda=1/2`, `k=2` gives
+`E_tau=3`, `E_events=8`); strict single-seed `(L2)->1` refuted at `lambda=2`
+(first-event death `1/5` for every `N>1`, `P_N(T>h)<=4/5`; coupling `N-1`
+recruitments with Poisson rate `<=2*lambda`, `limsup_N P_N(tau_N>t_N)<=2/3<1`);
+positive-probability diagonal persistence, fixed-horizon positive limits,
+conditioning and noncommuting iterated limits (`2/3` vs `0`); two-state jump
+returns exactly `2` events vs continuous `1/(pi_i q_i)=(1+epsilon)/epsilon`.
+F6 verified 13 tests, `check_f6` 543/0, 13 tamper probes; results sha
+`bd14e152…`; note sha `0059f266…`. No physical/quantum/gravity lift is
+claimed, and no positive rootless autonomous cumulative-organization world has
+yet been demonstrated beyond calibration/constructed prototypes.
 
 ## Immediate Round-4 obligations
 

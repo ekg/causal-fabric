@@ -45,6 +45,7 @@ from e6_core import (
     make_w_site,
     make_w_tri,
     normalized_law_dicts,
+    policy_completion_mass,
     policy_goal_law,
     policy_histories,
     policy_law,
@@ -956,6 +957,124 @@ def fixed_horizon_early_termination_section() -> Dict[str, Any]:
     term_goal_words = [r["word"] for r in terminal_recs if r["goal"]]
     assert_true(term_goal_words == [goal_word], "terminal goal word equals fixed-horizon goal word")
 
+    # --- uniform policy evaluation supports fixed-horizon early termination ---
+    uniform_policy_out: Dict[str, Any] = {}
+    poison4_word = ("good_0", "good_1", "good_2", "bad_3_1")
+    expected_dropped = {
+        ("bad_0_1",): Fraction(1, 2),
+        ("good_0", "bad_1_1"): Fraction(1, 4),
+        ("good_0", "good_1", "bad_2_1"): Fraction(1, 8),
+    }
+    for label, kernel_factory in (("UE", uniform_ue_kernel), ("US", uniform_us_kernel)):
+        kernel = kernel_factory(w)
+        guarded_calls: List[Tuple[Tuple[Any, ...], Tuple[str, ...]]] = []
+
+        def guarded_kernel(
+            state: Tuple[Any, ...],
+            word: Tuple[str, ...],
+            _kernel: Any = kernel,
+            _calls: List[Tuple[Tuple[Any, ...], Tuple[str, ...]]] = guarded_calls,
+        ) -> Mapping[str, Fraction]:
+            if w.is_terminal(state) or not w.enabled(state):
+                raise AssertionError("uniform policy kernel called at terminal/dead state")
+            _calls.append((state, word))
+            return _kernel(state, word)
+
+        stats: Dict[str, Any] = {}
+        precs = policy_histories(w, guarded_kernel, length=L, stats=stats)
+        policy_raw_law = policy_law(w, guarded_kernel, length=L)
+        policy_raw_goal_mass, raw_goal_law = policy_goal_law(w, guarded_kernel, length=L)
+        policy_normalized_law = policy_law(w, guarded_kernel, length=L, normalize=True)
+        policy_normalized_goal_prob, normalized_goal_law = policy_goal_law(
+            w, guarded_kernel, length=L, normalize=True
+        )
+        policy_completion_mass_val = policy_completion_mass(w, guarded_kernel, length=L)
+
+        assert_true(len(precs) == 2, f"uniform {label} policy returns two length-4 histories")
+        assert_true(
+            {r["word"] for r in precs} == {goal_word, poison4_word},
+            f"uniform {label} policy history words",
+        )
+        assert_true(
+            all(r["P"] == Fraction(1, 16) for r in precs),
+            f"uniform {label} raw P 1/16 per history",
+        )
+        assert_true(policy_raw_law == raw_goal_law, f"uniform {label} raw policy law equals policy_goal_law law")
+        assert_true(
+            policy_raw_law == {goal_word: Fraction(1, 16), poison4_word: Fraction(1, 16)},
+            f"uniform {label} raw law exact",
+        )
+        assert_true(sum(policy_raw_law.values(), Fraction(0)) == Fraction(1, 8), f"uniform {label} raw total mass 1/8")
+        assert_true(
+            policy_normalized_law == normalized_goal_law
+            == {goal_word: Fraction(1, 2), poison4_word: Fraction(1, 2)},
+            f"uniform {label} normalized law exact",
+        )
+        assert_true(sum(policy_normalized_law.values(), Fraction(0)) == 1, f"uniform {label} normalized mass 1")
+        assert_true(policy_raw_goal_mass == Fraction(1, 16), f"uniform {label} raw goal mass 1/16")
+        assert_true(
+            policy_normalized_goal_prob == Fraction(1, 2),
+            f"uniform {label} completion-conditioned goal probability 1/2",
+        )
+        cond_norm = conditional_law(policy_normalized_law, goal_map)
+        assert_true(
+            cond_norm == {goal_word: Fraction(1)},
+            f"uniform {label} goal-conditional mass 1 on unique goal word",
+        )
+        assert_true(policy_completion_mass_val == Fraction(1, 8), f"uniform {label} completion mass 1/8")
+        assert_true(stats["history_count"] == 2, f"uniform {label} stats count")
+        assert_true(stats["completion_mass"] == Fraction(1, 8), f"uniform {label} stats completion mass")
+        assert_true(stats["early_termination_mass"] == Fraction(7, 8), f"uniform {label} early termination mass")
+        assert_true(
+            stats["early_termination_deficit"] == Fraction(7, 8),
+            f"uniform {label} early termination deficit",
+        )
+        dropped = stats["early_terminated_branches"]
+        assert_true(len(dropped) == 3, f"uniform {label} three dropped early branches")
+        assert_true(
+            {d["word"]: d["P"] for d in dropped} == expected_dropped,
+            f"uniform {label} early-terminated branch masses",
+        )
+        assert_true(
+            all(d["reason"] == "terminal" and d["state"] == (5,) for d in dropped),
+            f"uniform {label} early-terminated branch terminal states",
+        )
+        assert_true(
+            all(not w.is_terminal(state) and w.enabled(state) for state, _ in guarded_calls),
+            f"uniform {label} kernel only called on active branches",
+        )
+        uniform_policy_out[label] = {
+            "history_count": len(precs),
+            "histories": {
+                " ".join(r["word"]): fstr(r["P"])
+                for r in sorted(precs, key=lambda r: r["word"])
+            },
+            "raw_law_total_mass": fstr(sum(policy_raw_law.values(), Fraction(0))),
+            "normalized_law": {" ".join(wd): fstr(p) for wd, p in policy_normalized_law.items()},
+            "raw_goal_mass": fstr(policy_raw_goal_mass),
+            "normalized_goal_probability": fstr(policy_normalized_goal_prob),
+            "normalized_goal_conditional_law": {
+                " ".join(wd): fstr(p) for wd, p in cond_norm.items()
+            },
+            "completion_mass": fstr(policy_completion_mass_val),
+            "early_termination_mass": fstr(stats["early_termination_mass"]),
+            "early_termination_deficit": fstr(stats["early_termination_deficit"]),
+            "early_terminated_branches": [
+                {
+                    "word": list(d["word"]),
+                    "state": list(d["state"]),
+                    "P": fstr(d["P"]),
+                    "reason": d["reason"],
+                    "depth": d["depth"],
+                }
+                for d in dropped
+            ],
+        }
+    assert_true(
+        uniform_policy_out["UE"] == uniform_policy_out["US"],
+        "uniform UE and US policy evaluations coincide on W_ladder(4,2) horizon 4",
+    )
+
     def word_weights_out(records: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
         return {
             " ".join(r["word"]): {
@@ -998,6 +1117,7 @@ def fixed_horizon_early_termination_section() -> Dict[str, Any]:
         "normalized_goal_probability": {k: fstr(norm_goal_mass[k]) for k in RAW_WEIGHT_KEYS},
         "normalized_goal_conditional_law": {k: law_out(norm_cond[k]) for k in RAW_WEIGHT_KEYS},
         "normalized_forcing_KL_is_log2": "2",
+        "uniform_policy_api": uniform_policy_out,
         "terminal_history_comparison": {
             "terminal_history_count": len(terminal_recs),
             "completion_mass": {k: fstr(term_masses[k]) for k in RAW_WEIGHT_KEYS},
@@ -1012,8 +1132,14 @@ def fixed_horizon_early_termination_section() -> Dict[str, Any]:
             "Fixed-horizon raw branch products are not a probability law here: "
             "total raw UE=US=1/8 while P_UH is normalized (total 1); P^cond puts "
             "1/2 on each length-4 word and mass 1 on the unique all-good word "
-            "when conditioned on the goal; the terminal-history model remains "
-            "the valid calculation with q=1/16 and forcing KL log2 16."
+            "when conditioned on the goal; uniform UE/US policy evaluation via "
+            "policy_histories/policy_law/policy_goal_law returns the two "
+            "length-4 histories with raw P=1/16 each, completion mass 1/8, "
+            "early-termination mass 7/8, normalized P=1/2 each, raw goal mass "
+            "1/16, and completion-conditioned goal probability 1/2 (the "
+            "goal-conditional law puts mass 1 on the unique goal word); the "
+            "terminal-history model remains the valid calculation with q=1/16 "
+            "and forcing KL log2 16."
         ),
     }
 

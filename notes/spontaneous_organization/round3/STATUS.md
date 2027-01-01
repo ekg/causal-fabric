@@ -1,32 +1,32 @@
 # Round 3 Status
 
-**Snapshot:** 2027-01-01, latest verification snapshot 20:27 UTC (HEAD
-`14b9154b` plus the 16 uncommitted E6/F6/B6 correction files; only the eight
+**Snapshot:** 2027-01-01, latest verification snapshot 21:05 UTC (HEAD
+`21164af3` plus the 16 uncommitted E6/F6/B6 correction files; only the eight
 summary documents modified by this sync).
 **Governing vision:** `DIRECTION.md`; operator acceptance recorded in
 `notes/autonomous_organization/dialectic/stage1/OPERATOR_ACCEPTANCE_20261231.md`.
 **Verification report:** `VERIFICATION_ROUND3.md` (2027-01-01 preserved report;
-latest in-file snapshot 20:27 UTC supersedes earlier in-file counts). Latest
+latest in-file snapshot 21:05 UTC supersedes earlier in-file counts). Latest
 corrected lane reruns: E3 (Round-2) 17 tests passed (`check_e3` 818/0; data sha
 `22f3ddf4…`, 770,226 bytes; E3_README sha `e2b27436…`, 80,319 bytes; e3_core
 `2979148b…`; run_study `6f21fbb8…`; check_e3 `ffc0eea7…`; test_e3 `e6433835…`;
 new `horizon_vs_feasible_mass_distinction` JSON block; E3_MANIFEST refreshed,
 matches 6/6 current artifact hashes + historical Round2 note hash `4e0b184d…`,
-manifest sha `f46dbb94…`), E6 15 tests passed (`check_e6` 466 checks/0
-failures, 21 display floats, 7 tamper probes; data sha `75cc1065…`; E6_README
-sha `006891c8…`; manifest sha `a5c67a56…`, 6/6 hashes; note sha `c655591b…`),
-F6 19 tests passed (`check_f6` 821/0, 24 tamper probes; results sha `9459e54e…`;
-note sha `770a5568…`; new rational `persistence_definition_witnesses`
-L0-L5/L4a-L4b block plus `markov_t_N_4_pow_N_witness`; f6_core `6d5087cd…`;
-f6_study `ce871d64…`; check_f6 `a857c12d…`; test_f6 `46b35b85…`). Other lanes last
+manifest sha `f46dbb94…`), E6 19 tests passed (`check_e6` 525 checks/0
+failures, 21 display floats, 14 tamper probes rejected; data sha `0dbbe922…`;
+E6_README sha `a2c4fc0b…`; manifest sha `39aa6f12…`, 6/6 hashes + historical note
+`c655591b…`), F6 20 tests passed (`check_f6` 831/0, 27 tamper probes; results sha
+`888e7065…`; note sha `8ebbf6b6…`; new rational `persistence_definition_witnesses`
+L0-L5/L4a-L4b block plus `markov_t_N_4_pow_N_witness`; f6_core `5bf40ac5…`;
+f6_study `ce871d64…`; check_f6 `c5ce5829…`; test_f6 `fe285f67…`). Other lanes last
 recorded: B4 15 tests passed (`b4_verify` 1715 checks/0 errors; current
 explicit-history-phase worktree results sha `325e6fd2…`; committed
 correction baseline `1ae988a5…`), A6 15 tests passed (`verify.py` PASS 24
 check groups; data sha `8bfafeca…`; note sha `d14c7dc6…`; README sha
-`71ce6e3c…`), B6 16 tests passed (`verify_b6` 327/327 checks, 33/33 tamper
-probes; results sha `bf0cd873…`; verification sha `1f47d768…`; note sha
-`61ca2e87…`; README sha `24deaf73…`; test_b6 `de9784ff…`; verify_b6
-`c2fcdbd5…`), B1 12 tests passed (`b1_verify` 693/0
+`71ce6e3c…`), B6 17 tests passed (`verify_b6` 332/332 checks, 35/35 tamper
+probes; results sha `bf0cd873…`; verification sha `f111d345…`; note sha
+`a97546a1…`; README sha `24deaf73…`; test_b6 `f6b7079f…`; verify_b6
+`f7e09124…`), B1 12 tests passed (`b1_verify` 693/0
 checks, 12/12 probes; results sha `0031c65d…`), F5 13 tests passed (`check_f5`
 70/0; f5_results sha `97066352…`; F5_README sha `8c08fcd8…`).
 `Round2Central`, `LaneCExtinction`, `Round3Lean` compile rc0 with standard
@@ -128,7 +128,18 @@ excludes only `D=1` (`M_{3,1}=4<8`), so it is not a blanket exclusion of
 diameter 2 for bounded degree: `wagner_M8` has max degree 3 and supplied
 diameter 2 and realizes diameter 2 at all 12 registers (`M=20`), while
 path8/cycle8/grid2x4/cube_Q3 cannot reach diameter 2 by subgraph monotonicity
-(supplied diam 7,4,4,3). B6's capacity
+(supplied diam 7,4,4,3). Vertex-connectivity register-price qualification
+(correction record item 10): the degree-sum price `ceil((k+1)n/2)` applies only
+for `k>=1` (`κ>=2`); for `k=0` (`κ>=1`, plain connectivity) the exact minimum
+is `n−1` (a spanning tree), not `ceil(n/2)`: complete8 connectivity price is
+7 not 4, and K5/K6/K8 `κ=1` minima are 4/5/7; the exact register-price table
+adds a `κ>=1` column (n=8 all 7, n=6 all 5); `complete_graph_witnesses` cover
+only `κ=2,3`; the Harary caveat is range `2<=κ<n`, not `κ=1`. Added verifier
+checks `kappa1_spanning_tree:complete8`, `kappa1_spanning_tree:cycle8`,
+`kappa23_complete8_values`, `complete_kappa1_n_minus_1`,
+`complete_witnesses_scope_kappa_ge_2`, tamper probes `kappa=1 complete8 price
+7->4`/`kappa=1 cycle8 price 7->4`, and test
+`test_kappa1_connectivity_price_is_n_minus_1`. B6's capacity
 condition applies to non-full states `1<=k<=M-1`: interior
 `D(k)=1-pk-p^k` for `1<=k<M`; all non-full states have positive drift iff
 `(M-1)p+p^{M-1}<1` (~`p<1/(M-1)`); full occupancy
@@ -140,9 +151,9 @@ item 9 fixes the complete8 diameter-1 `M=36` capacity formula to
 `35p+p^{35}<1` (theorem `(M-1)p+p^{M-1}<1`); the `M=15/16/20/36` formulas
 `14p+p^{14}`, `15p+p^{15}`, `19p+p^{19}`, `35p+p^{35}` are verified and
 `results.json` is unchanged. B6 verified
-327/327 checks, 33/33 tamper probes, 16 tests; results sha `bf0cd873…`,
-verification sha `1f47d768…`, note sha `61ca2e87…`, README sha `24deaf73…`,
-test_b6 sha `de9784ff…`, verify_b6 sha `c2fcdbd5…`.
+332/332 checks, 35/35 tamper probes, 17 tests; results sha `bf0cd873…`,
+verification sha `f111d345…`, note sha `a97546a1…`, README sha `24deaf73…`,
+test_b6 sha `f6b7079f…`, verify_b6 sha `f7e09124…`.
 Geometry is not universally idle under writable damage: on complete5 two
 reachable five-register goal states both constructed in 9 events require 0 vs
 1 repair after breaking edge (3,4) (non-bridge vs bridge); executable
@@ -211,12 +222,20 @@ subprobability weights with completion masses `Z_UE,Z_US<=1`; `P_UH` is
 normalized and `P^cond=P^raw/Z` when normalized. Executable
 `raw_weight_dicts`, `law_dicts(records, normalize=False)` (accepts
 subprobabilities `(0,1]`; `normalize=True` gives conditional laws),
-`normalized_law_dicts`, and `fixed_horizon_law_summary`. `W_ladder(4,2)`
-horizon 4 has two length-4 words (all-good goal plus last-stage poison): raw
-`UE=US` total `1/8`, `P_UH` total `1`, `P^cond` `1/2` each, goal-conditional
-mass `1` on all-good; the terminal-history calculation `q=1/16` and KL
-`log2 16` remains valid. New JSON block
-`fixed_horizon_early_termination_ladder4`; 7 tamper probes.
+`normalized_law_dicts`, and `fixed_horizon_law_summary`; the policy evaluator
+now supports early termination: `policy_histories` drops early-terminated
+branches before the horizon and records completion/early-termination
+mass/stats, with `policy_completion_mass`, and `policy_law`/
+`policy_goal_law` default to raw subprobability weights with `normalize=True`
+giving completion-conditioned laws. `W_ladder(4,2)`
+horizon 4 evaluated by both uniform UE/US kernels yields exactly two
+length-4 words (all-good goal plus last-stage poison), raw each `1/16`,
+total/completion mass `1/8`, early-termination mass/deficit `7/8` (dropped
+stage0/1/2 poison branches masses `1/2,1/4,1/8`), normalized `P^cond` each
+`1/2`, raw goal mass `1/16`, completion-conditioned goal probability `1/2`,
+and goal-conditional mass `1` on the unique goal word; the terminal-history
+calculation `q=1/16` and KL `log2 16` remains valid. New JSON block
+`fixed_horizon_early_termination_ladder4`; 14 tamper probes.
 E6 gives UE/US/UH separations with corrected ordering `q_UH < q_US < q_UE`
 everywhere (`W_tri`: `q_UH=3/5 < q_US=5/8 < q_UE=2/3`; forcing costs
 `log2(3/2) (UE) < log2(8/5) (US) < log2(5/3) (UH)`; `W_site` reverses to
@@ -227,9 +246,10 @@ memory `1/2`; two terminal: goal `3`, fail `4`); the one-bit reading counts
 only the first-event memory distinction between states `1` and `2`, while the
 separate initial decision phase contributes `(1/3)log2(32/27)` bits, state `1`
 contributes `0`, and state `2` contributes `1/3` bit, totalling `log2(4/3)`.
-E6 verified 15 tests, `check_e6` 466 checks/0 failures (21 display floats);
-data sha `75cc1065…`, README sha `006891c8…`, manifest sha `a5c67a56…` (6/6
-artifact hashes), note sha `c655591b…`.
+E6 verified 19 tests, `check_e6` 525 checks/0 failures (21 display floats,
+14 tamper probes rejected); data sha `0dbbe922…`, README sha `a2c4fc0b…`,
+manifest sha `39aa6f12…` (6/6 artifact hashes + historical note
+`c655591b…`).
 Asymptotic corrections: F5's threshold equality `lambda*=0` is a neutral
 zero eigenvalue with negative trace, not linear instability (witness
 `beta=3,gamma=2,omega=0,delta_A=delta_B=1`, Jacobian `[[-4,4],[3,-3]]`,
@@ -243,10 +263,15 @@ may use N-dependent initial laws, while a positive-probability diagonal
 limit `p` with `0<p<1` (or `limsup<=p<1`) is explicitly **not** L2; L3
 infinite-volume survival (event-indexed only where a jump chain exists); L4a
 positive asymptotic marginal (`limsup_{t} P_inf(site active at t)>0` or a
-nontrivial upper invariant law) and L4b pathwise local survival
-(`P_inf(site active infinitely many times/events)=1`), inequivalent with
-neither implying the other in general and no unqualified L4 label; L5
-iterated-limit asymmetry. From the single
+nontrivial upper invariant law) and L4b pathwise local survival = arbitrarily
+late activity (`P_inf(for every finite T exists t>T with site active)=1` /
+`sup{active time}=infinity` a.s.; event-indexed analog: for every finite n
+exists m>n active at event m a.s., i.e. active at arbitrarily large event
+indices a.s.), inequivalent with neither implying the other in general and no
+unqualified L4 label; "infinitely many times" is NOT equivalent to
+"arbitrarily late times" in continuous time because the bounded interval
+`[0,D_i)` contains infinitely/uncountably many times a.s. but has finite
+supremum `D_i<infinity`; L5 iterated-limit asymmetry. From the single
 seed the interval colony at `lambda=2` fails L2 in both forms (first-event
 death `1/5` for every `N>1`, `P_N(T>h)<=4/5`, coupling
 `limsup_N P_N(tau_N>t_N)<=p_1=2/3<1`; this is an upper bound only, NOT
@@ -262,9 +287,14 @@ Z}1=∞`, undefined `p(x,y)=q(x,y)/q(x)`, no first event, and undefined
 `T`/FT_ev (not `=1`); only continuous-time survival is recorded (`P(tau>t)=1`
 for every finite `t`, `P(tau=∞)=1`, every fixed site dies a.s., finite-window
 `P(all sites in W inactive at ln2)=2^{-|W|}`). Both L4a and L4b fail for
-this death-only witness: marginal `e^{-t}->0` (exactly `1/2` at `t=ln2`) and
-each fixed site is active only until finite `D_i<∞`, never reactivates, hence
-finitely often with `P(infinitely often)=0`. The finite-capacity `N`-site
+this death-only witness: marginal `e^{-t}->0` (exactly `1/2` at `t=ln2`), and
+each fixed site's active-time set is exactly the bounded interval `[0,D_i)`
+with `D_i<∞` a.s., which contains infinitely (indeed uncountably) many times
+with probability `1` (`contains_infinitely_many_times=true`,
+`P_active_at_infinitely_many_times="1"`) but has finite supremum
+(`sup_active_time_finite_a_s=true`), so the site is not active at arbitrarily
+late times (`P_active_at_arbitrarily_late_times="0"`, `L4b_satisfied=false`);
+"infinitely many times" is NOT equivalent to "arbitrarily late times". The finite-capacity `N`-site
 full-occupancy family is separate: finite total rate `N`, jump chain exists,
 `T_N=N` deterministically, `P(T_N>h)=1` for `h<N` and `0` for `h>=N`,
 `P(T_N=∞)=0`, `P(tau_N>ln2)=1-2^{-N}`, `E[tau_N]=H_N`. This family realizes
@@ -291,9 +321,9 @@ specially chosen diagonal sequence, not universal convergence and explicitly
 NOT L2), fixed-horizon positive limits,
 conditioning and noncommuting iterated limits (`2/3` vs `0`); two-state jump
 returns exactly `2` events vs continuous `1/(pi_i q_i)=(1+epsilon)/epsilon`.
-F6 verified 19 tests, `check_f6` 821/0, 24 tamper probes; results sha
-`9459e54e…`; note sha `770a5568…`; f6_core sha `6d5087cd…`; f6_study sha
-`ce871d64…`; check_f6 sha `a857c12d…`; test_f6 sha `46b35b85…`. No physical/quantum/gravity lift is
+F6 verified 20 tests, `check_f6` 831/0, 27 tamper probes; results sha
+`888e7065…`; note sha `8ebbf6b6…`; f6_core sha `5bf40ac5…`; f6_study sha
+`ce871d64…`; check_f6 sha `c5ce5829…`; test_f6 sha `fe285f67…`. No physical/quantum/gravity lift is
 claimed, and no positive rootless autonomous cumulative-organization world has
 yet been demonstrated beyond calibration/constructed prototypes.
 

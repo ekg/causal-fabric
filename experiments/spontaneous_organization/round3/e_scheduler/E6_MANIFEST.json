@@ -3,33 +3,33 @@
   "artifacts": [
     {
       "path": "e6_core.py",
-      "bytes": 36126,
-      "sha256": "14cce1c4969a65d2de3764395676b5373dbf8318efb8d2ac43a2195bd59b94d5"
+      "bytes": 41068,
+      "sha256": "c07112141fa328b5db5f31f183278f0c588c9440f358ca193c7f571e03a253ee"
     },
     {
       "path": "run_study.py",
-      "bytes": 45932,
-      "sha256": "108316e6af48dc9da264fe851eea34c41dd8bfdeb54fd3f74a6e8c4b83a9f15e"
+      "bytes": 52369,
+      "sha256": "74c56291a8e7a31c0cd1d039281cacb1a0556840573a5c092b3df7720132f7f6"
     },
     {
       "path": "check_e6.py",
-      "bytes": 44843,
-      "sha256": "12d59abb73ba128ac102eaa449b9d8fee325a7fd70deca3f63f02a6af73ccf2f"
+      "bytes": 61923,
+      "sha256": "bf9fad3cfb25c6c4ad70a305b0df83f88ef24c204b28acfdf17f65a7da507a95"
     },
     {
       "path": "test_e6.py",
-      "bytes": 17032,
-      "sha256": "1c204aa45ced9f8ded11d6ed949f7215aae0bf67ff42f8eaab79d78935a6a89c"
+      "bytes": 27483,
+      "sha256": "57598c53f9eeaa1e7845ffab4728bbf0c16f1b3cca92969c8ec01b2e80c17d99"
     },
     {
       "path": "data/e6_results.json",
-      "bytes": 23340,
-      "sha256": "75cc106558e564afcbcdd3b2f8cee551529640c6bf658161646995c272ad44c2"
+      "bytes": 26589,
+      "sha256": "0dbbe9224791ad3aa08ffc19a08249bd5730fe3029faa6aa100493c3673fc2ab"
     },
     {
       "path": "E6_README.md",
-      "bytes": 33828,
-      "sha256": "006891c8f40babe85e4eb886117feea9caef39bf24f939e4e1798643d60b84b6"
+      "bytes": 37223,
+      "sha256": "a2c4fc0b18c784aa3fef60ee83a8d931e71887243666b74006dc490d15d8f9f1"
     }
   ],
   "note": {
@@ -44,19 +44,32 @@
     "PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider test_e6.py"
   ],
   "validation": {
-    "checker_checks": 466,
+    "checker_checks": 525,
     "checker_failures": 0,
-    "tamper_probes": 7,
-    "tamper_probes_rejected": 7,
-    "pytest_passed": 15,
+    "tamper_probes": 14,
+    "tamper_probes_rejected": 14,
+    "pytest_passed": 19,
     "display_float_fields": 21,
     "undocumented_float_fields": 0
   },
   "note_summary": {
-    "worlds": ["W_tri", "W_site", "W_raw", "W_flag", "W_depth", "W_flag_build", "W_ladder_L4_k2", "W_ladder_L3_k3", "W_charge_L4_k2_inc", "W_charge_L4_k2_set", "W_reuse_r1..r5", "W_ladder_L4_k2_fixed_horizon_4_early_termination"],
+    "worlds": [
+      "W_tri",
+      "W_site",
+      "W_raw",
+      "W_flag",
+      "W_depth",
+      "W_flag_build",
+      "W_ladder_L4_k2",
+      "W_ladder_L3_k3",
+      "W_charge_L4_k2_inc",
+      "W_charge_L4_k2_set",
+      "W_reuse_r1..r5",
+      "W_ladder_L4_k2_fixed_horizon_4_early_termination"
+    ],
     "selection_kl_bound": "D_KL(P||P0) >= log2(1/q) for a.s. forcing; equality iff P=P0(.|Gamma)",
     "token_bound": "D_KL(P||P_UE) <= E[#nonbaseline steps] log2 M; tight on W_ladder terminal histories",
-    "fixed_horizon_early_termination": "W_ladder(4,2) horizon 4: raw UE=US completion mass 1/8 (subprobability); P_UH=1; P^cond=P^raw/Z normalized; terminal-history q=1/16, KL log2 16",
+    "fixed_horizon_early_termination": "W_ladder(4,2) horizon 4: raw UE=US completion mass 1/8 (subprobability); uniform UE/US policy API returns two length-4 histories raw 1/16 each, raw total 1/8, early-termination mass/deficit 7/8, normalized P^cond 1/2 each, raw goal mass 1/16, completion-conditioned goal probability 1/2 (goal-conditional mass 1); P_UH=1; P^cond=P^raw/Z normalized; terminal-history q=1/16, KL log2 16",
     "no_physical_lift": true,
     "novelty_claim": false
   },

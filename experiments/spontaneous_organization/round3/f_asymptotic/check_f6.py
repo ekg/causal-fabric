@@ -601,11 +601,28 @@ def validate_persistence_definitions(defs: Dict[str, object]) -> List[str]:
         "L4a_positive_asymptotic_marginal": "positive asymptotic marginal" in l4a,
         "L4a_limsup_and_fixed_site": "limsup" in l4a and "fixed site" in l4a,
         "L4a_does_not_imply_L4b": (
-            "need not make activity at infinitely many times almost sure" in l4a
+            "need not make activity at arbitrarily late times almost sure" in l4a
             and "L4b" in l4a
         ),
         "L4b_pathwise_local_survival": "pathwise local survival" in l4b,
-        "L4b_infinitely_many_times": "infinitely many times" in l4b,
+        "L4b_arbitrarily_late_times": "arbitrarily late times" in l4b,
+        "L4b_for_every_finite_T_exists_t_gt_T": (
+            "for every finite T there exists t>T" in l4b
+        ),
+        "L4b_sup_active_time_infinity_equiv": (
+            "sup{t: site i active}=infinity" in l4b
+        ),
+        "L4b_event_indexed_arbitrarily_large_indices": (
+            "event-indexed analog" in l4b
+            and "infinitely many event indices" in l4b
+            and "arbitrarily large event indices" in l4b
+        ),
+        "L4b_bounded_interval_not_equivalent": (
+            "[0,D_i)" in l4b
+            and "NOT equivalent" in l4b
+            and "finite supremum" in l4b
+        ),
+        "L4b_requires_arbitrarily_late": "requires the latter" in l4b,
         "L4b_marginals_tend_to_zero": "marginals tending to 0" in l4b,
         "L4b_names_L4a": "L4a" in l4b,
         "L4_neither_implies_other": "neither L4a nor L4b implies the other" in l4b,
@@ -614,6 +631,11 @@ def validate_persistence_definitions(defs: Dict[str, object]) -> List[str]:
     for name, ok in checks.items():
         if not ok:
             errs.append(f"persistence definition check failed: {name}")
+    if "finitely often" in l4b:
+        errs.append(
+            "L4b definition must not say 'finitely often' for a continuous "
+            "interval; [0,D_i) is an infinite bounded set of times"
+        )
     return errs
 
 
@@ -936,19 +958,30 @@ def check_persistence_definition_witnesses(errors: List[str],
             errors.append(f"L4a site marginal not decaying m={m}")
         prev = val
         n += 1
-    # L4b: each fixed site has finite death time D_i with
-    # P(D_i>log m)=1/m -> 0, so P(D_i=infinity)=0.  The active-time set is
-    # [0,D_i), hence the site is active only finitely often and
-    # P(active at infinitely many times) <= P(D_i=infinity)=0, not 1.
+    # L4b: each fixed site has D_i ~ Exp(1), finite a.s., and the active-time
+    # set is the bounded interval [0,D_i).  That interval contains infinitely
+    # many (indeed uncountably many) times with probability 1 (D_i>0 a.s.),
+    # so P(active at infinitely many times)=1; but its supremum D_i is finite
+    # a.s., so the site is not active at arbitrarily late times.  The event
+    # 'active at arbitrarily late times' equals {D_i=infinity}: once T>=D_i
+    # no t>T is active, while D_i=infinity keeps the site active at all t.
+    # Since P(D_i>log m)=1/m -> 0, P(active at arbitrarily late times)=0.
     tails = [Fraction(1, m) for m in range(2, 9)]
     if not all(tails[i + 1] < tails[i] for i in range(len(tails) - 1)):
         errors.append("L4b finite death-time tails not decreasing")
     if not (tails[-1] < Fraction(1, 4)):
         errors.append("L4b finite death-time tail not tending to 0")
-    p_infinitely_often = Fraction(0)  # upper bound from P(D_i=infinity)=0
-    if not (0 <= p_infinitely_often <= 0 < 1):
-        errors.append("L4b infinite-often probability must equal 0, not 1")
-    n += 3
+    p_infinitely_many_times = Fraction(1)  # P(D_i>0)=1, uncountable [0,D_i)
+    if p_infinitely_many_times != 1:
+        errors.append("L4b infinitely-many-times probability must equal 1")
+    p_arbitrarily_late = Fraction(0)  # P(D_i=infinity)=lim_m P(D_i>m)=0
+    if not (p_arbitrarily_late == 0
+            and p_arbitrarily_late < p_infinitely_many_times):
+        errors.append(
+            "L4b arbitrarily-late probability must equal 0, not 1, and must "
+            "differ from the infinitely-many-times probability 1"
+        )
+    n += 4
 
     # L5: noncommutation values p=2/3>0 and reverse limit 0.
     if not (p1_ind > 0):
@@ -1103,26 +1136,42 @@ def check_persistence_definition_witnesses(errors: List[str],
     if "inequivalent" not in str(l4a_wrap.get("inequivalence_note", "")):
         errors.append("stored L4a must state L4a/L4b inequivalence")
     n += 5
-    # Stored L4b (pathwise local survival)
+    # Stored L4b (pathwise local survival = arbitrarily late activity)
     l4b_wrap = w.get("L4b", {})
     l4b = l4b_wrap.get("death_only_fixed_site", {})
     if l4b.get("site_death_time_D_i") != "D_i ~ Exp(1), finite a.s.":
         errors.append("stored L4b death time must be D_i ~ Exp(1) finite a.s.")
     if l4b.get("reactivates") is not False:
         errors.append("stored L4b site must not reactivate")
-    if l4b.get("P_active_at_infinitely_many_times") != "0":
-        errors.append("stored L4b infinitely-often probability must be 0")
-    if l4b.get("P_active_at_infinitely_many_times_eq_1") is not False:
-        errors.append("stored L4b infinitely-often-equals-1 flag must be false")
+    if l4b.get("contains_infinitely_many_times") is not True:
+        errors.append("stored L4b active-time set must contain infinitely many times")
+    if l4b.get("P_active_at_infinitely_many_times") != "1":
+        errors.append("stored L4b infinitely-many-times probability must be 1")
+    if l4b.get("P_active_at_infinitely_many_times_eq_1") is not True:
+        errors.append("stored L4b infinitely-many-times-equals-1 flag must be true")
+    if l4b.get("sup_active_time_finite_a_s") is not True:
+        errors.append("stored L4b supremum of active time must be finite a.s.")
+    if l4b.get("P_active_at_arbitrarily_late_times") != "0":
+        errors.append("stored L4b arbitrarily-late probability must be 0")
+    if l4b.get("P_active_at_arbitrarily_late_times_eq_1") is not False:
+        errors.append("stored L4b arbitrarily-late-equals-1 flag must be false")
     if l4b.get("pathwise_local_survival_holds") is not False:
         errors.append("stored L4b pathwise local survival flag must be false")
     if l4b.get("L4b_satisfied") is not False:
         errors.append("stored L4b satisfied flag must be false")
-    if "finitely often" not in str(l4b.get("note", "")):
-        errors.append("stored L4b note must state site is active finitely often")
+    note_l4b = str(l4b.get("note", ""))
+    if "finitely often" in note_l4b:
+        errors.append("stored L4b note must not say site is active finitely often")
+    for phrase in ["arbitrarily late", "infinitely many", "NOT equivalent"]:
+        if phrase not in note_l4b:
+            errors.append(f"stored L4b note missing phrase {phrase!r}")
     if "neither L4a nor L4b implies the other" not in str(l4b_wrap.get("inequivalence_note", "")):
         errors.append("stored L4b must state neither notion implies the other")
-    n += 7
+    n += 15
+    # Validate the L4a/L4b wrapper records as a unit as well.
+    for msg in validate_l4_local_persistence_witnesses(w):
+        errors.append(f"stored L4 witness records: {msg}")
+    n += 1
     if "L4" in w:
         errors.append("stored persistence_definition_witnesses has unqualified L4 key")
     n += 1
@@ -1147,12 +1196,14 @@ def check_persistence_definition_witnesses(errors: List[str],
 
 
 def validate_l4_local_persistence_witnesses(w: Dict[str, object]) -> List[str]:
-    """Validate separate L4a (marginal) and L4b (pathwise) witness records.
+    """Validate separate L4a (marginal) and L4b (arbitrarily late) records.
 
     Rejects any conflation: an unqualified L4 label, a single record used for
     both notions, a finite-time positive marginal treated as an asymptotic
-    positive marginal, or global survival/a positive marginal treated as
-    pathwise activity at infinitely many times.
+    positive marginal, global survival/a positive marginal treated as
+    arbitrarily-late activity, and the old error of reading the bounded
+    interval [0,D_i) as 'finitely often' or as equivalent to arbitrarily late
+    times.
     """
     errs: List[str] = []
     if "L4" in w:
@@ -1164,10 +1215,25 @@ def validate_l4_local_persistence_witnesses(w: Dict[str, object]) -> List[str]:
         return errs
     if l4a_wrap is l4b_wrap:
         errs.append("L4a and L4b conflated into the same record")
-    if "positive asymptotic marginal" not in str(l4a_wrap.get("definition", "")):
+    l4a_def = str(l4a_wrap.get("definition", ""))
+    l4b_def = str(l4b_wrap.get("definition", ""))
+    if "positive asymptotic marginal" not in l4a_def:
         errs.append("L4a definition must state positive asymptotic marginal")
-    if "pathwise local survival" not in str(l4b_wrap.get("definition", "")):
+    if "arbitrarily late times" not in l4a_def:
+        errs.append("L4a definition must reference arbitrarily late times")
+    if "pathwise local survival" not in l4b_def:
         errs.append("L4b definition must state pathwise local survival")
+    if "arbitrarily late times" not in l4b_def:
+        errs.append("L4b definition must state arbitrarily late times")
+    if "for every finite T there exists t>T" not in l4b_def:
+        errs.append("L4b definition must state for every finite T exists t>T")
+    if "NOT equivalent" not in l4b_def or "[0,D_i)" not in l4b_def:
+        errs.append(
+            "L4b definition must distinguish infinitely-many-times from "
+            "arbitrarily-late activity on a bounded interval"
+        )
+    if "finitely often" in l4b_def:
+        errs.append("L4b definition must not say 'finitely often'")
     l4a = l4a_wrap.get("death_only_fixed_site", {})
     if not isinstance(l4a, dict):
         errs.append("L4a death-only witness missing")
@@ -1185,8 +1251,9 @@ def validate_l4_local_persistence_witnesses(w: Dict[str, object]) -> List[str]:
         errs.append("L4a positive asymptotic marginal flag must be false")
     if l4a.get("L4a_satisfied") is not False:
         errs.append("L4a satisfied flag must be false")
-    if "inequivalent" not in str(l4a_wrap.get("inequivalence_note", "")):
-        errs.append("L4a must state L4a/L4b inequivalence")
+    l4a_ineq = str(l4a_wrap.get("inequivalence_note", ""))
+    if "inequivalent" not in l4a_ineq or "arbitrarily late" not in l4a_ineq:
+        errs.append("L4a must state L4a/L4b inequivalence over arbitrarily late activity")
     l4b = l4b_wrap.get("death_only_fixed_site", {})
     if not isinstance(l4b, dict):
         errs.append("L4b death-only witness missing")
@@ -1195,16 +1262,28 @@ def validate_l4_local_persistence_witnesses(w: Dict[str, object]) -> List[str]:
         errs.append("L4b death time must be D_i ~ Exp(1) finite a.s.")
     if l4b.get("reactivates") is not False:
         errs.append("L4b site must not reactivate")
-    if l4b.get("P_active_at_infinitely_many_times") != "0":
-        errs.append("L4b infinitely-often probability must be 0")
-    if l4b.get("P_active_at_infinitely_many_times_eq_1") is not False:
-        errs.append("L4b infinitely-often-equals-1 flag must be false")
+    if l4b.get("contains_infinitely_many_times") is not True:
+        errs.append("L4b active-time set must contain infinitely many times")
+    if l4b.get("P_active_at_infinitely_many_times") != "1":
+        errs.append("L4b infinitely-many-times probability must be 1")
+    if l4b.get("P_active_at_infinitely_many_times_eq_1") is not True:
+        errs.append("L4b infinitely-many-times-equals-1 flag must be true")
+    if l4b.get("sup_active_time_finite_a_s") is not True:
+        errs.append("L4b sup active time must be finite a.s.")
+    if l4b.get("P_active_at_arbitrarily_late_times") != "0":
+        errs.append("L4b arbitrarily-late probability must be 0")
+    if l4b.get("P_active_at_arbitrarily_late_times_eq_1") is not False:
+        errs.append("L4b arbitrarily-late-equals-1 flag must be false")
     if l4b.get("pathwise_local_survival_holds") is not False:
         errs.append("L4b pathwise local survival flag must be false")
     if l4b.get("L4b_satisfied") is not False:
         errs.append("L4b satisfied flag must be false")
-    if "finitely often" not in str(l4b.get("note", "")):
-        errs.append("L4b note must state site is active finitely often")
+    note = str(l4b.get("note", ""))
+    if "finitely often" in note:
+        errs.append("L4b note must not say site is active finitely often")
+    for phrase in ["arbitrarily late", "infinitely many", "NOT equivalent"]:
+        if phrase not in note:
+            errs.append(f"L4b note missing phrase {phrase!r}")
     if "neither L4a nor L4b implies the other" not in str(l4b_wrap.get("inequivalence_note", "")):
         errs.append("L4b must state neither notion implies the other")
     return errs
@@ -1423,8 +1502,8 @@ def run_tamper_probes(errors: List[str]) -> int:
     tampered_l4b = json.loads(json.dumps(l4base))
     tampered_l4b["L4b"]["death_only_fixed_site"]["pathwise_local_survival_holds"] = True
     tampered_l4b["L4b"]["death_only_fixed_site"]["L4b_satisfied"] = True
-    tampered_l4b["L4b"]["death_only_fixed_site"]["P_active_at_infinitely_many_times"] = "1"
-    tampered_l4b["L4b"]["death_only_fixed_site"]["P_active_at_infinitely_many_times_eq_1"] = True
+    tampered_l4b["L4b"]["death_only_fixed_site"]["P_active_at_arbitrarily_late_times"] = "1"
+    tampered_l4b["L4b"]["death_only_fixed_site"]["P_active_at_arbitrarily_late_times_eq_1"] = True
     probes.append(("wrong_L4b_marginal_global_as_pathwise",
                    len(validate_l4_local_persistence_witnesses(tampered_l4b)) > 0))
 
@@ -1436,6 +1515,43 @@ def run_tamper_probes(errors: List[str]) -> int:
     tampered_l4a["L4a"]["death_only_fixed_site"]["limsup_t_to_inf_P_active_marginal"] = "1/2"
     probes.append(("wrong_L4a_finite_time_marginal_as_asymptotic",
                    len(validate_l4_local_persistence_witnesses(tampered_l4a)) > 0))
+
+    # 25. old-error probe: treating the bounded interval [0,D_i) as containing
+    # only finitely many times (P(infinitely many times)=0) instead of an
+    # infinite (uncountable) set that is not arbitrarily late.
+    tampered_old = json.loads(json.dumps(l4base))
+    tampered_old["L4b"]["death_only_fixed_site"]["contains_infinitely_many_times"] = False
+    tampered_old["L4b"]["death_only_fixed_site"]["P_active_at_infinitely_many_times"] = "0"
+    tampered_old["L4b"]["death_only_fixed_site"]["P_active_at_infinitely_many_times_eq_1"] = False
+    tampered_old["L4b"]["death_only_fixed_site"]["note"] = (
+        "active only on [0,D_i), hence finitely often; P(infinitely often)=0"
+    )
+    probes.append(("wrong_L4b_bounded_interval_finitely_many_times",
+                   len(validate_l4_local_persistence_witnesses(tampered_old)) > 0))
+
+    # 26. conflation probe: P(active at infinitely many times)=1 does not make
+    # P(active at arbitrarily late times)=1; the bounded interval has finite
+    # supremum D_i<infinity a.s.
+    tampered_conf = json.loads(json.dumps(l4base))
+    tampered_conf["L4b"]["death_only_fixed_site"]["P_active_at_arbitrarily_late_times"] = "1"
+    tampered_conf["L4b"]["death_only_fixed_site"]["P_active_at_arbitrarily_late_times_eq_1"] = True
+    tampered_conf["L4b"]["death_only_fixed_site"]["sup_active_time_finite_a_s"] = False
+    probes.append(("wrong_L4b_infinitely_many_conflated_with_arbitrarily_late",
+                   len(validate_l4_local_persistence_witnesses(tampered_conf)) > 0))
+
+    # 27. old-definition probe: L4b defined via 'active at infinitely many
+    # times' with the false 'finitely many times' reading and without the
+    # arbitrarily-late condition.
+    defs_old_l4b = dict(core.PERSISTENCE_DEFINITIONS)
+    defs_old_l4b["L4b"] = (
+        "pathwise local survival: for a fixed site i, P_inf(i is active at "
+        "infinitely many times)=1; the death-only site is active only on "
+        "[0,D_i), hence finitely often with probability 0 of infinitely many. "
+        "L4b and L4a are inequivalent; neither L4a nor L4b implies the other "
+        "in general; marginals tending to 0."
+    )
+    probes.append(("wrong_old_L4b_infinitely_many_definition",
+                   len(validate_persistence_definitions(defs_old_l4b)) > 0))
 
     caught = sum(1 for _, detected in probes if detected)
     if caught != len(probes):

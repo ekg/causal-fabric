@@ -96,7 +96,18 @@
   (supplied diam 7,4,4,3). Geometry is not
   universally idle under writable damage: on complete5 two reachable
   five-register goal states both constructed in 9 events require 0 vs 1 repair
-  after breaking edge (3,4) (non-bridge vs bridge). Executable propagation
+  after breaking edge (3,4) (non-bridge vs bridge). Vertex-connectivity
+  register-price qualification (correction record item 10): the degree-sum
+  price `ceil((k+1)n/2)` applies only for `k>=1` (`κ>=2`); for `k=0` (`κ>=1`,
+  plain connectivity) the exact minimum is `n−1` (a spanning tree), not
+  `ceil(n/2)` (complete8 connectivity 7 not 4; K5/K6/K8 `κ=1` minima 4/5/7);
+  the exact register-price table adds a `κ>=1` column (n=8 all 7, n=6 all 5);
+  `complete_graph_witnesses` cover only `κ=2,3`; the Harary caveat is range
+  `2<=κ<n`, not `κ=1`. Added verifier checks `kappa1_spanning_tree:complete8`,
+  `kappa1_spanning_tree:cycle8`, `kappa23_complete8_values`,
+  `complete_kappa1_n_minus_1`, `complete_witnesses_scope_kappa_ge_2`, tamper
+  probes `kappa=1 complete8 price 7->4`/`kappa=1 cycle8 price 7->4`, and test
+  `test_kappa1_connectivity_price_is_n_minus_1`. Executable propagation
   distance is exact 0-1 BFS over link-install and propagation events (direct 1,
   relay 2; a dead supplied link changes potential hop 2->1 while executable
   propagation stays 2). B6's maintenance-capacity condition
@@ -111,10 +122,10 @@
   tolerable decay probability `p` (threshold root of `(M-1)p+p^{M-1}=1`
   decreases with `M`; at `p=1/16`, penultimate `k=14` at `M=15` has `D(14)>0`
   while `k=19` at `M=20` has `D(19)<0`). The current "self-built" models still
-  activate registers on supplied potential edges. B6 verification: 327/327
-  checks, 33/33 tamper probes, 16 tests; results sha `bf0cd873…`, verification
-  sha `1f47d768…`, note sha `61ca2e87…`, README sha `24deaf73…`, test_b6 sha
-  `de9784ff…`, verify_b6 sha `c2fcdbd5…`.
+  activate registers on supplied potential edges. B6 verification: 332/332
+  checks, 35/35 tamper probes, 17 tests; results sha `bf0cd873…`, verification
+  sha `f111d345…`, note sha `a97546a1…`, README sha `24deaf73…`, test_b6 sha
+  `f6b7079f…`, verify_b6 sha `f7e09124…`.
 - **Blinded discovery produced honest negatives and measurement boundaries.**
   C6 out-of-sample n=7/8 finds the Round-2 DYN target rare (`320/5760`;
   `P_DYNAMIC_CORE=0/5936`) and definition-dependent; C7 finds an 18-feature
@@ -209,11 +220,19 @@
   `P_UH` normalized; `P^cond=P^raw/Z` when normalized; executable
   `raw_weight_dicts`, `law_dicts(records, normalize=False)` accepts
   subprobabilities `(0,1]` (`normalize=True` gives conditional laws),
-  `normalized_law_dicts`, `fixed_horizon_law_summary`; `W_ladder(4,2)` horizon 4
-  has two length-4 words (all-good goal plus last-stage poison), raw `UE=US`
-  total `1/8`, `P_UH` total 1, `P^cond` `1/2` each, goal-conditional mass 1 on
-  all-good, while terminal-history `q=1/16` and KL `log2 16` remain valid; new
-  JSON block `fixed_horizon_early_termination_ladder4` with 7 tamper probes.
+  `normalized_law_dicts`, `fixed_horizon_law_summary`; policy evaluator
+  supports early termination: `policy_histories` drops early-terminated
+  branches before the horizon and records completion/early-termination
+  mass/stats, with `policy_completion_mass`, and `policy_law`/
+  `policy_goal_law` default to raw subprobability weights with
+  `normalize=True` completion-conditioned; `W_ladder(4,2)` horizon 4
+  evaluated by both uniform UE/US kernels yields two length-4 words raw `1/16`
+  each, total/completion mass `1/8`, early-termination mass/deficit `7/8`
+  (dropped stage0/1/2 poison masses `1/2,1/4,1/8`), `P^cond` `1/2` each, raw
+  goal mass `1/16`, completion-conditioned goal probability `1/2`,
+  goal-conditional mass 1 on the unique goal word, while terminal-history
+  `q=1/16` and KL `log2 16` remain valid; new JSON block
+  `fixed_horizon_early_termination_ladder4` with 14 tamper probes.
   E6 corrects scheduler
   ordering to `q_UH<q_US<q_UE` everywhere (`W_tri` 3/5<5/8<2/3; forcing costs
   `log2(3/2)<log2(8/5)<log2(5/3)`; `W_site` reverses 1/2>1/3=1/3) and records
@@ -223,9 +242,10 @@
   `1/3`, total `log2(4/3)`; W_flag_build six states same KL. Other E6 results
   (W_raw 2 bits, W_depth P_UH non-consistency, token bound W_ladder, rule-
   relative W_charge 4 inc vs 1 set, W_reuse credit r, net r-1) are preserved.
-  E6 verified 15 tests, check_e6 466/0 (21 floats, 7 tamper probes), data sha
-  `75cc1065…`, README sha `006891c8…`, manifest 6/6 (sha `a5c67a56…`), note
-  sha `c655591b…`. E7 gives exact finite counterexamples separating GF, event/site
+  E6 verified 19 tests, check_e6 525/0 (21 floats, 14 tamper probes rejected),
+  data sha `0dbbe922…`, README sha `a2c4fc0b…`, manifest 6/6
+  (sha `39aa6f12…`) + historical note `c655591b…`. E7 gives exact finite
+  counterexamples separating GF, event/site
   and WF fairness across linearizations (`W_GF2`: 6 linearizations, 2 GF-fair,
   4 not), resolving Round-2 T7.
 - **Infinite limits must be quantified explicitly.** F5 separates linear vs
@@ -245,9 +265,15 @@
   initial laws (positive-probability diagonal `p` with `0<p<1`, or
   `limsup<=p<1`, explicitly NOT L2); L3 infinite-volume survival; L4a positive
   asymptotic marginal (`limsup_{t} P_inf(site active at t)>0` or nontrivial
-  upper invariant law) and L4b pathwise local survival (`P_inf(site active
-  infinitely many times/events)=1`), inequivalent with neither implying the
-  other in general and no unqualified L4 label; L5 iterated-limit asymmetry. F6 splits
+  upper invariant law) and L4b pathwise local survival = arbitrarily late
+  activity (`P_inf(for every finite T exists t>T with site active)=1` /
+  `sup{active time}=infinity` a.s.; event-indexed analog: for every finite n
+  exists m>n active at event m a.s., i.e. active at arbitrarily large event
+  indices a.s.), inequivalent with neither implying the other in general and no
+  unqualified L4 label; "infinitely many times" is NOT equivalent to
+  "arbitrarily late times" in continuous time because the bounded interval
+  `[0,D_i)` contains infinitely/uncountably many times a.s. but has finite
+  supremum `D_i<infinity`; L5 iterated-limit asymmetry. F6 splits
   event-indexed survival `FT_ev` (`P(T>h)>0` for every finite event horizon)
   from holding-time positivity `FT_ct` (`P(tau>t)>0` for every finite `t`), but
   the event-indexed jump chain/T/FT_ev/E[T]/recurrence are defined only for
@@ -259,8 +285,13 @@
   survival is recorded (`P(tau>t)=1` for every finite `t`, `P(tau=∞)=1`, every
   fixed site dies a.s., finite-window `P(all W inactive at ln2)=2^{-|W|}`);
   both L4a and L4b fail for this death-only witness: marginal `e^{-t}->0`
-  (`1/2` at ln2) and each fixed site active only until finite `D_i<∞`, never
-  reactivates, finitely often, `P(infinitely often)=0`.
+  (`1/2` at ln2), and each fixed site's active-time set is exactly the bounded
+  interval `[0,D_i)` with `D_i<∞` a.s., which contains infinitely/uncountably
+  many times with probability 1 (`contains_infinitely_many_times=true`,
+  `P_active_at_infinitely_many_times="1"`) but has finite supremum
+  (`sup_active_time_finite_a_s=true`), so `P_active_at_arbitrarily_late_times="0"`
+  and `L4b_satisfied=false`; "infinitely many times" is NOT equivalent to
+  "arbitrarily late times".
   The finite-capacity N-site full-occupancy family is separate: finite total
   rate N, jump chain exists, `T_N=N` deterministically (`P(T_N>h)=1` for h<N,
   0 for h>=N, `P(T_N=∞)=0`), `P(tau_N>ln2)=1-2^{-N}`, `E[tau_N]=H_N`; it
@@ -293,10 +324,10 @@
   sequence, not universal convergence and explicitly NOT L2), fixed-horizon
   positive limits, conditioning and noncommuting
   limits remain; two-state jump returns are exactly `2` events vs continuous
-  `1/(pi_i q_i)=(1+epsilon)/epsilon`. F6 verified 19 tests, check_f6 821/0,
-  24 tamper probes; results sha `9459e54e…`; note sha `770a5568…`; f6_core sha
-  `6d5087cd…`; f6_study sha `ce871d64…`; check_f6 sha `a857c12d…`; test_f6 sha
-  `46b35b85…`. F7 maps finite
+  `1/(pi_i q_i)=(1+epsilon)/epsilon`. F6 verified 20 tests, check_f6 831/0,
+  27 tamper probes; results sha `888e7065…`; note sha `8ebbf6b6…`; f6_core sha
+  `5bf40ac5…`; f6_study sha `ce871d64…`; check_f6 sha `c5ce5829…`; test_f6 sha
+  `fe285f67…`. F7 maps finite
   topology/quenched-disorder boundaries.
 - **Independent foundations exist but remain exploratory.** H3 (RCR) and H4
   (TSF) give exact finite formulations (609 and 648 checks) with no priority
@@ -384,15 +415,27 @@
   `lambda=2` fails L2: first-event death `1/5`, `limsup<=2/3` is an upper
   bound only, not convergence, with `t_N=4^N` giving `(2^N-1)/4^N->0`; the
   diagonal 2/3 is existence-only for a specially chosen sequence). L4a positive
-  asymptotic marginal and L4b pathwise local survival are inequivalent and both
-  fail for death-only full occupancy (marginal `e^{-t}->0`, `1/2` at ln2; site
-  active only until finite `D_i<∞`, never reactivates, `P(infinitely often)=0`;
+  asymptotic marginal and L4b pathwise local survival = arbitrarily late
+  activity are inequivalent and both fail for death-only full occupancy
+  (marginal `e^{-t}->0`, `1/2` at ln2; active-time set `[0,D_i)` contains
+  infinitely/uncountably many times with probability 1 but finite supremum
+  `D_i<∞` a.s., so `P_active_at_arbitrarily_late_times="0"` and
+  `L4b_satisfied=false`; `contains_infinitely_many_times=true`,
+  `P_active_at_infinitely_many_times="1"`, `sup_active_time_finite_a_s=true`;
+  "infinitely many times" NOT equivalent to "arbitrarily late times";
   no unqualified L4 label).
 - Raw E6 branch-product weights are not automatically probability laws: on a
   fixed-horizon early-termination set `P^raw_UE`/`P^raw_US` are subprobabilities
   with completion masses `Z_UE,Z_US<=1`, while `P_UH` is normalized and
-  `P^cond=P^raw/Z`; `W_ladder(4,2)` horizon 4 has raw `UE=US` total `1/8`,
-  `P_UH` total 1, `P^cond` `1/2` each, goal-conditional mass 1 on all-good, and
+  `P^cond=P^raw/Z`; the policy evaluator supports early termination
+  (`policy_histories` drops early-terminated branches and records completion/
+  early-termination mass/stats, `policy_completion_mass`, `policy_law`/
+  `policy_goal_law` raw defaults with `normalize=True` completion-conditioned);
+  `W_ladder(4,2)` horizon 4 evaluated by both uniform UE/US kernels yields two
+  length-4 words raw `1/16` each, total/completion mass `1/8`,
+  early-termination mass/deficit `7/8` (dropped stage0/1/2 poisons
+  `1/2,1/4,1/8`), `P^cond` `1/2` each, raw goal mass `1/16`,
+  completion-conditioned goal probability `1/2`, goal-conditional mass 1, and
   terminal-history `q=1/16`, KL `log2 16` remain valid.
 - A zero threshold `lambda*=0` is not automatically linear instability: at
   threshold equality the empty-state Jacobian has eigenvalues `0` and `-7`

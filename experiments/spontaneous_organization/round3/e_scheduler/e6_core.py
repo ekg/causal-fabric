@@ -24,7 +24,9 @@ The module contains:
   the form ``KL(P||Q) >= log2 c`` are checked by integer/rational arithmetic,
   not floating point.
 * State-feedback ("consistent") scheduler kernels, history-dependent kernels,
-  and the acyclic Doob h-transform kernel.
+  and the acyclic Doob h-transform kernel; policy evaluation supports fixed
+  horizons with early termination (raw subprobability completion masses,
+  completion-conditioned laws, and early-termination deficit accounting).
 * Exact world constructors used by ``run_study.py``:
     - ``make_w_tri``       baseline-separating three-site world (UE/US/UH).
     - ``make_w_site``      uniform-site vs uniform-event ordering flip.
@@ -502,14 +504,34 @@ def policy_histories(
     length: Optional[int] = None,
     max_depth: int = 50,
     max_histories: int = 2_000_000,
+    stats: Optional[Dict[str, Any]] = None,
 ) -> List[Dict[str, Any]]:
     """Induced history records under a kernel ``kernel(state, prefix)``.
 
-    If ``length`` is given, stop after exactly that many successful events;
-    otherwise stop at terminal states/dead ends.  Zero-probability branches are
-    omitted from the support.
+    If ``length`` is given, stop after exactly that many successful events.
+    A branch that reaches a terminal state (``world.is_terminal(state)`` is
+    true, even if some events remain enabled) or a state with no enabled
+    events before ``length`` terminates early and contributes no length-L
+    history; the kernel is not called on such a state.  If ``length`` is
+    ``None``, stop at terminal states/dead ends and record them (terminal-
+    history convention, unchanged).  Zero-probability branches are omitted
+    from the support.  Kernel validation (support subset of enabled actions,
+    nonnegative probabilities, total 1) applies only on active branches.
+
+    If ``stats`` is supplied, it is cleared and filled with:
+
+    * ``"history_count"``: number of returned records;
+    * ``"completion_mass"``: sum of returned branch products;
+    * ``"early_termination_mass"``: total mass of dropped early branches;
+    * ``"early_termination_deficit"``: ``1 - completion_mass``;
+    * ``"early_terminated_branches"``: list of dicts with ``word``, ``state``,
+      ``P``, ``depth`` and ``reason`` (``"terminal"`` or
+      ``"no_enabled_events"``).
+
+    For a valid kernel, ``completion_mass + early_termination_mass == 1``.
     """
     out: List[Dict[str, Any]] = []
+    dropped: List[Dict[str, Any]] = []
 
     def dfs(state: Tuple[Any, ...], word: Tuple[str, ...], states: Tuple[Tuple[Any, ...], ...], p: Fraction) -> None:
         if len(out) > max_histories:
@@ -517,6 +539,19 @@ def policy_histories(
         if length is not None:
             if len(word) == length:
                 out.append({"word": word, "prefix_states": states, "P": p})
+                return
+            en_now = world.enabled(state)
+            is_term = world.is_terminal(state)
+            if is_term or not en_now:
+                dropped.append(
+                    {
+                        "word": word,
+                        "state": state,
+                        "P": p,
+                        "depth": len(word),
+                        "reason": "terminal" if is_term else "no_enabled_events",
+                    }
+                )
                 return
         else:
             en_now = world.enabled(state)
@@ -526,8 +561,8 @@ def policy_histories(
             if len(word) > max_depth:
                 raise RuntimeError("max depth exceeded")
         en = world.enabled(state)
-        if not en:
-            raise AssertionError("nonterminal state has no enabled action")
+        if not en:  # pragma: no cover - terminal/dead branches returned above
+            raise AssertionError("unreachable: nonterminal state has no enabled action")
         dist = dict(kernel(state, word))
         if not set(dist).issubset(set(en)):
             raise AssertionError("kernel assigns positive probability to a disabled action")
@@ -547,24 +582,94 @@ def policy_histories(
             dfs(nxt, word + (a,), states + (nxt,), p * prob)
 
     dfs(world.initial, (), (world.initial,), Fraction(1))
+    completion_mass = sum((r["P"] for r in out), Fraction(0))
+    early_mass = sum((d["P"] for d in dropped), Fraction(0))
+    if completion_mass + early_mass != 1:
+        raise AssertionError("policy branch masses do not sum to 1")
+    if stats is not None:
+        stats.clear()
+        stats.update(
+            {
+                "history_count": len(out),
+                "completion_mass": completion_mass,
+                "early_termination_mass": early_mass,
+                "early_termination_deficit": Fraction(1) - completion_mass,
+                "early_terminated_branches": dropped,
+            }
+        )
     return out
 
 
-def policy_law(world: LocalWorld, kernel: Kernel, length: Optional[int] = None) -> Dict[Tuple[str, ...], Fraction]:
+def policy_completion_mass(
+    world: LocalWorld, kernel: Kernel, length: Optional[int] = None
+) -> Fraction:
+    """Raw branch-product completion mass ``Z`` induced by ``kernel``.
+
+    On fixed-length sets this is ``Pr(reach exactly length successful
+    events) = 1 - early_termination_mass`` in ``[0, 1]``; on terminal
+    histories (``length=None``) it equals 1 for valid kernels.
+    """
+    return sum((r["P"] for r in policy_histories(world, kernel, length=length)), Fraction(0))
+
+
+def policy_law(
+    world: LocalWorld,
+    kernel: Kernel,
+    length: Optional[int] = None,
+    normalize: bool = False,
+) -> Dict[Tuple[str, ...], Fraction]:
+    """Raw or completion-conditioned induced law on policy histories.
+
+    With ``normalize=False`` (default) the raw branch-product law is returned
+    unchanged.  On maximal terminal histories (``length=None``) and
+    fixed-length sets without early termination its total mass is 1; on a
+    fixed-length set with early termination it is a subprobability law with
+    completion mass ``Z`` in ``[0, 1]`` (``Z > 1`` raises ``ValueError``).
+    With ``normalize=True`` the completion-conditioned law
+    ``P^cond = P^raw / Z`` is returned and ``Z == 0`` raises ``ValueError``.
+    """
     recs = policy_histories(world, kernel, length=length)
     law = {r["word"]: r["P"] for r in recs}
-    if sum(law.values(), Fraction(0)) != 1:
-        raise AssertionError("policy law does not sum to 1")
+    total = sum(law.values(), Fraction(0))
+    if total > 1:
+        raise ValueError(f"policy branch-product mass {total} exceeds 1")
+    if normalize:
+        if total <= 0:
+            raise ValueError("cannot normalize zero completion mass")
+        return {w: p / total for w, p in law.items()}
     return law
 
 
 def policy_goal_law(
-    world: LocalWorld, kernel: Kernel, length: Optional[int] = None
+    world: LocalWorld,
+    kernel: Kernel,
+    length: Optional[int] = None,
+    normalize: bool = False,
 ) -> Tuple[Fraction, Dict[Tuple[str, ...], Fraction]]:
+    """Goal mass and law under raw or completion-conditioned normalization.
+
+    ``normalize=False`` (default) returns ``(raw_goal_mass, raw_law)`` where
+    ``raw_law`` is the raw branch-product (sub)probability law and
+    ``raw_goal_mass = sum_{h goal} raw_law(h)``.  ``normalize=True`` returns
+    ``(normalized_goal_prob, normalized_law)`` where
+    ``normalized_law = raw_law / Z`` is the completion-conditioned law and
+    ``normalized_goal_prob = raw_goal_mass / Z`` is the goal probability under
+    that normalized law; it raises ``ValueError`` if ``Z == 0``.  The
+    goal-conditional law ``raw_law(. | goal)`` (which puts mass 1 on the goal
+    subset) is a separate object returned by ``conditional_law``.
+    """
     recs = policy_histories(world, kernel, length=length)
-    law = {r["word"]: r["P"] for r in recs}
+    raw_law = {r["word"]: r["P"] for r in recs}
+    total = sum(raw_law.values(), Fraction(0))
+    if total > 1:
+        raise ValueError(f"policy branch-product mass {total} exceeds 1")
     goal_map = {r["word"]: world.is_goal(r["word"], r["prefix_states"]) for r in recs}
-    return goal_law(law, goal_map), law
+    raw_goal_mass = goal_law(raw_law, goal_map)
+    if normalize:
+        if total <= 0:
+            raise ValueError("cannot normalize zero completion mass")
+        return raw_goal_mass / total, {w: p / total for w, p in raw_law.items()}
+    return raw_goal_mass, raw_law
 
 
 def state_kernel(table: Callable[[Tuple[Any, ...]], Mapping[str, Fraction]]) -> Kernel:

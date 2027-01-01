@@ -202,25 +202,58 @@ def prefix_dist(weights_map: Mapping[Tuple[str, ...], Dict[str, Any]], prefix: T
     return {a: p / tot for a, p in out.items()}
 
 
-def enum_policy(world: Any, kernel: Callable[[Any, Tuple[str, ...]], Mapping[str, Fraction]], length: Optional[int]) -> Dict[Tuple[str, ...], Fraction]:
+def enum_policy(
+    world: Any,
+    kernel: Callable[[Any, Tuple[str, ...]], Mapping[str, Fraction]],
+    length: Optional[int],
+    stats: Optional[Dict[str, Any]] = None,
+) -> Dict[Tuple[str, ...], Fraction]:
+    """Independent policy enumeration.
+
+    With ``length=None`` enumerate maximal terminal histories (unchanged).
+    With a fixed ``length`` a branch reaching a terminal state or a state with
+    no enabled events before ``length`` is dropped: it contributes no length-L
+    history and the kernel is not called there.  ``stats`` records completion
+    mass, early-termination mass/deficit and dropped branches.
+    """
     out: Dict[Tuple[str, ...], Fraction] = {}
+    dropped: List[Dict[str, Any]] = []
 
     def go(state: Any, word: Tuple[str, ...], p: Fraction) -> None:
         if length is not None:
             if len(word) == length:
                 out[word] = out.get(word, Fraction(0)) + p
                 return
+            en_now = world.enabled(state)
+            is_term = world.is_terminal(state)
+            if is_term or not en_now:
+                dropped.append(
+                    {
+                        "word": word,
+                        "state": state,
+                        "P": p,
+                        "depth": len(word),
+                        "reason": "terminal" if is_term else "no_enabled_events",
+                    }
+                )
+                return
         else:
             en_now = world.enabled(state)
             if world.is_terminal(state) or not en_now:
                 out[word] = out.get(word, Fraction(0)) + p
                 return
+        en = world.enabled(state)
+        if not en:
+            raise AssertionError("nonterminal state has no enabled action")
         dist = kernel(state, word)
-        if set(dist) - set(world.enabled(state)):
+        if set(dist) - set(en):
             raise AssertionError("kernel uses disabled action")
-        if sum(dist.values()) != 1:
+        if any(Fraction(v) < 0 for v in dist.values()):
+            raise AssertionError("negative probability")
+        if sum((Fraction(v) for v in dist.values()), Fraction(0)) != 1:
             raise AssertionError("kernel not normalized")
         for a, prob in dist.items():
+            prob = Fraction(prob)
             if prob:
                 nxt = world.apply(state, a)
                 if nxt is None:
@@ -228,7 +261,45 @@ def enum_policy(world: Any, kernel: Callable[[Any, Tuple[str, ...]], Mapping[str
                 go(nxt, word + (a,), p * prob)
 
     go(world.initial, (), Fraction(1))
+    completion = sum(out.values(), Fraction(0))
+    early = sum((d["P"] for d in dropped), Fraction(0))
+    if completion + early != 1:
+        raise AssertionError("policy branch accounting does not sum to 1")
+    if stats is not None:
+        stats.clear()
+        stats.update(
+            {
+                "history_count": len(out),
+                "completion_mass": completion,
+                "early_termination_mass": early,
+                "early_termination_deficit": Fraction(1) - completion,
+                "early_terminated_branches": dropped,
+            }
+        )
     return out
+
+
+def uniform_ue_kernel_ind(world: Any) -> Callable[[Any, Tuple[str, ...]], Dict[str, Fraction]]:
+    def kernel(state: Any, _word: Tuple[str, ...]) -> Dict[str, Fraction]:
+        en = world.enabled(state)
+        return {a: Fraction(1, len(en)) for a in en}
+
+    return kernel
+
+
+def uniform_us_kernel_ind(world: Any) -> Callable[[Any, Tuple[str, ...]], Dict[str, Fraction]]:
+    def kernel(state: Any, _word: Tuple[str, ...]) -> Dict[str, Fraction]:
+        by_site: Dict[int, List[str]] = {}
+        for a in world.enabled(state):
+            by_site.setdefault(world.site_of_action(a), []).append(a)
+        n_sites = len(by_site)
+        return {
+            a: Fraction(1, n_sites * len(acts))
+            for acts in by_site.values()
+            for a in acts
+        }
+
+    return kernel
 
 
 def hit_ue(world: Any, state: Any, memo: Dict[Any, Fraction]) -> Fraction:
@@ -349,7 +420,133 @@ FIXED_HORIZON_REQUIRED_KEYS = (
     "normalized_goal_conditional_law",
     "normalized_forcing_KL_is_log2",
     "terminal_history_comparison",
+    "uniform_policy_api",
 )
+
+
+def validate_uniform_policy_block(api: Mapping[str, Any], goal_word: str) -> List[str]:
+    """Invariants for the ``uniform_policy_api`` sub-block of ladder4 horizon 4.
+
+    Enforces for both UE and US: exactly two length-4 histories (all-good goal
+    path and last-stage poison); raw P=1/16 each, raw total/completion mass
+    1/8; normalized P^cond=1/2 each; raw goal mass 1/16; normalized
+    (completion-conditioned) goal probability 1/2; goal-conditional mass 1 on
+    the unique goal word; early-termination mass/deficit 7/8 with dropped
+    stage-0/1/2 poison branches of masses 1/2, 1/4, 1/8 at terminal state 5;
+    and UE/US policy values coincide.
+    """
+    errs: List[str] = []
+    if not isinstance(api, Mapping):
+        return ["uniform_policy_api is not a mapping"]
+    expected_words = {
+        goal_word,
+        " ".join(("good_0", "good_1", "good_2", "bad_3_1")),
+    }
+    expected_dropped = {
+        "bad_0_1": Fraction(1, 2),
+        "good_0 bad_1_1": Fraction(1, 4),
+        "good_0 good_1 bad_2_1": Fraction(1, 8),
+    }
+    required = (
+        "history_count",
+        "histories",
+        "raw_law_total_mass",
+        "normalized_law",
+        "raw_goal_mass",
+        "normalized_goal_probability",
+        "normalized_goal_conditional_law",
+        "completion_mass",
+        "early_termination_mass",
+        "early_termination_deficit",
+        "early_terminated_branches",
+    )
+    for label in ("UE", "US"):
+        if label not in api:
+            errs.append(f"uniform_policy_api missing {label}")
+            continue
+        entry = api[label]
+        if not isinstance(entry, Mapping):
+            errs.append(f"uniform_policy_api {label} is not a mapping")
+            continue
+        missing = [key for key in required if key not in entry]
+        if missing:
+            errs.append(f"uniform_policy_api {label} missing keys: {missing}")
+            continue
+        try:
+            hist = {w: Fraction(p) for w, p in entry["histories"].items()}
+            if int(entry["history_count"]) != 2:
+                errs.append(f"uniform_policy_api {label} history_count must be 2")
+            if set(hist) != expected_words:
+                errs.append(f"uniform_policy_api {label} histories support mismatch")
+            if any(p != Fraction(1, 16) for p in hist.values()):
+                errs.append(f"uniform_policy_api {label} raw P must be 1/16 per word")
+            raw_total = sum(hist.values(), Fraction(0))
+            if raw_total != Fraction(1, 8):
+                errs.append(f"uniform_policy_api {label} raw total mass must be 1/8")
+            if Fraction(entry["raw_law_total_mass"]) != raw_total:
+                errs.append(f"uniform_policy_api {label} raw_law_total_mass != history sum")
+            z = Fraction(entry["completion_mass"])
+            if z != raw_total:
+                errs.append(f"uniform_policy_api {label} completion_mass != history sum")
+            if z != Fraction(1, 8):
+                errs.append(f"uniform_policy_api {label} completion_mass must be 1/8")
+            early_mass = Fraction(entry["early_termination_mass"])
+            deficit = Fraction(entry["early_termination_deficit"])
+            if early_mass != Fraction(1) - z:
+                errs.append(f"uniform_policy_api {label} early_termination_mass != 1 - Z")
+            if deficit != Fraction(1) - z:
+                errs.append(f"uniform_policy_api {label} early_termination_deficit != 1 - Z")
+            if early_mass != Fraction(7, 8) or deficit != Fraction(7, 8):
+                errs.append(f"uniform_policy_api {label} early termination mass/deficit must be 7/8")
+            norm = {w: Fraction(p) for w, p in entry["normalized_law"].items()}
+            if sum(norm.values(), Fraction(0)) != 1:
+                errs.append(f"uniform_policy_api {label} normalized_law does not sum to 1")
+            if set(norm) != set(hist):
+                errs.append(f"uniform_policy_api {label} normalized_law support mismatch")
+            for w in set(norm) & set(hist):
+                if z <= 0 or norm[w] != hist[w] / z:
+                    errs.append(f"uniform_policy_api {label} normalized_law {w} != raw/Z")
+            if any(p != Fraction(1, 2) for p in norm.values()):
+                errs.append(f"uniform_policy_api {label} normalized P must be 1/2 per word")
+            raw_goal = Fraction(entry["raw_goal_mass"])
+            if raw_goal != hist.get(goal_word, Fraction(0)):
+                errs.append(f"uniform_policy_api {label} raw_goal_mass != goal word raw weight")
+            if raw_goal != Fraction(1, 16):
+                errs.append(f"uniform_policy_api {label} raw_goal_mass must be 1/16")
+            norm_goal = Fraction(entry["normalized_goal_probability"])
+            if z <= 0 or norm_goal != raw_goal / z:
+                errs.append(f"uniform_policy_api {label} normalized_goal_probability != raw_goal/Z")
+            if norm_goal != Fraction(1, 2):
+                errs.append(f"uniform_policy_api {label} normalized_goal_probability must be 1/2")
+            cond = {
+                w: Fraction(p)
+                for w, p in entry["normalized_goal_conditional_law"].items()
+            }
+            if cond != {goal_word: Fraction(1)}:
+                errs.append(
+                    f"uniform_policy_api {label} normalized_goal_conditional_law must put mass 1 on goal word"
+                )
+            dropped = entry["early_terminated_branches"]
+            if not isinstance(dropped, list) or len(dropped) != 3:
+                errs.append(f"uniform_policy_api {label} must list three early-terminated branches")
+            else:
+                dmap = {}
+                for d in dropped:
+                    wkey = " ".join(d.get("word", []))
+                    dmap[wkey] = Fraction(d["P"])
+                    if d.get("reason") != "terminal":
+                        errs.append(f"uniform_policy_api {label} early branch {wkey} reason must be terminal")
+                    if list(d.get("state", [])) != [5]:
+                        errs.append(f"uniform_policy_api {label} early branch {wkey} state must be [5]")
+                if dmap != expected_dropped:
+                    errs.append(f"uniform_policy_api {label} early-terminated branch masses mismatch")
+                if sum(dmap.values(), Fraction(0)) != Fraction(1) - z:
+                    errs.append(f"uniform_policy_api {label} early branch masses != 1 - Z")
+        except (KeyError, ValueError, TypeError, ZeroDivisionError, AttributeError) as exc:
+            errs.append(f"malformed uniform_policy_api {label}: {exc}")
+    if "UE" in api and "US" in api and api["UE"] != api["US"]:
+        errs.append("uniform_policy_api UE and US entries must coincide")
+    return errs
 
 
 def validate_fixed_horizon_block(block: Mapping[str, Any]) -> List[str]:
@@ -359,7 +556,8 @@ def validate_fixed_horizon_block(block: Mapping[str, Any]) -> List[str]:
     flags match mass == 1; normalized_law is a probability law equal to
     P^raw/Z; goal-conditional laws put mass 1 on the unique goal word;
     normalized forcing KL is log2 2; the terminal-history comparison is a
-    probability law with q_UE = q_US = 1/16 and forcing KL log2 16.
+    probability law with q_UE = q_US = 1/16 and forcing KL log2 16; and the
+    uniform UE/US policy evaluation sub-block invariants.
     """
     errs: List[str] = []
     if not isinstance(block, Mapping):
@@ -369,11 +567,11 @@ def validate_fixed_horizon_block(block: Mapping[str, Any]) -> List[str]:
             errs.append(f"missing key: {key}")
     if errs:
         return errs
+    goal_word = " ".join(block.get("goal_word", []))
     try:
         cm = {k: Fraction(block["completion_mass"][k]) for k in ("P_UE", "P_US", "P_UH")}
         is_law = block["is_probability_law"]
         ww = block["word_weights"]
-        goal_word = " ".join(block.get("goal_word", []))
         z = {
             k: sum((Fraction(v[k]) for v in ww.values()), Fraction(0))
             for k in ("P_UE", "P_US", "P_UH")
@@ -442,6 +640,8 @@ def validate_fixed_horizon_block(block: Mapping[str, Any]) -> List[str]:
             errs.append("terminal goal conditional law must put mass 1 on goal word")
     except (KeyError, ValueError, TypeError, ZeroDivisionError, AttributeError) as exc:
         errs.append(f"malformed fixed-horizon block: {exc}")
+    if "uniform_policy_api" in block:
+        errs.extend(validate_uniform_policy_block(block["uniform_policy_api"], goal_word))
     return errs
 
 
@@ -451,7 +651,11 @@ def run_fixed_horizon_tamper_probes(block: Mapping[str, Any]) -> Tuple[int, int,
     Returns ``(n_probes, n_rejected, labels_not_rejected)``.  Probes cover a
     wrong raw completion mass, treating subprobability raw weights as a
     normalized law, claiming the raw UE weights are a probability law, a wrong
-    normalized goal probability, and wrong terminal-history comparison values.
+    normalized goal probability, wrong terminal-history comparison values, and
+    wrong uniform-policy sub-block values (raw total mass, raw subprobability
+    substituted for the normalized law, normalized goal probability claimed 1,
+    completion mass claimed 1, zeroed early-termination mass, wrong
+    goal-conditional word, and mismatched UE/US entries).
     """
 
     def copy_block() -> Dict[str, Any]:
@@ -493,6 +697,45 @@ def run_fixed_horizon_tamper_probes(block: Mapping[str, Any]) -> Tuple[int, int,
     t7 = copy_block()
     t7["terminal_history_comparison"]["forcing_KL_is_log2"] = "2"
     probes.append(("wrong_terminal_kl", t7))
+
+    # 8. uniform policy raw total mass claimed 1 instead of 1/8
+    t8 = copy_block()
+    t8["uniform_policy_api"]["UE"]["raw_law_total_mass"] = "1"
+    probes.append(("policy_raw_mass_ue_one", t8))
+
+    # 9. uniform policy normalized law replaced by raw subprobability weights
+    t9 = copy_block()
+    t9["uniform_policy_api"]["US"]["normalized_law"] = dict(
+        t9["uniform_policy_api"]["US"]["histories"]
+    )
+    probes.append(("policy_raw_subprob_as_normalized", t9))
+
+    # 10. uniform policy normalized goal probability claimed 1 instead of 1/2
+    t10 = copy_block()
+    t10["uniform_policy_api"]["UE"]["normalized_goal_probability"] = "1"
+    probes.append(("policy_normalized_goal_claimed_one", t10))
+
+    # 11. uniform policy completion mass claimed 1 instead of 1/8
+    t11 = copy_block()
+    t11["uniform_policy_api"]["US"]["completion_mass"] = "1"
+    probes.append(("policy_completion_mass_one", t11))
+
+    # 12. uniform policy early-termination mass zeroed
+    t12 = copy_block()
+    t12["uniform_policy_api"]["UE"]["early_termination_mass"] = "0"
+    probes.append(("policy_early_mass_zero", t12))
+
+    # 13. uniform policy goal-conditional law points at the non-goal word
+    t13 = copy_block()
+    t13["uniform_policy_api"]["UE"]["normalized_goal_conditional_law"] = {
+        "good_0 good_1 good_2 bad_3_1": "1"
+    }
+    probes.append(("policy_goal_conditional_wrong_word", t13))
+
+    # 14. uniform policy UE/US disagreement
+    t14 = copy_block()
+    t14["uniform_policy_api"]["US"]["history_count"] = 3
+    probes.append(("policy_us_history_count", t14))
 
     not_rejected: List[str] = []
     for label, tampered in probes:
@@ -926,6 +1169,120 @@ def main() -> int:
     check(kl_eq(cond_t, law_t_ue, Fraction(16)), "terminal comparison forcing KL log2 16")
     check_eq(term["forcing_KL_is_log2"], "16", "terminal comparison KL data")
     check_eq(bool(term["identical_goal_word_to_fixed_horizon"]), True, "terminal comparison goal word identical")
+
+    # --- uniform UE/US policy evaluation on the fixed-horizon ladder ---
+    for label, kernel_factory in (("UE", uniform_ue_kernel_ind), ("US", uniform_us_kernel_ind)):
+        kernel = kernel_factory(wl4)
+        called_states: List[Any] = []
+
+        def guarded(
+            state: Any,
+            word: Tuple[str, ...],
+            _kernel: Callable[[Any, Tuple[str, ...]], Mapping[str, Fraction]] = kernel,
+            _called: List[Any] = called_states,
+        ) -> Mapping[str, Fraction]:
+            if wl4.is_terminal(state) or not wl4.enabled(state):
+                raise AssertionError("uniform policy kernel called at terminal/dead state")
+            _called.append(state)
+            return _kernel(state, word)
+
+        pol_stats: Dict[str, Any] = {}
+        pol_law = enum_policy(wl4, guarded, 4, stats=pol_stats)
+        check_eq(len(pol_law), 2, f"uniform policy {label} history count")
+        check_eq(
+            set(pol_law),
+            {goal_word_fh, ("good_0", "good_1", "good_2", "bad_3_1")},
+            f"uniform policy {label} history words",
+        )
+        check(all(p == Fraction(1, 16) for p in pol_law.values()), f"uniform policy {label} raw P 1/16")
+        raw_total = sum(pol_law.values(), Fraction(0))
+        check_eq(raw_total, Fraction(1, 8), f"uniform policy {label} raw total mass")
+        check_eq(pol_stats["history_count"], 2, f"uniform policy {label} stats count")
+        check_eq(pol_stats["completion_mass"], Fraction(1, 8), f"uniform policy {label} completion mass")
+        check_eq(pol_stats["early_termination_mass"], Fraction(7, 8), f"uniform policy {label} early mass")
+        check_eq(pol_stats["early_termination_deficit"], Fraction(7, 8), f"uniform policy {label} deficit")
+        check(
+            all(not wl4.is_terminal(s) and wl4.enabled(s) for s in called_states),
+            f"uniform policy {label} active-only calls",
+        )
+        dropped_pol = {d["word"]: d for d in pol_stats["early_terminated_branches"]}
+        check_eq(len(dropped_pol), 3, f"uniform policy {label} dropped branch count")
+        check_eq(
+            {w: d["P"] for w, d in dropped_pol.items()},
+            {
+                ("bad_0_1",): Fraction(1, 2),
+                ("good_0", "bad_1_1"): Fraction(1, 4),
+                ("good_0", "good_1", "bad_2_1"): Fraction(1, 8),
+            },
+            f"uniform policy {label} dropped branch masses",
+        )
+        check_eq(dropped_pol[("bad_0_1",)]["state"], (5,), f"uniform policy {label} stage0 poison state")
+        check(
+            all(d["reason"] == "terminal" for d in dropped_pol.values()),
+            f"uniform policy {label} drop reasons",
+        )
+        norm_law = {w: p / raw_total for w, p in pol_law.items()}
+        check(all(p == Fraction(1, 2) for p in norm_law.values()), f"uniform policy {label} normalized P 1/2")
+        raw_goal = goal_mass(pol_law, wm_fh)
+        check_eq(raw_goal, Fraction(1, 16), f"uniform policy {label} raw goal mass")
+        norm_goal = raw_goal / raw_total
+        check_eq(norm_goal, Fraction(1, 2), f"uniform policy {label} normalized goal prob")
+        cond_norm = {w: p / norm_goal for w, p in norm_law.items() if wm_fh[w]["goal"]}
+        check_eq(cond_norm, {goal_word_fh: Fraction(1)}, f"uniform policy {label} goal conditional mass 1")
+        rep_pol = fh["uniform_policy_api"][label]
+        check_eq(rep_pol["history_count"], 2, f"uniform policy {label} data count")
+        check_eq(
+            rep_pol["histories"],
+            {" ".join(w): fstr(p) for w, p in pol_law.items()},
+            f"uniform policy {label} data histories",
+        )
+        check_eq(rep_pol["raw_law_total_mass"], fstr(raw_total), f"uniform policy {label} data raw total")
+        check_eq(
+            rep_pol["normalized_law"],
+            {" ".join(w): fstr(p) for w, p in norm_law.items()},
+            f"uniform policy {label} data normalized",
+        )
+        check_eq(rep_pol["raw_goal_mass"], fstr(raw_goal), f"uniform policy {label} data raw goal")
+        check_eq(
+            rep_pol["normalized_goal_probability"],
+            fstr(norm_goal),
+            f"uniform policy {label} data norm goal",
+        )
+        check_eq(
+            rep_pol["normalized_goal_conditional_law"],
+            {" ".join(w): fstr(p) for w, p in cond_norm.items()},
+            f"uniform policy {label} data goal cond",
+        )
+        check_eq(
+            rep_pol["completion_mass"],
+            fstr(pol_stats["completion_mass"]),
+            f"uniform policy {label} data completion",
+        )
+        check_eq(
+            rep_pol["early_termination_mass"],
+            fstr(pol_stats["early_termination_mass"]),
+            f"uniform policy {label} data early mass",
+        )
+        check_eq(
+            rep_pol["early_termination_deficit"],
+            fstr(pol_stats["early_termination_deficit"]),
+            f"uniform policy {label} data deficit",
+        )
+        rep_dropped = {" ".join(d["word"]): d for d in rep_pol["early_terminated_branches"]}
+        check_eq(
+            {w: Fraction(d["P"]) for w, d in rep_dropped.items()},
+            {" ".join(w): d["P"] for w, d in dropped_pol.items()},
+            f"uniform policy {label} data dropped masses",
+        )
+        check(
+            all(int(d["depth"]) == len(w.split()) for w, d in rep_dropped.items()),
+            f"uniform policy {label} data dropped depths",
+        )
+    check_eq(
+        fh["uniform_policy_api"]["UE"],
+        fh["uniform_policy_api"]["US"],
+        "uniform policy UE/US data coincide",
+    )
     check_eq(validate_fixed_horizon_block(fh), [], "fixed horizon block invariants")
     n_probes, n_rejected, not_rejected = run_fixed_horizon_tamper_probes(fh)
     if not_rejected:

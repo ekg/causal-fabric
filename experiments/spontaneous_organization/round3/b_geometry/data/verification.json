@@ -13,13 +13,14 @@
     "own live-source-set counterexample recomputation ({0,3} live path: d_H(0,4)=4, prop-only/constructive 1 via prop:9:4)",
     "own tuple-state Dijkstra for interleaved reset cycles (exact restoration vs O recovery)",
     "own degree check and Moore-scope witness (wagner_M8 max degree 3, diameter 2, min 12 registers; supplied-diam>2 worlds None)",
-    "own exact Fraction Gaussian solve with exact residual assertion and p=1/16 drift checks"
+    "own exact Fraction Gaussian solve with exact residual assertion and p=1/16 drift checks",
+    "own kappa=1 spanning-tree price check (complete8/cycle8 n-1=7, not ceil(n/2)=4; K5/K6/K8 4/5/7; complete8 kappa=2,3 8/12; complete_graph_witnesses scope kappa>=2)"
   ],
-  "n_caught": 33,
-  "n_checks": 327,
+  "n_caught": 35,
+  "n_checks": 332,
   "n_errors": 0,
-  "n_ok": 327,
-  "n_tamper": 33,
+  "n_ok": 332,
+  "n_tamper": 35,
   "ok": true,
   "tamper_probes": [
     {
@@ -304,6 +305,25 @@
       ],
       "n_failed_checks": 1,
       "probe": "wagner degree-3 diameter-2 Moore scope"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "kappa_ge:complete8:1",
+        "kappa1_spanning_tree:complete8",
+        "complete_kappa1_n_minus_1"
+      ],
+      "n_failed_checks": 3,
+      "probe": "kappa=1 complete8 price 7->4"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "kappa_ge:cycle8:1",
+        "kappa1_spanning_tree:cycle8"
+      ],
+      "n_failed_checks": 2,
+      "probe": "kappa=1 cycle8 price 7->4"
     }
   ]
 }

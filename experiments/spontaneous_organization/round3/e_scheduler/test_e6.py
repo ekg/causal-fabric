@@ -16,6 +16,8 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 from e6_core import (
+    EventSpec,
+    LocalWorld,
     conditional_law,
     doob_kernel,
     doob_state_kl_contributions,
@@ -35,11 +37,15 @@ from e6_core import (
     make_w_site,
     make_w_tri,
     normalized_law_dicts,
+    policy_completion_mass,
     policy_goal_law,
+    policy_histories,
+    policy_law,
     raw_weight_dicts,
     records_with_uniform,
     state_kernel,
     uniform_ue_kernel,
+    uniform_us_kernel,
 )
 
 
@@ -346,6 +352,225 @@ def test_fixed_horizon_tamper_probes_rejected():
     bad_law = json.loads(json.dumps(block))
     bad_law["normalized_law"]["P_UE"] = {w: v["P_UE"] for w, v in bad_law["word_weights"].items()}
     assert check_e6.validate_fixed_horizon_block(bad_law) != []
+
+
+def test_uniform_policy_api_ladder4_early_termination():
+    w = make_w_ladder(4, 2)
+    goal_word = ("good_0", "good_1", "good_2", "good_3")
+    poison4_word = ("good_0", "good_1", "good_2", "bad_3_1")
+    expected_dropped = {
+        ("bad_0_1",): Fraction(1, 2),
+        ("good_0", "bad_1_1"): Fraction(1, 4),
+        ("good_0", "good_1", "bad_2_1"): Fraction(1, 8),
+    }
+    results = {}
+    for label, factory in (("UE", uniform_ue_kernel), ("US", uniform_us_kernel)):
+        base_kernel = factory(w)
+        active_calls = []
+
+        def guarded(state, word, _kernel=base_kernel, _calls=active_calls):
+            assert not w.is_terminal(state), "kernel called at terminal state"
+            assert w.enabled(state), "kernel called at state with no enabled events"
+            _calls.append((state, word))
+            return _kernel(state, word)
+
+        stats = {}
+        recs = policy_histories(w, guarded, length=4, stats=stats)
+        assert len(recs) == 2
+        assert {r["word"] for r in recs} == {goal_word, poison4_word}
+        assert all(r["P"] == Fraction(1, 16) for r in recs)
+        assert stats["history_count"] == 2
+        assert stats["completion_mass"] == Fraction(1, 8)
+        assert stats["early_termination_mass"] == Fraction(7, 8)
+        assert stats["early_termination_deficit"] == Fraction(7, 8)
+        dropped = {d["word"]: d for d in stats["early_terminated_branches"]}
+        assert len(dropped) == 3
+        assert {wd: d["P"] for wd, d in dropped.items()} == expected_dropped
+        # poison at stage 0 terminates at depth 1 and is dropped explicitly
+        stage0 = dropped[("bad_0_1",)]
+        assert stage0["P"] == Fraction(1, 2)
+        assert stage0["state"] == (5,)
+        assert stage0["depth"] == 1
+        assert stage0["reason"] == "terminal"
+        assert all(d["reason"] == "terminal" and d["state"] == (5,) for d in dropped.values())
+        assert all(not w.is_terminal(s) and w.enabled(s) for s, _ in active_calls)
+        assert (5,) not in {s for s, _ in active_calls}
+
+        raw_law = policy_law(w, guarded, length=4)
+        assert raw_law == {goal_word: Fraction(1, 16), poison4_word: Fraction(1, 16)}
+        assert sum(raw_law.values(), Fraction(0)) == Fraction(1, 8)
+        raw_goal, raw_goal_law = policy_goal_law(w, guarded, length=4)
+        assert raw_goal_law == raw_law
+        assert raw_goal == Fraction(1, 16)
+        norm_law = policy_law(w, guarded, length=4, normalize=True)
+        assert norm_law == {goal_word: Fraction(1, 2), poison4_word: Fraction(1, 2)}
+        assert sum(norm_law.values(), Fraction(0)) == 1
+        norm_goal, norm_goal_law = policy_goal_law(w, guarded, length=4, normalize=True)
+        assert norm_goal_law == norm_law
+        # completion-conditioned goal probability; goal-conditional mass is 1
+        assert norm_goal == Fraction(1, 2)
+        goal_map = {goal_word: True, poison4_word: False}
+        assert conditional_law(norm_law, goal_map) == {goal_word: Fraction(1)}
+        assert conditional_law(raw_law, goal_map) == {goal_word: Fraction(1)}
+        assert policy_completion_mass(w, guarded, length=4) == Fraction(1, 8)
+        results[label] = (raw_law, norm_law, raw_goal, norm_goal, stats["early_termination_deficit"])
+    assert results["UE"] == results["US"]
+
+
+def test_policy_histories_terminal_with_enabled_events_and_validation():
+    events = {
+        "open": EventSpec("open", (0,), 0, lambda reads, old: 1 if old == 0 else None),
+        "loop": EventSpec("loop", (0,), 0, lambda reads, old: 1 if old == 1 else None),
+        "alt": EventSpec("alt", (0,), 0, lambda reads, old: 2 if old == 0 else None),
+        "fin": EventSpec("fin", (0,), 0, lambda reads, old: 3 if old == 2 else None),
+    }
+    w = LocalWorld(
+        1,
+        (0,),
+        events,
+        goal_state=lambda s: s[0] == 1,
+        terminal_states=lambda s: s[0] == 1,
+    )
+    # state (1,) is terminal but has enabled action 'loop'
+    assert w.is_terminal((1,)) and w.enabled((1,)) == ("loop",)
+    base_kernel = uniform_ue_kernel(w)
+    active_calls = []
+
+    def guarded(state, word, _kernel=base_kernel, _calls=active_calls):
+        assert not w.is_terminal(state), "kernel called at terminal state"
+        assert w.enabled(state), "kernel called at dead state"
+        _calls.append((state, word))
+        return _kernel(state, word)
+
+    stats = {}
+    recs = policy_histories(w, guarded, length=2, stats=stats)
+    assert len(recs) == 1
+    assert recs[0]["word"] == ("alt", "fin")
+    assert recs[0]["P"] == Fraction(1, 2)
+    assert stats["completion_mass"] == Fraction(1, 2)
+    assert stats["early_termination_mass"] == Fraction(1, 2)
+    assert stats["early_termination_deficit"] == Fraction(1, 2)
+    dropped = stats["early_terminated_branches"]
+    assert len(dropped) == 1
+    assert dropped[0]["word"] == ("open",)
+    assert dropped[0]["state"] == (1,)
+    assert dropped[0]["P"] == Fraction(1, 2)
+    assert dropped[0]["reason"] == "terminal"
+    assert all(not w.is_terminal(s) for s, _ in active_calls)
+    assert (1,) not in {s for s, _ in active_calls}
+    assert policy_law(w, guarded, length=2) == {("alt", "fin"): Fraction(1, 2)}
+    assert policy_law(w, guarded, length=2, normalize=True) == {("alt", "fin"): Fraction(1)}
+    assert policy_goal_law(w, guarded, length=2) == (Fraction(0), {("alt", "fin"): Fraction(1, 2)})
+    assert policy_goal_law(w, guarded, length=2, normalize=True) == (Fraction(0), {("alt", "fin"): Fraction(1)})
+
+    # length=None keeps terminal-history convention: terminal state recorded,
+    # kernel still not called there even though events are enabled.
+    active_calls.clear()
+    stats_term = {}
+    term_recs = policy_histories(w, guarded, length=None, stats=stats_term)
+    assert {r["word"]: r["P"] for r in term_recs} == {
+        ("open",): Fraction(1, 2),
+        ("alt", "fin"): Fraction(1, 2),
+    }
+    assert stats_term["completion_mass"] == 1
+    assert stats_term["early_termination_mass"] == 0
+    assert stats_term["early_termination_deficit"] == 0
+    assert all(not w.is_terminal(s) for s, _ in active_calls)
+    assert (1,) not in {s for s, _ in active_calls}
+
+    # kernel validation still applies on active branches
+    def bad_sum_kernel(state, word):
+        if state == (0,):
+            return {"alt": Fraction(1)}
+        return {"fin": Fraction(2)}
+
+    with pytest.raises(AssertionError):
+        policy_histories(w, bad_sum_kernel, length=2)
+
+    def bad_negative_kernel(state, word):
+        if state == (0,):
+            return {"alt": Fraction(3, 2), "open": Fraction(-1, 2)}
+        return {"fin": Fraction(1)}
+
+    with pytest.raises(AssertionError):
+        policy_histories(w, bad_negative_kernel, length=2)
+
+    def disabled_action_kernel(state, word):
+        return {"loop": Fraction(1)}
+
+    with pytest.raises(AssertionError):
+        policy_histories(w, disabled_action_kernel, length=2)
+
+
+def test_policy_zero_completion_mass_raw_and_normalize():
+    w = make_w_ladder(1, 2)
+    kernel = uniform_ue_kernel(w)
+    stats = {}
+    recs = policy_histories(w, kernel, length=2, stats=stats)
+    assert recs == []
+    assert stats["history_count"] == 0
+    assert stats["completion_mass"] == 0
+    assert stats["early_termination_mass"] == 1
+    assert stats["early_termination_deficit"] == 1
+    assert len(stats["early_terminated_branches"]) == 2
+    assert policy_completion_mass(w, kernel, length=2) == 0
+    # raw subprobability law (mass 0 <= 1) is returned without raising
+    assert policy_law(w, kernel, length=2) == {}
+    assert policy_goal_law(w, kernel, length=2) == (Fraction(0), {})
+    # normalization raises when completion mass is zero
+    with pytest.raises(ValueError):
+        policy_law(w, kernel, length=2, normalize=True)
+    with pytest.raises(ValueError):
+        policy_goal_law(w, kernel, length=2, normalize=True)
+
+
+def test_uniform_policy_api_data_block_and_tamper():
+    import check_e6
+
+    with open(os.path.join(HERE, "data", "e6_results.json"), encoding="utf-8") as f:
+        data = json.load(f)
+    block = data["fixed_horizon_early_termination_ladder4"]
+    api = block["uniform_policy_api"]
+    goal_word = "good_0 good_1 good_2 good_3"
+    poison_word = "good_0 good_1 good_2 bad_3_1"
+    for label in ("UE", "US"):
+        entry = api[label]
+        assert entry["history_count"] == 2
+        assert entry["histories"] == {goal_word: "1/16", poison_word: "1/16"}
+        assert entry["raw_law_total_mass"] == "1/8"
+        assert entry["normalized_law"] == {goal_word: "1/2", poison_word: "1/2"}
+        assert entry["raw_goal_mass"] == "1/16"
+        assert entry["normalized_goal_probability"] == "1/2"
+        assert entry["normalized_goal_conditional_law"] == {goal_word: "1"}
+        assert entry["completion_mass"] == "1/8"
+        assert entry["early_termination_mass"] == "7/8"
+        assert entry["early_termination_deficit"] == "7/8"
+        branches = {tuple(d["word"]): d for d in entry["early_terminated_branches"]}
+        assert {w: d["P"] for w, d in branches.items()} == {
+            ("bad_0_1",): "1/2",
+            ("good_0", "bad_1_1"): "1/4",
+            ("good_0", "good_1", "bad_2_1"): "1/8",
+        }
+        assert branches[("bad_0_1",)]["reason"] == "terminal"
+        assert branches[("bad_0_1",)]["state"] == [5]
+        assert branches[("bad_0_1",)]["depth"] == 1
+    assert api["UE"] == api["US"]
+    assert check_e6.validate_fixed_horizon_block(block) == []
+    n_probes, n_rejected, not_rejected = check_e6.run_fixed_horizon_tamper_probes(block)
+    assert n_probes == 14 and n_rejected == 14 and not_rejected == []
+    # explicit policy-block tamper probes
+    for mutate in (
+        lambda b: b["uniform_policy_api"]["UE"].__setitem__("raw_law_total_mass", "1"),
+        lambda b: b["uniform_policy_api"]["US"].__setitem__(
+            "normalized_law", dict(b["uniform_policy_api"]["US"]["histories"])
+        ),
+        lambda b: b["uniform_policy_api"]["UE"].__setitem__("normalized_goal_probability", "1"),
+        lambda b: b["uniform_policy_api"]["US"].__setitem__("completion_mass", "1"),
+        lambda b: b["uniform_policy_api"]["UE"].__setitem__("early_termination_mass", "0"),
+    ):
+        tampered = json.loads(json.dumps(block))
+        mutate(tampered)
+        assert check_e6.validate_fixed_horizon_block(tampered) != []
 
 
 def test_data_json_and_checker_pass():

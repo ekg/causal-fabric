@@ -15,9 +15,9 @@ Artifacts in this directory:
 - `run_study.py` — computes and asserts all exact results; writes
   `data/e6_results.json`.
 - `check_e6.py` — independent recomputation of every reported value
-  (separate enumeration/KL recursion; writes no files) plus seven tamper
+  (separate enumeration/KL recursion; writes no files) plus fourteen tamper
   probes on the fixed-horizon early-termination block.
-- `test_e6.py` — 15 pytest checks.
+- `test_e6.py` — 19 pytest checks.
 - `data/e6_results.json` — single generated data artifact (exact integer and
   rational-string leaves; only `*_bits_approx` fields are display floats).
 - `E6_MANIFEST.json` — hashes, commands, note word count.
@@ -67,8 +67,8 @@ Artifacts in this directory:
    build-event counts are rule-relative. Failure would be treating a uniform
    law, selection KL, or build-event count as an intrinsic scalar attribution,
    or silently importing an external clock/selector as "internal".
-4. **Avoiding count/checklist progress.** The 466 independent checks, 15 tests,
-   7 tamper probes and JSON leaves are verification scaffolding, not progress
+4. **Avoiding count/checklist progress.** The 525 independent checks, 19 tests,
+   14 tamper probes and JSON leaves are verification scaffolding, not progress
    measures. The content is the exact class separation and the
    boundary/counterexample structure above.
 5. **Unresolved and redirection.** Infinite-horizon/per-step control cost,
@@ -125,6 +125,36 @@ they define probability laws, while fixed-horizon truncations with early
 termination define subprobability laws unless normalized by the completion
 mass `Z`. `P_UH` is a global counting law, which may depend on remaining depth
 or completion counts not present in the state.
+
+**Policy evaluation API (`policy_histories`, `policy_law`, `policy_goal_law`,
+`policy_completion_mass`).** `policy_histories(world, kernel, length=None,
+stats=None)` returns induced history records. With `length=None` it uses the
+terminal-history convention unchanged (record at terminal states/dead ends).
+With a fixed `length` it stops after exactly `length` successful events; a
+branch that reaches a terminal state (`world.is_terminal` true, even if it
+still has enabled events) or a state with no enabled events before `length`
+terminates early, contributes no length-L history, and the kernel is not
+called there. Kernel validation (support subset of enabled actions,
+nonnegative probabilities, total 1) remains enforced on active branches. If
+`stats` is passed, it records `history_count`, `completion_mass`,
+`early_termination_mass`, `early_termination_deficit = 1 - completion_mass`,
+and `early_terminated_branches` (word, state, P, depth, reason `"terminal"` or
+`"no_enabled_events"`). `policy_completion_mass` returns the raw completion
+mass `Z`. `policy_law(..., normalize=False)` returns the raw branch-product
+(sub)probability law (completion mass in `[0,1]`; mass `>1` is rejected); with
+`normalize=True` it returns `P^cond = P^raw/Z` and raises `ValueError` if
+`Z=0`. `policy_goal_law(..., normalize=False)` returns `(raw_goal_mass,
+raw_law)`; with `normalize=True` it returns `(normalized_goal_prob,
+normalized_law)` where `normalized_law = raw_law/Z` and `normalized_goal_prob =
+raw_goal_mass/Z` (the goal probability under the completion-conditioned law).
+The goal-conditional law `raw_law(.|Γ)` (mass 1 on the goal subset) remains
+the separate `conditional_law` operation. For `W_ladder(4,2)` at horizon 4
+both `uniform_ue_kernel` and `uniform_us_kernel` return exactly the two
+length-4 histories (all-good goal word and last-stage poison), raw `P=1/16`
+each, raw total/completion mass `Z=1/8`, early-termination mass/deficit `7/8`
+(dropped stage-0/1/2 poison branches of masses `1/2`, `1/4`, `1/8`),
+normalized `P^cond=1/2` each, raw goal mass `1/16`, completion-conditioned
+goal probability `1/2`, and goal-conditional mass `1` on the unique goal word.
 
 **Scheduler classes.**
 
@@ -360,7 +390,14 @@ the token-bound tightness instance: five terminal histories, raw totals 1,
 `fixed_horizon_early_termination_ladder4` data block records the raw masses,
 `P^cond`, `P_UH`, and the terminal-history comparison; treating raw
 fixed-horizon branch products as a probability law is the error this boundary
-excludes.
+excludes. The uniform policy kernels `uniform_ue_kernel(w)` and
+`uniform_us_kernel(w)` both evaluate this case without raising:
+`policy_histories`/`policy_law`/`policy_goal_law` return the two length-4
+histories with raw total mass `1/8`, raw `P=1/16` each, normalized `P^cond=1/2`
+each, raw goal mass `1/16`, completion-conditioned goal probability `1/2`,
+goal-conditional mass `1`, and early-terminated stage-0/1/2 poison branches
+dropped with masses `1/2, 1/4, 1/8` (`stats["early_termination_deficit"] =
+7/8`).
 
 **Counterexample C3 (build-event count is rule-relative).** `W_charge(L=4,k=2)`
 prepends a forced charge prefix to the same ladder. In `inc` mode `charge`
@@ -468,14 +505,23 @@ The independent checker additionally verifies the
 `fixed_horizon_early_termination_ladder4` block: raw completion masses
 `Z_UE = Z_US = 1/8`, `Z_UH = 1`; reported completion masses match raw
 word-weight sums; `P^cond = P^raw/Z` and goal-conditional point mass `1`;
-normalized forcing KL `log2 2`; and the terminal-history comparison (`5`
-histories, `q = 1/16`, forcing KL `log2 16`). It also runs seven tamper probes
-(two wrong raw completion masses, raw subprobability weights substituted for a
-normalized law, raw UE claimed as a probability law, wrong normalized goal
-probability, wrong terminal `q`, wrong terminal KL) that must all be rejected
-by the block validator. Current status: `check_e6.py` = 466 checks, 0
-failures, 21 documented floats, 7/7 tamper probes rejected; `test_e6.py` = 15
-passed.
+normalized forcing KL `log2 2`; the terminal-history comparison (`5`
+histories, `q = 1/16`, forcing KL `log2 16`); and the `uniform_policy_api`
+sub-block (independent UE/US policy enumeration with early termination: two
+length-4 histories, raw `P=1/16` each, total/completion mass `1/8`, normalized
+`P^cond=1/2` each, raw goal mass `1/16`, completion-conditioned goal
+probability `1/2`, goal-conditional mass `1`, early-termination mass/deficit
+`7/8`, and dropped stage-0/1/2 poison branches `1/2, 1/4, 1/8`). It also runs
+fourteen tamper probes (the original seven: two wrong raw completion masses,
+raw subprobability weights substituted for a normalized law, raw UE claimed
+as a probability law, wrong normalized goal probability, wrong terminal `q`,
+wrong terminal KL; plus seven policy-block probes: policy raw total mass `1`,
+raw subprobability weights substituted for the normalized policy law,
+normalized goal probability claimed `1`, completion mass claimed `1`, zeroed
+early-termination mass, wrong goal-conditional word, and UE/US history-count
+mismatch) that must all be rejected by the block validator. Current status:
+`check_e6.py` = 525 checks, 0 failures, 21 documented floats, 14/14 tamper
+probes rejected; `test_e6.py` = 19 passed.
 
 Commands from this directory:
 

@@ -748,7 +748,7 @@
       "P_UH": "1/2",
       "P_US": "1/16"
     },
-    "statement": "Fixed-horizon raw branch products are not a probability law here: total raw UE=US=1/8 while P_UH is normalized (total 1); P^cond puts 1/2 on each length-4 word and mass 1 on the unique all-good word when conditioned on the goal; the terminal-history model remains the valid calculation with q=1/16 and forcing KL log2 16.",
+    "statement": "Fixed-horizon raw branch products are not a probability law here: total raw UE=US=1/8 while P_UH is normalized (total 1); P^cond puts 1/2 on each length-4 word and mass 1 on the unique all-good word when conditioned on the goal; uniform UE/US policy evaluation via policy_histories/policy_law/policy_goal_law returns the two length-4 histories with raw P=1/16 each, completion mass 1/8, early-termination mass 7/8, normalized P=1/2 each, raw goal mass 1/16, and completion-conditioned goal probability 1/2 (the goal-conditional law puts mass 1 on the unique goal word); the terminal-history model remains the valid calculation with q=1/16 and forcing KL log2 16.",
     "terminal_history_comparison": {
       "completion_mass": {
         "P_UE": "1",
@@ -773,6 +773,124 @@
         "P_US": "1/16"
       },
       "terminal_history_count": 5
+    },
+    "uniform_policy_api": {
+      "UE": {
+        "completion_mass": "1/8",
+        "early_terminated_branches": [
+          {
+            "P": "1/2",
+            "depth": 1,
+            "reason": "terminal",
+            "state": [
+              5
+            ],
+            "word": [
+              "bad_0_1"
+            ]
+          },
+          {
+            "P": "1/4",
+            "depth": 2,
+            "reason": "terminal",
+            "state": [
+              5
+            ],
+            "word": [
+              "good_0",
+              "bad_1_1"
+            ]
+          },
+          {
+            "P": "1/8",
+            "depth": 3,
+            "reason": "terminal",
+            "state": [
+              5
+            ],
+            "word": [
+              "good_0",
+              "good_1",
+              "bad_2_1"
+            ]
+          }
+        ],
+        "early_termination_deficit": "7/8",
+        "early_termination_mass": "7/8",
+        "histories": {
+          "good_0 good_1 good_2 bad_3_1": "1/16",
+          "good_0 good_1 good_2 good_3": "1/16"
+        },
+        "history_count": 2,
+        "normalized_goal_conditional_law": {
+          "good_0 good_1 good_2 good_3": "1"
+        },
+        "normalized_goal_probability": "1/2",
+        "normalized_law": {
+          "good_0 good_1 good_2 bad_3_1": "1/2",
+          "good_0 good_1 good_2 good_3": "1/2"
+        },
+        "raw_goal_mass": "1/16",
+        "raw_law_total_mass": "1/8"
+      },
+      "US": {
+        "completion_mass": "1/8",
+        "early_terminated_branches": [
+          {
+            "P": "1/2",
+            "depth": 1,
+            "reason": "terminal",
+            "state": [
+              5
+            ],
+            "word": [
+              "bad_0_1"
+            ]
+          },
+          {
+            "P": "1/4",
+            "depth": 2,
+            "reason": "terminal",
+            "state": [
+              5
+            ],
+            "word": [
+              "good_0",
+              "bad_1_1"
+            ]
+          },
+          {
+            "P": "1/8",
+            "depth": 3,
+            "reason": "terminal",
+            "state": [
+              5
+            ],
+            "word": [
+              "good_0",
+              "good_1",
+              "bad_2_1"
+            ]
+          }
+        ],
+        "early_termination_deficit": "7/8",
+        "early_termination_mass": "7/8",
+        "histories": {
+          "good_0 good_1 good_2 bad_3_1": "1/16",
+          "good_0 good_1 good_2 good_3": "1/16"
+        },
+        "history_count": 2,
+        "normalized_goal_conditional_law": {
+          "good_0 good_1 good_2 good_3": "1"
+        },
+        "normalized_goal_probability": "1/2",
+        "normalized_law": {
+          "good_0 good_1 good_2 bad_3_1": "1/2",
+          "good_0 good_1 good_2 good_3": "1/2"
+        },
+        "raw_goal_mass": "1/16",
+        "raw_law_total_mass": "1/8"
+      }
     },
     "word_weights": {
       "good_0 good_1 good_2 bad_3_1": {

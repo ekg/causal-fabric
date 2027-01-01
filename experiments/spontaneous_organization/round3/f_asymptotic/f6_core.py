@@ -105,16 +105,24 @@ PERSISTENCE_DEFINITIONS = {
         "lim_{t->infinity} P_inf(i is active at t)=0 for every fixed site i even "
         "when L3 holds globally. L4a and pathwise local survival (L4b) are "
         "inequivalent: a positive limiting marginal p<1 need not make activity "
-        "at infinitely many times almost sure."
+        "at arbitrarily late times almost sure."
     ),
     "L4b": (
-        "pathwise local survival: for a fixed site i, P_inf(i is active at "
-        "infinitely many times (or infinitely many events when an event index "
-        "exists))=1; strong form: this holds for every site of a declared "
-        "accessible set. L4b and positive asymptotic marginal (L4a) are "
-        "inequivalent: activity at infinitely many times almost surely can "
-        "coexist with marginals tending to 0 under sparse random activity, so "
-        "neither L4a nor L4b implies the other in general."
+        "pathwise local survival (arbitrarily late activity): for a fixed site "
+        "i, P_inf(for every finite T there exists t>T with site i active)=1 "
+        "(equivalently sup{t: site i active}=infinity a.s.); event-indexed "
+        "analog: for every finite n there exists m>n with site i active at "
+        "event m almost surely (equivalently, for an infinite chain, site i "
+        "is active at infinitely many event indices a.s., i.e. at arbitrarily "
+        "large event indices). Strong form: this holds for every site of a "
+        "declared accessible set. In continuous time a bounded interval such "
+        "as [0,D_i) is an infinite (indeed uncountable) set of times with "
+        "finite supremum, so 'active at infinitely many times' is NOT "
+        "equivalent to 'active at arbitrarily late times'; L4b requires the "
+        "latter. L4b and positive asymptotic marginal (L4a) are inequivalent: "
+        "activity at arbitrarily late times almost surely can coexist with "
+        "marginals tending to 0 under sparse random activity, so neither L4a "
+        "nor L4b implies the other in general."
     ),
     "L5": (
         "iterated-limit asymmetry: lim_{t->infinity} lim_{N->infinity} "
@@ -1070,9 +1078,14 @@ def death_only_site_local_persistence_status() -> Dict[str, object]:
 
     * (L4a) positive asymptotic marginal fails: P(i active at t)=e^{-t}->0,
       so limsup_{t->infinity} P(i active at t)=0 (at t=log2 it is 1/2).
-    * (L4b) pathwise local survival fails: the site is active at only
-      finitely many times (indeed only on the finite interval [0,D_i)), so
-      P(i active at infinitely many times)=0, not 1.
+    * (L4b) pathwise local survival (arbitrarily late activity) fails: the
+      active-time set is the bounded interval [0, D_i), which contains
+      infinitely many (indeed uncountably many) times with probability 1,
+      but its supremum is D_i < infinity a.s.; hence the site is NOT active
+      at arbitrarily late times: P(i active at arbitrarily late times)=0,
+      not 1.  In continuous time 'active at infinitely many times' is NOT
+      equivalent to 'active at arbitrarily late times': an infinite bounded
+      interval has infinitely many times but a finite supremum.
 
     Both notions fail simultaneously here, while L3 holds globally.  The
     two notions are inequivalent in general and neither implies the other.
@@ -1093,8 +1106,12 @@ def death_only_site_local_persistence_status() -> Dict[str, object]:
         "limit_t_to_inf_P_active_marginal": "0",
         "L4a_positive_asymptotic_marginal_holds": False,
         "L4a_satisfied": False,
-        "P_active_at_infinitely_many_times": "0",
-        "P_active_at_infinitely_many_times_eq_1": False,
+        "contains_infinitely_many_times": True,
+        "P_active_at_infinitely_many_times": "1",
+        "P_active_at_infinitely_many_times_eq_1": True,
+        "sup_active_time_finite_a_s": True,
+        "P_active_at_arbitrarily_late_times": "0",
+        "P_active_at_arbitrarily_late_times_eq_1": False,
         "L4b_pathwise_local_survival_holds": False,
         "L4b_satisfied": False,
         "both_L4a_and_L4b_fail": True,
@@ -1107,9 +1124,11 @@ def persistence_local_definition_witnesses() -> Dict[str, Dict[str, object]]:
     The two local-persistence notions are stated separately and neither is
     used unqualified.  In this witness both fail: the marginal e^{-t}->0 so
     L4a (positive asymptotic marginal) fails, and each fixed site is active
-    only on [0,D_i) with D_i<infinity a.s. and never reactivates, so it is
-    active only finitely often, P(active at infinitely many times)=0, and
-    L4b (pathwise local survival) fails.
+    exactly on the bounded interval [0,D_i) with D_i<infinity a.s. and never
+    reactivates; that interval contains infinitely many (indeed uncountably
+    many) times with probability 1, but its supremum is finite, so the site
+    is not active at arbitrarily late times: P(active at arbitrarily late
+    times)=0 and L4b (pathwise local survival) fails.
     """
     site = death_only_site_local_persistence_status()
     l4a_record = {
@@ -1137,10 +1156,10 @@ def persistence_local_definition_witnesses() -> Dict[str, Dict[str, object]]:
         "death_only_fixed_site": l4a_record,
         "inequivalence_note": (
             "L4a (positive asymptotic marginal / nontrivial upper invariant "
-            "law) and L4b (pathwise local survival) are inequivalent in "
-            "general; a positive limiting marginal p<1 need not make "
-            "activity at infinitely many times almost sure. No unqualified "
-            "'local persistence' label is used."
+            "law) and L4b (pathwise local survival = arbitrarily late "
+            "activity) are inequivalent in general; a positive limiting "
+            "marginal p<1 need not make activity at arbitrarily late times "
+            "almost sure. No unqualified 'local persistence' label is used."
         ),
     }
     l4b_record = {
@@ -1151,27 +1170,34 @@ def persistence_local_definition_witnesses() -> Dict[str, Dict[str, object]]:
         "site_death_time_D_i": site["site_death_time"],
         "reactivates": site["reactivates"],
         "active_time_set": site["active_time_set"],
+        "contains_infinitely_many_times": site["contains_infinitely_many_times"],
         "P_active_at_infinitely_many_times": site["P_active_at_infinitely_many_times"],
         "P_active_at_infinitely_many_times_eq_1": site["P_active_at_infinitely_many_times_eq_1"],
+        "sup_active_time_finite_a_s": site["sup_active_time_finite_a_s"],
+        "P_active_at_arbitrarily_late_times": site["P_active_at_arbitrarily_late_times"],
+        "P_active_at_arbitrarily_late_times_eq_1": site["P_active_at_arbitrarily_late_times_eq_1"],
         "pathwise_local_survival_holds": site["L4b_pathwise_local_survival_holds"],
         "L4b_satisfied": site["L4b_satisfied"],
         "note": (
             "pathwise local survival (L4b) fails: each fixed site is active "
-            "only until its finite death time D_i<infinity and never "
-            "reactivates, so it is active only finitely often (indeed only "
-            "on [0,D_i)), not infinitely often; P(active at infinitely many "
-            "times)=0, not 1. This holds simultaneously with the marginal "
-            "e^{-t}->0; both L4a and L4b fail in this witness"
+            "exactly on the bounded interval [0,D_i) with D_i<infinity a.s., "
+            "which contains infinitely many (indeed uncountably many) times "
+            "with probability 1 but has finite supremum D_i; hence the site "
+            "is not active at arbitrarily late times: P(active at arbitrarily "
+            "late times)=0, not 1. 'Infinitely many times' on a bounded "
+            "continuous-time interval is NOT equivalent to 'arbitrarily late "
+            "times'. This holds simultaneously with the marginal e^{-t}->0; "
+            "both L4a and L4b fail in this witness"
         ),
     }
     l4b = {
         "definition": PERSISTENCE_DEFINITIONS["L4b"],
         "death_only_fixed_site": l4b_record,
         "inequivalence_note": (
-            "neither L4a nor L4b implies the other in general (a.s. "
-            "infinitely-often activity can have marginals tending to 0 under "
-            "sparse random activity); in this witness both fail. No "
-            "unqualified 'local persistence' label is used."
+            "neither L4a nor L4b implies the other in general (activity at "
+            "arbitrarily late times almost surely can have marginals tending "
+            "to 0 under sparse random activity); in this witness both fail. "
+            "No unqualified 'local persistence' label is used."
         ),
     }
     return {"L4a": l4a, "L4b": l4b}

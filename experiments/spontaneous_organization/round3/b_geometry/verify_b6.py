@@ -984,6 +984,47 @@ def run_checks(R: Dict[str, Any]) -> List[Dict[str, Any]]:
                 rec["min_edges_kappa_ge"][kk] == ind_kappa_conn(n, edges, int(kk)),
                 f"{rec['min_edges_kappa_ge'][kk]} vs {ind_kappa_conn(n, edges, int(kk))}")
 
+    # ---- kappa=1 connectivity price is n-1 (spanning tree), not ceil(n/2) ----
+    # The degree-sum price ceil(kappa*n/2) applies only to kappa>=2 (k>=1
+    # blocked sites); for kappa=1 (k=0) plain connectivity needs a connected
+    # spanning subgraph, exact minimum n-1.  complete8 therefore costs 7
+    # connectivity registers, not ceil(8/2)=4.  complete_graph_witnesses covers
+    # only kappa>=2 (C5/C6/C8 etc) and does not contradict the n-1 price.
+    for nm in ("complete8", "cycle8"):
+        n_k1, e_k1 = E[nm]
+        k1 = S8[nm]["min_edges_kappa_ge"]["1"]
+        ceil_half = (n_k1 + 1) // 2
+        add(f"kappa1_spanning_tree:{nm}",
+            ind_connected(n_k1, e_k1)
+            and k1 == ind_kappa_conn(n_k1, e_k1, 1) == n_k1 - 1
+            and k1 != ceil_half,
+            f"{k1} vs n-1={n_k1 - 1}, ceil(n/2)={ceil_half}")
+    c8 = S8["complete8"]["min_edges_kappa_ge"]
+    add("kappa23_complete8_values",
+        c8["2"] == ind_kappa_conn(8, E["complete8"][1], 2) == 8
+        and c8["3"] == ind_kappa_conn(8, E["complete8"][1], 3) == 12,
+        f"kappa2={c8['2']} kappa3={c8['3']}")
+    complete6_edges = [(i, j) for i in range(6) for j in range(i + 1, 6)]
+    k1_vals = {
+        5: ind_kappa_conn(5, E["complete5"][1], 1),
+        6: ind_kappa_conn(6, complete6_edges, 1),
+        8: ind_kappa_conn(8, E["complete8"][1], 1),
+    }
+    stored_k1 = {
+        5: R["structural5"]["complete5"]["min_edges_kappa_ge"]["1"],
+        8: R["structural8"]["complete8"]["min_edges_kappa_ge"]["1"],
+    }
+    add("complete_kappa1_n_minus_1",
+        k1_vals == {5: 4, 6: 5, 8: 7}
+        and stored_k1 == {5: 4, 8: 7}
+        and all(k1_vals[n_c] == n_c - 1 != (n_c + 1) // 2 for n_c in (5, 6, 8)),
+        f"ind={k1_vals} stored={stored_k1}")
+    witness_kappas = [int(k.split("_kappa_ge_")[1])
+                      for k in R["complete_graph_witnesses"]]
+    add("complete_witnesses_scope_kappa_ge_2",
+        len(witness_kappas) == 6 and all(k >= 2 for k in witness_kappas),
+        f"witness kappa values {sorted(witness_kappas)}")
+
     # ---- Moore scope: degree 3 permits diameter 2 at n=8 (M_{3,2}=10) ----
     # wagner_M8 is bounded-degree (max degree 3) and realizes diameter 2 at all
     # 12 registers; supplied-diameter>2 bounded-degree geometric worlds cannot.
@@ -1740,6 +1781,8 @@ def tamper_probes(R: Dict[str, Any]) -> List[Dict[str, Any]]:
     def m28(r):
         r["structural8"]["wagner_M8"]["max_degree"] = 4
         r["structural8"]["wagner_M8"]["min_registers_for_diameter_le_2"] = None
+    def m29(r): r["structural8"]["complete8"]["min_edges_kappa_ge"]["1"] = 4
+    def m30(r): r["structural8"]["cycle8"]["min_edges_kappa_ge"]["1"] = 4
 
     try_probe("star8 diameter 2->3", m1)
     try_probe("grid2x4 frontier e=8 4->9", m2)
@@ -1774,6 +1817,8 @@ def tamper_probes(R: Dict[str, Any]) -> List[Dict[str, Any]]:
     try_probe("cycle5 tree predicate recovery 9->10", m26)
     try_probe("headline cycle5/constructive distance flipped", m27)
     try_probe("wagner degree-3 diameter-2 Moore scope", m28)
+    try_probe("kappa=1 complete8 price 7->4", m29)
+    try_probe("kappa=1 cycle8 price 7->4", m30)
     return probes
 
 
@@ -1809,6 +1854,7 @@ def main() -> int:
             "own tuple-state Dijkstra for interleaved reset cycles (exact restoration vs O recovery)",
             "own degree check and Moore-scope witness (wagner_M8 max degree 3, diameter 2, min 12 registers; supplied-diam>2 worlds None)",
             "own exact Fraction Gaussian solve with exact residual assertion and p=1/16 drift checks",
+            "own kappa=1 spanning-tree price check (complete8/cycle8 n-1=7, not ceil(n/2)=4; K5/K6/K8 4/5/7; complete8 kappa=2,3 8/12; complete_graph_witnesses scope kappa>=2)",
         ],
     }
     with open(os.path.join(DATA, "verification.json"), "w") as fh:

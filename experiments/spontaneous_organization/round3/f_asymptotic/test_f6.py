@@ -347,8 +347,13 @@ def test_persistence_definition_witnesses_L3_L4a_L4b_L5():
     defs = core.PERSISTENCE_DEFINITIONS
     assert "L4" not in defs
     assert "positive asymptotic marginal" in defs["L4a"]
-    assert "need not make activity at infinitely many times almost sure" in defs["L4a"]
+    assert "need not make activity at arbitrarily late times almost sure" in defs["L4a"]
+    assert "need not make activity at infinitely many times almost sure" not in defs["L4a"]
     assert "pathwise local survival" in defs["L4b"]
+    assert "arbitrarily late times" in defs["L4b"]
+    assert "for every finite T there exists t>T" in defs["L4b"]
+    assert "NOT equivalent" in defs["L4b"]
+    assert "finitely often" not in defs["L4b"]
     assert "marginals tending to 0" in defs["L4b"]
     assert "neither L4a nor L4b implies the other" in defs["L4b"]
     # L4a each fixed site active probability e^{-t}->0 (1/2 at t=ln2): fails.
@@ -360,11 +365,16 @@ def test_persistence_definition_witnesses_L3_L4a_L4b_L5():
     assert site["limit_t_to_inf_P_active_marginal"] == "0"
     assert site["L4a_positive_asymptotic_marginal_holds"] is False
     assert site["L4a_satisfied"] is False
-    # L4b pathwise: active only until finite D_i, never reactivates, so active
-    # only finitely often; P(active at infinitely many times)=0, not 1.
+    # L4b pathwise: bounded active-time set [0,D_i) contains infinitely
+    # (uncountably) many times with probability 1, but has finite supremum
+    # D_i<infinity a.s., so P(active at arbitrarily late times)=0, not 1.
     assert site["reactivates"] is False
-    assert site["P_active_at_infinitely_many_times"] == "0"
-    assert site["P_active_at_infinitely_many_times_eq_1"] is False
+    assert site["contains_infinitely_many_times"] is True
+    assert site["P_active_at_infinitely_many_times"] == "1"
+    assert site["P_active_at_infinitely_many_times_eq_1"] is True
+    assert site["sup_active_time_finite_a_s"] is True
+    assert site["P_active_at_arbitrarily_late_times"] == "0"
+    assert site["P_active_at_arbitrarily_late_times_eq_1"] is False
     assert site["L4b_pathwise_local_survival_holds"] is False
     assert site["L4b_satisfied"] is False
     assert site["both_L4a_and_L4b_fail"] is True
@@ -372,7 +382,10 @@ def test_persistence_definition_witnesses_L3_L4a_L4b_L5():
     assert set(lw.keys()) == {"L4a", "L4b"}
     assert lw["L4a"]["death_only_fixed_site"]["L4a_satisfied"] is False
     assert lw["L4b"]["death_only_fixed_site"]["L4b_satisfied"] is False
-    assert "finitely often" in lw["L4b"]["death_only_fixed_site"]["note"]
+    note_l4b = lw["L4b"]["death_only_fixed_site"]["note"]
+    assert "finitely often" not in note_l4b
+    assert "arbitrarily late" in note_l4b
+    assert "NOT equivalent" in note_l4b
     assert "inequivalent" in lw["L4a"]["inequivalence_note"]
     assert "neither L4a nor L4b implies the other" in lw["L4b"]["inequivalence_note"]
     # L5 noncommutation: outer limit 2/3>0, reverse finite-N limit 0.
@@ -415,7 +428,7 @@ def test_l4a_l4b_inequivalent_witnesses_and_conflation_guards():
     assert "positive asymptotic marginal" in defs["L4a"]
     assert "pathwise local survival" in defs["L4b"]
     assert "neither L4a nor L4b implies the other" in defs["L4b"]
-    assert "need not make activity at infinitely many times almost sure" in defs["L4a"]
+    assert "need not make activity at arbitrarily late times almost sure" in defs["L4a"]
     w = core.persistence_local_definition_witnesses()
     assert set(w.keys()) == {"L4a", "L4b"}
     assert w["L4a"] is not w["L4b"]
@@ -426,12 +439,54 @@ def test_l4a_l4b_inequivalent_witnesses_and_conflation_guards():
     assert a["limsup_t_to_inf_P_active_marginal"] == "0"
     assert a["positive_asymptotic_marginal_holds"] is False
     assert a["L4a_satisfied"] is False
-    # L4b pathwise: inactive after finite D_i, no reactivation, finitely often.
+    # L4b pathwise: bounded interval [0,D_i) has infinitely many times with
+    # probability 1 but finite supremum; no reactivation, not arbitrarily late.
     assert b["reactivates"] is False
-    assert b["P_active_at_infinitely_many_times"] == "0"
-    assert b["P_active_at_infinitely_many_times_eq_1"] is False
+    assert b["contains_infinitely_many_times"] is True
+    assert b["P_active_at_infinitely_many_times"] == "1"
+    assert b["P_active_at_infinitely_many_times_eq_1"] is True
+    assert b["sup_active_time_finite_a_s"] is True
+    assert b["P_active_at_arbitrarily_late_times"] == "0"
+    assert b["P_active_at_arbitrarily_late_times_eq_1"] is False
     assert b["pathwise_local_survival_holds"] is False
     assert b["L4b_satisfied"] is False
+    assert "finitely often" not in b["note"]
     # Neither record is a single conflated "local persistence" verdict.
     assert "local_persistence_holds" not in a
     assert "local_persistence_holds" not in b
+
+
+def test_l4b_arbitrarily_late_vs_infinitely_many_times():
+    """Corrected L4b is arbitrarily-late activity, not a finitely-often claim.
+
+    The death-only fixed site is active exactly on the bounded interval
+    [0, D_i) with D_i ~ Exp(1) finite a.s.  That interval contains infinitely
+    many (indeed uncountably many) times with probability 1, so
+    P(active at infinitely many times)=1, but its supremum is finite and
+    P(active at arbitrarily late times)=0; L4b therefore fails.
+    """
+    site = core.death_only_site_local_persistence_status()
+    assert site["active_time_set"] == "[0, D_i) with D_i < infinity a.s."
+    assert site["contains_infinitely_many_times"] is True
+    assert site["P_active_at_infinitely_many_times"] == "1"
+    assert site["P_active_at_infinitely_many_times_eq_1"] is True
+    assert site["sup_active_time_finite_a_s"] is True
+    assert site["P_active_at_arbitrarily_late_times"] == "0"
+    assert site["P_active_at_arbitrarily_late_times_eq_1"] is False
+    assert site["L4b_pathwise_local_survival_holds"] is False
+    assert site["L4b_satisfied"] is False
+    l4b_def = core.PERSISTENCE_DEFINITIONS["L4b"]
+    assert "for every finite T there exists t>T" in l4b_def
+    assert "arbitrarily late times" in l4b_def
+    assert "NOT equivalent" in l4b_def
+    assert "[0,D_i)" in l4b_def
+    assert "finitely often" not in l4b_def
+    lw = core.persistence_local_definition_witnesses()
+    rec = lw["L4b"]["death_only_fixed_site"]
+    assert rec["contains_infinitely_many_times"] is True
+    assert rec["P_active_at_infinitely_many_times"] == "1"
+    assert rec["P_active_at_arbitrarily_late_times"] == "0"
+    assert rec["sup_active_time_finite_a_s"] is True
+    assert "finitely often" not in rec["note"]
+    assert "arbitrarily late" in rec["note"]
+    assert "NOT equivalent" in rec["note"]

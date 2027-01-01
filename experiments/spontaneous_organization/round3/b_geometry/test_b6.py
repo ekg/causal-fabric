@@ -87,6 +87,34 @@ def test_kappa_register_lower_bound():
     assert C.vertex_connectivity(6, k33) == 3 and len(k33) == 9
 
 
+def test_kappa1_connectivity_price_is_n_minus_1():
+    """k=0 (kappa=1) exact price is n-1 (spanning tree), not ceil(n/2).
+
+    complete8 needs 7 connectivity registers, not ceil(1*8/2)=4; the
+    complete_graph_witnesses records address kappa>=2 only (C5/C6/C8 etc)
+    and do not contradict n-1 for kappa=1.
+    """
+    for name in ("complete8", "cycle8"):
+        n, edges = C.world_specs8()[name]
+        val = C.min_edges_for_vertex_connectivity(n, edges, 1)
+        assert val == n - 1 == 7, (name, val)
+        assert val != (n + 1) // 2, (name, val)  # not ceil(8/2)=4
+    n8, edges8 = C.world_specs8()["complete8"]
+    assert C.min_edges_for_vertex_connectivity(n8, edges8, 2) == 8
+    assert C.min_edges_for_vertex_connectivity(n8, edges8, 3) == 12
+    # K5/K6/K8: complete_graph_witnesses cover kappa=2,3; kappa=1 is n-1
+    for n, expected in ((5, 4), (6, 5), (8, 7)):
+        complete = [(i, j) for i in range(n) for j in range(i + 1, n)]
+        val = C.min_edges_for_vertex_connectivity(n, complete, 1)
+        assert val == expected == n - 1, (n, val)
+        assert expected != (n + 1) // 2
+    with open(os.path.join(HERE, "data", "results.json")) as fh:
+        R = json.load(fh)
+    witness_kappas = [int(k.split("_kappa_ge_")[1])
+                      for k in R["complete_graph_witnesses"]]
+    assert len(witness_kappas) == 6 and all(k >= 2 for k in witness_kappas)
+
+
 def test_endogenous_formation_identity():
     for specs in (C.world_specs6(), C.world_specs5()):
         for name, (n, edges) in specs.items():

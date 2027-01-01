@@ -24,10 +24,13 @@ The module contains:
     - ``make_w_tri``       baseline-separating three-site world (UE/US/UH).
     - ``make_w_site``      uniform-site vs uniform-event ordering flip.
     - ``make_w_raw``       one-state fixed-horizon path-goal world (no memory).
-    - ``make_w_flag``      same word law, state records the first event.
+    - ``make_w_flag``      same word law; five-state executable: initial
+                           decision state 0, first-event memory states 1/2,
+                           goal terminal 3, fail terminal 4.
     - ``make_w_depth``     state revisited at different depths: UH is not a
                            consistent state-feedback kernel.
-    - ``make_w_flag_build`` flag usable only after a forced build event.
+    - ``make_w_flag_build`` flag usable only after a forced build event;
+                           six-state executable (forced mark 0, flag 1..5).
     - ``make_w_reuse``     one persistent structure reused over r stages.
     - ``make_w_ladder``    k-branch ladder, unique goal word.
     - ``make_w_charge``    charge prefix; increment vs set-to-L charge rule.
@@ -511,6 +514,59 @@ def doob_kernel(world: LocalWorld) -> Kernel:
     return kernel
 
 
+def state_kernel_kl_certificate(
+    world: LocalWorld, kernel: Kernel, state: Tuple[Any, ...]
+) -> Tuple[Fraction, int]:
+    """Exact conditional KL certificate of a state-feedback kernel vs UE uniform.
+
+    Returns ``(R, D)`` such that
+    ``KL(kernel(.|state) || Uniform(En(state))) = (1/D) log2 R``.
+    """
+    en = world.enabled(state)
+    if not en:
+        raise ValueError("state has no enabled actions")
+    dist = dict(kernel(state, ()))
+    if set(dist) - set(en):
+        raise ValueError("kernel uses disabled action")
+    P = {(a,): Fraction(dist.get(a, 0)) for a in en}
+    Q = {(a,): Fraction(1, len(en)) for a in en}
+    return kl_logarg(P, Q)
+
+
+def doob_state_kl_contributions(world: LocalWorld) -> List[Dict[str, Any]]:
+    """Per-decision-state expected KL contributions of the Doob kernel.
+
+    For acyclic worlds, computes for each reachable nonterminal state its Doob
+    visit probability (from terminal histories; each state is visited at most
+    once), Doob kernel distribution, and conditional KL certificate ``(R, D)``
+    against the uniform enabled-event baseline at that state.
+    """
+    kernel = doob_kernel(world)
+    recs = policy_histories(world, kernel)
+    states: List[Tuple[Any, ...]] = []
+    for rec in recs:
+        for s in rec["prefix_states"]:
+            if world.enabled(s) and s not in states:
+                states.append(s)
+    states.sort()
+    out: List[Dict[str, Any]] = []
+    for s in states:
+        visit = sum((r["P"] for r in recs if s in r["prefix_states"]), Fraction(0))
+        dist = dict(kernel(s, ()))
+        en = world.enabled(s)
+        R, D = state_kernel_kl_certificate(world, kernel, s)
+        out.append(
+            {
+                "state": s,
+                "visit_probability": visit,
+                "kernel": {a: Fraction(dist.get(a, 0)) for a in en},
+                "conditional_KL_R": R,
+                "conditional_KL_D": D,
+            }
+        )
+    return out
+
+
 # ---------------------------------------------------------------------------
 # World constructors
 # ---------------------------------------------------------------------------
@@ -568,7 +624,20 @@ def make_w_raw() -> LocalWorld:
 
 
 def make_w_flag() -> LocalWorld:
-    """Same 4-word UE law as W_raw, but state records whether a or b fired."""
+    """Same 4-word UE law as W_raw; five-state first-event memory executable.
+
+    States (one site):
+      0  initial decision phase, enabled ``a1,b1``;
+      1  first-event memory (``a1`` seen), enabled ``a2,b2``, both to goal 3;
+      2  first-event memory (``b1`` seen), enabled ``rescue,fail``
+         (``rescue`` to goal 3, ``fail`` to state 4);
+      3  goal terminal; 4 fail terminal.
+
+    The first-event memory is one binary distinction separating states 1 and 2;
+    state 0 is a separate initial decision phase with its own kernel
+    ``(a1: 2/3, b1: 1/3)``.  The executable has five states total, three of
+    them decision states (0, 1, 2).
+    """
     events = {
         "a1": EventSpec("a1", (0,), 0, lambda reads, old: 1 if old == 0 else None),
         "b1": EventSpec("b1", (0,), 0, lambda reads, old: 2 if old == 0 else None),
@@ -582,7 +651,7 @@ def make_w_flag() -> LocalWorld:
         (0,),
         events,
         goal_state=lambda s: s[0] == 3,
-        description="first-event memory flag, fixed horizon 2",
+        description="five-state first-event memory flag, fixed horizon 2",
     )
 
 
@@ -603,7 +672,12 @@ def make_w_depth() -> LocalWorld:
 
 
 def make_w_flag_build() -> LocalWorld:
-    """W_flag memory flag usable only after one forced build event."""
+    """W_flag memory flag usable only after one forced build event.
+
+    Six-state executable: state 0 is the forced ``mark`` phase, states 1..5
+    mirror the five W_flag states (1 initial decision of the flag, 2/3 memory,
+    4 goal terminal, 5 fail terminal).
+    """
     events = {
         "mark": EventSpec("mark", (0,), 0, lambda reads, old: 1 if old == 0 else None),
         "a1": EventSpec("a1", (0,), 0, lambda reads, old: 2 if old == 1 else None),
@@ -618,7 +692,7 @@ def make_w_flag_build() -> LocalWorld:
         (0,),
         events,
         goal_state=lambda s: s[0] == 4,
-        description="forced build event then first-event memory flag, fixed horizon 3",
+        description="six-state forced-build first-event memory flag, fixed horizon 3",
     )
 
 

@@ -23,6 +23,9 @@ from e3_core import (  # noqa: E402
     FOUR_EVENT_BUDGET,
     FOUR_EVENT_BUDGET_COSTS,
     FOUR_EVENT_HORIZON,
+    RESTRICTED_PATH6_ACTIONS,
+    RESTRICTED_PATH6_BUDGET,
+    RESTRICTED_PATH6_HORIZON,
     SITE_BRANCHING_BUDGET,
     SITE_BRANCHING_BUDGET_COSTS,
     SITE_BRANCHING_HORIZON,
@@ -40,6 +43,7 @@ from e3_core import (  # noqa: E402
     make_enabling_vacuity_world,
     make_four_event_budget_world,
     make_generational_world,
+    make_restricted_path6_world,
     make_site_branching_budget_world,
     operational_independent,
     partition_refines,
@@ -301,7 +305,7 @@ def test_counterexample_site_branching_omits_within_site_selection():
     assert ra["rho_site"] == Fraction(1) and rc["rho_site"] == Fraction(1)
     assert ra["rho_within"] == Fraction(2) and rc["rho_within"] == Fraction(1)
     assert ra["rho_US"] == Fraction(2) and rc["rho_US"] == Fraction(1)
-    assert ra["q_UE"] == Fraction(1, 2) and ra["q_US"] == Fraction(1, 2)
+    assert ra["q_UE_raw"] == Fraction(1, 2) and ra["q_US_raw"] == Fraction(1, 2)
     summary = fixed_length_summary(budgeted, SITE_BRANCHING_HORIZON)
     assert summary["P_UE_goal"] == "1/2" and summary["P_US_goal"] == "1/2"
 
@@ -374,6 +378,143 @@ def test_counterexample_early_termination_separates_raw_and_normalized():
     assert sel["N_eff_exact"] == "2" and sel["goal_word_count"] == 2
     assert sel["sandwich_holds_exact"] is True
     assert sel == ce["selection_accounting"]
+    t13 = law_ratio_terms(
+        base,
+        budgeted,
+        ("a", "b"),
+        Z_UE=Fraction(1, 3),
+        Z_US=Fraction(1, 3),
+        Q_UE=Fraction(2, 3),
+        Q_US=Fraction(2, 3),
+    )
+    assert t13["P_UE_raw"] == Fraction(1, 6)
+    assert t13["P_UE_cond"] == Fraction(1, 2)
+    assert t13["q_UE_raw"] == Fraction(1, 3)
+    assert t13["q_UE_norm"] == Fraction(1, 2)
+    assert t13["rho_UE"] == Fraction(2) and t13["rho_US"] == Fraction(2)
+    assert t13["raw_identity_holds"] is True
+    assert t13["normalized_identity_holds"] is True
+    assert t13["q_UE_raw"] == t13["P_UE_raw"] * t13["rho_UE"]
+    assert t13["q_UE_norm"] == (
+        t13["P_UE_cond"] * t13["rho_UE"] * Fraction(1, 3) / Fraction(2, 3)
+    )
+    assert t13["mixed_identity_q_raw_equals_P_cond_rho_UE"] is False
+
+
+def test_counterexample_restricted_path6_budget5_raw_vs_normalized_definitions():
+    r6 = RESULTS["restricted_path6_budget5_counterexample"]
+    assert r6["declared_restriction"]["action_subset"] == list(
+        RESTRICTED_PATH6_ACTIONS
+    )
+    assert r6["declared_restriction"]["horizon"] == RESTRICTED_PATH6_HORIZON
+    assert r6["declared_restriction"]["budget"] == RESTRICTED_PATH6_BUDGET
+    assert r6["declared_restriction"]["budget_binds_before_horizon"] is False
+    base = make_restricted_path6_world()
+    budgeted = GlobalBudgetWorld(base, RESTRICTED_PATH6_BUDGET)
+    base_recs = legal_words_with_data(base, RESTRICTED_PATH6_HORIZON)
+    budget_recs = legal_words_with_data(
+        budgeted, RESTRICTED_PATH6_HORIZON
+    )
+    assert len(base_recs) == 4 and len(budget_recs) == 4
+    p_ue_raw = {"".join(w): pu for w, _s, pu, _ps, _pr in base_recs}
+    p_us_raw = {"".join(w): ps for w, _s, _pu, ps, _pr in base_recs}
+    q_ue_raw = {"".join(w): pu for w, _s, pu, _ps, _pr in budget_recs}
+    q_us_raw = {"".join(w): ps for w, _s, _pu, ps, _pr in budget_recs}
+    assert set(p_ue_raw.values()) == {Fraction(1, 6), Fraction(1, 12)}
+    assert q_ue_raw == p_ue_raw and q_us_raw == p_us_raw
+    z_ue = sum(p_ue_raw.values(), Fraction(0))
+    z_us = sum(p_us_raw.values(), Fraction(0))
+    q_ue = sum(q_ue_raw.values(), Fraction(0))
+    q_us = sum(q_us_raw.values(), Fraction(0))
+    assert z_ue == z_us == q_ue == q_us == Fraction(1, 2)
+    cond_ue = {k: v / z_ue for k, v in p_ue_raw.items()}
+    cond_us = {k: v / z_us for k, v in p_us_raw.items()}
+    norm_ue = {k: v / q_ue for k, v in q_ue_raw.items()}
+    norm_us = {k: v / q_us for k, v in q_us_raw.items()}
+    assert set(cond_ue.values()) == {Fraction(1, 3), Fraction(1, 6)}
+    assert norm_ue == cond_ue and norm_us == cond_us
+    # Named raw and normalized identities; mixed reading fails on the 1/6 word.
+    witness = None
+    for w, _st, _pu, _ps, _pr in budget_recs:
+        key = "".join(w)
+        t = law_ratio_terms(
+            base,
+            budgeted,
+            w,
+            Z_UE=z_ue,
+            Z_US=z_us,
+            Q_UE=q_ue,
+            Q_US=q_us,
+        )
+        assert t["rho_UE"] == 1 and t["rho_site"] == 1
+        assert t["rho_within"] == 1 and t["rho_US"] == 1
+        assert t["raw_identity_holds"] is True
+        assert t["normalized_identity_holds"] is True
+        assert t["P_UE_raw"] == p_ue_raw[key]
+        assert t["q_UE_raw"] == q_ue_raw[key]
+        assert t["P_UE_cond"] == cond_ue[key]
+        assert t["q_UE_norm"] == norm_ue[key]
+        assert t["q_UE_raw"] == t["P_UE_raw"] * t["rho_UE"]
+        assert t["q_UE_norm"] == t["P_UE_cond"] * t["rho_UE"] * (z_ue / q_ue)
+        if p_ue_raw[key] == Fraction(1, 6):
+            assert t["P_UE_cond"] == Fraction(1, 3)
+            assert t["q_UE_norm"] == Fraction(1, 3)
+            assert t["mixed_identity_q_raw_equals_P_cond_rho_UE"] is False
+            witness = t
+    assert witness is not None
+    summary = fixed_length_summary(budgeted, RESTRICTED_PATH6_HORIZON)
+    assert summary["legal_word_count"] == 4
+    assert summary["goal_word_count"] == 4
+    assert summary["completion_mass_Q_UE"] == "1/2"
+    assert summary["completion_mass_Q_US"] == "1/2"
+    assert summary["P_UE_goal_raw"] == "1/2"
+    assert summary["P_US_goal_raw"] == "1/2"
+    assert summary["P_UE_goal"] == "1"
+    assert summary["P_US_goal"] == "1"
+    assert summary["min_goal_branch_product"] == 6
+    assert summary["normalized_goal_b_min"] == "3"
+    sel = RESULTS["selection_accounting"]["restricted_path6_budget5_horizon5"]
+    assert sel["P_UE_goal"] == "1"
+    assert sel["min_goal_branch_product"] == "3"
+    assert sel["raw_min_prefix_branch_product"] == 6
+    assert sel["raw_prefix_product_times_p"] == "6"
+    assert sel["raw_prefix_product_upper_bound_holds_exact"] is False
+    assert sel["N_eff_exact"] == "3"
+    assert sel["goal_word_count"] == 4
+    assert sel["sandwich_holds_exact"] is True
+    assert r6["selection_accounting"] == sel
+    # Recorded data match independent recomputation.
+    assert r6["unrestricted"]["P_UE_raw_by_word"] == {
+        k: str(v) for k, v in p_ue_raw.items()
+    }
+    assert r6["unrestricted"]["P_US_raw_by_word"] == {
+        k: str(v) for k, v in p_us_raw.items()
+    }
+    assert r6["unrestricted"]["P_UE_cond_by_word"] == {
+        k: str(v) for k, v in cond_ue.items()
+    }
+    assert r6["budgeted_sequential"]["q_UE_raw_by_word"] == {
+        k: str(v) for k, v in q_ue_raw.items()
+    }
+    assert r6["budgeted_sequential"]["q_UE_norm_by_word"] == {
+        k: str(v) for k, v in norm_ue.items()
+    }
+    assert r6["ratio_diagnostics"]["Z_UE"] == "1/2"
+    assert r6["ratio_diagnostics"]["Q_UE"] == "1/2"
+    assert r6["ratio_diagnostics"]["raw_identity_holds_by_word"] is True
+    assert r6["ratio_diagnostics"]["normalized_identity_holds_by_word"] is True
+    assert r6["ratio_diagnostics"]["identity_witness"]["P_UE_raw"] == "1/6"
+    assert r6["ratio_diagnostics"]["identity_witness"]["P_UE_cond"] == "1/3"
+    assert r6["ratio_diagnostics"]["identity_witness"]["q_UE_raw"] == "1/6"
+    assert r6["ratio_diagnostics"]["identity_witness"]["q_UE_norm"] == "1/3"
+    assert r6["ratio_diagnostics"]["identity_witness"]["rho_UE"] == "1"
+    assert r6["ratio_diagnostics"]["identity_witness"][
+        "mixed_identity_q_raw_equals_P_cond_rho_UE"
+    ] is False
+    assert r6["comparison"]["raw_q_UE_equals_P_UE_cond"] is False
+    assert r6["comparison"]["normalized_q_UE_equals_P_UE_cond"] is True
+    assert r6["comparison"]["raw_q_US_equals_P_US_cond"] is False
+    assert r6["comparison"]["normalized_q_US_equals_P_US_cond"] is True
 
 
 def test_nonadditive_resource_splits_class():
@@ -446,7 +587,7 @@ def test_selection_sandwich_exact_and_hit_warning():
         "cycle_priority_growth_L6": (Fraction(1, 32), Fraction(7, 16)),
     }
     for label, row in RESULTS["selection_accounting"].items():
-        assert row["selection_law"] == "normalized_fixed_horizon_P_UE"
+        assert row["selection_law"] == "normalized_fixed_horizon_q_norm_UE"
         if row.get("goal_reachable"):
             p = Fraction(row["P_UE_goal"])
             b = Fraction(row["min_goal_branch_product"])

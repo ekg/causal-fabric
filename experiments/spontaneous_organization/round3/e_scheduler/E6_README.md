@@ -15,7 +15,7 @@ Artifacts in this directory:
   `data/e6_results.json`.
 - `check_e6.py` — independent recomputation of every reported value
   (separate enumeration/KL recursion; writes no files).
-- `test_e6.py` — 11 pytest checks.
+- `test_e6.py` — 12 pytest checks.
 - `data/e6_results.json` — single generated data artifact (exact integer and
   rational-string leaves; only `*_bits_approx` fields are display floats).
 - `E6_MANIFEST.json` — hashes, commands, note word count.
@@ -59,7 +59,7 @@ Artifacts in this directory:
    rule-relative. Failure would be treating a uniform law, selection KL, or
    build-event count as an intrinsic scalar attribution, or silently importing
    an external clock/selector as "internal".
-4. **Avoiding count/checklist progress.** The 302 independent checks, 11 tests
+4. **Avoiding count/checklist progress.** The 397 independent checks, 12 tests
    and JSON leaves are verification scaffolding, not progress measures. The
    content is the exact class separation and the boundary/counterexample
    structure above.
@@ -153,11 +153,12 @@ write sites 2 and 0. Goal: site 2 equals 1. Five legal words, three goal words.
 
 Consequences (all exact):
 
-- `q_UE = 2/3`, `q_US = 5/8`, `q_UH = 3/5`. Pairwise total-variation distances:
+- `q_UE = 2/3`, `q_US = 5/8`, `q_UH = 3/5`, exact order
+  `q_UH = 3/5 < q_US = 5/8 < q_UE = 2/3`. Pairwise total-variation distances:
   `TV(UE,UH) = 2/15`, `TV(US,UH) = 3/20`, `TV(UE,US) = 1/6`.
-- Minimum forcing costs are distinct: `log2(3/2)` (UE), `log2(8/5)` (US),
-  `log2(5/3)` (UH); each conditional law `P0(.|Γ)` attains the bound of
-  Proposition 0.
+- Minimum forcing costs are distinct and ordered
+  `log2(3/2)` (UE) < `log2(8/5)` (US) < `log2(5/3)` (UH); each conditional
+  law `P0(.|Γ)` attains the bound of Proposition 0.
 - The same **state-feedback deterministic plan** `a,a'` has exact costs
   `log2 3` (UE), `log2 4 = 2` bits (US), `log2 5` (UH): a common internal
   policy is attributed different selection information under different
@@ -171,9 +172,10 @@ fixed horizon 2, goal = first event is `a`. Then `q_UE = q_UH = 1/3` while
 `q_US = 1/2`; `P_UE = P_UH` per word; `TV(US,UE) = 7/36`.
 
 **Counterexample C1 (no universal site/event ordering).** `W_tri` has
-`q_US = 5/8 < q_UE = 2/3`, while `W_site` has `q_US = 1/2 > q_UE = 1/3`.
-There is no world-independent claim that uniform-site scheduling is more or
-less selective than uniform-event scheduling.
+`q_UH = 3/5 < q_US = 5/8 < q_UE = 2/3`, while `W_site` has
+`q_US = 1/2 > q_UE = q_UH = 1/3`. There is no world-independent claim that
+uniform-site scheduling is more or less selective than uniform-event
+scheduling.
 
 ### 3.2 External history vs internal accumulated structure
 
@@ -202,16 +204,33 @@ Exact facts:
   `r1=1` or `r2=1`; its KL is `1 + d2(other||1/2) ≥ 1`, attained at
   `(1,1/2)` or `(1/2,1)` with KL `log2 2 = 1` bit.
 
-`W_flag`: one site, four states recording the first event (`0 → 1` on `a1`,
-`0 → 2` on `b1`); from state 1 both continuations reach goal state 3; from
-state 2 `rescue` reaches 3 and `fail` reaches 4. Fixed horizon 2. Legal words
-and `P_UE` word law are the same four equiprobable words as `W_raw` up to label
-isomorphism, and `q = 3/4`. The state-feedback Doob policy (state 0:
-`a1=2/3,b1=1/3`; state 1 (a seen): `a2=b2=1/2`; state 2 (b seen):
-`rescue=1,fail=0`) forces the goal with KL exactly `log2(4/3)` — the
-unrestricted lower bound. Thus one internal state distinction (whether `a` or
-`b` fired) closes the external-history gap without reducing `q` or the P_UE
-word law.
+`W_flag`: one site, **five** executable states `0,1,2,3,4`:
+
+- state `0` is a distinct initial decision phase, with enabled actions
+  `a1,b1`;
+- state `1` is the first-event memory state after `a1`, with enabled actions
+  `a2,b2`; both continuations reach goal state `3`;
+- state `2` is the first-event memory state after `b1`, with enabled actions
+  `rescue,fail`; `rescue` reaches goal state `3` and `fail` reaches state `4`;
+- state `3` is the goal terminal state; state `4` is the fail terminal state.
+
+The executable therefore has five states total: three nonterminal decision
+states (`0,1,2`) and two terminal states (`3,4`). The first-event memory is one
+binary distinction separating states `1` and `2`; a fixed-width label for the
+five states uses `ceil(log2 5) = 3` bits, and labeling the three decision
+states uses `ceil(log2 3) = 2` bits. The one-bit reading counts only the
+first-event memory distinction, not the separate initial decision phase. Fixed
+horizon 2. Legal words and the `P_UE` word law are the same four equiprobable
+words as `W_raw` up to label isomorphism, and `q = 3/4`. The state-feedback
+Doob policy (state 0: `a1=2/3,b1=1/3`; state 1 (`a1` seen): `a2=b2=1/2`;
+state 2 (`b1` seen): `rescue=1,fail=0`) forces the goal with KL exactly
+`log2(4/3)` — the unrestricted lower bound. Its exact phase decomposition is:
+state `0` contributes `(1/3) log2(32/27) ≈ 0.0817` bits (it is non-uniform),
+state `1` contributes `0`, and state `2` contributes `(1/3)·1 = 1/3` bit (its
+kernel is deterministic and state 2 is reached with probability `1/3`); total
+`(1/3) log2(32/27) + 1/3 = log2(4/3) ≈ 0.4150` bits. Thus the one-bit
+first-event memory closes the external-history gap only together with the
+separate initial decision phase and the post-`b1` deterministic decision.
 
 `W_depth`: one site, events `a:0→0`, `b:0→1`, `c:1→1`; fixed horizon 2; legal
 words `aa` (fail), `ab` (goal), `bc` (goal). `q_UE = q_US = 3/4`,
@@ -223,11 +242,12 @@ completion counts), while `P_UE` and `P_US` are; a depth-indexed kernel can
 implement it.
 
 `W_flag_build`: prepend a forced `mark` event to the `W_flag` structure
-(one event, branch count 1). Goal histories have length 3, every goal history
-contains one forced build event, `q = 3/4`, and the state-feedback Doob KL is
-still exactly `log2(4/3)`. Accumulating the internal memory costs one event
-(and one structural write) but zero selection bits; q and minimum KL alone do
-not record that cost.
+(one event, branch count 1); the executable has six states (state 0 before
+`mark`, then states 1–5 mirroring `W_flag`'s 0–4). Goal histories have length
+3, every goal history contains one forced build event, `q = 3/4`, and the
+state-feedback Doob KL is still exactly `log2(4/3)`. Accumulating the internal
+memory costs one event (and one structural write) but zero selection bits; q
+and minimum KL alone do not record that cost.
 
 **Counterexample C2 (external selection is not identified by q or KL).**
 `W_raw` and `W_flag` have the same four-word uniform `P_UE` law and the same
@@ -369,7 +389,7 @@ KL(P||Q) = Σ_h p_h log2(p_h/q_h) = (1/D) log2( Π_h (p_h/q_h)^{n_h} ),
 so `KL(P||Q) = log2(c)` iff `R := Π (p_h/q_h)^{n_h} = c^D` exactly, and
 `KL(P||Q) ≥ log2(c)` iff `R ≥ c^D`. This is integer/rational arithmetic; no
 floating-point comparison is load-bearing. Every JSON float is a key ending in
-`_bits_approx` (17 display fields; checker enforces it).
+`_bits_approx` (21 display fields; checker enforces it).
 
 Commands from this directory:
 

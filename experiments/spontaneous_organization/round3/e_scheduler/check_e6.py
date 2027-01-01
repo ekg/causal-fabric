@@ -255,6 +255,48 @@ def max_enabled(world: Any) -> int:
     return best
 
 
+def reachable_states_ind(world: Any) -> List[Any]:
+    seen = {world.initial}
+    stack = [world.initial]
+    while stack:
+        s = stack.pop()
+        if world.is_terminal(s):
+            continue
+        for a in world.enabled(s):
+            nxt = world.apply(s, a)
+            if nxt is not None and nxt not in seen:
+                seen.add(nxt)
+                stack.append(nxt)
+    return sorted(seen)
+
+
+def reach_probability_ind(
+    world: Any,
+    kernel: Callable[[Any, Tuple[str, ...]], Mapping[str, Fraction]],
+    target: Any,
+    state: Any = None,
+    depth: int = 0,
+) -> Fraction:
+    if state is None:
+        state = world.initial
+    if depth > 64:
+        raise AssertionError("reachability depth exceeded")
+    if state == target:
+        return Fraction(1)
+    en = world.enabled(state)
+    if not en or world.is_terminal(state):
+        return Fraction(0)
+    total = Fraction(0)
+    for a, prob in kernel(state, ()).items():
+        prob = Fraction(prob)
+        if prob:
+            nxt = world.apply(state, a)
+            if nxt is None:
+                raise AssertionError("disabled action with positive probability")
+            total += prob * reach_probability_ind(world, kernel, target, nxt, depth + 1)
+    return total
+
+
 # --- data comparison helpers ------------------------------------------------
 
 def check_dict_words(reported: Mapping[str, Any], weights_map: Mapping[Tuple[str, ...], Dict[str, Any]], label: str) -> None:
@@ -291,8 +333,10 @@ def main() -> int:
     check_eq(q["P_UE"], Fraction(2, 3), "W_tri q_UE")
     check_eq(q["P_US"], Fraction(5, 8), "W_tri q_US")
     check_eq(q["P_UH"], Fraction(3, 5), "W_tri q_UH")
+    check(q["P_UH"] < q["P_US"] < q["P_UE"], "W_tri exact ordering UH < US < UE")
     for k in q:
         check_eq(tri["q"][k], fstr(q[k]), f"W_tri q {k}")
+    check_eq(tri["q_order"], "P_UH < P_US < P_UE", "W_tri q_order")
     check_eq(tri["TV"]["P_UE_vs_P_UH"], fstr(tv(law_ue, law_uh)), "W_tri TV UE UH")
     check_eq(tri["TV"]["P_US_vs_P_UH"], fstr(tv(law_us, law_uh)), "W_tri TV US UH")
     check_eq(tri["TV"]["P_UE_vs_P_US"], fstr(tv(law_ue, law_us)), "W_tri TV UE US")
@@ -327,8 +371,13 @@ def main() -> int:
         check_eq(site["q"][k], fstr(q_s[k]), f"W_site q {k}")
     check_eq(site["TV_P_US_vs_P_UE"], fstr(tv(law_sus, law_sue)), "W_site TV")
     check_eq(bool(site["P_UE_equals_P_UH_per_word"]), law_sue == law_suh, "W_site UE=UH")
-    # ordering flip
+    check_eq(site["q_order"], "P_UE = P_UH < P_US (US/UE flip relative to W_tri)", "W_site q_order")
+    check(q_s["P_UE"] == q_s["P_UH"] < q_s["P_US"], "W_site exact ordering UE=UH < US")
+    # ordering flip and counterexample strings
     check(q["P_US"] < q["P_UE"] and q_s["P_US"] > q_s["P_UE"], "US ordering flips")
+    oc = data["baseline_separation"]["ordering_counterexample"]
+    check_eq(oc["W_tri"], "q_UH=3/5 < q_US=5/8 < q_UE=2/3", "ordering counterexample W_tri")
+    check_eq(oc["W_site"], "q_US=1/2 > q_UE=q_UH=1/3", "ordering counterexample W_site")
 
     # --- W_raw ---
     wr = make_w_raw()
@@ -379,6 +428,32 @@ def main() -> int:
     check_dict_words(flag["word_weights"], wm_f, "W_flag")
     q_f = goal_mass(law_fue, wm_f)
     check_eq(q_f, Fraction(3, 4), "W_flag q")
+    # Executable state structure: five states, three decision states, two terminal.
+    states_f = reachable_states_ind(wf)
+    check_eq(states_f, [(0,), (1,), (2,), (3,), (4,)], "W_flag five executable states")
+    check_eq(flag["state_count"], 5, "W_flag state_count")
+    check_eq(flag["decision_state_count"], 3, "W_flag decision_state_count")
+    check_eq(flag["terminal_state_count"], 2, "W_flag terminal_state_count")
+    expected_roles = {
+        (0,): "initial_decision",
+        (1,): "first_event_memory_a1_seen",
+        (2,): "first_event_memory_b1_seen",
+        (3,): "goal_terminal",
+        (4,): "fail_terminal",
+    }
+    check_eq(sorted(flag["state_structure"]), ["0", "1", "2", "3", "4"], "W_flag state_structure keys")
+    for s in states_f:
+        key = str(s[0])
+        rep_s = flag["state_structure"][key]
+        check_eq(rep_s["state_tuple"], list(s), f"W_flag state {key} tuple")
+        check_eq(rep_s["role"], expected_roles[s], f"W_flag state {key} role")
+        check_eq(rep_s["enabled_actions"], list(wf.enabled(s)), f"W_flag state {key} enabled")
+        check_eq(rep_s["action_count"], len(wf.enabled(s)), f"W_flag state {key} action count")
+        check_eq(bool(rep_s["decision_state"]), len(wf.enabled(s)) > 0, f"W_flag state {key} decision")
+        check_eq(bool(rep_s["goal"]), bool(wf.goal_state(s)), f"W_flag state {key} goal")
+        check_eq(bool(rep_s["terminal"]), bool(wf.is_terminal(s)), f"W_flag state {key} terminal")
+    check_eq(flag["first_event_memory_states"], {"a1": 1, "b1": 2}, "W_flag first-event memory states")
+
     fk = doob_kernel_ind(wf)
     f_law = enum_policy(wf, fk, 2)
     check_eq(goal_mass(f_law, wm_f), Fraction(1), "W_flag Doob goal")
@@ -386,6 +461,53 @@ def main() -> int:
     check(kl_eq(f_law, law_fue, Fraction(1, q_f)), "W_flag Doob bound")
     check_eq(flag["state_feedback_doob"]["KL_is_log2"], "4/3", "W_flag Doob data")
     check_eq(bool(flag["state_feedback_doob"]["attains_lower_bound"]), True, "W_flag Doob flag")
+
+    # Exact Doob KL phase decomposition; state 0 is a distinct initial decision phase.
+    decomp = flag["doob_kl_phase_decomposition"]
+    phase_expect = [
+        ((0,), Fraction(1), (Fraction(32, 27), 3), {"a1": Fraction(2, 3), "b1": Fraction(1, 3)}, "state_0_initial_decision", "(1/3) log2(32/27)"),
+        ((1,), Fraction(2, 3), (Fraction(1), 2), {"a2": Fraction(1, 2), "b2": Fraction(1, 2)}, "state_1_first_event_memory_a1", "0"),
+        ((2,), Fraction(1, 3), (Fraction(2), 1), {"fail": Fraction(0), "rescue": Fraction(1)}, "state_2_first_event_memory_b1", "1/3"),
+    ]
+    for s, visit, (R, D), kernel_dist, key, exact_contrib in phase_expect:
+        en = wf.enabled(s)
+        dist = fk(s, ())
+        check_eq(
+            {a: fstr(Fraction(dist.get(a, 0))) for a in en},
+            {a: fstr(p) for a, p in kernel_dist.items()},
+            f"W_flag phase {key} kernel",
+        )
+        check_eq(reach_probability_ind(wf, fk, s), visit, f"W_flag phase {key} visit")
+        edge_law = {(a,): Fraction(dist.get(a, 0)) for a in en}
+        uniform = {(a,): Fraction(1, len(en)) for a in en}
+        check_eq(kl_cert(edge_law, uniform), (R, D), f"W_flag phase {key} conditional KL certificate")
+        entry = decomp[key]
+        check_eq(entry["state_tuple"], list(s), f"W_flag phase {key} tuple data")
+        check_eq(entry["visit_probability"], fstr(visit), f"W_flag phase {key} visit data")
+        check_eq(entry["conditional_KL_R"], fstr(R), f"W_flag phase {key} R data")
+        check_eq(entry["conditional_KL_D"], D, f"W_flag phase {key} D data")
+        check_eq(entry["kernel"], {a: fstr(p) for a, p in kernel_dist.items()}, f"W_flag phase {key} kernel data")
+        check_eq(entry["contribution_bits_exact"], exact_contrib, f"W_flag phase {key} contribution exact")
+    check_eq(decomp["total_exact"], "log2(4/3)", "W_flag phase total")
+    check_eq(decomp["sum_identity"], "(1/3) log2(32/27) + 1/3 = log2(4/3)", "W_flag phase sum identity")
+    check_eq(decomp["sum_identity_check"], "(4/3)^3 = 64/27 = 2 * 32/27", "W_flag phase sum check")
+    check(Fraction(4, 3) ** 3 == Fraction(64, 27) == 2 * Fraction(32, 27), "W_flag phase exact identity")
+
+    oba = flag["one_bit_accounting"]
+    check_eq(oba["raw_state_count"], 5, "one-bit raw state count")
+    check_eq(oba["decision_state_count"], 3, "one-bit decision state count")
+    check_eq(oba["terminal_state_count"], 2, "one-bit terminal state count")
+    check_eq(oba["first_event_memory_distinction_bits"], 1, "one-bit memory distinction bits")
+    check_eq(oba["ceil_log2_state_count"], 3, "one-bit ceil log2 state count")
+    check_eq(oba["ceil_log2_decision_state_count"], 2, "one-bit ceil log2 decision state count")
+    check_eq(oba["initial_decision_state"], 0, "one-bit initial decision state")
+    check_eq(bool(oba["initial_decision_phase_separate"]), True, "one-bit initial phase separate")
+    check_eq(oba["first_event_memory_states"], {"a1": 1, "b1": 2}, "one-bit memory states")
+    check_eq(oba["initial_phase_conditional_KL_R"], "32/27", "one-bit initial phase R")
+    check_eq(oba["initial_phase_conditional_KL_D"], 3, "one-bit initial phase D")
+    check_eq(oba["initial_phase_contribution_bits_exact"], "(1/3) log2(32/27)", "one-bit initial phase contribution")
+    check_eq(oba["post_b1_phase_contribution_bits_exact"], "1/3", "one-bit post-b1 contribution")
+    check_eq(oba["total_doob_KL_exact"], "log2(4/3)", "one-bit total KL")
     # iso equality with W_raw under mapping
     iso = {
         ("a", "a"): ("a1", "a2"),
@@ -428,6 +550,14 @@ def main() -> int:
     q_fb = goal_mass(law_fbue, wm_fb)
     check_eq(q_fb, Fraction(3, 4), "W_flag_build q")
     check_dict_words(fb["word_weights"], wm_fb, "W_flag_build")
+    states_fb = reachable_states_ind(wfb)
+    check_eq(states_fb, [(0,), (1,), (2,), (3,), (4,), (5,)], "W_flag_build six executable states")
+    check_eq(fb["state_count"], 6, "W_flag_build state_count")
+    check_eq(
+        fb["enabled_actions_by_state"],
+        {str(s[0]): list(wfb.enabled(s)) for s in states_fb},
+        "W_flag_build enabled actions",
+    )
     fbk = doob_kernel_ind(wfb)
     fb_law = enum_policy(wfb, fbk, 3)
     check_eq(goal_mass(fb_law, wm_fb), Fraction(1), "W_flag_build Doob goal")
@@ -530,7 +660,7 @@ def main() -> int:
     scan(data)
     bad_floats = [p for p in floats if not p.endswith("_bits_approx")]
     check_eq(bad_floats, [], "undocumented floats")
-    check(len(floats) >= 5, "expected some display *_bits_approx floats")
+    check_eq(len(floats), 21, "display *_bits_approx float count")
 
     # --- summary ---
     print(f"SUMMARY checks={CHECKS} failures={len(FAILURES)} floats={len(floats)}")

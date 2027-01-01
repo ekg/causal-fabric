@@ -91,7 +91,78 @@
     ]
   },
   "death_only_full_occupancy": {
+    "continuous_time_only": true,
     "each_fixed_site_eventually_inactive_a_s": true,
+    "event_indexed_FT_ev": "undefined",
+    "event_indexed_extinction_time_T": "undefined",
+    "event_indexed_jump_chain_defined": false,
+    "finite_capacity_family_separately": [
+      {
+        "E_tau_harmonic": "1",
+        "N": 1,
+        "P_T_gt_N": "0",
+        "P_T_gt_h_lt_N": "1",
+        "P_tau_gt_log2": "1/2",
+        "P_tau_le_log2": "1/2",
+        "event_indexed_extinction_time_T": "1",
+        "event_indexed_jump_chain_defined": true,
+        "t_is_log2": true,
+        "tau_finite_a_s": true,
+        "total_initial_exit_rate": "1"
+      },
+      {
+        "E_tau_harmonic": "3/2",
+        "N": 2,
+        "P_T_gt_N": "0",
+        "P_T_gt_h_lt_N": "1",
+        "P_tau_gt_log2": "3/4",
+        "P_tau_le_log2": "1/4",
+        "event_indexed_extinction_time_T": "2",
+        "event_indexed_jump_chain_defined": true,
+        "t_is_log2": true,
+        "tau_finite_a_s": true,
+        "total_initial_exit_rate": "2"
+      },
+      {
+        "E_tau_harmonic": "25/12",
+        "N": 4,
+        "P_T_gt_N": "0",
+        "P_T_gt_h_lt_N": "1",
+        "P_tau_gt_log2": "15/16",
+        "P_tau_le_log2": "1/16",
+        "event_indexed_extinction_time_T": "4",
+        "event_indexed_jump_chain_defined": true,
+        "t_is_log2": true,
+        "tau_finite_a_s": true,
+        "total_initial_exit_rate": "4"
+      },
+      {
+        "E_tau_harmonic": "761/280",
+        "N": 8,
+        "P_T_gt_N": "0",
+        "P_T_gt_h_lt_N": "1",
+        "P_tau_gt_log2": "255/256",
+        "P_tau_le_log2": "1/256",
+        "event_indexed_extinction_time_T": "8",
+        "event_indexed_jump_chain_defined": true,
+        "t_is_log2": true,
+        "tau_finite_a_s": true,
+        "total_initial_exit_rate": "8"
+      },
+      {
+        "E_tau_harmonic": "2436559/720720",
+        "N": 16,
+        "P_T_gt_N": "0",
+        "P_T_gt_h_lt_N": "1",
+        "P_tau_gt_log2": "65535/65536",
+        "P_tau_le_log2": "1/65536",
+        "event_indexed_extinction_time_T": "16",
+        "event_indexed_jump_chain_defined": true,
+        "t_is_log2": true,
+        "tau_finite_a_s": true,
+        "total_initial_exit_rate": "16"
+      }
+    ],
     "finite_window_identity": [
       {
         "P_all_window_sites_dead_by_t_eq_log2": "1/2",
@@ -118,10 +189,15 @@
         "window_size": 32
       }
     ],
-    "model": "sites Z all active at 0; independent rate-1 death clocks; no repair",
-    "proof_note": "for every fixed t, P(all sites in window w dead by t)=(1-e^{-t})^w -> 0; sup_i T_i=infinity a.s.; each T_i<infinity a.s.",
-    "tau_infinity_a_s": true
+    "model": "sites Z all active at time 0; independent rate-1 death clocks; no repair",
+    "proof_note": "continuous-time product of independent rate-1 clocks: for every fixed t, P(all sites in window w dead by t)=(1-e^{-t})^w -> 0; sup_i D_i=infinity a.s.; each fixed site death time D_i<infinity a.s.  The total initial exit rate is infinity, so there is no embedded jump chain/first event and no event-indexed survival table; finite-capacity N-site statements are listed separately.",
+    "reason": "q(x)=sum_{i in Z} 1 = infinity; p(x,y)=q(x,y)/q(x) undefined; no first event; no embedded jump chain",
+    "site_count": "countably_infinite",
+    "site_death_rate": "1",
+    "tau_infinity_a_s": true,
+    "total_initial_exit_rate": "infinity"
   },
+  "event_indexing_scope": "Event-indexed jump chains and FT_ev are defined only for finite-state/finite-rate systems with 0<q(x)<infinity, where the next jump exists.  The infinite death-only full-occupancy system has q(x)=infinity (no first event) and records only continuous-time survival; finite-capacity statements are recorded separately.",
   "exact_residuals": {
     "hitting": [
       {
@@ -1067,7 +1143,7 @@
     }
   ],
   "lane": "spontaneous_organization/round3/f_asymptotic/F6",
-  "no_global_clock": "primitive state is the event-indexed jump chain; continuous-time quantities use the declared holding-time measure S_n=sum Exp(q(X_j))",
+  "no_global_clock": "primitive state is the event-indexed jump chain where total exit rates are finite (0<q(x)=sum_y q(x,y)<infinity); continuous-time quantities use the declared holding-time measure S_n=sum Exp(q(X_j)); infinite-total-exit-rate systems (death-only full occupancy on Z) have no embedded jump chain/first event and are recorded in continuous time only",
   "noncommutation": {
     "equality_with_cap_for_horizon": [
       {

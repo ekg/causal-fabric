@@ -33,6 +33,9 @@ from e3_core import (  # noqa: E402
     FOUR_EVENT_BUDGET,
     FOUR_EVENT_BUDGET_COSTS,
     FOUR_EVENT_HORIZON,
+    RESTRICTED_PATH6_ACTIONS,
+    RESTRICTED_PATH6_BUDGET,
+    RESTRICTED_PATH6_HORIZON,
     SITE_BRANCHING_BUDGET,
     SITE_BRANCHING_BUDGET_COSTS,
     SITE_BRANCHING_HORIZON,
@@ -46,6 +49,7 @@ from e3_core import (  # noqa: E402
     make_enabling_vacuity_world,
     make_four_event_budget_world,
     make_generational_world,
+    make_restricted_path6_world,
     make_site_branching_budget_world,
 )
 
@@ -55,13 +59,18 @@ def restrict_world(base: LocalWorld, actions: Sequence[str]) -> LocalWorld:
 
 
 def dp_fixed_horizon(world: Any, length: int) -> Dict[str, Any]:
-    """Exact state-distribution DP for normalized fixed-horizon P_UE/P_US/P_UH.
+    """Exact state-distribution DP for fixed-horizon UE/US/UH laws.
 
     Mass that terminates before the horizon (no enabled event at some prefix
     of length < L) is dropped from the length-L completion distribution; the
-    surviving mass is the completion mass Q_UE or Q_US.  Raw sub-probability
-    masses and Q are reported, and P_UE/P_US are normalized by Q exactly as
-    in ``fixed_length_summary`` (independent of word enumeration).
+    surviving mass is the completion mass ``Q_UE`` or ``Q_US``.  The raw
+    sequential subprobability masses (``q_UE``/``q_US`` over goal/hit words)
+    are returned in ``*_raw`` fields; ``P_UE_*``/``P_US_*`` fields are the
+    normalized sequential fixed-horizon laws ``q/Q`` (independent of word
+    enumeration).  These are *sequential* objects; the raw unrestricted weights
+    ``P^raw`` and the normalized conditional unrestricted law
+    ``P^cond = P^raw/Z`` are recomputed by literal enumeration of the
+    unrestricted base world in the counterexample checks.
     """
     start = world.initial
     g0 = bool(world.goal(start))
@@ -433,8 +442,8 @@ def main() -> int:
     }
     for label, row in R["selection_accounting"].items():
         check(
-            row["selection_law"] == "normalized_fixed_horizon_P_UE",
-            f"{label}: selection law is normalized fixed-horizon P_UE",
+            row["selection_law"] == "normalized_fixed_horizon_q_norm_UE",
+            f"{label}: selection law is normalized sequential fixed-horizon q^norm_UE",
         )
         if row.get("goal_reachable"):
             p = frac(row["P_UE_goal"])
@@ -1064,6 +1073,232 @@ def main() -> int:
     check(ce4["comparison"]["raw_P_UE_equals_conditioned"] is False
           and ce4["comparison"]["normalized_P_UE_equals_conditioned"] is True,
           "counterexample early termination raw differs, normalized agrees")
+    # Named raw and normalized identities for C13 (P^raw=1/6, Z=1/3,
+    # q_raw=1/3, Q=2/3, rho=2, P^cond=1/2, q_norm=1/2).
+    check(
+        ce4_rpue["ab"] == Fraction(1, 6) * Fraction(2)
+        and ce4_cond_pue["ab"] == Fraction(1, 2)
+        and Fraction(1, 2)
+        == ce4_cond_pue["ab"] * Fraction(2) * (ce4_z_ue / ce4_q_ue),
+        "C13 raw identity q=P^raw*rho and normalized identity "
+        "q_norm=P^cond*rho*(Z/Q) hold",
+    )
+
+    # --- Counterexample restricted path6 horizon/budget 5 (C14): raw vs
+    # normalized definitions ---
+    r6 = R["restricted_path6_budget5_counterexample"]
+    check(r6["declared_restriction"]["action_subset"]
+          == list(RESTRICTED_PATH6_ACTIONS),
+          "C14 restricted path6 action subset recorded")
+    check(r6["declared_restriction"]["horizon"] == RESTRICTED_PATH6_HORIZON
+          and r6["declared_restriction"]["budget"] == RESTRICTED_PATH6_BUDGET,
+          "C14 restricted path6 horizon 5 budget 5")
+    r6_base = make_restricted_path6_world()
+    r6_budgeted = GlobalBudgetWorld(r6_base, RESTRICTED_PATH6_BUDGET)
+    r6_base_words = literal_word_list(r6_base, RESTRICTED_PATH6_HORIZON)
+    r6_budget_words = literal_word_list(
+        r6_budgeted, RESTRICTED_PATH6_HORIZON
+    )
+    r6_base_keys = sorted("".join(w) for w in r6_base_words)
+    r6_budget_keys = sorted("".join(w) for w in r6_budget_words)
+    check(len(r6_base_words) == 4 and r6_budget_keys == r6_base_keys,
+          "C14 restricted path6 four legal length-5 words in both worlds")
+    r6_praw_ue = {
+        "".join(w): verify_word_prob(r6_base, w, False)
+        for w in r6_base_words
+    }
+    r6_praw_us = {
+        "".join(w): verify_word_prob(r6_base, w, True)
+        for w in r6_base_words
+    }
+    r6_qraw_ue = {
+        "".join(w): verify_word_prob(r6_budgeted, w, False)
+        for w in r6_budget_words
+    }
+    r6_qraw_us = {
+        "".join(w): verify_word_prob(r6_budgeted, w, True)
+        for w in r6_budget_words
+    }
+    check(set(r6_praw_ue.values()) == {Fraction(1, 6), Fraction(1, 12)},
+          "C14 unrestricted raw UE weights 1/6 and 1/12")
+    check(r6_qraw_ue == r6_praw_ue and r6_qraw_us == r6_praw_us,
+          "C14 budget 5 non-binding: raw sequential equals raw unrestricted")
+    r6_z_ue = sum(r6_praw_ue.values(), Fraction(0))
+    r6_z_us = sum(r6_praw_us.values(), Fraction(0))
+    r6_q_ue = sum(r6_qraw_ue.values(), Fraction(0))
+    r6_q_us = sum(r6_qraw_us.values(), Fraction(0))
+    check(r6_z_ue == Fraction(1, 2) and r6_z_us == Fraction(1, 2)
+          and r6_q_ue == Fraction(1, 2) and r6_q_us == Fraction(1, 2),
+          "C14 Z_UE=Z_US=Q_UE=Q_US=1/2")
+    r6_goal_count = 0
+    for w in r6_base_words:
+        st = r6_base.initial
+        for a in w:
+            st = r6_base.apply(st, a)
+            assert st is not None
+        if r6_base.goal(st):
+            r6_goal_count += 1
+    check(r6_goal_count == 4,
+          "C14 all four complete words are goal words (literal check)")
+    r6_cond_ue = {k: v / r6_z_ue for k, v in r6_praw_ue.items()}
+    r6_cond_us = {k: v / r6_z_us for k, v in r6_praw_us.items()}
+    r6_norm_ue = {k: v / r6_q_ue for k, v in r6_qraw_ue.items()}
+    r6_norm_us = {k: v / r6_q_us for k, v in r6_qraw_us.items()}
+    check(set(r6_cond_ue.values()) == {Fraction(1, 3), Fraction(1, 6)}
+          and r6_norm_ue == r6_cond_ue
+          and r6_norm_us == r6_cond_us,
+          "C14 conditioned and normalized weights (1/3,1/6) coincide")
+    r6_ratios = {
+        "".join(w): verify_ratio_terms(w, r6_base, r6_budgeted)
+        for w in r6_budget_words
+    }
+    check(all(t == (Fraction(1), Fraction(1), Fraction(1), Fraction(1))
+              for t in r6_ratios.values()),
+          "C14 rho_UE=rho_site=rho_within=rho_US=1 on every feasible word")
+    r6_raw_ident_ok = all(
+        r6_qraw_ue[k] == r6_praw_ue[k] * r6_ratios[k][0]
+        and r6_qraw_us[k] == r6_praw_us[k] * r6_ratios[k][3]
+        for k in r6_budget_keys
+    )
+    r6_norm_ident_ok = all(
+        r6_norm_ue[k]
+        == r6_cond_ue[k] * r6_ratios[k][0] * (r6_z_ue / r6_q_ue)
+        and r6_norm_us[k]
+        == r6_cond_us[k] * r6_ratios[k][3] * (r6_z_us / r6_q_us)
+        for k in r6_budget_keys
+    )
+    check(r6_raw_ident_ok,
+          "C14 raw identity q_raw=P^raw*rho holds on every feasible word")
+    check(r6_norm_ident_ok,
+          "C14 normalized identity q_norm=P^cond*rho*(Z/Q) holds on every "
+          "feasible word")
+    r6_witness = [k for k in r6_budget_keys
+                  if r6_praw_ue[k] == Fraction(1, 6)][0]
+    r6_mixed_holds = (
+        r6_qraw_ue[r6_witness]
+        == r6_cond_ue[r6_witness] * r6_ratios[r6_witness][0]
+    )
+    check(
+        r6_qraw_ue[r6_witness] == Fraction(1, 6)
+        and r6_cond_ue[r6_witness] == Fraction(1, 3)
+        and r6_ratios[r6_witness][0] == Fraction(1)
+        and r6_mixed_holds is False,
+        "C14 witness word: raw q=1/6, normalized P^cond=1/3, rho=1, "
+        "mixed q=P^cond*rho false",
+    )
+    # Independent dead-end prefix enumeration and mass accounting.
+    r6_dead = []
+
+    def r6_dfs_dead(state, prefix, m_ue, m_us):
+        en = r6_base.enabled(state)
+        if not en:
+            if len(prefix) < RESTRICTED_PATH6_HORIZON:
+                r6_dead.append((prefix, m_ue, m_us))
+            return
+        if len(prefix) == RESTRICTED_PATH6_HORIZON:
+            return
+        check_bud = r6_budgeted.enabled(
+            (state, RESTRICTED_PATH6_BUDGET - len(prefix))
+        )
+        if list(check_bud) != list(en):
+            raise AssertionError("C14 budget bound before horizon")
+        by_site = defaultdict(list)
+        for e in en:
+            by_site[r6_base.site(e)].append(e)
+        for a in en:
+            nxt = r6_base.apply(state, a)
+            assert nxt is not None
+            site = r6_base.site(a)
+            r6_dfs_dead(
+                nxt,
+                prefix + (a,),
+                m_ue * Fraction(1, len(en)),
+                m_us * Fraction(1, len(by_site) * len(by_site[site])),
+            )
+
+    r6_dfs_dead(r6_base.initial, (), Fraction(1), Fraction(1))
+    check(len(r6_dead) == 2,
+          "C14 two dead-end prefixes before horizon 5")
+    check(sum((x[1] for x in r6_dead), Fraction(0)) == Fraction(1, 2)
+          and sum((x[2] for x in r6_dead), Fraction(0)) == Fraction(1, 2),
+          "C14 dead-end UE and US mass each 1/2")
+    check({("".join(p), str(m)) for p, m, _u in r6_dead}
+          == {
+              ("nucleate_1grow_0grow_2", "1/6"),
+              ("nucleate_1grow_2grow_0", "1/3"),
+          },
+          "C14 dead-end UE prefix masses 1/6 and 1/3")
+    r6_dp = dp_fixed_horizon(r6_budgeted, RESTRICTED_PATH6_HORIZON)
+    check(r6_dp["legal_word_count"] == 4
+          and r6_dp["goal_word_count"] == 4
+          and r6_dp["completion_mass_Q_UE"] == Fraction(1, 2)
+          and r6_dp["completion_mass_Q_US"] == Fraction(1, 2)
+          and r6_dp["P_UE_goal_raw"] == Fraction(1, 2)
+          and r6_dp["P_US_goal_raw"] == Fraction(1, 2)
+          and r6_dp["P_UE_goal"] == Fraction(1)
+          and r6_dp["P_US_goal"] == Fraction(1),
+          "C14 DP summary: four goal words, Q=1/2, raw goal 1/2, "
+          "normalized goal 1")
+    verify_summary(
+        "ce_restricted_path6_budget5",
+        r6_budgeted,
+        RESTRICTED_PATH6_HORIZON,
+        r6["summary"],
+    )
+    r6_row = R["selection_accounting"]["restricted_path6_budget5_horizon5"]
+    check(r6_row["P_UE_goal"] == "1"
+          and r6_row["min_goal_branch_product"] == "3"
+          and r6_row["raw_min_prefix_branch_product"] == 6
+          and r6_row["raw_prefix_product_times_p"] == "6"
+          and r6_row["raw_prefix_product_upper_bound_holds_exact"] is False
+          and r6_row["N_eff_exact"] == "3"
+          and r6_row["goal_word_count"] == 4
+          and r6_row["sandwich_holds_exact"] is True,
+          "C14 selection accounting: normalized b_min=3 holds with N_eff=3<=4; "
+          "raw prefix product p*6=6>4 flagged false")
+    check(r6["selection_accounting"] == r6_row,
+          "C14 embedded selection accounting matches selection table row")
+    # Recorded fields agree with independent recomputation.
+    check(r6["unrestricted"]["P_UE_raw_by_word"]
+          == {k: str(v) for k, v in r6_praw_ue.items()}
+          and r6["unrestricted"]["P_US_raw_by_word"]
+          == {k: str(v) for k, v in r6_praw_us.items()}
+          and r6["unrestricted"]["P_UE_cond_by_word"]
+          == {k: str(v) for k, v in r6_cond_ue.items()}
+          and r6["unrestricted"]["P_US_cond_by_word"]
+          == {k: str(v) for k, v in r6_cond_us.items()},
+          "C14 recorded unrestricted raw/conditioned weights match")
+    check(r6["budgeted_sequential"]["q_UE_raw_by_word"]
+          == {k: str(v) for k, v in r6_qraw_ue.items()}
+          and r6["budgeted_sequential"]["q_US_raw_by_word"]
+          == {k: str(v) for k, v in r6_qraw_us.items()}
+          and r6["budgeted_sequential"]["q_UE_norm_by_word"]
+          == {k: str(v) for k, v in r6_norm_ue.items()}
+          and r6["budgeted_sequential"]["q_US_norm_by_word"]
+          == {k: str(v) for k, v in r6_norm_us.items()}
+          and r6["budgeted_sequential"]["Q_UE"] == "1/2"
+          and r6["budgeted_sequential"]["Q_US"] == "1/2",
+          "C14 recorded sequential raw/normalized weights and Q match")
+    r6_rd = r6["ratio_diagnostics"]
+    check(all(v == "1" for v in r6_rd["rho_UE_by_word"].values())
+          and all(v == "1" for v in r6_rd["rho_US_by_word"].values())
+          and r6_rd["Z_UE"] == "1/2" and r6_rd["Z_US"] == "1/2"
+          and r6_rd["Q_UE"] == "1/2" and r6_rd["Q_US"] == "1/2"
+          and r6_rd["raw_identity_holds_by_word"] is True
+          and r6_rd["normalized_identity_holds_by_word"] is True,
+          "C14 recorded ratios rho=1, Z=Q=1/2, both identities flagged true")
+    iw = r6_rd["identity_witness"]
+    check(iw["P_UE_raw"] == "1/6" and iw["P_UE_cond"] == "1/3"
+          and iw["q_UE_raw"] == "1/6" and iw["q_UE_norm"] == "1/3"
+          and iw["rho_UE"] == "1"
+          and iw["mixed_identity_q_raw_equals_P_cond_rho_UE"] is False,
+          "C14 recorded identity witness raw 1/6 vs normalized 1/3, rho 1, "
+          "mixed identity false")
+    check(r6["comparison"]["raw_q_UE_equals_P_UE_cond"] is False
+          and r6["comparison"]["normalized_q_UE_equals_P_UE_cond"] is True
+          and r6["comparison"]["raw_q_US_equals_P_US_cond"] is False
+          and r6["comparison"]["normalized_q_US_equals_P_US_cond"] is True,
+          "C14 raw differs from conditioned while normalized equals conditioned")
 
     # --- negative-case exact witnesses ---
     ab = R["abstract_negative_cases"]

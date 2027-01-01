@@ -23,8 +23,19 @@ def build() -> Dict[str, object]:
         "lane": "spontaneous_organization/round3/f_asymptotic/F6",
         "arithmetic": "exact fractions for all finite/exact claims; floats only in diagnostic lists clearly marked",
         "no_global_clock": (
-            "primitive state is the event-indexed jump chain; continuous-time "
-            "quantities use the declared holding-time measure S_n=sum Exp(q(X_j))"
+            "primitive state is the event-indexed jump chain where total exit "
+            "rates are finite (0<q(x)=sum_y q(x,y)<infinity); continuous-time "
+            "quantities use the declared holding-time measure "
+            "S_n=sum Exp(q(X_j)); infinite-total-exit-rate systems (death-only "
+            "full occupancy on Z) have no embedded jump chain/first event and "
+            "are recorded in continuous time only"
+        ),
+        "event_indexing_scope": (
+            "Event-indexed jump chains and FT_ev are defined only for "
+            "finite-state/finite-rate systems with 0<q(x)<infinity, where the "
+            "next jump exists.  The infinite death-only full-occupancy system "
+            "has q(x)=infinity (no first event) and records only continuous-time "
+            "survival; finite-capacity statements are recorded separately."
         ),
     }
 
@@ -347,15 +358,23 @@ def build() -> Dict[str, object]:
             "window_size": w,
             "P_all_window_sites_dead_by_t_eq_log2": str(core.death_only_window_probability(w, "log2")),
         })
+    death_status = core.death_only_full_occupancy_status()
+    death_capacity = [
+        core.death_only_finite_capacity_status(N, "log2")
+        for N in [1, 2, 4, 8, 16]
+    ]
     out["death_only_full_occupancy"] = {
-        "model": "sites Z all active at 0; independent rate-1 death clocks; no repair",
-        "tau_infinity_a_s": True,
-        "each_fixed_site_eventually_inactive_a_s": True,
+        **death_status,
         "finite_window_identity": death_windows,
         "proof_note": (
-            "for every fixed t, P(all sites in window w dead by t)=(1-e^{-t})^w "
-            "-> 0; sup_i T_i=infinity a.s.; each T_i<infinity a.s."
+            "continuous-time product of independent rate-1 clocks: for every "
+            "fixed t, P(all sites in window w dead by t)=(1-e^{-t})^w -> 0; "
+            "sup_i D_i=infinity a.s.; each fixed site death time D_i<infinity "
+            "a.s.  The total initial exit rate is infinity, so there is no "
+            "embedded jump chain/first event and no event-indexed survival "
+            "table; finite-capacity N-site statements are listed separately."
         ),
+        "finite_capacity_family_separately": death_capacity,
     }
 
     return out

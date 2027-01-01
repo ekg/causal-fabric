@@ -26,11 +26,28 @@ Contents
       resource that authorises only events at the least-index site that has an
       enabled event.
 * Scheduling laws on any finite world from its initial state:
-    - ``P_UE`` uniform over enabled events;
-    - ``P_US`` uniform over enabled sites, then uniform over events at that
-      site;
-    - ``P_UH`` uniform over legal fixed-length histories (words);
-    - ``P_UC`` uniform over causal-equivalence classes of legal words.
+    - ``P^raw_UE`` (uniform enabled events): raw unrestricted per-word weight
+      ``prod_t 1/|E(s_t)|`` with unrestricted completion mass
+      ``Z_UE = sum of P^raw_UE over the feasible horizon-L slice``;
+    - ``P^raw_US`` (uniform enabled sites): raw unrestricted per-word weight
+      ``prod_t 1/(|S(s_t)|*|E_{e_t}(s_t)|)`` with mass ``Z_US``;
+    - ``P^cond_UE = P^raw_UE/Z_UE`` and ``P^cond_US = P^raw_US/Z_US`` are the
+      normalized conditional unrestricted laws on the feasible slice;
+    - raw sequential budgeted weights ``q_UE(w)=prod_t 1/|A(s_t,r_t)|`` and
+      ``q_US(w)=prod_t 1/(|S_A(s_t,r_t)|*|A_{e_t}(s_t,r_t)|)`` with completion
+      masses ``Q_UE=sum q_UE``, ``Q_US=sum q_US`` (subprobabilities, ``<=1``);
+    - normalized sequential fixed-horizon laws ``q^norm_UE=q_UE/Q_UE`` and
+      ``q^norm_US=q_US/Q_US`` (reported as ``P_UE``/``P_US`` in tables and
+      ``*_goal`` fields when the law is normalized);
+    - ``P_UH`` uniform over legal fixed-length histories (words); ``P_UC``
+      uniform over causal-equivalence classes of legal words.
+  Exact law conventions and identities (``rho_UE=prod |E|/|A|``,
+  ``rho_US=rho_site*rho_within``): raw ``q_UE=P^raw_UE*rho_UE`` and
+  ``q_US=P^raw_US*rho_US``; normalized
+  ``q^norm_L=P^cond_L*rho_L*(Z_L/Q_L)``.  Mixing the normalized conditional
+  law into the raw identity is invalid; the restricted path6 horizon/budget-5
+  counterexample (README C14) has ``Q=Z=1/2``, raw ``P^raw_UE=q_UE=1/6``,
+  normalized/conditioned ``1/3`` and ``rho=1``.
 * Audit counterexample worlds for Theorem 1(4):
     - ``make_site_branching_budget_world``: constant event-count ``rho_UE`` and
       site-count ``rho_site`` but site-dependent within-site factor, so P_US
@@ -38,9 +55,14 @@ Contents
     - ``make_early_termination_budget_world``: constant ``rho`` with early
       termination mass Q<1, separating raw sequential weights from conditioned
       weights while normalized weights agree;
+    - ``make_restricted_path6_world``: declared restriction of the path6
+      growth-only world at horizon 5 with unit additive budget 5; dead-end
+      prefixes give completion mass Q=Z=1/2, raw UE weight 1/6, normalized and
+      conditioned weight 1/3, and rho=1, separating the named raw/normalized
+      identities from the mixed ``q=P^cond*rho`` reading;
     - ``law_ratio_terms``: exact prefix ratio products rho_UE, rho_site,
-      rho_within, rho_US and the identities q_UE=P_UE*rho_UE,
-      q_US=P_US*rho_US for a resource-feasible word.
+      rho_within, rho_US, raw/normalized identities ``q_raw=P^raw*rho`` and
+      ``q_norm=P^cond*rho*(Z/Q)`` for a resource-feasible word.
 * Causal equivalence: union-find over legal fixed-length words, merging words
   that differ by an adjacent swap of two event occurrences that are
   *operationally independent* at the actual prefix state: both orders are
@@ -58,6 +80,59 @@ import math
 from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple
 
 VAC, RAW, SCAF, ROLE = 0, 1, 2, 3
+
+
+# Shared exact definitions for the scheduling-law conventions (README 1.1,
+# Theorem 1(4), Theorem 3).  Raw objects are subprobability weights on the
+# feasible horizon-L slice; normalized conditional laws divide by their total
+# completion mass.
+LAW_CONVENTIONS: Dict[str, str] = {
+    "raw_unrestricted_UE": (
+        "P^raw_UE(w)=prod_t 1/|E(s_t)| with |E(s_t)| the unrestricted enabled "
+        "events at the base prefix state; Z_UE=sum_{w in H_L^R} P^raw_UE(w)"
+    ),
+    "raw_unrestricted_US": (
+        "P^raw_US(w)=prod_t 1/(|S(s_t)|*|E_{e_t}(s_t)|); "
+        "Z_US=sum_{w in H_L^R} P^raw_US(w)"
+    ),
+    "normalized_conditional_unrestricted": (
+        "P^cond_UE(w)=P^raw_UE(w)/Z_UE; P^cond_US(w)=P^raw_US(w)/Z_US"
+    ),
+    "raw_sequential_UE": (
+        "q_UE(w)=prod_t 1/|A(s_t,r_t)| with A the affordable enabled events; "
+        "Q_UE=sum_{w in H_L^R} q_UE(w)"
+    ),
+    "raw_sequential_US": (
+        "q_US(w)=prod_t 1/(|S_A(s_t,r_t)|*|A_{e_t}(s_t,r_t)|); "
+        "Q_US=sum_{w in H_L^R} q_US(w)"
+    ),
+    "normalized_sequential": (
+        "q^norm_UE(w)=q_UE(w)/Q_UE; q^norm_US(w)=q_US(w)/Q_US"
+    ),
+    "ratios": (
+        "rho_UE=prod_t |E_t|/|A_t|; rho_site=prod_t |S_t|/|S_A_t|; "
+        "rho_within=prod_t |E_{e_t,t}|/|A_{e_t,t}|; "
+        "rho_US=rho_site*rho_within"
+    ),
+    "raw_identity": (
+        "q_UE(w)=P^raw_UE(w)*rho_UE(w); q_US(w)=P^raw_US(w)*rho_US(w)"
+    ),
+    "normalized_identity": (
+        "q^norm_L(w)=P^cond_L(w)*rho_L(w)*(Z_L/Q_L) for L in {UE,US}, "
+        "Q_L>0, Z_L>0"
+    ),
+    "selection_law_scope": (
+        "Normalized fixed-horizon goal/TV fields (P_UE_goal, P_US_goal, "
+        "TV_*) use the normalized sequential law q^norm=q/Q; raw sequential "
+        "masses are reported in *_raw fields with completion_mass_Q_*"
+    ),
+    "local_clock_scope": (
+        "Sequential raw selection q_UE/q_US is local-event/site-clock "
+        "implementable up to stopping at the horizon or early termination; "
+        "conditioning on completion/horizon Q or on Z requires global "
+        "post-selection/renormalization, not a local online clock"
+    ),
+}
 
 
 # ---------------------------------------------------------------------------
@@ -472,6 +547,51 @@ def make_early_termination_budget_world() -> LocalWorld:
     )
 
 
+# Declared restriction of the path6 growth-only world for the horizon-5,
+# unit-budget-5 counterexample (README C14).  The retained actions are
+# nucleate_1, grow_0, grow_2, role_2, catalyze_3 and role_4.  At horizon 5 the
+# world has four goal words; dead-end prefixes (nucleate_1,grow_0,grow_2) and
+# (nucleate_1,grow_2,grow_0) carry mass 1/2, so the unrestricted completion
+# mass is Z=1/2.  Unit budget 5 never binds before horizon 5 (every length-5
+# word costs 5), so the budgeted sequential weights equal raw unrestricted
+# weights: P^raw_UE = q_UE in {1/6, 1/12}, Q=Z=1/2, rho=1, normalized and
+# conditioned weights in {1/3, 1/6}.  The 1/6 word w gives
+# q_raw(w)=P^raw(w)*rho(w)=1/6 and q_norm(w)=P^cond(w)*rho(w)*(Z/Q)=1/3,
+# while the mixed reading q_raw(w)=P^cond(w)*rho(w) would assert 1/6=1/3.
+RESTRICTED_PATH6_ACTIONS: Tuple[str, ...] = (
+    "catalyze_3",
+    "grow_0",
+    "grow_2",
+    "nucleate_1",
+    "role_2",
+    "role_4",
+)
+RESTRICTED_PATH6_BUDGET = 5
+RESTRICTED_PATH6_HORIZON = 5
+
+
+def make_restricted_path6_world() -> LocalWorld:
+    """Restricted path6 growth-only world for the horizon/budget-5 counterexample.
+
+    Retains only the declared action subset ``RESTRICTED_PATH6_ACTIONS`` from
+    ``make_generational_world('path')`` (removing all disrupt actions and the
+    other growth actions).  Supplied calibration restriction only; not
+    evidence of spontaneous organization.
+    """
+    base = make_generational_world("path")
+    return LocalWorld(
+        n=base.n,
+        initial=base.initial,
+        events={a: base.events[a] for a in RESTRICTED_PATH6_ACTIONS},
+        goal=base.goal_fn,
+        description=(
+            "restricted path6 growth-only world: actions "
+            + ",".join(RESTRICTED_PATH6_ACTIONS)
+            + "; horizon 5, unit budget 5"
+        ),
+    )
+
+
 class TwoSiteBitWorld(ScheduledWorld):
     """Two independent bit-setting events (a writes site 0, b writes site 1)."""
 
@@ -751,10 +871,18 @@ def legal_words_with_prefix_states(
 def legal_words_with_data(
     world: ScheduledWorld, length: int, max_words: int = 2_000_000
 ) -> List[Tuple[Tuple[str, ...], Tuple[Any, ...], Fraction, Fraction, int]]:
-    """Legal words with prefix states and exact per-word UE / US weights.
+    """Legal words with prefix states and exact raw per-word weights.
 
-    Returns records ``(word, prefix_states, P_UE(word), P_US(word), product)``.
-    Carrying weights during the DFS avoids re-walking every word later.
+    Returns records
+    ``(word, prefix_states, q_UE_raw(word), q_US_raw(word), B_UE_raw(word))``.
+    The weights are raw sequential weights of the supplied world:
+    ``q_UE_raw = prod_t 1/|enabled events|`` and
+    ``q_US_raw = prod_t 1/(#enabled sites * #enabled events at chosen site)``.
+    They are a subprobability on legal length-``length`` words whose sum is the
+    completion mass ``Q_UE``/``Q_US`` (normalized fixed-horizon probabilities
+    are ``q_UE_raw/Q_UE`` and ``q_US_raw/Q_US``).  ``B_UE_raw`` is the prefix
+    branch product ``prod_t |enabled events|``.  For a world with no early
+    termination the raw and normalized weights coincide because ``Q=1``.
     """
     s0 = world.initial
     acts = world.actions()
@@ -868,21 +996,35 @@ def law_ratio_terms(
     base: LocalWorld,
     budgeted: ScheduledWorld,
     word: Sequence[str],
-) -> Dict[str, Fraction]:
-    """Exact prefix ratio products for a resource-feasible word.
+    Z_UE: Optional[Fraction] = None,
+    Z_US: Optional[Fraction] = None,
+    Q_UE: Optional[Fraction] = None,
+    Q_US: Optional[Fraction] = None,
+) -> Dict[str, Any]:
+    """Exact raw and normalized law identities for a resource-feasible word.
 
-    Walks the base world and a resource wrapper in parallel along ``word`` and
-    returns the unrestricted per-word weights ``P_UE``, ``P_US``, the sequential
-    budgeted products ``q_UE``, ``q_US``, and the ratio products
+    Walks the declared base world ``base`` (unrestricted) and the budgeted
+    wrapper ``budgeted`` in parallel along ``word``.  Returns
 
-    - ``rho_UE`` = prod_t |E(s_t)| / |A(s_t,r_t)|,
-    - ``rho_site`` = prod_t |S(s_t)| / |S_A(s_t,r_t)|,
-    - ``rho_within`` = prod_t |E_{e_t}(s_t)| / |A_{e_t}(s_t,r_t)|,
-    - ``rho_US`` = ``rho_site`` * ``rho_within``.
+    - raw unrestricted per-word weights ``P_UE_raw``, ``P_US_raw``;
+    - raw sequential per-word weights ``q_UE_raw``, ``q_US_raw``;
+    - ratio products
+      ``rho_UE = prod_t |E(s_t)|/|A(s_t,r_t)|``,
+      ``rho_site = prod_t |S(s_t)|/|S_A(s_t,r_t)|``,
+      ``rho_within = prod_t |E_{e_t}(s_t)|/|A_{e_t}(s_t,r_t)|``,
+      ``rho_US = rho_site * rho_within``.
 
-    The identities ``q_UE = P_UE * rho_UE`` and ``q_US = P_US * rho_US`` are
-    asserted exactly.  ``word`` must be legal in ``base`` and affordable/legal
-    in ``budgeted`` (e.g. a feasible word of the additive-budget slice).
+    The raw identities ``q_UE_raw = P_UE_raw*rho_UE`` and
+    ``q_US_raw = P_US_raw*rho_US`` are asserted exactly.
+
+    If the totals ``Z_UE=sum_feasible P_UE_raw``, ``Z_US``,
+    ``Q_UE=sum_feasible q_UE_raw``, ``Q_US`` are supplied (all positive), the
+    returned record also contains the normalized conditional laws
+    ``P_UE_cond=P_UE_raw/Z_UE``, ``P_US_cond=P_US_raw/Z_US``,
+    ``q_UE_norm=q_UE_raw/Q_UE``, ``q_US_norm=q_US_raw/Q_US`` and asserts the
+    normalized identities ``q_norm_L = P_cond_L*rho_L*(Z_L/Q_L)``.  The mixed
+    identity ``q_UE_raw = P_UE_cond*rho_UE`` is recorded as a boolean
+    diagnostic (false when ``Z/Q != 1`` or ``Z != 1``).
     """
     bstate: Any = base.initial
     rstate: Any = budgeted.initial
@@ -924,19 +1066,63 @@ def law_ratio_terms(
             raise AssertionError("feasible word became illegal")
     rho_us = rho_site * rho_within
     if p_ue * rho_ue != q_ue:
-        raise AssertionError("P_UE * rho_UE != q_UE")
+        raise AssertionError("P_UE_raw * rho_UE != q_UE_raw")
     if p_us * rho_us != q_us:
-        raise AssertionError("P_US * rho_US != q_US")
-    return {
-        "P_UE": p_ue,
-        "P_US": p_us,
-        "q_UE": q_ue,
-        "q_US": q_us,
+        raise AssertionError("P_US_raw * rho_US != q_US_raw")
+    out: Dict[str, Any] = {
+        "P_UE_raw": p_ue,
+        "P_US_raw": p_us,
+        "q_UE_raw": q_ue,
+        "q_US_raw": q_us,
         "rho_UE": rho_ue,
         "rho_site": rho_site,
         "rho_within": rho_within,
         "rho_US": rho_us,
+        "raw_identity_holds": True,
     }
+    totals_supplied = (
+        Z_UE is not None
+        and Z_US is not None
+        and Q_UE is not None
+        and Q_US is not None
+    )
+    if totals_supplied:
+        assert Z_UE is not None and Z_US is not None
+        assert Q_UE is not None and Q_US is not None
+        if Z_UE <= 0 or Z_US <= 0 or Q_UE <= 0 or Q_US <= 0:
+            raise ValueError("normalization totals must be positive")
+        p_ue_cond = p_ue / Z_UE
+        p_us_cond = p_us / Z_US
+        q_ue_norm = q_ue / Q_UE
+        q_us_norm = q_us / Q_US
+        if q_ue_norm != p_ue_cond * rho_ue * (Z_UE / Q_UE):
+            raise AssertionError(
+                "normalized identity q_UE_norm != P_UE_cond*rho_UE*(Z_UE/Q_UE)"
+            )
+        if q_us_norm != p_us_cond * rho_us * (Z_US / Q_US):
+            raise AssertionError(
+                "normalized identity q_US_norm != P_US_cond*rho_US*(Z_US/Q_US)"
+            )
+        out.update(
+            {
+                "Z_UE": Z_UE,
+                "Z_US": Z_US,
+                "Q_UE": Q_UE,
+                "Q_US": Q_US,
+                "P_UE_cond": p_ue_cond,
+                "P_US_cond": p_us_cond,
+                "q_UE_norm": q_ue_norm,
+                "q_US_norm": q_us_norm,
+                "normalized_identity_holds": True,
+                "mixed_identity_q_raw_equals_P_cond_rho_UE": (
+                    q_ue == p_ue_cond * rho_ue
+                ),
+                "mixed_identity_q_raw_equals_P_cond_rho_US": (
+                    q_us == p_us_cond * rho_us
+                ),
+            }
+        )
+    return out
 
 
 def _causal_partition_indices(
@@ -1070,13 +1256,15 @@ def trace_class_analysis(
     conservative refinement of the operational relation on these worlds.
 
     Returns class records, law-wise goal probabilities and distributional
-    distances.  P_UE/P_US are normalized fixed-horizon per-word probabilities
-    (raw sequential weights divided by completion mass Q); P_UH uniform over
-    legal words; P_UC uniform over classes.  Endpoint and goal invariance within
-    every class are checked.  Selection-information fields are computed from
-    the normalized goal-word probabilities: normalized_goal_b_min = min_{w in G}
-    1/P_UE(w) = Q_UE * min_{w in G} B_UE(w), where B_UE is the raw prefix branch
-    product.
+    distances.  Throughout this record ``P_UE``/``P_US`` fields are the
+    *normalized sequential fixed-horizon law* ``q^norm_L = q_L/Q_L`` (the raw
+    sequential subprobability masses are in ``*_raw`` fields and completion
+    masses in ``completion_mass_Q_*``); ``P_UH`` is uniform over legal words;
+    ``P_UC`` uniform over classes.  Endpoint and goal invariance within every
+    class are checked.  Selection-information fields are computed from the
+    normalized goal-word probabilities: normalized_goal_b_min = min_{w in G}
+    1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where B^seq_UE is the raw
+    sequential prefix branch product.
     """
     if independence not in ("operational", "footprint"):
         raise ValueError("independence must be 'operational' or 'footprint'")
@@ -1276,7 +1464,15 @@ def terminal_histories(
 
 
 def fixed_length_summary(world: ScheduledWorld, length: int) -> Dict[str, Any]:
-    """Lightweight normalized fixed-length exact law summary without trace classes."""
+    """Lightweight normalized fixed-length exact law summary without trace classes.
+
+    Returns raw sequential subprobability goal/hit masses in ``*_raw`` fields
+    and completion masses in ``completion_mass_Q_UE``/``completion_mass_Q_US``;
+    ``P_UE_*``/``P_US_*`` fields are the normalized sequential fixed-horizon
+    laws ``q^norm = q/Q``.  ``min_goal_branch_product`` is the raw sequential
+    prefix branch product ``B^seq`` and ``normalized_goal_b_min`` is
+    ``Q_UE * min B^seq``.
+    """
     recs = legal_words_with_data(world, length)
     words = [w for w, _st, _pu, _ps, _pr in recs]
     states = [st[-1] for _w, st, _pu, _ps, _pr in recs]

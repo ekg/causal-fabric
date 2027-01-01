@@ -21,6 +21,7 @@ from e6_core import (
     conditional_law,
     doob_h,
     doob_kernel,
+    doob_state_kl_contributions,
     fixed_histories,
     fstr,
     goal_law,
@@ -108,6 +109,37 @@ def max_enabled_count(world: LocalWorld) -> int:
     return max(len(world.enabled(s)) for s in reachable_states(world))
 
 
+def state_structure(world: LocalWorld, roles: Mapping[Tuple[Any, ...], str]) -> Dict[str, Any]:
+    """Deterministic per-state structure summary for a one-site world."""
+    if world.n_sites != 1:
+        raise ValueError("state_structure expects a one-site world")
+    states = sorted(reachable_states(world))
+    out: Dict[str, Any] = {}
+    for s in states:
+        en = list(world.enabled(s))
+        out[str(s[0])] = {
+            "state_tuple": list(s),
+            "role": roles[s],
+            "enabled_actions": en,
+            "action_count": len(en),
+            "decision_state": len(en) > 0,
+            "goal": bool(world.goal_state(s)) if world.goal_state is not None else None,
+            "terminal": bool(world.is_terminal(s)),
+        }
+    return out
+
+
+def conditional_kernel_kl_approx(world: LocalWorld, kernel: Any, state: Tuple[Any, ...]) -> float:
+    """Display-only conditional KL (bits) of a state-feedback kernel vs UE uniform."""
+    en = world.enabled(state)
+    if not en:
+        raise ValueError("state has no enabled actions")
+    dist = kernel(state, ())
+    P = {(a,): Fraction(dist.get(a, 0)) for a in en}
+    Q = {(a,): Fraction(1, len(en)) for a in en}
+    return kl_approx_bits(P, Q)
+
+
 def deterministic_state_policy(world: LocalWorld, state_choice: Mapping[Tuple[Any, ...], str]) -> Any:
     def table(state: Tuple[Any, ...]) -> Dict[str, Fraction]:
         en = world.enabled(state)
@@ -140,6 +172,7 @@ def baseline_section() -> Dict[str, Any]:
     assert_true(q["P_UE"] == Fraction(2, 3), "W_tri q_UE")
     assert_true(q["P_US"] == Fraction(5, 8), "W_tri q_US")
     assert_true(q["P_UH"] == Fraction(3, 5), "W_tri q_UH")
+    assert_true(q["P_UH"] < q["P_US"] < q["P_UE"], "W_tri exact ordering UH < US < UE")
     assert_true(len(recs) == 5, "W_tri five words")
     goal_words = sorted([r["word"] for r in recs if r["goal"]])
 
@@ -228,7 +261,7 @@ def baseline_section() -> Dict[str, Any]:
         },
         "P_UE_is_state_feedback": ue_law == laws["P_UE"],
         "P_US_is_state_feedback": us_law == laws["P_US"],
-        "q_order": "P_US < P_UE < P_UH",
+        "q_order": "P_UH < P_US < P_UE",
     }
     assert_true(tv_distance(laws["P_UE"], laws["P_UH"]) == Fraction(2, 15), "tri TV UE UH")
     assert_true(tv_distance(laws["P_US"], laws["P_UH"]) == Fraction(3, 20), "tri TV US UH")
@@ -267,16 +300,17 @@ def baseline_section() -> Dict[str, Any]:
         "TV_P_US_vs_P_UE": fstr(tv_s),
         "P_UE_equals_P_UH_per_word": laws_s["P_UE"] == laws_s["P_UH"],
         "forcing_conditional": forcing_s,
-        "q_order": "P_UE = P_UH < P_US (opposite of W_tri)",
+        "q_order": "P_UE = P_UH < P_US (US/UE flip relative to W_tri)",
     }
 
     assert_true(q["P_US"] < q["P_UE"] and q_s["P_US"] > q_s["P_UE"], "US order flips")
+    assert_true(q_s["P_UE"] == q_s["P_UH"] < q_s["P_US"], "W_site exact ordering UE=UH < US")
     return {
         "W_tri": w_tri,
         "W_site": w_site,
         "ordering_counterexample": {
-            "W_tri": "q_US=5/8 < q_UE=2/3",
-            "W_site": "q_US=1/2 > q_UE=1/3",
+            "W_tri": "q_UH=3/5 < q_US=5/8 < q_UE=2/3",
+            "W_site": "q_US=1/2 > q_UE=q_UH=1/3",
             "no_universal_site_vs_event_ordering": True,
         },
     }
@@ -359,11 +393,122 @@ def external_internal_section() -> Dict[str, Any]:
     for key in ("P_UE", "P_US", "P_UH"):
         assert_true(all(laws_f[key][w] == Fraction(1, 4) for w in laws_f[key]), "W_flag uniform")
 
+    # Executable state structure: exactly five states (three decision, two terminal).
+    flag_roles = {
+        (0,): "initial_decision",
+        (1,): "first_event_memory_a1_seen",
+        (2,): "first_event_memory_b1_seen",
+        (3,): "goal_terminal",
+        (4,): "fail_terminal",
+    }
+    states_f = sorted(reachable_states(wf))
+    assert_true(states_f == [(0,), (1,), (2,), (3,), (4,)], "W_flag five states")
+    assert_true(wf.enabled((0,)) == ("a1", "b1"), "W_flag state 0 actions")
+    assert_true(wf.enabled((1,)) == ("a2", "b2"), "W_flag state 1 actions")
+    assert_true(wf.enabled((2,)) == ("fail", "rescue"), "W_flag state 2 actions")
+    flag_structure = state_structure(wf, flag_roles)
+    assert_true(len(flag_structure) == 5, "W_flag structure count")
+    assert_true(
+        sum(1 for v in flag_structure.values() if v["decision_state"]) == 3,
+        "W_flag three decision states",
+    )
+    assert_true(
+        sum(1 for v in flag_structure.values() if v["terminal"]) == 2,
+        "W_flag two terminal states",
+    )
+
     doob_f = doob_kernel(wf)
     pgoal_f, law_f = policy_goal_law(wf, doob_f, length=2)
     assert_true(pgoal_f == 1, "W_flag Doob goal 1")
     assert_true(kl_equal_log2(law_f, laws_f["P_UE"], Fraction(4, 3)), "W_flag Doob KL log2 4/3")
     assert_true(kl_equal_log2(law_f, laws_f["P_UE"], Fraction(1, q_f)), "W_flag Doob attains bound")
+
+    # Exact Doob KL decomposition across the three decision phases.
+    flag_phases = doob_state_kl_contributions(wf)
+    assert_true([p["state"] for p in flag_phases] == [(0,), (1,), (2,)], "W_flag phase states")
+    assert_true(
+        [p["visit_probability"] for p in flag_phases] == [Fraction(1), Fraction(2, 3), Fraction(1, 3)],
+        "W_flag phase visits",
+    )
+    assert_true(
+        [(p["conditional_KL_R"], p["conditional_KL_D"]) for p in flag_phases]
+        == [(Fraction(32, 27), 3), (Fraction(1), 2), (Fraction(2), 1)],
+        "W_flag phase KL certificates",
+    )
+    assert_true(
+        flag_phases[0]["kernel"] == {"a1": Fraction(2, 3), "b1": Fraction(1, 3)},
+        "W_flag phase 0 kernel",
+    )
+    assert_true(
+        flag_phases[1]["kernel"] == {"a2": Fraction(1, 2), "b2": Fraction(1, 2)},
+        "W_flag phase 1 kernel",
+    )
+    assert_true(
+        flag_phases[2]["kernel"] == {"fail": Fraction(0), "rescue": Fraction(1)},
+        "W_flag phase 2 kernel",
+    )
+    # Exact sum identity: (1/3) log2(32/27) + 1/3 = (1/3) log2(64/27) = log2(4/3).
+    assert_true(Fraction(4, 3) ** 3 == Fraction(64, 27) == 2 * Fraction(32, 27), "W_flag phase sum identity")
+    phase_approx = [conditional_kernel_kl_approx(wf, doob_f, s) for s in ((0,), (1,), (2,))]
+    contrib_approx = [float(flag_phases[i]["visit_probability"]) * phase_approx[i] for i in range(3)]
+
+    flag_phase_out = {
+        "state_0_initial_decision": {
+            "state_tuple": [0],
+            "visit_probability": fstr(flag_phases[0]["visit_probability"]),
+            "kernel": {a: fstr(p) for a, p in flag_phases[0]["kernel"].items()},
+            "conditional_KL_R": fstr(flag_phases[0]["conditional_KL_R"]),
+            "conditional_KL_D": flag_phases[0]["conditional_KL_D"],
+            "contribution_bits_exact": "(1/3) log2(32/27)",
+            "contribution_bits_approx": contrib_approx[0],
+        },
+        "state_1_first_event_memory_a1": {
+            "state_tuple": [1],
+            "visit_probability": fstr(flag_phases[1]["visit_probability"]),
+            "kernel": {a: fstr(p) for a, p in flag_phases[1]["kernel"].items()},
+            "conditional_KL_R": fstr(flag_phases[1]["conditional_KL_R"]),
+            "conditional_KL_D": flag_phases[1]["conditional_KL_D"],
+            "contribution_bits_exact": "0",
+            "contribution_bits_approx": contrib_approx[1],
+        },
+        "state_2_first_event_memory_b1": {
+            "state_tuple": [2],
+            "visit_probability": fstr(flag_phases[2]["visit_probability"]),
+            "kernel": {a: fstr(p) for a, p in flag_phases[2]["kernel"].items()},
+            "conditional_KL_R": fstr(flag_phases[2]["conditional_KL_R"]),
+            "conditional_KL_D": flag_phases[2]["conditional_KL_D"],
+            "contribution_bits_exact": "1/3",
+            "contribution_bits_approx": contrib_approx[2],
+        },
+        "total_exact": "log2(4/3)",
+        "sum_identity": "(1/3) log2(32/27) + 1/3 = log2(4/3)",
+        "sum_identity_check": "(4/3)^3 = 64/27 = 2 * 32/27",
+    }
+
+    one_bit_accounting = {
+        "raw_state_count": 5,
+        "decision_state_count": 3,
+        "terminal_state_count": 2,
+        "first_event_memory_distinction_bits": 1,
+        "ceil_log2_state_count": 3,
+        "ceil_log2_decision_state_count": 2,
+        "initial_decision_state": 0,
+        "initial_decision_phase_separate": True,
+        "first_event_memory_states": {"a1": 1, "b1": 2},
+        "initial_phase_conditional_KL_R": "32/27",
+        "initial_phase_conditional_KL_D": 3,
+        "initial_phase_contribution_bits_exact": "(1/3) log2(32/27)",
+        "post_b1_phase_contribution_bits_exact": "1/3",
+        "total_doob_KL_exact": "log2(4/3)",
+        "explanation": (
+            "Five executable states 0-4 (decision states 0,1,2; terminal states 3,4). "
+            "The 1-bit first-event memory separates states 1 and 2 only; state 0 is a "
+            "separate initial decision phase with kernel (a1:2/3,b1:1/3), contributing "
+            "(1/3) log2(32/27) bits, state 1 contributes 0, and state 2 (kernel "
+            "rescue:1,fail:0 reached with probability 1/3) contributes 1/3 bit; "
+            "total log2(4/3)."
+        ),
+    }
 
     # label isomorphism between W_raw and W_flag word laws
     iso = {
@@ -402,6 +547,22 @@ def external_internal_section() -> Dict[str, Any]:
     recs_fb, laws_fb, goal_map_fb = prepare(wfb, 3)
     q_fb = goal_law(laws_fb["P_UE"], goal_map_fb)
     assert_true(q_fb == Fraction(3, 4), "W_flag_build q")
+    states_fb = sorted(reachable_states(wfb))
+    assert_true(states_fb == [(0,), (1,), (2,), (3,), (4,), (5,)], "W_flag_build six states")
+    enabled_fb = {str(s[0]): list(wfb.enabled(s)) for s in states_fb}
+    assert_true(
+        enabled_fb
+        == {
+            "0": ["mark"],
+            "1": ["a1", "b1"],
+            "2": ["a2", "b2"],
+            "3": ["fail", "rescue"],
+            "4": [],
+            "5": [],
+        },
+        "W_flag_build enabled actions",
+    )
+
     doob_fb = doob_kernel(wfb)
     pgoal_fb, law_fb = policy_goal_law(wfb, doob_fb, length=3)
     assert_true(pgoal_fb == 1, "W_flag_build Doob goal")
@@ -470,11 +631,19 @@ def external_internal_section() -> Dict[str, Any]:
         "state_feedback_doob": {
             "goal_probability": fstr(pgoal_f),
             "KL_is_log2": "4/3",
+            "KL_bits_approx": log2_approx(Fraction(4, 3)),
             "attains_lower_bound": kl_equal_log2(law_f, laws_f["P_UE"], Fraction(1, q_f)),
             "state_feedback_implementable": True,
         },
         "internal_memory_advantage_over_W_raw_consistent_is_log2": "3",
         "distinguishing_states_after_first_event": {"a": 1, "b": 2},
+        "state_count": 5,
+        "decision_state_count": 3,
+        "terminal_state_count": 2,
+        "state_structure": flag_structure,
+        "first_event_memory_states": {"a1": 1, "b1": 2},
+        "doob_kl_phase_decomposition": flag_phase_out,
+        "one_bit_accounting": one_bit_accounting,
     }
 
     depth_out = {
@@ -515,6 +684,8 @@ def external_internal_section() -> Dict[str, Any]:
         "goal_path_event_count": 3,
         "forced_build_events_per_goal_history": 1,
         "KL_same_as_W_flag": True,
+        "state_count": 6,
+        "enabled_actions_by_state": enabled_fb,
     }
 
     return {

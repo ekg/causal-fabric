@@ -2,7 +2,20 @@
   "schema": "spontaneous_organization_round2_E3_resource_constrained_scheduling_v1",
   "generated_by": "experiments/spontaneous_organization/round2/e_scheduler_information/run_study.py",
   "exactness": "all load-bearing quantities are exact integers/Fraction strings; floats only in *_bits_approx fields",
-  "calibration_scope": "path6/cycle6 Stage-1 supplied-topology worlds; calibration only, not spontaneous-organization discovery evidence",
+  "calibration_scope": "path6/cycle6 Stage-1 supplied-topology worlds (plus the declared restricted path6 counterexample world); calibration only, not spontaneous-organization discovery evidence",
+  "law_conventions": {
+    "raw_unrestricted_UE": "P^raw_UE(w)=prod_t 1/|E(s_t)| with |E(s_t)| the unrestricted enabled events at the base prefix state; Z_UE=sum_{w in H_L^R} P^raw_UE(w)",
+    "raw_unrestricted_US": "P^raw_US(w)=prod_t 1/(|S(s_t)|*|E_{e_t}(s_t)|); Z_US=sum_{w in H_L^R} P^raw_US(w)",
+    "normalized_conditional_unrestricted": "P^cond_UE(w)=P^raw_UE(w)/Z_UE; P^cond_US(w)=P^raw_US(w)/Z_US",
+    "raw_sequential_UE": "q_UE(w)=prod_t 1/|A(s_t,r_t)| with A the affordable enabled events; Q_UE=sum_{w in H_L^R} q_UE(w)",
+    "raw_sequential_US": "q_US(w)=prod_t 1/(|S_A(s_t,r_t)|*|A_{e_t}(s_t,r_t)|); Q_US=sum_{w in H_L^R} q_US(w)",
+    "normalized_sequential": "q^norm_UE(w)=q_UE(w)/Q_UE; q^norm_US(w)=q_US(w)/Q_US",
+    "ratios": "rho_UE=prod_t |E_t|/|A_t|; rho_site=prod_t |S_t|/|S_A_t|; rho_within=prod_t |E_{e_t,t}|/|A_{e_t,t}|; rho_US=rho_site*rho_within",
+    "raw_identity": "q_UE(w)=P^raw_UE(w)*rho_UE(w); q_US(w)=P^raw_US(w)*rho_US(w)",
+    "normalized_identity": "q^norm_L(w)=P^cond_L(w)*rho_L(w)*(Z_L/Q_L) for L in {UE,US}, Q_L>0, Z_L>0",
+    "selection_law_scope": "Normalized fixed-horizon goal/TV fields (P_UE_goal, P_US_goal, TV_*) use the normalized sequential law q^norm=q/Q; raw sequential masses are reported in *_raw fields with completion_mass_Q_*",
+    "local_clock_scope": "Sequential raw selection q_UE/q_US is local-event/site-clock implementable up to stopping at the horizon or early termination; conditioning on completion/horizon Q or on Z requires global post-selection/renormalization, not a local online clock"
+  },
   "worlds": {
     "path": {
       "description": "Stage-1 intact generational path6",
@@ -509,7 +522,7 @@
           "operational_classes": 32
         },
         "selection_accounting": {
-          "selection_law": "normalized_fixed_horizon_P_UE",
+          "selection_law": "normalized_fixed_horizon_q_norm_UE",
           "P_UH_goal": "1/8",
           "P_UE_goal": "1/8",
           "P_US_goal": "1/8",
@@ -521,7 +534,7 @@
           "goal_reachable": true,
           "min_goal_branch_product": "32",
           "b_min": "32",
-          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
           "max_goal_word_probability_P_UE": "1/32",
           "raw_min_prefix_branch_product": 32,
           "raw_prefix_product_times_p": "4",
@@ -1045,7 +1058,7 @@
           "operational_classes": 32
         },
         "selection_accounting": {
-          "selection_law": "normalized_fixed_horizon_P_UE",
+          "selection_law": "normalized_fixed_horizon_q_norm_UE",
           "P_UH_goal": "7/32",
           "P_UE_goal": "7/32",
           "P_US_goal": "7/32",
@@ -1057,7 +1070,7 @@
           "goal_reachable": true,
           "min_goal_branch_product": "64",
           "b_min": "64",
-          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
           "max_goal_word_probability_P_UE": "1/64",
           "raw_min_prefix_branch_product": 64,
           "raw_prefix_product_times_p": "14",
@@ -1544,7 +1557,7 @@
           "operational_classes": 80
         },
         "selection_accounting": {
-          "selection_law": "normalized_fixed_horizon_P_UE",
+          "selection_law": "normalized_fixed_horizon_q_norm_UE",
           "P_UH_goal": "13/128",
           "P_UE_goal": "13/128",
           "P_US_goal": "13/128",
@@ -1556,7 +1569,7 @@
           "goal_reachable": true,
           "min_goal_branch_product": "256",
           "b_min": "256",
-          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
           "max_goal_word_probability_P_UE": "1/256",
           "raw_min_prefix_branch_product": 256,
           "raw_prefix_product_times_p": "26",
@@ -2127,7 +2140,7 @@
           "operational_classes": 56
         },
         "selection_accounting": {
-          "selection_law": "normalized_fixed_horizon_P_UE",
+          "selection_law": "normalized_fixed_horizon_q_norm_UE",
           "P_UH_goal": "53/156",
           "P_UE_goal": "11/32",
           "P_US_goal": "11/32",
@@ -2139,7 +2152,7 @@
           "goal_reachable": true,
           "min_goal_branch_product": "512",
           "b_min": "512",
-          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
           "max_goal_word_probability_P_UE": "1/512",
           "raw_min_prefix_branch_product": 512,
           "raw_prefix_product_times_p": "176",
@@ -2665,7 +2678,7 @@
           "operational_classes": 1791
         },
         "selection_accounting": {
-          "selection_law": "normalized_fixed_horizon_P_UE",
+          "selection_law": "normalized_fixed_horizon_q_norm_UE",
           "P_UH_goal": "5/10471",
           "P_UE_goal": "433/2240000",
           "P_US_goal": "5/629856",
@@ -2677,7 +2690,7 @@
           "goal_reachable": true,
           "min_goal_branch_product": "35840",
           "b_min": "35840",
-          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
           "max_goal_word_probability_P_UE": "1/35840",
           "raw_min_prefix_branch_product": 35840,
           "raw_prefix_product_times_p": "866/125",
@@ -3032,7 +3045,7 @@
         },
         "refinement": null,
         "selection_accounting": {
-          "selection_law": "normalized_fixed_horizon_P_UE",
+          "selection_law": "normalized_fixed_horizon_q_norm_UE",
           "P_UH_goal": "225/165233",
           "P_UE_goal": "639417/1254400000",
           "P_US_goal": "217/11337408",
@@ -3044,7 +3057,7 @@
           "goal_reachable": true,
           "min_goal_branch_product": "250880",
           "b_min": "250880",
-          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
           "max_goal_word_probability_P_UE": "1/250880",
           "raw_min_prefix_branch_product": 250880,
           "raw_prefix_product_times_p": "639417/5000",
@@ -3540,7 +3553,7 @@
           "operational_classes": 2217
         },
         "selection_accounting": {
-          "selection_law": "normalized_fixed_horizon_P_UE",
+          "selection_law": "normalized_fixed_horizon_q_norm_UE",
           "P_UH_goal": "13/11480",
           "P_UE_goal": "13/35000",
           "P_US_goal": "13/629856",
@@ -3552,7 +3565,7 @@
           "goal_reachable": true,
           "min_goal_branch_product": "70000",
           "b_min": "70000",
-          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
           "max_goal_word_probability_P_UE": "1/70000",
           "raw_min_prefix_branch_product": 70000,
           "raw_prefix_product_times_p": "26",
@@ -3872,7 +3885,7 @@
         },
         "refinement": null,
         "selection_accounting": {
-          "selection_law": "normalized_fixed_horizon_P_UE",
+          "selection_law": "normalized_fixed_horizon_q_norm_UE",
           "P_UH_goal": "706/194861",
           "P_UE_goal": "99899/88200000",
           "P_US_goal": "289/5668704",
@@ -3884,7 +3897,7 @@
           "goal_reachable": true,
           "min_goal_branch_product": "490000",
           "b_min": "490000",
-          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
           "max_goal_word_probability_P_UE": "1/490000",
           "raw_min_prefix_branch_product": 490000,
           "raw_prefix_product_times_p": "99899/180",
@@ -4381,7 +4394,7 @@
         "identical_to_unconstrained_summary": true,
         "identical_to_unconstrained_operational_class_count": true,
         "selection_accounting": {
-          "selection_law": "normalized_fixed_horizon_P_UE",
+          "selection_law": "normalized_fixed_horizon_q_norm_UE",
           "P_UH_goal": "1/8",
           "P_UE_goal": "1/8",
           "P_US_goal": "1/8",
@@ -4393,7 +4406,7 @@
           "goal_reachable": true,
           "min_goal_branch_product": "32",
           "b_min": "32",
-          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
           "max_goal_word_probability_P_UE": "1/32",
           "raw_min_prefix_branch_product": 32,
           "raw_prefix_product_times_p": "4",
@@ -4920,7 +4933,7 @@
         "identical_to_unconstrained_summary": true,
         "identical_to_unconstrained_operational_class_count": true,
         "selection_accounting": {
-          "selection_law": "normalized_fixed_horizon_P_UE",
+          "selection_law": "normalized_fixed_horizon_q_norm_UE",
           "P_UH_goal": "7/32",
           "P_UE_goal": "7/32",
           "P_US_goal": "7/32",
@@ -4932,7 +4945,7 @@
           "goal_reachable": true,
           "min_goal_branch_product": "64",
           "b_min": "64",
-          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
           "max_goal_word_probability_P_UE": "1/64",
           "raw_min_prefix_branch_product": 64,
           "raw_prefix_product_times_p": "14",
@@ -6860,7 +6873,7 @@
           "operational_classes": 115
         },
         "selection_accounting": {
-          "selection_law": "normalized_fixed_horizon_P_UE",
+          "selection_law": "normalized_fixed_horizon_q_norm_UE",
           "P_UH_goal": "5/1376",
           "P_UE_goal": "1/1260",
           "P_US_goal": "1/11664",
@@ -6872,7 +6885,7 @@
           "goal_reachable": true,
           "min_goal_branch_product": "7560",
           "b_min": "7560",
-          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
           "max_goal_word_probability_P_UE": "1/7560",
           "raw_min_prefix_branch_product": 7560,
           "raw_prefix_product_times_p": "6",
@@ -12025,7 +12038,7 @@
           "operational_classes": 94
         },
         "selection_accounting": {
-          "selection_law": "normalized_fixed_horizon_P_UE",
+          "selection_law": "normalized_fixed_horizon_q_norm_UE",
           "P_UH_goal": "31/1592",
           "P_UE_goal": "19/7560",
           "P_US_goal": "169/349920",
@@ -12037,7 +12050,7 @@
           "goal_reachable": true,
           "min_goal_branch_product": "20160",
           "b_min": "20160",
-          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
           "max_goal_word_probability_P_UE": "1/20160",
           "raw_min_prefix_branch_product": 20160,
           "raw_prefix_product_times_p": "152/3",
@@ -12656,7 +12669,7 @@
         "identical_to_unconstrained_summary": true,
         "identical_to_unconstrained_operational_class_count": true,
         "selection_accounting": {
-          "selection_law": "normalized_fixed_horizon_P_UE",
+          "selection_law": "normalized_fixed_horizon_q_norm_UE",
           "P_UH_goal": "13/128",
           "P_UE_goal": "13/128",
           "P_US_goal": "13/128",
@@ -12668,7 +12681,7 @@
           "goal_reachable": true,
           "min_goal_branch_product": "256",
           "b_min": "256",
-          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
           "max_goal_word_probability_P_UE": "1/256",
           "raw_min_prefix_branch_product": 256,
           "raw_prefix_product_times_p": "26",
@@ -13242,7 +13255,7 @@
         "identical_to_unconstrained_summary": true,
         "identical_to_unconstrained_operational_class_count": true,
         "selection_accounting": {
-          "selection_law": "normalized_fixed_horizon_P_UE",
+          "selection_law": "normalized_fixed_horizon_q_norm_UE",
           "P_UH_goal": "53/156",
           "P_UE_goal": "11/32",
           "P_US_goal": "11/32",
@@ -13254,7 +13267,7 @@
           "goal_reachable": true,
           "min_goal_branch_product": "512",
           "b_min": "512",
-          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
           "max_goal_word_probability_P_UE": "1/512",
           "raw_min_prefix_branch_product": 512,
           "raw_prefix_product_times_p": "176",
@@ -15177,7 +15190,7 @@
           "operational_classes": 207
         },
         "selection_accounting": {
-          "selection_law": "normalized_fixed_horizon_P_UE",
+          "selection_law": "normalized_fixed_horizon_q_norm_UE",
           "P_UH_goal": "13/1720",
           "P_UE_goal": "13/10584",
           "P_US_goal": "13/58320",
@@ -15189,7 +15202,7 @@
           "goal_reachable": true,
           "min_goal_branch_product": "21168",
           "b_min": "21168",
-          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
           "max_goal_word_probability_P_UE": "1/21168",
           "raw_min_prefix_branch_product": 21168,
           "raw_prefix_product_times_p": "26",
@@ -20365,7 +20378,7 @@
           "operational_classes": 186
         },
         "selection_accounting": {
-          "selection_law": "normalized_fixed_horizon_P_UE",
+          "selection_law": "normalized_fixed_horizon_q_norm_UE",
           "P_UH_goal": "91/1888",
           "P_UE_goal": "37/6048",
           "P_US_goal": "481/349920",
@@ -20377,7 +20390,7 @@
           "goal_reachable": true,
           "min_goal_branch_product": "20160",
           "b_min": "20160",
-          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
           "max_goal_word_probability_P_UE": "1/20160",
           "raw_min_prefix_branch_product": 20160,
           "raw_prefix_product_times_p": "370/3",
@@ -21736,7 +21749,7 @@
     "horizon": 2,
     "target": "both cheap sites 0 and 1 active (events a and b)",
     "selection_accounting": {
-      "selection_law": "normalized_fixed_horizon_P_UE",
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
       "P_UH_goal": "1/5",
       "P_UE_goal": "1/6",
       "P_US_goal": "1/6",
@@ -21748,7 +21761,7 @@
       "goal_reachable": true,
       "min_goal_branch_product": "12",
       "b_min": "12",
-      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
       "max_goal_word_probability_P_UE": "1/12",
       "raw_min_prefix_branch_product": 12,
       "raw_prefix_product_times_p": "2",
@@ -22092,7 +22105,7 @@
     "horizon": 2,
     "goal": "site 1 active (continuation c fired); per-word law is load-bearing",
     "selection_accounting": {
-      "selection_law": "normalized_fixed_horizon_P_UE",
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
       "P_UH_goal": "1",
       "P_UE_goal": "1",
       "P_US_goal": "1",
@@ -22103,7 +22116,7 @@
       "goal_reachable": true,
       "min_goal_branch_product": "2",
       "b_min": "2",
-      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
       "max_goal_word_probability_P_UE": "1/2",
       "raw_min_prefix_branch_product": 2,
       "raw_prefix_product_times_p": "2",
@@ -22237,7 +22250,7 @@
       "normalized_UE_equals_conditioned": true,
       "normalized_US_equals_conditioned": true
     },
-    "qualification": "Exact condition (corrected): for a feasible word w, budgeted q_UE(w) = prod_t 1/|A(s_t,r_t)| = P_UE(w)*rho_UE(w) with rho_UE(w)=prod_t |E(s_t)|/|A(s_t,r_t)|; similarly budgeted q_US(w) = P_US(w)*rho_US(w) where rho_US(w)=prod_t [|S(s_t)|*|E_{e_t}(s_t)|]/[|S_A(s_t,r_t)|*|A_{e_t}(s_t,r_t)|] = rho_site(w)*rho_within(w). Raw sequential weights equal conditioned weights P(w)/Z_R iff rho(w)=1/Z_R on the feasible slice (so completion mass Q_R=1); normalized fixed-horizon weights q(w)/Q_R equal conditioned weights iff rho(w) is constant over feasible words (then the constant is Q_R/Z_R, not necessarily 1/Z_R). Here rho_UE=rho_US=2 is constant, Q_UE=Q_US=1 and Z_R=1/2, so raw and normalized budgeted laws both assign 1/2 to ac and bc. Counterexample 1/6 vs 1/5 has nonconstant rho_UE=rho_US (1 vs 3/2), Q=1, and differs; Counterexample site branching has constant rho_UE and rho_site but nonconstant rho_US; Counterexample early termination has constant rho but Q=2/3<1, separating raw from normalized equality."
+    "qualification": "Exact identities under the named conventions: for a feasible word w, raw sequential q_UE(w)=prod_t 1/|A(s_t,r_t)|=P^raw_UE(w)*rho_UE(w) with rho_UE(w)=prod_t |E(s_t)|/|A(s_t,r_t)| (and q_US=P^raw_US*rho_US); normalized sequential q^norm_L=q_L/Q_L satisfies q^norm_L=P^cond_L*rho_L*(Z_L/Q_L). Raw sequential weights equal conditioned weights P^cond(w)=P^raw(w)/Z_R iff rho(w)=1/Z_R on the feasible slice (so completion mass Q_R=1); normalized fixed-horizon weights q(w)/Q_R equal conditioned weights iff rho(w) is constant over feasible words (then the constant is Q_R/Z_R, not necessarily 1/Z_R). Here rho_UE=rho_US=2 is constant, Q_UE=Q_US=1 and Z_R=1/2, so raw and normalized budgeted laws both assign 1/2 to ac and bc. Counterexample 1/6 vs 1/5 has nonconstant rho_UE=rho_US (1 vs 3/2), Q=1, and differs; Counterexample site branching has constant rho_UE and rho_site but nonconstant rho_US; Counterexample early termination has constant rho but Q=2/3<1, separating raw from normalized equality."
   },
   "site_branching_law_ratio_counterexample": {
     "id": "counterexample_site_branching_ratio_omits_within_site_selection",
@@ -22252,7 +22265,7 @@
     "horizon": 1,
     "goal": "site 0 active via a (site 0 value 1)",
     "selection_accounting": {
-      "selection_law": "normalized_fixed_horizon_P_UE",
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
       "P_UH_goal": "1/2",
       "P_UE_goal": "1/2",
       "P_US_goal": "1/2",
@@ -22263,7 +22276,7 @@
       "goal_reachable": true,
       "min_goal_branch_product": "2",
       "b_min": "2",
-      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
       "max_goal_word_probability_P_UE": "1/2",
       "raw_min_prefix_branch_product": 2,
       "raw_prefix_product_times_p": "1",
@@ -22421,7 +22434,7 @@
       "min_goal_self_information_bits_approx": 1.0
     },
     "selection_accounting": {
-      "selection_law": "normalized_fixed_horizon_P_UE",
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
       "P_UH_goal": "1",
       "P_UE_goal": "1",
       "P_US_goal": "1",
@@ -22432,7 +22445,7 @@
       "goal_reachable": true,
       "min_goal_branch_product": "2",
       "b_min": "2",
-      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
       "max_goal_word_probability_P_UE": "1/2",
       "raw_min_prefix_branch_product": 3,
       "raw_prefix_product_times_p": "3",
@@ -22569,6 +22582,270 @@
       "rho_constant_but_raw_differs_due_to_Q_lt_1": true
     },
     "explanation": "At prefix 0, |E|=|A|=3 (factor 1); after a (or b), remaining budget 1 leaves E={b,c} but A={b} (factor 2), so rho_UE=2 on ab and ba; each site has one event so rho_site=2, rho_within=1, rho_US=2. Raw q_UE(ab)=1/3*1=1/3 and q_UE(ba)=1/3 sum to Q_R=2/3, while Z_R=2*(1/6)=1/3 and 1/Z_R=3. Constant rho=2 equals Q_R/Z_R, not 1/Z_R. Dividing by Q_R gives 1/2 each, matching the conditioned unrestricted weights."
+  },
+  "restricted_path6_budget5_counterexample": {
+    "id": "counterexample_restricted_path6_budget5_raw_vs_normalized_definitions",
+    "name": "Counterexample C14 restricted path6 horizon/budget 5 (Q=Z=1/2, raw UE 1/6, normalized/conditioned 1/3, rho=1)",
+    "statement": "The restricted path6 world with action subset {catalyze_3, grow_0, grow_2, nucleate_1, role_2, role_4} at horizon 5 and unit additive budget 5 has completion mass Q_UE=Q_US=1/2 from dead-end prefixes (the budget never binds). Raw unrestricted UE weights are (1/6,1/6,1/12,1/12), so the conditioned and normalized sequential UE weights are (1/3,1/3,1/6,1/6); rho_UE=rho_site=rho_within=rho_US=1 on every feasible word. The named raw identity is q_UE_raw=P^raw_UE*rho_UE (1/6=1/6*1) and the named normalized identity is q_UE_norm=P^cond_UE*rho_UE*(Z_UE/Q_UE) (1/3=1/3*1*(1/2)/(1/2)); mixing the normalized conditional P^cond_UE=1/3 into the raw identity would falsely assert 1/6=(1/3)*1.",
+    "declared_restriction": {
+      "base_world": "Stage-1 path6 intact generational world restricted to the declared action subset",
+      "unrestricted_reference": "the same restricted action-subset world without the additive budget",
+      "action_subset": [
+        "catalyze_3",
+        "grow_0",
+        "grow_2",
+        "nucleate_1",
+        "role_2",
+        "role_4"
+      ],
+      "events_removed": "all disrupt actions and all other growth/role/catalyze/nucleate actions",
+      "horizon": 5,
+      "budget": 5,
+      "event_costs": "unit cost 1 for every action",
+      "budget_binds_before_horizon": false,
+      "supplied_calibration_restriction_only": true
+    },
+    "summary": {
+      "length": 5,
+      "legal_word_count": 4,
+      "goal_word_count": 4,
+      "goal_hit_word_count": 4,
+      "P_UH_goal": "1",
+      "P_UH_hit": "1",
+      "P_UE_goal": "1",
+      "P_UE_hit": "1",
+      "P_US_goal": "1",
+      "P_US_hit": "1",
+      "P_UE_goal_raw": "1/2",
+      "P_US_goal_raw": "1/2",
+      "P_UE_hit_raw": "1/2",
+      "P_US_hit_raw": "1/2",
+      "completion_mass_Q_UE": "1/2",
+      "completion_mass_Q_US": "1/2",
+      "min_goal_branch_product": 6,
+      "min_goal_branch_product_raw": 6,
+      "goal_branch_product_histogram": {
+        "6": 2,
+        "12": 2
+      },
+      "normalized_goal_b_min": "3",
+      "max_goal_word_probability_P_UE": "1/3",
+      "min_goal_self_information_bits_approx": 1.584962500721156
+    },
+    "selection_accounting": {
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
+      "P_UH_goal": "1",
+      "P_UE_goal": "1",
+      "P_US_goal": "1",
+      "goal_word_count": 4,
+      "N_G": 4,
+      "completion_mass_Q_UE": "1/2",
+      "normalized_b_min_equals_Q_times_raw": true,
+      "goal_reachable": true,
+      "min_goal_branch_product": "3",
+      "b_min": "3",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
+      "max_goal_word_probability_P_UE": "1/3",
+      "raw_min_prefix_branch_product": 6,
+      "raw_prefix_product_times_p": "6",
+      "raw_prefix_product_upper_bound_holds_exact": false,
+      "exact_lower_product_times_p": "3",
+      "N_eff_exact": "3",
+      "lower_bound_holds_exact": true,
+      "upper_bound_holds_exact": true,
+      "sandwich_holds_exact": true,
+      "selection_information_bits_approx": 0.0,
+      "min_plan_information_bits_approx": 1.584962500721156,
+      "min_goal_self_information_bits_approx": 1.584962500721156,
+      "gap_to_upper_bound_bits_approx": 0.4150374992788439,
+      "I_sel_UH_bits_approx": 0.0,
+      "I_sel_US_bits_approx": 0.0,
+      "I_sel_UE_bits_approx": 0.0
+    },
+    "unrestricted": {
+      "legal_word_count": 4,
+      "goal_word_count": 4,
+      "legal_words": [
+        "nucleate_1grow_0role_2catalyze_3role_4",
+        "nucleate_1role_2catalyze_3grow_0role_4",
+        "nucleate_1role_2catalyze_3role_4grow_0",
+        "nucleate_1role_2grow_0catalyze_3role_4"
+      ],
+      "P_UE_raw_by_word": {
+        "nucleate_1grow_0role_2catalyze_3role_4": "1/6",
+        "nucleate_1role_2catalyze_3grow_0role_4": "1/12",
+        "nucleate_1role_2catalyze_3role_4grow_0": "1/12",
+        "nucleate_1role_2grow_0catalyze_3role_4": "1/6"
+      },
+      "P_US_raw_by_word": {
+        "nucleate_1grow_0role_2catalyze_3role_4": "1/4",
+        "nucleate_1role_2catalyze_3grow_0role_4": "1/16",
+        "nucleate_1role_2catalyze_3role_4grow_0": "1/16",
+        "nucleate_1role_2grow_0catalyze_3role_4": "1/8"
+      },
+      "Z_UE": "1/2",
+      "Z_US": "1/2",
+      "P_UE_cond_by_word": {
+        "nucleate_1grow_0role_2catalyze_3role_4": "1/3",
+        "nucleate_1role_2catalyze_3grow_0role_4": "1/6",
+        "nucleate_1role_2catalyze_3role_4grow_0": "1/6",
+        "nucleate_1role_2grow_0catalyze_3role_4": "1/3"
+      },
+      "P_US_cond_by_word": {
+        "nucleate_1grow_0role_2catalyze_3role_4": "1/2",
+        "nucleate_1role_2catalyze_3grow_0role_4": "1/8",
+        "nucleate_1role_2catalyze_3role_4grow_0": "1/8",
+        "nucleate_1role_2grow_0catalyze_3role_4": "1/4"
+      },
+      "goal_probability_P_UE_raw": "1/2",
+      "goal_probability_P_US_raw": "1/2",
+      "goal_probability_P_UE_cond": "1",
+      "goal_probability_P_US_cond": "1"
+    },
+    "budgeted_sequential": {
+      "legal_word_count": 4,
+      "goal_word_count": 4,
+      "q_UE_raw_by_word": {
+        "nucleate_1grow_0role_2catalyze_3role_4": "1/6",
+        "nucleate_1role_2catalyze_3grow_0role_4": "1/12",
+        "nucleate_1role_2catalyze_3role_4grow_0": "1/12",
+        "nucleate_1role_2grow_0catalyze_3role_4": "1/6"
+      },
+      "q_US_raw_by_word": {
+        "nucleate_1grow_0role_2catalyze_3role_4": "1/4",
+        "nucleate_1role_2catalyze_3grow_0role_4": "1/16",
+        "nucleate_1role_2catalyze_3role_4grow_0": "1/16",
+        "nucleate_1role_2grow_0catalyze_3role_4": "1/8"
+      },
+      "Q_UE": "1/2",
+      "Q_US": "1/2",
+      "q_UE_norm_by_word": {
+        "nucleate_1grow_0role_2catalyze_3role_4": "1/3",
+        "nucleate_1role_2catalyze_3grow_0role_4": "1/6",
+        "nucleate_1role_2catalyze_3role_4grow_0": "1/6",
+        "nucleate_1role_2grow_0catalyze_3role_4": "1/3"
+      },
+      "q_US_norm_by_word": {
+        "nucleate_1grow_0role_2catalyze_3role_4": "1/2",
+        "nucleate_1role_2catalyze_3grow_0role_4": "1/8",
+        "nucleate_1role_2catalyze_3role_4grow_0": "1/8",
+        "nucleate_1role_2grow_0catalyze_3role_4": "1/4"
+      },
+      "goal_probability_q_UE_raw": "1/2",
+      "goal_probability_q_US_raw": "1/2",
+      "goal_probability_q_UE_norm": "1",
+      "goal_probability_q_US_norm": "1",
+      "dead_end_prefixes": [
+        {
+          "prefix": [
+            "nucleate_1",
+            "grow_0",
+            "grow_2"
+          ],
+          "prefix_key": "nucleate_1grow_0grow_2",
+          "length": 3,
+          "state": [
+            2,
+            2,
+            2,
+            0,
+            0,
+            0
+          ],
+          "raw_UE_mass": "1/6",
+          "raw_US_mass": "1/4",
+          "reason": "no enabled event in the restricted action subset (dead end; no unaffordable event at an enabled state)"
+        },
+        {
+          "prefix": [
+            "nucleate_1",
+            "grow_2",
+            "grow_0"
+          ],
+          "prefix_key": "nucleate_1grow_2grow_0",
+          "length": 3,
+          "state": [
+            2,
+            2,
+            2,
+            0,
+            0,
+            0
+          ],
+          "raw_UE_mass": "1/3",
+          "raw_US_mass": "1/4",
+          "reason": "no enabled event in the restricted action subset (dead end; no unaffordable event at an enabled state)"
+        }
+      ],
+      "early_termination_mass_UE": "1/2",
+      "early_termination_mass_US": "1/2",
+      "termination_reason": "dead-end prefix states with no enabled event in the restricted action subset; the unit budget 5 is never exhausted before horizon 5"
+    },
+    "ratio_diagnostics": {
+      "rho_UE_by_word": {
+        "nucleate_1grow_0role_2catalyze_3role_4": "1",
+        "nucleate_1role_2catalyze_3grow_0role_4": "1",
+        "nucleate_1role_2catalyze_3role_4grow_0": "1",
+        "nucleate_1role_2grow_0catalyze_3role_4": "1"
+      },
+      "rho_site_by_word": {
+        "nucleate_1grow_0role_2catalyze_3role_4": "1",
+        "nucleate_1role_2catalyze_3grow_0role_4": "1",
+        "nucleate_1role_2catalyze_3role_4grow_0": "1",
+        "nucleate_1role_2grow_0catalyze_3role_4": "1"
+      },
+      "rho_within_by_word": {
+        "nucleate_1grow_0role_2catalyze_3role_4": "1",
+        "nucleate_1role_2catalyze_3grow_0role_4": "1",
+        "nucleate_1role_2catalyze_3role_4grow_0": "1",
+        "nucleate_1role_2grow_0catalyze_3role_4": "1"
+      },
+      "rho_US_by_word": {
+        "nucleate_1grow_0role_2catalyze_3role_4": "1",
+        "nucleate_1role_2catalyze_3grow_0role_4": "1",
+        "nucleate_1role_2catalyze_3role_4grow_0": "1",
+        "nucleate_1role_2grow_0catalyze_3role_4": "1"
+      },
+      "rho_UE_constant": true,
+      "rho_site_constant": true,
+      "rho_within_constant": true,
+      "rho_US_constant": true,
+      "Z_UE": "1/2",
+      "Z_US": "1/2",
+      "Q_UE": "1/2",
+      "Q_US": "1/2",
+      "Q_equals_Z": true,
+      "Q_equals_one": false,
+      "raw_identity_holds_by_word": true,
+      "normalized_identity_holds_by_word": true,
+      "identity_witness": {
+        "word": "nucleate_1grow_0role_2catalyze_3role_4",
+        "P_UE_raw": "1/6",
+        "P_UE_cond": "1/3",
+        "q_UE_raw": "1/6",
+        "q_UE_norm": "1/3",
+        "rho_UE": "1",
+        "Z_UE": "1/2",
+        "Q_UE": "1/2",
+        "raw_identity": "q_UE_raw = P^raw_UE * rho_UE = 1/6 * 1 = 1/6",
+        "normalized_identity": "q_UE_norm = P^cond_UE * rho_UE * (Z_UE/Q_UE) = 1/3 * 1 * (1/2)/(1/2) = 1/3",
+        "mixed_identity_q_raw_equals_P_cond_rho_UE": false,
+        "mixed_identity_value_if_normalized_used": "1/3"
+      }
+    },
+    "comparison": {
+      "raw_q_UE_equals_P_UE_cond": false,
+      "raw_q_US_equals_P_US_cond": false,
+      "normalized_q_UE_equals_P_UE_cond": true,
+      "normalized_q_US_equals_P_US_cond": true,
+      "TV_raw_q_UE_vs_P_UE_cond": "1/4",
+      "TV_normalized_q_UE_vs_P_UE_cond": "0",
+      "TV_raw_q_US_vs_P_US_cond": "1/4",
+      "TV_normalized_q_US_vs_P_US_cond": "0",
+      "rho_constant_one_with_Q_equals_Z_half": true,
+      "raw_differs_from_conditioned_because_Z_lt_1_not_Q_lt_Z": true
+    },
+    "explanation": "The retained action subset makes the tree at depth 1 branch three ways (grow_0, grow_2, role_2); grow_0 then grow_2 and grow_2 then grow_0 reach (2,2,2,0,0,0), where no retained action is enabled, terminating with raw UE masses 1/6 and 1/3 (total 1/2). Every length-5 word costs 5, so the budget 5 never binds: A_t=E_t on every feasible prefix and rho=1. Thus P^raw_UE=q_UE in {1/6, 1/12}, Z_UE=Q_UE=1/2, conditioned and normalized weights are {1/3, 1/6}. For the 1/6 UE word, q_UE_raw=P^raw_UE*rho_UE=1/6 and q_UE_norm=P^cond_UE*rho_UE*(Z_UE/Q_UE)=1/3, while the mixed reading q_UE_raw=P^cond_UE*rho_UE would give 1/6=1/3. The P_US weights differ (1/4,1/8,1/16,1/16) but obey the same identities with Z_US=Q_US=1/2 and rho_US=1."
   },
   "priority_serial_model": {
     "path": {
@@ -22856,7 +23133,7 @@
           }
         },
         "selection_accounting": {
-          "selection_law": "normalized_fixed_horizon_P_UE",
+          "selection_law": "normalized_fixed_horizon_q_norm_UE",
           "P_UH_goal": "1/8",
           "P_UE_goal": "1/8",
           "P_US_goal": "1/8",
@@ -22868,7 +23145,7 @@
           "goal_reachable": true,
           "min_goal_branch_product": "16",
           "b_min": "16",
-          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
           "max_goal_word_probability_P_UE": "1/16",
           "raw_min_prefix_branch_product": 16,
           "raw_prefix_product_times_p": "2",
@@ -23178,7 +23455,7 @@
           }
         },
         "selection_accounting": {
-          "selection_law": "normalized_fixed_horizon_P_UE",
+          "selection_law": "normalized_fixed_horizon_q_norm_UE",
           "P_UH_goal": "7/32",
           "P_UE_goal": "7/32",
           "P_US_goal": "7/32",
@@ -23190,7 +23467,7 @@
           "goal_reachable": true,
           "min_goal_branch_product": "32",
           "b_min": "32",
-          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
           "max_goal_word_probability_P_UE": "1/32",
           "raw_min_prefix_branch_product": 32,
           "raw_prefix_product_times_p": "7",
@@ -23691,7 +23968,7 @@
           }
         },
         "selection_accounting": {
-          "selection_law": "normalized_fixed_horizon_P_UE",
+          "selection_law": "normalized_fixed_horizon_q_norm_UE",
           "P_UH_goal": "1/8",
           "P_UE_goal": "1/8",
           "P_US_goal": "1/8",
@@ -23703,7 +23980,7 @@
           "goal_reachable": true,
           "min_goal_branch_product": "16",
           "b_min": "16",
-          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
           "max_goal_word_probability_P_UE": "1/16",
           "raw_min_prefix_branch_product": 16,
           "raw_prefix_product_times_p": "2",
@@ -24018,7 +24295,7 @@
           }
         },
         "selection_accounting": {
-          "selection_law": "normalized_fixed_horizon_P_UE",
+          "selection_law": "normalized_fixed_horizon_q_norm_UE",
           "P_UH_goal": "7/20",
           "P_UE_goal": "11/32",
           "P_US_goal": "11/32",
@@ -24030,7 +24307,7 @@
           "goal_reachable": true,
           "min_goal_branch_product": "32",
           "b_min": "32",
-          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
           "max_goal_word_probability_P_UE": "1/32",
           "raw_min_prefix_branch_product": 32,
           "raw_prefix_product_times_p": "11",
@@ -24678,12 +24955,12 @@
       "static_independence_relation": "static read/write footprint independence (write(a)!=write(b), write(a) not in reads(b), write(b) not in reads(a)); every adjacent statically independent pair occurring in a legal word was checked to be an operational diamond (0 failures).",
       "operational_relation": "two adjacent event occurrences are independent iff both orders are defined at the actual prefix state and reach the same state; classes are the transitive closure of adjacent operational diamonds over legal fixed-length words.",
       "ever_hit_mixed_warning": "operational causal classes preserve endpoint and final goal, but not ever-hit status; classes_with_mixed_ever_hit_status counts classes whose linearizations differ on whether some prefix reached the goal (full-action L6 only listed scenarios).",
-      "additive_budget_scope": "Global-budget calibration scenarios have unit cost and budget equal to the fixed horizon, so every fixed-length word is feasible; their equal summaries/partitions confirm operational class and P_UC preservation but do not test heterogeneous-cost restriction of P_UE/P_US. Counterexample 1/6 vs 1/5 in additive_budget_law_restriction_counterexample refutes the general restriction claim; P_UE/P_US are not restrictions, while P_UH/P_UC are conditioned restrictions on the feasible slice. Exact condition (corrected): for feasible w, raw sequential q_UE(w)=P_UE(w)*rho_UE(w) with rho_UE(w)=prod_t |E(s_t)|/|A(s_t,r_t)|, and q_US(w)=P_US(w)*rho_US(w) with rho_US(w)=prod_t [|S(s_t)|*|E_{e_t}(s_t)|]/[|S_A(s_t,r_t)|*|A_{e_t}(s_t,r_t)|]=rho_site(w)*rho_within(w). Raw weights equal conditioned P(w)/Z_R iff rho(w)=1/Z_R on the feasible slice (which implies completion mass Q_R=1); normalized fixed-horizon weights q(w)/Q_R equal conditioned iff rho(w) is constant over feasible words (then the constant is Q_R/Z_R, not necessarily 1/Z_R). Constant event-count ratio does not imply constant P_US ratio: Counterexample site branching has rho_UE=3/2 and rho_site=1 constant while rho_US is 2 vs 1 and P_US is (1/2,1/2) vs conditioned (1/3,2/3). Constant rho with Q<1 leaves raw weights unequal but normalized weights equal: Counterexample early termination has rho=2 constant, Z=1/3, Q=2/3; raw weights (1/3,1/3) vs conditioned (1/2,1/2), normalized (1/2,1/2). Counterexample 1/2 vs 1/2 has rho_UE=rho_US=2, Q=1, Z=1/2, so raw and normalized laws both assign 1/2 to ac and bc; an affordable-set change is not sufficient. Counterexample 1/6 vs 1/5 has nonconstant rho (1 vs 3/2), Q=1, and differs."
+      "additive_budget_scope": "Global-budget calibration scenarios have unit cost and budget equal to the fixed horizon, so every fixed-length word is feasible; their equal summaries/partitions confirm operational class and P_UC preservation but do not test heterogeneous-cost restriction of P_UE/P_US. Counterexample 1/6 vs 1/5 in additive_budget_law_restriction_counterexample refutes the general restriction claim; P_UE/P_US are not restrictions, while P_UH/P_UC are conditioned restrictions on the feasible slice. Law conventions (corrected): raw unrestricted per-word weights P^raw_UE(w)=prod_t 1/|E_t| and P^raw_US(w)=prod_t 1/(|S_t|*|E_{e_t,t}|) have totals Z_UE=sum P^raw_UE, Z_US=sum P^raw_US on the feasible slice; P^cond=P^raw/Z are the normalized conditional unrestricted laws. Raw sequential subprobability weights q_UE(w)=prod_t 1/|A_t| and q_US(w)=prod_t 1/(|S_A_t|*|A_{e_t,t}|) have totals Q_UE, Q_US; q^norm=q/Q is the normalized sequential fixed-horizon law. Ratio products: rho_UE=prod_t |E_t|/|A_t|, rho_site=prod_t |S_t|/|S_A_t|, rho_within=prod_t |E_{e_t,t}|/|A_{e_t,t}|, rho_US=rho_site*rho_within. Exact identities: q_UE=P^raw_UE*rho_UE, q_US=P^raw_US*rho_US; q^norm_L=P^cond_L*rho_L*(Z_L/Q_L). Raw sequential equals conditioned unrestricted (q_L=P^cond_L) iff rho_L=1/Z_L on the feasible slice (which implies Q_L=1); raw sequential equals raw unrestricted (q_L=P^raw_L) iff rho_L=1 (then Q_L=Z_L); normalized sequential equals conditioned unrestricted iff rho_L is constant over feasible words (constant Q_L/Z_L, not necessarily 1/Z_L). Constant event-count ratio does not imply constant P_US ratio: Counterexample site branching has rho_UE=3/2 and rho_site=1 constant while rho_US is 2 vs 1 and P_US is (1/2,1/2) vs conditioned (1/3,2/3). Constant rho with Q<1 leaves raw weights unequal but normalized weights equal: Counterexample early termination has rho=2 constant, Z=1/3, Q=2/3; raw weights (1/3,1/3) vs conditioned (1/2,1/2), normalized (1/2,1/2). Counterexample 1/2 vs 1/2 has rho_UE=rho_US=2, Q=1, Z=1/2, so raw and normalized laws both assign 1/2 to ac and bc; an affordable-set change is not sufficient. Counterexample 1/6 vs 1/5 has nonconstant rho (1 vs 3/2), Q=1, and differs. Counterexample restricted path6 budget 5 has Z=Q=1/2 and rho=1 constant: raw UE 1/6, conditioned/normalized 1/3; the named identities hold while the mixed reading q_raw=P^cond*rho fails (1/6 != 1/3)."
     }
   },
   "selection_accounting": {
     "path_growth_L5": {
-      "selection_law": "normalized_fixed_horizon_P_UE",
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
       "P_UH_goal": "1/8",
       "P_UE_goal": "1/8",
       "P_US_goal": "1/8",
@@ -24695,7 +24972,7 @@
       "goal_reachable": true,
       "min_goal_branch_product": "32",
       "b_min": "32",
-      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
       "max_goal_word_probability_P_UE": "1/32",
       "raw_min_prefix_branch_product": 32,
       "raw_prefix_product_times_p": "4",
@@ -24715,7 +24992,7 @@
       "I_sel_UE_bits_approx": 3.0
     },
     "path_growth_L6": {
-      "selection_law": "normalized_fixed_horizon_P_UE",
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
       "P_UH_goal": "7/32",
       "P_UE_goal": "7/32",
       "P_US_goal": "7/32",
@@ -24727,7 +25004,7 @@
       "goal_reachable": true,
       "min_goal_branch_product": "64",
       "b_min": "64",
-      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
       "max_goal_word_probability_P_UE": "1/64",
       "raw_min_prefix_branch_product": 64,
       "raw_prefix_product_times_p": "14",
@@ -24747,7 +25024,7 @@
       "I_sel_UE_bits_approx": 2.192645077942396
     },
     "cycle_growth_L5": {
-      "selection_law": "normalized_fixed_horizon_P_UE",
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
       "P_UH_goal": "13/128",
       "P_UE_goal": "13/128",
       "P_US_goal": "13/128",
@@ -24759,7 +25036,7 @@
       "goal_reachable": true,
       "min_goal_branch_product": "256",
       "b_min": "256",
-      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
       "max_goal_word_probability_P_UE": "1/256",
       "raw_min_prefix_branch_product": 256,
       "raw_prefix_product_times_p": "26",
@@ -24779,7 +25056,7 @@
       "I_sel_UE_bits_approx": 3.299560281858908
     },
     "cycle_growth_L6": {
-      "selection_law": "normalized_fixed_horizon_P_UE",
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
       "P_UH_goal": "53/156",
       "P_UE_goal": "11/32",
       "P_US_goal": "11/32",
@@ -24791,7 +25068,7 @@
       "goal_reachable": true,
       "min_goal_branch_product": "512",
       "b_min": "512",
-      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
       "max_goal_word_probability_P_UE": "1/512",
       "raw_min_prefix_branch_product": 512,
       "raw_prefix_product_times_p": "176",
@@ -24811,7 +25088,7 @@
       "I_sel_UE_bits_approx": 1.5405683813627027
     },
     "path_full_L5": {
-      "selection_law": "normalized_fixed_horizon_P_UE",
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
       "P_UH_goal": "5/10471",
       "P_UE_goal": "433/2240000",
       "P_US_goal": "5/629856",
@@ -24823,7 +25100,7 @@
       "goal_reachable": true,
       "min_goal_branch_product": "35840",
       "b_min": "35840",
-      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
       "max_goal_word_probability_P_UE": "1/35840",
       "raw_min_prefix_branch_product": 35840,
       "raw_prefix_product_times_p": "866/125",
@@ -24843,7 +25120,7 @@
       "I_sel_UE_bits_approx": 12.336844086880328
     },
     "path_full_L6": {
-      "selection_law": "normalized_fixed_horizon_P_UE",
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
       "P_UH_goal": "225/165233",
       "P_UE_goal": "639417/1254400000",
       "P_US_goal": "217/11337408",
@@ -24855,7 +25132,7 @@
       "goal_reachable": true,
       "min_goal_branch_product": "250880",
       "b_min": "250880",
-      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
       "max_goal_word_probability_P_UE": "1/250880",
       "raw_min_prefix_branch_product": 250880,
       "raw_prefix_product_times_p": "639417/5000",
@@ -24875,7 +25152,7 @@
       "I_sel_UE_bits_approx": 10.937952742959457
     },
     "cycle_full_L5": {
-      "selection_law": "normalized_fixed_horizon_P_UE",
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
       "P_UH_goal": "13/11480",
       "P_UE_goal": "13/35000",
       "P_US_goal": "13/629856",
@@ -24887,7 +25164,7 @@
       "goal_reachable": true,
       "min_goal_branch_product": "70000",
       "b_min": "70000",
-      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
       "max_goal_word_probability_P_UE": "1/70000",
       "raw_min_prefix_branch_product": 70000,
       "raw_prefix_product_times_p": "26",
@@ -24907,7 +25184,7 @@
       "I_sel_UE_bits_approx": 11.394627583465962
     },
     "cycle_full_L6": {
-      "selection_law": "normalized_fixed_horizon_P_UE",
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
       "P_UH_goal": "706/194861",
       "P_UE_goal": "99899/88200000",
       "P_US_goal": "289/5668704",
@@ -24919,7 +25196,7 @@
       "goal_reachable": true,
       "min_goal_branch_product": "490000",
       "b_min": "490000",
-      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
       "max_goal_word_probability_P_UE": "1/490000",
       "raw_min_prefix_branch_product": 490000,
       "raw_prefix_product_times_p": "99899/180",
@@ -24939,7 +25216,7 @@
       "I_sel_UE_bits_approx": 9.78609270389127
     },
     "path_LB1_growth_L5": {
-      "selection_law": "normalized_fixed_horizon_P_UE",
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
       "P_UH_goal": "1/8",
       "P_UE_goal": "1/8",
       "P_US_goal": "1/8",
@@ -24951,7 +25228,7 @@
       "goal_reachable": true,
       "min_goal_branch_product": "32",
       "b_min": "32",
-      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
       "max_goal_word_probability_P_UE": "1/32",
       "raw_min_prefix_branch_product": 32,
       "raw_prefix_product_times_p": "4",
@@ -24971,7 +25248,7 @@
       "I_sel_UE_bits_approx": 3.0
     },
     "path_LB1_growth_L6": {
-      "selection_law": "normalized_fixed_horizon_P_UE",
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
       "P_UH_goal": "7/32",
       "P_UE_goal": "7/32",
       "P_US_goal": "7/32",
@@ -24983,7 +25260,7 @@
       "goal_reachable": true,
       "min_goal_branch_product": "64",
       "b_min": "64",
-      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
       "max_goal_word_probability_P_UE": "1/64",
       "raw_min_prefix_branch_product": 64,
       "raw_prefix_product_times_p": "14",
@@ -25003,7 +25280,7 @@
       "I_sel_UE_bits_approx": 2.192645077942396
     },
     "path_LB1_full_L5": {
-      "selection_law": "normalized_fixed_horizon_P_UE",
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
       "P_UH_goal": "5/1376",
       "P_UE_goal": "1/1260",
       "P_US_goal": "1/11664",
@@ -25015,7 +25292,7 @@
       "goal_reachable": true,
       "min_goal_branch_product": "7560",
       "b_min": "7560",
-      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
       "max_goal_word_probability_P_UE": "1/7560",
       "raw_min_prefix_branch_product": 7560,
       "raw_prefix_product_times_p": "6",
@@ -25035,7 +25312,7 @@
       "I_sel_UE_bits_approx": 10.29920801838728
     },
     "path_LB1_full_L6": {
-      "selection_law": "normalized_fixed_horizon_P_UE",
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
       "P_UH_goal": "31/1592",
       "P_UE_goal": "19/7560",
       "P_US_goal": "169/349920",
@@ -25047,7 +25324,7 @@
       "goal_reachable": true,
       "min_goal_branch_product": "20160",
       "b_min": "20160",
-      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
       "max_goal_word_probability_P_UE": "1/20160",
       "raw_min_prefix_branch_product": 20160,
       "raw_prefix_product_times_p": "152/3",
@@ -25067,7 +25344,7 @@
       "I_sel_UE_bits_approx": 8.63624300566485
     },
     "cycle_LB1_growth_L5": {
-      "selection_law": "normalized_fixed_horizon_P_UE",
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
       "P_UH_goal": "13/128",
       "P_UE_goal": "13/128",
       "P_US_goal": "13/128",
@@ -25079,7 +25356,7 @@
       "goal_reachable": true,
       "min_goal_branch_product": "256",
       "b_min": "256",
-      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
       "max_goal_word_probability_P_UE": "1/256",
       "raw_min_prefix_branch_product": 256,
       "raw_prefix_product_times_p": "26",
@@ -25099,7 +25376,7 @@
       "I_sel_UE_bits_approx": 3.299560281858908
     },
     "cycle_LB1_growth_L6": {
-      "selection_law": "normalized_fixed_horizon_P_UE",
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
       "P_UH_goal": "53/156",
       "P_UE_goal": "11/32",
       "P_US_goal": "11/32",
@@ -25111,7 +25388,7 @@
       "goal_reachable": true,
       "min_goal_branch_product": "512",
       "b_min": "512",
-      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
       "max_goal_word_probability_P_UE": "1/512",
       "raw_min_prefix_branch_product": 512,
       "raw_prefix_product_times_p": "176",
@@ -25131,7 +25408,7 @@
       "I_sel_UE_bits_approx": 1.5405683813627027
     },
     "cycle_LB1_full_L5": {
-      "selection_law": "normalized_fixed_horizon_P_UE",
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
       "P_UH_goal": "13/1720",
       "P_UE_goal": "13/10584",
       "P_US_goal": "13/58320",
@@ -25143,7 +25420,7 @@
       "goal_reachable": true,
       "min_goal_branch_product": "21168",
       "b_min": "21168",
-      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
       "max_goal_word_probability_P_UE": "1/21168",
       "raw_min_prefix_branch_product": 21168,
       "raw_prefix_product_times_p": "26",
@@ -25163,7 +25440,7 @@
       "I_sel_UE_bits_approx": 9.669157628137585
     },
     "cycle_LB1_full_L6": {
-      "selection_law": "normalized_fixed_horizon_P_UE",
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
       "P_UH_goal": "91/1888",
       "P_UE_goal": "37/6048",
       "P_US_goal": "481/349920",
@@ -25175,7 +25452,7 @@
       "goal_reachable": true,
       "min_goal_branch_product": "20160",
       "b_min": "20160",
-      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
       "max_goal_word_probability_P_UE": "1/20160",
       "raw_min_prefix_branch_product": 20160,
       "raw_prefix_product_times_p": "370/3",
@@ -25195,7 +25472,7 @@
       "I_sel_UE_bits_approx": 7.352789058592122
     },
     "counterexample_1_6_vs_1_5_budgeted": {
-      "selection_law": "normalized_fixed_horizon_P_UE",
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
       "P_UH_goal": "1/5",
       "P_UE_goal": "1/6",
       "P_US_goal": "1/6",
@@ -25207,7 +25484,7 @@
       "goal_reachable": true,
       "min_goal_branch_product": "12",
       "b_min": "12",
-      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
       "max_goal_word_probability_P_UE": "1/12",
       "raw_min_prefix_branch_product": 12,
       "raw_prefix_product_times_p": "2",
@@ -25227,7 +25504,7 @@
       "I_sel_UE_bits_approx": 2.584962500721156
     },
     "counterexample_1_2_vs_1_2_budgeted": {
-      "selection_law": "normalized_fixed_horizon_P_UE",
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
       "P_UH_goal": "1",
       "P_UE_goal": "1",
       "P_US_goal": "1",
@@ -25238,7 +25515,7 @@
       "goal_reachable": true,
       "min_goal_branch_product": "2",
       "b_min": "2",
-      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
       "max_goal_word_probability_P_UE": "1/2",
       "raw_min_prefix_branch_product": 2,
       "raw_prefix_product_times_p": "2",
@@ -25257,7 +25534,7 @@
       "I_sel_UE_bits_approx": 0.0
     },
     "counterexample_site_branching_budgeted": {
-      "selection_law": "normalized_fixed_horizon_P_UE",
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
       "P_UH_goal": "1/2",
       "P_UE_goal": "1/2",
       "P_US_goal": "1/2",
@@ -25268,7 +25545,7 @@
       "goal_reachable": true,
       "min_goal_branch_product": "2",
       "b_min": "2",
-      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
       "max_goal_word_probability_P_UE": "1/2",
       "raw_min_prefix_branch_product": 2,
       "raw_prefix_product_times_p": "1",
@@ -25287,7 +25564,7 @@
       "I_sel_UE_bits_approx": 1.0
     },
     "counterexample_early_termination_budgeted": {
-      "selection_law": "normalized_fixed_horizon_P_UE",
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
       "P_UH_goal": "1",
       "P_UE_goal": "1",
       "P_US_goal": "1",
@@ -25298,7 +25575,7 @@
       "goal_reachable": true,
       "min_goal_branch_product": "2",
       "b_min": "2",
-      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
       "max_goal_word_probability_P_UE": "1/2",
       "raw_min_prefix_branch_product": 3,
       "raw_prefix_product_times_p": "3",
@@ -25316,8 +25593,38 @@
       "I_sel_US_bits_approx": 0.0,
       "I_sel_UE_bits_approx": 0.0
     },
+    "restricted_path6_budget5_horizon5": {
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
+      "P_UH_goal": "1",
+      "P_UE_goal": "1",
+      "P_US_goal": "1",
+      "goal_word_count": 4,
+      "N_G": 4,
+      "completion_mass_Q_UE": "1/2",
+      "normalized_b_min_equals_Q_times_raw": true,
+      "goal_reachable": true,
+      "min_goal_branch_product": "3",
+      "b_min": "3",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
+      "max_goal_word_probability_P_UE": "1/3",
+      "raw_min_prefix_branch_product": 6,
+      "raw_prefix_product_times_p": "6",
+      "raw_prefix_product_upper_bound_holds_exact": false,
+      "exact_lower_product_times_p": "3",
+      "N_eff_exact": "3",
+      "lower_bound_holds_exact": true,
+      "upper_bound_holds_exact": true,
+      "sandwich_holds_exact": true,
+      "selection_information_bits_approx": 0.0,
+      "min_plan_information_bits_approx": 1.584962500721156,
+      "min_goal_self_information_bits_approx": 1.584962500721156,
+      "gap_to_upper_bound_bits_approx": 0.4150374992788439,
+      "I_sel_UH_bits_approx": 0.0,
+      "I_sel_US_bits_approx": 0.0,
+      "I_sel_UE_bits_approx": 0.0
+    },
     "path_priority_growth_L5": {
-      "selection_law": "normalized_fixed_horizon_P_UE",
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
       "P_UH_goal": "1/8",
       "P_UE_goal": "1/8",
       "P_US_goal": "1/8",
@@ -25329,7 +25636,7 @@
       "goal_reachable": true,
       "min_goal_branch_product": "16",
       "b_min": "16",
-      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
       "max_goal_word_probability_P_UE": "1/16",
       "raw_min_prefix_branch_product": 16,
       "raw_prefix_product_times_p": "2",
@@ -25349,7 +25656,7 @@
       "I_sel_UE_bits_approx": 3.0
     },
     "path_priority_growth_L6": {
-      "selection_law": "normalized_fixed_horizon_P_UE",
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
       "P_UH_goal": "7/32",
       "P_UE_goal": "7/32",
       "P_US_goal": "7/32",
@@ -25361,7 +25668,7 @@
       "goal_reachable": true,
       "min_goal_branch_product": "32",
       "b_min": "32",
-      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
       "max_goal_word_probability_P_UE": "1/32",
       "raw_min_prefix_branch_product": 32,
       "raw_prefix_product_times_p": "7",
@@ -25381,7 +25688,7 @@
       "I_sel_UE_bits_approx": 2.192645077942396
     },
     "cycle_priority_growth_L5": {
-      "selection_law": "normalized_fixed_horizon_P_UE",
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
       "P_UH_goal": "1/8",
       "P_UE_goal": "1/8",
       "P_US_goal": "1/8",
@@ -25393,7 +25700,7 @@
       "goal_reachable": true,
       "min_goal_branch_product": "16",
       "b_min": "16",
-      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
       "max_goal_word_probability_P_UE": "1/16",
       "raw_min_prefix_branch_product": 16,
       "raw_prefix_product_times_p": "2",
@@ -25413,7 +25720,7 @@
       "I_sel_UE_bits_approx": 3.0
     },
     "cycle_priority_growth_L6": {
-      "selection_law": "normalized_fixed_horizon_P_UE",
+      "selection_law": "normalized_fixed_horizon_q_norm_UE",
       "P_UH_goal": "7/20",
       "P_UE_goal": "11/32",
       "P_US_goal": "11/32",
@@ -25425,7 +25732,7 @@
       "goal_reachable": true,
       "min_goal_branch_product": "32",
       "b_min": "32",
-      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "b_min_definition": "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), where q^norm_UE=q_UE/Q_UE is the normalized sequential law",
       "max_goal_word_probability_P_UE": "1/32",
       "raw_min_prefix_branch_product": 32,
       "raw_prefix_product_times_p": "11",
@@ -25447,7 +25754,7 @@
   },
   "claims_witnesses": {
     "theorem_additive_budget_preserves_operational_classes": {
-      "qualified_claim": "On the feasible slice, additive order-independent costs preserve operational causal classes, endpoints and remaining budget, and P_UH/P_UC equal the unrestricted laws conditioned on that slice. P_UE/P_US are NOT preserved by restriction in general: see Counterexample 1/6 vs 1/5. Exact condition (corrected): separate rho_UE(w)=prod_t |E_t|/|A_t| and rho_US(w)=rho_site(w)*rho_within(w) with rho_site=prod_t |S_t|/|S_A_t| and rho_within=prod_t |E_{e_t,t}|/|A_{e_t,t}|; raw sequential weights equal conditioned weights iff rho=1/Z_R on the feasible slice (hence completion mass Q=1), while normalized fixed-horizon weights equal conditioned iff the relevant rho is constant (constant Q/Z_R). Counterexample site branching has constant rho_UE=3/2 and rho_site=1 but nonconstant rho_US (2 vs 1), so P_US differs while P_UE agrees; Counterexample early termination has constant rho=2 with Q=2/3<1, so raw weights differ while normalized weights agree; Counterexample 1/2 vs 1/2 has rho=2 constant, Q=1 and agrees; Counterexample 1/6 vs 1/5 has nonconstant rho and differs. Round3Lean formalises only the narrower feasibility/endpoint/cost/remaining-budget quotient core.",
+      "qualified_claim": "On the feasible slice, additive order-independent costs preserve operational causal classes, endpoints and remaining budget, and P_UH/P_UC equal the unrestricted laws conditioned on that slice. P_UE/P_US are NOT preserved by restriction in general: see Counterexample 1/6 vs 1/5. Exact identities under the named raw/normalized conventions: raw unrestricted weights P^raw_UE(w)=prod_t 1/|E_t|, P^raw_US(w)=prod_t 1/(|S_t|*|E_{e_t,t}|) with totals Z_UE,Z_US; raw sequential weights q_UE(w)=prod_t 1/|A_t|, q_US(w)=prod_t 1/(|S_A_t|*|A_{e_t,t}|) with totals Q_UE,Q_US; normalized conditional laws P^cond=P^raw/Z and q^norm=q/Q. With rho_UE(w)=prod_t |E_t|/|A_t| and rho_US(w)=rho_site(w)*rho_within(w), rho_site=prod_t |S_t|/|S_A_t|, rho_within=prod_t |E_{e_t,t}|/|A_{e_t,t}|: q_L(w)=P^raw_L(w)*rho_L(w) and q^norm_L(w)=P^cond_L(w)*rho_L(w)*(Z_L/Q_L). Raw sequential equals conditioned unrestricted (q_L=P^cond_L) iff rho_L=1/Z_L on the feasible slice (hence Q_L=1); raw sequential equals raw unrestricted (q_L=P^raw_L) iff rho_L=1; normalized sequential equals conditioned unrestricted iff the relevant rho_L is constant (constant Q_L/Z_L). Counterexample site branching has constant rho_UE=3/2 and rho_site=1 but nonconstant rho_US (2 vs 1), so P_US differs while P_UE agrees; Counterexample early termination has constant rho=2 with Q=2/3<1, so raw weights differ while normalized weights agree; Counterexample 1/2 vs 1/2 has rho=2 constant, Q=1 and agrees; Counterexample 1/6 vs 1/5 has nonconstant rho and differs; Counterexample restricted path6 budget 5 has Q=Z=1/2, rho=1 constant, raw UE 1/6 and conditioned/normalized 1/3, so the raw and normalized identities hold while the mixed reading q_raw=P^cond*rho fails. Round3Lean formalises only the narrower feasibility/endpoint/cost/remaining-budget quotient core.",
       "evidence": [
         "cycle_growth_L6_budget6: partition digest equal, P_UC equal",
         "path_full_L5_budget5: partition digest equal, P_UC equal",
@@ -25598,6 +25905,46 @@
       "raw_P_UE_equals_conditioned": false,
       "normalized_P_UE_equals_conditioned": true,
       "counterexample_statement": "On feasible words {ab,ba}, the event-count ratio rho_UE=2 and P_US ratio rho_US=2 are constant and Z_R=1/3, but sequential raw P_UE=P_US weights are (1/3,1/3) while conditioned unrestricted weights are (1/2,1/2): c first exhausts the budget and terminates at length 1 with mass 1/3, so completion mass Q_R=2/3 and the constant rho is Q_R/Z_R=2, not 1/Z_R=3. Normalizing by Q_R gives (1/2,1/2), which equals conditioned; raw equality also requires Q_R=1."
+    },
+    "counterexample_restricted_path6_budget5_raw_vs_normalized": {
+      "name": "Counterexample C14 restricted path6 horizon/budget 5 (Q=Z=1/2, raw UE 1/6, normalized/conditioned 1/3, rho=1)",
+      "action_subset": [
+        "catalyze_3",
+        "grow_0",
+        "grow_2",
+        "nucleate_1",
+        "role_2",
+        "role_4"
+      ],
+      "horizon": 5,
+      "budget": 5,
+      "Z_UE": "1/2",
+      "Q_UE": "1/2",
+      "rho_UE_by_word": {
+        "nucleate_1grow_0role_2catalyze_3role_4": "1",
+        "nucleate_1role_2catalyze_3grow_0role_4": "1",
+        "nucleate_1role_2catalyze_3role_4grow_0": "1",
+        "nucleate_1role_2grow_0catalyze_3role_4": "1"
+      },
+      "identity_witness": {
+        "word": "nucleate_1grow_0role_2catalyze_3role_4",
+        "P_UE_raw": "1/6",
+        "P_UE_cond": "1/3",
+        "q_UE_raw": "1/6",
+        "q_UE_norm": "1/3",
+        "rho_UE": "1",
+        "Z_UE": "1/2",
+        "Q_UE": "1/2",
+        "raw_identity": "q_UE_raw = P^raw_UE * rho_UE = 1/6 * 1 = 1/6",
+        "normalized_identity": "q_UE_norm = P^cond_UE * rho_UE * (Z_UE/Q_UE) = 1/3 * 1 * (1/2)/(1/2) = 1/3",
+        "mixed_identity_q_raw_equals_P_cond_rho_UE": false,
+        "mixed_identity_value_if_normalized_used": "1/3"
+      },
+      "raw_identity_holds_by_word": true,
+      "normalized_identity_holds_by_word": true,
+      "raw_q_UE_equals_P_UE_cond": false,
+      "normalized_q_UE_equals_P_UE_cond": true,
+      "counterexample_statement": "The restricted path6 world with action subset {catalyze_3, grow_0, grow_2, nucleate_1, role_2, role_4} at horizon 5 and unit additive budget 5 has completion mass Q_UE=Q_US=1/2 from dead-end prefixes (the budget never binds). Raw unrestricted UE weights are (1/6,1/6,1/12,1/12), so the conditioned and normalized sequential UE weights are (1/3,1/3,1/6,1/6); rho_UE=rho_site=rho_within=rho_US=1 on every feasible word. The named raw identity is q_UE_raw=P^raw_UE*rho_UE (1/6=1/6*1) and the named normalized identity is q_UE_norm=P^cond_UE*rho_UE*(Z_UE/Q_UE) (1/3=1/3*1*(1/2)/(1/2)); mixing the normalized conditional P^cond_UE=1/3 into the raw identity would falsely assert 1/6=(1/3)*1."
     },
     "counterexample_serialisation_collapses_classes_and_traps": {
       "path": {
@@ -26228,5 +26575,5 @@
       }
     }
   },
-  "runtime_seconds_approx": 109.3
+  "runtime_seconds_approx": 108.16
 }

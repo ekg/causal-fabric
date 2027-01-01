@@ -2,10 +2,18 @@
 
 All exact quantities are ``fractions.Fraction``.  No external numerical
 libraries are required.  The primitive temporal object is an event-indexed
-Markov chain: no global clock is assumed.  When continuous-time quantities are
-reported, they are the expectations of the event-driven holding-time measure
-``S_n = sum_{j<n} E_j`` with ``E_j ~ Exp(q(X_j))`` conditional on the jump
-chain; event-index quantities are primary.
+Markov chain: no global clock is assumed.  Event-indexing requires a finite
+total exit rate ``0 < q(x) = sum_y q(x,y) < infinity`` at every occupied state
+so that the embedded jump chain has a next jump.  When continuous-time
+quantities are reported for such a finite-rate world, they are the expectations
+of the event-driven holding-time measure ``S_n = sum_{j<n} E_j`` with
+``E_j ~ Exp(q(X_j))`` conditional on the jump chain; event-index quantities are
+primary.  Infinite-total-exit-rate systems -- in particular the death-only
+full-occupancy witness on Z, where countably many rate-1 death clocks give
+``q(x) = infinity`` -- have no embedded jump chain and no first event:
+event-indexed ``T`` and event-indexed survival are undefined for them, and only
+their continuous-time process/survival and separate finite-capacity statements
+are recorded.
 
 Models implemented
 ------------------
@@ -884,14 +892,82 @@ def interval_survival_harmonic_residual(lam: Fraction, K: int) -> Fraction:
 # ---------------------------------------------------------------------------
 
 def death_only_window_probability(window_size: int, t: Fraction) -> Fraction:
-    """For death-only full occupancy on Z, P(all sites in window dead by time t).
+    """Continuous-time finite-window identity for death-only full occupancy.
 
-    Each site has an independent rate-1 death clock.  At time t=ln 2 this is
-    exactly 2^{-window_size}.  This routine accepts only t=ln 2 (represented
-    symbolically as ``t_is_log2`` flag by caller) and returns 2^{-w}.
+    Each site of Z has an independent rate-1 death clock; at continuous time
+    t=ln 2 the probability that every site in a fixed finite window of size w
+    is inactive is exactly 2^{-w}.  This is a continuous-time statement: the
+    infinite full-occupancy system has total initial exit rate ``infinity``
+    and no embedded jump chain/no first event, so this is NOT an event-indexed
+    survival probability.  Finite-capacity N-site statements are recorded
+    separately by ``death_only_finite_capacity_status``.
     """
     if window_size < 1:
         raise ValueError("window_size >= 1")
     if t != "log2":
         raise ValueError("exact rational available only at t=log2")
     return Fraction(1, 2 ** window_size)
+
+
+def death_only_full_occupancy_status() -> Dict[str, object]:
+    """Structural status of the infinite death-only full-occupancy witness.
+
+    Every site of Z is active at time 0, each site has an independent rate-1
+    death clock, and there is no repair.  The total exit rate from full
+    occupancy is ``sum_{i in Z} 1 = infinity``; therefore ``p(x,y)=q(x,y)/q(x)``
+    is undefined, there is no first jump event (``inf_i D_i = 0`` a.s. with no
+    minimum attained), and event-indexed ``T``/``FT_ev`` are undefined.  Only
+    the directly defined continuous-time process (independent clocks) and its
+    continuous-time survival are recorded.
+    """
+    return {
+        "model": (
+            "sites Z all active at time 0; independent rate-1 death clocks; "
+            "no repair"
+        ),
+        "site_count": "countably_infinite",
+        "site_death_rate": "1",
+        "total_initial_exit_rate": INF,
+        "event_indexed_jump_chain_defined": False,
+        "event_indexed_extinction_time_T": "undefined",
+        "event_indexed_FT_ev": "undefined",
+        "reason": (
+            "q(x)=sum_{i in Z} 1 = infinity; p(x,y)=q(x,y)/q(x) undefined; "
+            "no first event; no embedded jump chain"
+        ),
+        "continuous_time_only": True,
+        "tau_infinity_a_s": True,
+        "each_fixed_site_eventually_inactive_a_s": True,
+    }
+
+
+def death_only_finite_capacity_status(N: int, t: object = "log2") -> Dict[str, object]:
+    """Finite-capacity N-site all-active death-only family, recorded separately.
+
+    Total exit rate from full occupancy is ``N < infinity``, so the embedded
+    jump chain exists: exactly one site dies per event and the event-indexed
+    extinction time is ``T_N = N`` deterministically.  In continuous time
+    ``tau_N = max_{1<=i<=N} D_i`` with iid ``D_i ~ Exp(1)``; at t=ln 2 it has
+    ``P(tau_N > log2) = 1 - 2^{-N}`` and ``E[tau_N] = H_N``.  These finite-N
+    statements do not define an event-indexed infinite-system limit (the
+    countably infinite system has no jump chain).
+    """
+    N = int(N)
+    if N < 1:
+        raise ValueError("N >= 1")
+    if t != "log2":
+        raise ValueError("exact rational available only at t=log2")
+    harmonic = sum((Fraction(1, k) for k in range(1, N + 1)), Fraction(0))
+    return {
+        "N": N,
+        "total_initial_exit_rate": str(N),
+        "event_indexed_jump_chain_defined": True,
+        "event_indexed_extinction_time_T": str(N),
+        "P_T_gt_h_lt_N": "1",
+        "P_T_gt_N": "0",
+        "t_is_log2": True,
+        "P_tau_gt_log2": str(Fraction(1) - Fraction(1, 2 ** N)),
+        "P_tau_le_log2": str(Fraction(1, 2 ** N)),
+        "E_tau_harmonic": str(harmonic),
+        "tau_finite_a_s": True,
+    }

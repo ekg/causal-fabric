@@ -163,6 +163,38 @@ def test_death_only_window_exact():
     assert core.death_only_window_probability(8, "log2") < core.death_only_window_probability(4, "log2")
 
 
+def test_death_only_infinite_full_occupancy_has_no_event_index():
+    status = core.death_only_full_occupancy_status()
+    # countably many rate-1 death clocks: total initial exit rate is infinite
+    assert status["total_initial_exit_rate"] == "infinity"
+    # no first jump -> no embedded jump chain / event-indexed survival
+    assert status["event_indexed_jump_chain_defined"] is False
+    assert status["event_indexed_extinction_time_T"] == "undefined"
+    assert status["event_indexed_FT_ev"] == "undefined"
+    assert status["continuous_time_only"] is True
+    # no event-indexed survival table/entries are attached to the infinite system
+    assert "event_indexed_survival" not in status
+    assert "P_T_gt_h" not in status
+    assert "E_T" not in status
+    # only the continuous-time survival statements are recorded
+    assert status["tau_infinity_a_s"] is True
+    assert status["each_fixed_site_eventually_inactive_a_s"] is True
+
+
+def test_death_only_finite_capacity_family_separately():
+    for N in [1, 2, 4, 8]:
+        cap = core.death_only_finite_capacity_status(N, "log2")
+        assert cap["total_initial_exit_rate"] == str(N)
+        assert cap["event_indexed_jump_chain_defined"] is True
+        assert cap["event_indexed_extinction_time_T"] == str(N)
+        assert cap["P_T_gt_h_lt_N"] == "1"
+        assert cap["P_T_gt_N"] == "0"
+        assert Fraction(cap["P_tau_gt_log2"]) == Fraction(1) - Fraction(1, 2 ** N)
+        harmonic = sum((Fraction(1, k) for k in range(1, N + 1)), Fraction(0))
+        assert Fraction(cap["E_tau_harmonic"]) == harmonic
+        assert cap["tau_finite_a_s"] is True
+
+
 def test_biased_walk_escape_counterexample():
     # p<q: absorption a.s. finite mean
     assert core.biased_walk_absorption_prob(Fraction(1, 3)) == 1

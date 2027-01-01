@@ -34,19 +34,25 @@ negative cases; no audit loop, no physical/quantum/gravity lift, no novelty clai
    with the corrected operational causal quotient; a corrected ordinary-language
    theorem that additive resource accounting preserves feasibility, endpoints,
    remaining budgets and the operational causal quotient on the feasible slice,
-   together with the corrected exact condition and four witnesses:
+   together with the corrected explicit raw/normalized law definitions and five
+   witnesses:
    **Counterexample 1/6 vs 1/5** showing restriction fails with `Q=1` and
    nonconstant `rho`, **Counterexample 1/2 vs 1/2** showing an affordable-set
    change is not sufficient when `rho=2` is constant and `Q=1`,
    **Counterexample site branching** showing constant event-count `rho_UE` and
    constant site-count `rho_site` omit within-site `P_US` selection (P_US
-   `1/2,1/2` vs conditioned `1/3,2/3`), and **Counterexample early termination**
+   `1/2,1/2` vs conditioned `1/3,2/3`), **Counterexample early termination**
    showing constant `rho=2` with completion mass `Q=2/3<1` separates raw
    sequential weights (`1/3,1/3`) from conditioned (`1/2,1/2`) even though
-   normalized sequential weights agree; plus the two boundary counterexamples
+   normalized sequential weights agree, and **Counterexample C14 restricted
+   path6 horizon/budget 5** where `Q=Z=1/2`, raw unrestricted UE weight `1/6`,
+   normalized/conditioned weight `1/3`, and `rho=1` separate the named raw and
+   normalized identities from the mixed `q=P^cond*rho` reading (which would
+   assert `1/6=1/3`); plus the two boundary counterexamples
    (non-additive updates split classes; serialization collapses classes and can
    trap); and an exact normalized fixed-horizon resource-restricted
-   selection-information sandwich (with the explicit C13 raw-product boundary). Boundary results: local budget 1
+   selection-information sandwich (with the explicit C13/C14 raw-product
+   boundary). Boundary results: local budget 1
    is vacuous for disruption-free growth; resource caps can *raise* goal
    probability; equal total budgets have unequal viability; causal class counts
    are independence-relation relative; ever-hit organization is not class
@@ -75,40 +81,71 @@ actions; 30 with disrupt); goal = `>=3 scaffold`, `>=2 role`, and a simple
 alternating `SCAFFOLD-ROLE-SCAFFOLD-ROLE` chain of length 4. Topology and rules
 are supplied calibration structure, not emergent organization.
 
-For legal fixed-length words `w` over a declared action set:
+For legal fixed-length words `w` over a declared action set, write `E_t(w)` for
+the unrestricted enabled-event set at the prefix state before step `t+1`,
+`S_t(w)` for the enabled sites, and `E_{e,t}(w)` for the enabled events at the
+site of the symbol `e_t`.
 
-- **P_UE** (uniform enabled events): for a fixed horizon `L` and legal
-  length-`L` words `H_L`, the raw sequential weight is `q_UE(w)=1/B(w)` with
-  `B(w)=prod_t |En(x_{t-1})|`, the completion mass is
-  `Q_UE=sum_{w in H_L} q_UE(w)`, and the normalized fixed-horizon law is
-  `P_UE(w)=q_UE(w)/Q_UE` (`Q_UE>0`); self-information is
-  `I_UE(w)=-log2 P_UE(w)=log2(Q_UE*B(w))`. On unrestricted/no-early-termination
-  worlds `Q_UE=1`, so `P_UE(w)=1/B(w)` and `I_UE(w)=log2 B(w)`.
-- **P_US** (uniform enabled sites): choose a site uniformly among sites with at
-  least one enabled event, then an event uniformly at that site.
+- **P^raw_UE** (uniform enabled events, raw weight): on a declared world at
+  fixed horizon `L` with legal length-`L` words `H_L`, the *raw unrestricted
+  per-word weight* is `P^raw_UE(w)=1/B^raw_UE(w)` with
+  `B^raw_UE(w)=prod_t |E_t(w)|`, and the unrestricted completion mass is
+  `Z_UE=sum_{w in H_L} P^raw_UE(w) <= 1` (`Z_UE=1` when no branch stops before
+  `L`). The *normalized conditional unrestricted law* is
+  `P^cond_UE(w)=P^raw_UE(w)/Z_UE` (`Z_UE>0`); when `Z_UE=1`,
+  `P^cond_UE=P^raw_UE=1/B^raw_UE(w)`. Its self-information is
+  `I_UE(w)=-log2 P^cond_UE(w)=log2(Z_UE*B^raw_UE(w))`.
+- **P^raw_US** (uniform enabled sites): choose a site uniformly among sites with
+  at least one enabled event, then an event uniformly at that site; the raw
+  unrestricted per-word weight is
+  `P^raw_US(w)=prod_t 1/(|S_t(w)|*|E_{e_t,t}(w)|)`, with
+  `Z_US=sum_{w in H_L} P^raw_US(w)` and
+  `P^cond_US(w)=P^raw_US(w)/Z_US`.
 - **P_UH** (uniform legal histories): each legal word of the declared length has
   weight `1/|H|`.
 - **P_UC** (uniform causal-equivalence classes): each operational causal class
   has equal weight `1/#classes`; a class is goal if its (common) endpoint is a
   goal.
 
-For a resource-budgeted world, the sequential products
-`q_UE(w)=prod_t 1/|A(s_t,r_t)|` and
-`q_US(w)=prod_t 1/(|S_A(s_t,r_t)|*|A_{e_t}(s_t,r_t)|)` over affordable enabled
-sets `A` and affordable sites `S_A` are **raw per-word weights**; their sum
-over length-`L` legal words is the completion mass `Q_UE` or `Q_US <= 1`, which
-can be `<1` when the sequential process terminates early (empty `A` before the
-horizon). When `Q<1`, the fixed-horizon sequential law is the normalized
-`q(w)/Q`, not the raw sub-probability; the raw weights cannot equal a
-normalized conditioned law. In particular the selection information of a
-normalized word is `I_UE(w)=-log2 P_UE(w)=log2(Q_UE*B_UE(w))`, not the raw
-`log2 B_UE(w)`; the two differ by `log2 Q_UE<0` when the process terminates
-early. See Theorem 1(4), Theorem 3 and Counterexample early termination
-below.
+For a resource-budgeted world on a declared base world, write `A_t(w)` for the
+affordable enabled-event set at budgeted prefix `(s_t,r_t)`, `S_A,t(w)` for the
+affordable enabled sites and `A_{e,t}(w)` for the affordable enabled events at
+the site of `e_t`. The *raw sequential subprobability weights* are
+`q_UE(w)=prod_t 1/|A_t(w)|` and
+`q_US(w)=prod_t 1/(|S_A,t(w)|*|A_{e,t}(w)|)`; their sums over length-`L` legal
+words are the *completion masses* `Q_UE=sum_w q_UE(w) <= 1` and
+`Q_US=sum_w q_US(w) <= 1`, which are `<1` whenever positive probability stops
+before the horizon (no affordable enabled event at some prefix, or a dead-end
+state with no enabled event). The *normalized sequential fixed-horizon law* is
+`q_UE(w)/Q_UE` or `q_US(w)/Q_US` (`Q>0`), not the raw subprobability.
+Separately, on the same feasible slice `H_L^R` (the resource-legal length-`L`
+words) the declared base world supplies raw unrestricted per-word weights
+`P^raw_UE(w)`, `P^raw_US(w)` with totals
+`Z_UE=sum_{w in H_L^R} P^raw_UE(w)`, `Z_US=sum_{w in H_L^R} P^raw_US(w)`, and
+normalized conditional unrestricted laws `P^cond_UE(w)=P^raw_UE(w)/Z_UE`,
+`P^cond_US(w)=P^raw_US(w)/Z_US`. The exact relations among these four objects
+are Theorem 1(4); see C10-C14 below. In the tables, a column labelled
+`P_UE`/`P_US` reports the normalized fixed-horizon law of the reported world
+(`P^cond` for unrestricted scenarios, `q/Q` for budgeted scenarios); raw
+masses/weights are reported with `_raw` or `q` labels.
 
-`P_UE` and `P_US` are implementable by local event or site clocks; `P_UH` and
-`P_UC` require global counting (word/class enumeration). None is treated as
-intrinsic; each is a declared endogenous scheduling law.
+With the normalized sequential law `q^norm_UE(w)=q_UE(w)/Q_UE`, the selection
+information is `I^norm_UE(w)=-log2 q^norm_UE(w)=log2(Q_UE*B^seq_UE(w))`, where
+`B^seq_UE(w)=prod_t |A_t(w)|` is the sequential prefix branch product, not the
+raw prefix `log2 B^seq_UE(w)`; the two differ by `log2 Q_UE<0` when the process
+terminates early (Theorem 3).
+
+*Local-clock scope.* Sequential budgeted selection — the raw weights `q_UE`,
+`q_US` — is implementable by local event or site clocks **up to stopping at the
+fixed horizon or at early termination**: at each step a local event/site clock
+chooses uniformly among affordable enabled events/sites, and a path that stops
+early contributes no length-`L` word. Conditioning on completion to the horizon
+— dividing by the completion mass `Q_UE`/`Q_US` to obtain the normalized
+fixed-horizon law `q/Q`, or conditioning the unrestricted law by `Z_UE`/`Z_US`
+to obtain `P^cond` — requires the global completion mass and is a global
+post-selection/renormalization step, not a local online clock. `P_UH` and
+`P_UC` likewise require global counting (word/class enumeration). None is
+treated as intrinsic; each is a declared endogenous scheduling law.
 
 ### 1.2 Causal equivalence: operational diamonds vs declared footprints
 
@@ -125,7 +162,7 @@ used in Round-1 Lane B: `write(a)!=write(b)`, `write(a) not in reads(b)`,
 `write(b) not in reads(a)`. On the unconstrained path6/cycle6 baseline
 scenarios every adjacent statically independent pair occurring in a legal word
 was checked to be an operational diamond (`0` failures in the baseline
-cross-check suite; `check_e3.py` currently runs `757` checks). This soundness is **not** preserved by
+cross-check suite; `check_e3.py` currently runs `803` checks). This soundness is **not** preserved by
 the serialised priority scheduler: its growth-L6 worlds have `32` (path6) and
 `40` (cycle6) static-footprint independence failures because priority can
 disable an event that static footprints mark independent. The static relation
@@ -153,7 +190,11 @@ the declared world state, and no external planner selects events.
    `a` (cost `1`), `b` (cost `2`) at site 0 and one event `c` (cost `1`) at
    site 1, budget `1`, horizon `1`; **Counterexample early termination** uses
    independent one-shot events `a,b` (cost `1`) and `c` (cost `2`), budget `2`,
-   horizon `2`. The budget is shared but consumption is additive and
+   horizon `2`; **Counterexample C14 restricted path6** uses the declared action
+   subset `{catalyze_3, grow_0, grow_2, nucleate_1, role_2, role_4}` of the
+   path6 growth-only world at horizon `5` with unit costs and budget `5` (the
+   budget never binds before the horizon; dead-end prefixes give `Q=Z=1/2`).
+   The budget is shared but consumption is additive and
    order-independent.
 3. **Serialised priority scheduler** (single activation token). At each state
    only events writing the least-index site that has any enabled event are
@@ -167,6 +208,11 @@ the declared world state, and no external planner selects events.
 
 All values are exact integers or rational `Fraction` strings from
 `data/e3_results.json`; only fields named `*_bits_approx` are display floats.
+Throughout §2 the `P_UE`/`P_US` table values are the normalized fixed-horizon
+law of the reported world (for the calibration rows `Z_UE=Z_US=Q_UE=Q_US=1`, so
+raw, normalized and conditioned weights coincide; C13 and C14 are the rows with
+`Q<1`, and C14 additionally has `Z<1`). Raw sequential masses are reported in
+`*_raw` fields with `completion_mass_Q_*` in the JSON.
 
 ### 2.1 Disruption-free calibration (`P_UE = P_US` per word)
 
@@ -294,19 +340,22 @@ prevent organization altogether.
 
 ### 2.7 Selection-information sandwich under resource constraints
 
-For every goal-bearing scenario, work with the normalized fixed-horizon law
-`P_UE` on `H_L^R` (`P_UE(w)=q_UE(w)/Q_UE`) and its selection information
-`I_UE(w)=-log2 P_UE(w)=log2(Q_UE*B_UE(w))`. With `p=P_UE(G)`, `N_G=|G|` goal
-words and
-`b_min=min_{w in G} 2^{I_UE(w)}=min_{w in G} 1/P_UE(w)=Q_UE*min_{w in G} B_UE(w)`,
+For every goal-bearing scenario, work with the normalized sequential
+fixed-horizon law `q^norm_UE(w)=q_UE(w)/Q_UE` on `H_L^R` (this is the `P_UE`
+column of the tables; when `Q_UE=1` it coincides with the raw sequential weight
+`q_UE(w)`) and its selection information
+`I^norm_UE(w)=-log2 q^norm_UE(w)=log2(Q_UE*B^seq_UE(w))`, where
+`B^seq_UE(w)=prod_t |A(s_t,r_t)|` is the sequential prefix branch product. With
+`p=q^norm_UE(G)`, `N_G=|G|` goal words and
+`b_min=min_{w in G} 2^{I^norm_UE(w)}=min_{w in G} 1/q^norm_UE(w)=Q_UE*min_{w in G} B^seq_UE(w)`,
 the exact identity `N_eff = p*b_min` satisfies `1 <= N_eff <= N_G`,
 equivalently `1/b_min <= p <= N_G/b_min` or
 `log2(1/p) <= log2 b_min <= log2(1/p)+log2 N_G`; a finite corollary of
 Round-1 Theorem 1, no novelty claimed. When `Q_UE=1` (all rows below except
-C13), `b_min` is the raw prefix branch product; when `Q_UE<1` the normalization
-factor is essential:
+C13 and C14), `b_min` is the raw sequential prefix branch product; when
+`Q_UE<1` the normalization factor is essential:
 
-| scenario | p = P_UE | b_min | N_G | exact interval `1/b_min <= p <= N_G/b_min` | c=log2 b_min (bits approx) | I_sel=log2(1/p) (bits approx) | N_eff exact |
+| scenario | p = q^norm_UE | b_min | N_G | exact interval `1/b_min <= p <= N_G/b_min` | c=log2 b_min (bits approx) | I_sel=log2(1/p) (bits approx) | N_eff exact |
 |---|---:|---:|---:|---|---:|---:|---:|
 | path growth L6 | 7/32 | 64 | 35 | `1/64 <= 7/32 <= 35/64` | 6.000000 | 2.192645 | 14 |
 | cycle growth L6 | 11/32 | 512 | 212 | `1/512 <= 11/32 <= 53/128` | 9.000000 | 1.540568 | 176 |
@@ -317,16 +366,23 @@ factor is essential:
 | path priority growth L6 | 7/32 | 32 | 7 | `1/32 <= 7/32 <= 7/32` | 5.000000 | 2.192645 | 7 |
 | cycle priority growth L6 | 11/32 | 32 | 14 | `1/32 <= 11/32 <= 7/16` | 5.000000 | 1.540568 | 11 |
 | C13 early termination (normalized) | 1 | 2 | 2 | `1/2 <= 1 <= 1` | 1.000000 | 0.000000 | 2 |
+| C14 restricted path6 budget5 (normalized) | 1 | 3 | 4 | `1/3 <= 1 <= 4/3` | 1.584963 | 0.000000 | 3 |
 
-All exact sandwich inequalities hold under the normalized definition. The
-generated `selection_accounting` table includes the 20 baseline/local/priority
-scenarios plus all four counterexample budgeted worlds (C10-C13); only C13 has
-`Q_UE<1`. For C13 the normalized data give `p=1`, `b_min=2`, `N_G=2` and
-`N_eff=2`; the raw prefix branch product is `3`, so the raw-product diagnostic
-is `p*B_min=3>N_G=2` (`raw_prefix_product_upper_bound_holds_exact=false`).
-Thus the sandwich is a statement about the normalized law's word probabilities
-(equivalently `b_min=Q_UE*min B_UE`), not about raw prefix products when
-`Q_UE<1`.
+All exact sandwich inequalities hold under the normalized sequential definition.
+The generated `selection_accounting` table includes the 20 baseline/local/
+priority scenarios plus all five counterexample budgeted worlds (C10-C14);
+C13 (`Q_UE=2/3`) and C14 (`Q_UE=1/2`) have `Q_UE<1`. For C13 the normalized
+data give `p=1`, `b_min=2`, `N_G=2` and `N_eff=2`; the raw prefix branch product
+is `3`, so the raw-product diagnostic is `p*B^seq_min=3>N_G=2`
+(`raw_prefix_product_upper_bound_holds_exact=false`). For C14 the normalized
+data give `p=1`, `b_min=3`, `N_G=4`, `N_eff=3` (`1/3 <= 1 <= 4/3`), while the
+raw sequential prefix branch product minimum is `6`, so the raw diagnostic is
+`p*6=6>N_G=4` (also flagged false). Thus the sandwich is a statement about the
+normalized sequential law's word probabilities (equivalently
+`b_min=Q_UE*min B^seq_UE`), not about raw prefix products when `Q_UE<1`; nor
+is it a statement about the raw unrestricted weight `P^raw_UE` or the
+normalized conditional unrestricted law `P^cond_UE` (which coincide with
+`q^norm_UE` only under Theorem 1(4)).
 If a resource budget excludes all goal histories (e.g. total budget `<5`), then
 `p=0` and selection information is infinite: no endogenous scheduler can reach
 the goal without changing the resource model. Local budget 1 raises `p`, hence
@@ -348,9 +404,10 @@ restriction.
 
 *Follow-up audit correction (Theorem 1 part 4, preserved in the record).* A
 later version of part 4 used one event-count ratio
-`rho(w)=prod_t |E(s_t)|/|A(s_t,r_t)|` for both `P_UE` and `P_US` and claimed
-that constant `rho` implies equality with the constant equal to `1/Z_R`. That
-is **false** in two independent ways. (i) `P_US` has both site-count and
+`rho(w)=prod_t |E(s_t)|/|A(s_t,r_t)|` for both `P_UE` and `P_US`, identified the
+raw unrestricted weight with the normalized conditional law, and claimed that
+constant `rho` implies equality with the constant equal to `1/Z_R`. That is
+**false** in three independent ways. (i) `P_US` has both site-count and
 within-site branching: constant event-count `rho_UE` (and even constant
 site-count `rho_site`) does not determine `rho_US`, because the within-site
 factor `|E_{site}|/|A_{site}|` depends on the site chosen by the word.
@@ -361,10 +418,19 @@ products are a sub-probability with completion mass `Q_R<=1`, not necessarily a
 normalized law. **Counterexample early termination** below has constant
 `rho_UE=rho_US=2`, `Z_R=1/3`, `Q_R=2/3`, raw sequential weights `(1/3,1/3)`,
 and conditioned weights `(1/2,1/2)`; normalizing by `Q_R` restores
-`(1/2,1/2)`. The corrected part 4 separates event/site/within-site factors,
-raw versus normalized laws, and the completion mass; the earlier qualification
-**Counterexample 1/2 vs 1/2** remains true under the corrected condition
-(`rho_UE=rho_US=2`, `Q_R=1`, `Z_R=1/2`, both laws `1/2` each).
+`(1/2,1/2)`. (iii) The raw unrestricted weights and the normalized conditional
+unrestricted law are distinct whenever `Z_R<1` (and raw sequential weights and
+normalized sequential weights are distinct whenever `Q_R<1`); since Section 1.1
+defines `P_UE` as a normalized conditional law, substituting that `P_UE` into
+the raw identity `q_UE=P_UE*rho_UE` is invalid. **Counterexample C14 restricted
+path6 horizon/budget 5** below has `Z_UE=Q_UE=1/2`, raw unrestricted
+`P^raw_UE(w)=q_UE(w)=1/6`, normalized conditional `P^cond_UE(w)=1/3` and
+`rho_UE=1`, so the mixed identity would instead assert `1/6=(1/3)*1`. The
+corrected part 4 separates event/site/within-site factors, raw versus
+normalized objects (`P^raw`, `P^cond`, `q`, `q/Q`), and the completion masses
+`Z`, `Q`; the earlier qualification **Counterexample 1/2 vs 1/2** remains true
+under the corrected condition (`rho_UE=rho_US=2`, `Q_R=1`, `Z_R=1/2`, both laws
+`1/2` each).
 
 ### Theorem 1 (Additive resource accounting preserves feasibility and the feasible causal quotient; it does not restrict selection laws)
 
@@ -397,44 +463,61 @@ affordable at `r` iff `r >= c(e)`, and firing it sends `(s,r)` to
    base trace class is wholly feasible or wholly infeasible. Fixed-horizon
    `P_UH` and `P_UC` over feasible words therefore equal the unrestricted `P_UH`
    and `P_UC` conditioned (re-normalised) on the feasible slice.
-4. *(Qualification: `P_UE`/`P_US` are not restrictions; exact condition.)*
-   Fixed-horizon `P_UE` and `P_US` under sequential resource-feasible selection
-   are **not** in general the unrestricted laws conditioned on the feasible
-   slice. For a base prefix state `s` write `E(s)` for the unrestricted enabled
-   events and `A(s,r)` for the affordable enabled subset; write `S(s)` for the
-   set of sites with at least one event in `E(s)` and `S_A(s,r)` for sites with
-   at least one event in `A(s,r)`; for an event `e` at site `sigma(e)` write
-   `E_e(s)` and `A_e(s,r)` for enabled/affordable events at that site. Let
-   `H_L^R` be the resource-legal length-`L` words (equal to the feasible slice)
-   and let `P_UE`, `P_US` be the unrestricted per-word weights. For
-   `w=e_0...e_{L-1} in H_L^R` with base prefix states `s_t` and budgeted prefix
-   states `(s_t,r_t)`, define the sequential per-word weights
-   `q_UE(w)=prod_t 1/|A(s_t,r_t)|`,
-   `q_US(w)=prod_t 1/(|S_A(s_t,r_t)|*|A_{e_t}(s_t,r_t)|)`,
-   and completion masses `Q_UE=sum_w q_UE(w)`, `Q_US=sum_w q_US(w)` over
-   `w in H_L^R`. These are the probabilities that the sequential process
-   reaches horizon `L`; `Q<1` exactly when positive probability terminates
-   early at a prefix with `A=empty`. Let
-   `rho_UE(w)=prod_t |E(s_t)|/|A(s_t,r_t)|`,
-   `rho_site(w)=prod_t |S(s_t)|/|S_A(s_t,r_t)|`,
-   `rho_within(w)=prod_t |E_{e_t}(s_t)|/|A_{e_t}(s_t,r_t)|`,
-   `rho_US(w)=rho_site(w)*rho_within(w)`, and let
-   `Z_UE=sum_w P_UE(w)`, `Z_US=sum_w P_US(w)` over `w in H_L^R`.
+4. *(Qualification: `P_UE`/`P_US` are not restrictions; raw/normalized
+   identities and exact condition.)* Fixed-horizon `P_UE` and `P_US` under
+   sequential resource-feasible selection are **not** in general the
+   unrestricted laws conditioned on the feasible slice. Let `H_L^R` be the
+   resource-legal length-`L` words (equal to the feasible slice). For a base
+   prefix state `s_t` write `E_t=E(s_t)` for the unrestricted enabled events and
+   `A_t=A(s_t,r_t)` for the affordable enabled subset; write `S_t` and `S_A,t`
+   for the corresponding enabled/affordable site sets, and `E_{e,t}` and
+   `A_{e,t}` for the enabled/affordable events at the site of the symbol `e_t`
+   of `w=e_0...e_{L-1}`. For `w in H_L^R` define:
 
-   Then `q_UE(w)=P_UE(w)*rho_UE(w)` and
-   `q_US(w)=P_US(w)*rho_US(w)` for every feasible word. Consequently:
+   - *raw unrestricted per-word weights* (subprobability on the feasible slice)
+     `P^raw_UE(w)=prod_t 1/|E_t|`,
+     `P^raw_US(w)=prod_t 1/(|S_t|*|E_{e_t,t}|)`, with unrestricted completion
+     masses `Z_UE=sum_{w in H_L^R} P^raw_UE(w)`,
+     `Z_US=sum_{w in H_L^R} P^raw_US(w)` (each `<=1`; equal to `1` when the
+     unrestricted selection reaches horizon `L` on every branch);
+   - *normalized conditional unrestricted laws* on the feasible slice
+     `P^cond_UE(w)=P^raw_UE(w)/Z_UE`, `P^cond_US(w)=P^raw_US(w)/Z_US`
+     (`Z_L>0`);
+   - *raw sequential (budgeted) subprobability weights*
+     `q_UE(w)=prod_t 1/|A_t|`,
+     `q_US(w)=prod_t 1/(|S_A,t|*|A_{e_t,t}|)`, with completion masses
+     `Q_UE=sum_w q_UE(w)`, `Q_US=sum_w q_US(w)` (`<=1`);
+   - *normalized sequential fixed-horizon laws* `q^norm_UE(w)=q_UE(w)/Q_UE`,
+     `q^norm_US(w)=q_US(w)/Q_US` (`Q_L>0`);
+   - *ratio products* `rho_UE(w)=prod_t |E_t|/|A_t|`
+     (`=q_UE(w)/P^raw_UE(w)`), `rho_site(w)=prod_t |S_t|/|S_A,t|`,
+     `rho_within(w)=prod_t |E_{e_t,t}|/|A_{e_t,t}|`,
+     `rho_US(w)=rho_site(w)*rho_within(w)` (`=q_US(w)/P^raw_US(w)`).
 
-   (a) *(Raw per-word weights.)* `q_L(w)=P_L(w)/Z_L` for every feasible `w`
-   **iff** `rho_L(w)=1/Z_L` identically on `H_L^R`. Because
-   `Q_L=sum_w q_L(w)`, this implies `Q_L=1`; equivalently raw equality holds
-   iff the relevant `rho_L` is constant and `Q_L=1` (the constant is then
-   `1/Z_L`).
+   Then for every feasible `w`:
 
-   (b) *(Normalized fixed-horizon law.)* When `Q_L>0`, the normalized
-   sequential law `q_L(w)/Q_L` equals the conditioned unrestricted law
-   `P_L(w)/Z_L` for every feasible `w` **iff** `rho_L(w)` is constant over
-   `H_L^R`. The constant is then `Q_L/Z_L` (equal to `1/Z_L` only when
-   `Q_L=1`), and `Q_L=rho_L Z_L`.
+   - *(Raw identity.)* `q_UE(w)=P^raw_UE(w)*rho_UE(w)` and
+     `q_US(w)=P^raw_US(w)*rho_US(w)`.
+   - *(Normalized identity.)* For `L=UE,US` with `Q_L>0` and `Z_L>0`,
+     `q^norm_L(w)=P^cond_L(w)*rho_L(w)*(Z_L/Q_L)`; equivalently
+     `q_L(w)/Q_L=(P^raw_L(w)/Z_L)*rho_L(w)*(Z_L/Q_L)=P^raw_L(w)*rho_L(w)/Q_L`,
+     hence `q^norm_L(w)/P^cond_L(w)=rho_L(w)*Z_L/Q_L`.
+
+   Consequently:
+
+   (a) *(Raw sequential equals conditioned unrestricted.)* `q_L(w)=P^cond_L(w)`
+   for every feasible `w` **iff** `rho_L(w)=1/Z_L` identically on `H_L^R`.
+   Because `Q_L=sum_w q_L(w)`, this implies `Q_L=1`; equivalently raw
+   sequential equality with the conditioned law holds iff the relevant `rho_L`
+   is constant and `Q_L=1` (the constant is then `1/Z_L`). Raw sequential
+   equality with the raw unrestricted weight, `q_L(w)=P^raw_L(w)`, holds iff
+   `rho_L(w)=1` identically (then `Q_L=Z_L`, not necessarily `1`).
+
+   (b) *(Normalized sequential equals conditioned unrestricted.)* When `Q_L>0`
+   and `Z_L>0`, `q_L(w)/Q_L=P^cond_L(w)` for every feasible `w` **iff**
+   `rho_L(w)` is constant over `H_L^R`. The constant is then `Q_L/Z_L` (equal
+   to `1/Z_L` only when `Q_L=1`, and equal to `1` when `Q_L=Z_L`), and
+   `Q_L=rho_L Z_L`.
 
    The conditions are separate for `L=UE` and `L=US`: `rho_UE` is the
    event-count product, while `rho_US` additionally contains the site-count and
@@ -442,24 +525,60 @@ affordable at `r` iff `r >= c(e)`, and firing it sends `(s,r)` to
    imply constant `rho_US`, because `rho_within` depends on the site chosen by
    the word. An affordable-set change (`A(s,r)` strictly contained in `E(s)` at
    some prefix) makes the affected factors `>1`, but neither constancy nor
-   equality follows automatically. Four exact witnesses delimit the statement:
+   equality follows automatically. Five exact witnesses delimit the statement
+   (in the bullets below, `P_UE`/`P_US` denote the normalized sequential
+   fixed-horizon laws unless superscripted; raw objects are written with
+   `^raw` or `q`):
 
-   - **C10 (1/6 vs 1/5):** `Q_UE=Q_US=1`, `rho_UE=rho_US` nonconstant (`1` on
-     cheap-first feasible words, `3/2` on expensive-first); budgeted
+   - **C10 (1/6 vs 1/5):** `Q_UE=Q_US=1`, `Z_UE=Z_US=5/6`,
+     `rho_UE=rho_US` nonconstant (`1` on cheap-first feasible words, `3/2` on
+     expensive-first); normalized sequential goal probabilities
      `P_UE=P_US=1/6 != 1/5` conditioned (`P_UH=P_UC=1/5`).
    - **C11 (1/2 vs 1/2):** `Q_UE=Q_US=1`, `Z_UE=Z_US=1/2`,
      `rho_UE=rho_US=2` constant; raw and normalized sequential laws both assign
      `1/2` to `ac,bc`, matching conditioned; an affordable-set change is not
      sufficient for a discrepancy.
-   - **C12 (site branching):** `Q=1`, `rho_UE=3/2` constant and `rho_site=1`
-     constant, but `rho_within` is `2` on `a` and `1` on `c`, so `rho_US` is
-     `2` vs `1`; budgeted `P_US` gives `(1/2,1/2)` to `{a,c}` while conditioned
-     gives `(1/3,2/3)`, whereas `P_UE` agrees at `(1/2,1/2)`.
+   - **C12 (site branching):** `Q=1`, `Z_UE=2/3`, `Z_US=3/4`, `rho_UE=3/2`
+     constant and `rho_site=1` constant, but `rho_within` is `2` on `a` and `1`
+     on `c`, so `rho_US` is `2` vs `1`; budgeted `P_US` gives `(1/2,1/2)` to
+     `{a,c}` while conditioned gives `(1/3,2/3)`, whereas `P_UE` agrees at
+     `(1/2,1/2)`.
    - **C13 (early termination):** `Q_UE=Q_US=2/3<1`, `Z_UE=Z_US=1/3`,
      `rho_UE=rho_site=rho_US=2` constant (so `rho=Q/Z`, not `1/Z=3`); raw
      sequential weights `(1/3,1/3)` differ from conditioned `(1/2,1/2)`, while
      normalized sequential weights `(1/2,1/2)` match conditioned; `c` first
-     leaves budget `0` and terminates at length `1` with mass `1/3`.
+     leaves budget `0` and terminates at length `1` with mass `1/3`. For
+     `w=ab`, the raw identity is `q_UE=1/3=P^raw_UE*rho_UE=(1/6)*2` and the
+     normalized identity is
+     `q^norm_UE=1/2=P^cond_UE*rho_UE*(Z/Q)=(1/2)*2*(1/2)`.
+   - **C14 (restricted path6 horizon/budget 5):** restrict the path6
+     growth-only world to the declared action subset
+     `{catalyze_3, grow_0, grow_2, nucleate_1, role_2, role_4}` at horizon `5`
+     with unit additive budget `5`; the unrestricted reference is the same
+     restricted action-subset world without the budget. The restricted world
+     has four legal length-5 goal words; dead-end prefixes
+     (`nucleate_1,grow_0,grow_2` and `nucleate_1,grow_2,grow_0`) carry mass
+     `1/2`, so `Z_UE=Z_US=1/2`. Unit
+     budget `5` never binds before horizon `5`, so `A_t=E_t` on every feasible
+     prefix, `Q_UE=Q_US=1/2`, and `rho_UE=rho_site=rho_within=rho_US=1` on
+     every feasible word. Raw UE weights are the multiset
+     `{1/6,1/6,1/12,1/12}`, normalized sequential and conditioned weights
+     `{1/3,1/3,1/6,1/6}`, and raw US weights `{1/4,1/8,1/16,1/16}` with
+     normalized/conditioned US `{1/2,1/4,1/8,1/8}`. For a raw-`1/6` UE word `w`,
+     the named identities read
+     `q_UE=1/6=P^raw_UE*rho_UE=(1/6)*1` and
+     `q^norm_UE=1/3=P^cond_UE*rho_UE*(Z_UE/Q_UE)=(1/3)*1*(1/2)/(1/2)`; reading
+     `P` as the normalized conditional value `1/3` in the raw identity would
+     instead give the false `1/6=(1/3)*1`. Constant `rho=1=Q/Z` makes
+     normalized sequential equal conditioned even though `Q=Z=1/2<1`; raw
+     sequential differs from conditioned because `Z<1` (not because `Q<1`).
+     Raw and normalized identities hold for every feasible word (exact data:
+     `data/e3_results.json` `restricted_path6_budget5_counterexample`;
+     independently checked by `check_e3.py` and `test_e3.py`).
+
+   In particular, the identities are stated between matching conventions
+   (`q_L` with `P^raw_L`, or `q_L/Q_L` with `P^cond_L`); mixing `P^cond` into
+   the raw identity is invalid whenever `Z_L/Q_L != 1` or `Z_L != 1`.
 
    No Lean theorem asserts selection-law restriction; Round-3 `Round3Lean.lean`
    proves only the narrower feasibility/endpoint/cost/remaining-budget quotient
@@ -474,18 +593,25 @@ word from `(s,R)` with remaining budget `R-C(w)`. (3) A base diamond at a prefix
 state of a feasible word has combined cost at most the remaining budget, so it
 remains a resource diamond; conversely every resource diamond is a base diamond.
 Trace invariance of cost partitions base trace classes into wholly feasible and
-wholly infeasible classes. (4) Both `q` and `P` factor over prefixes. For UE,
-`q_UE(w)/P_UE(w)=rho_UE(w)`; for US,
-`q_US(w)/P_US(w)=rho_site(w)*rho_within(w)=rho_US(w)`. Multiplying by `P` and
-summing gives `Q_L=sum_w P_L(w)*rho_L(w)` over `H_L^R`. Raw equality
-`q_L(w)=P_L(w)/Z_L` on every feasible word is equivalent to `rho_L=1/Z_L`;
-summing then forces `Q_L=1`. Normalized equality `q_L(w)/Q_L=P_L(w)/Z_L` is
-equivalent to `rho_L/Q_L=1/Z_L`, i.e. `rho_L` constant with value `Q_L/Z_L`;
-summing that constant times `P_L` over `H_L^R` gives `Q_L` automatically.
-Constant `rho_UE` only controls the event-uniform law; `P_US` needs the separate
-site and within-site products `rho_site` and `rho_within`. Early termination is
-exactly `Q_L<1`: **C13** shows constant `rho` with `Q<1` leaves raw weights
-unequal while normalized weights agree. QED.
+wholly infeasible classes. (4) Both `q` and `P^raw` factor over prefixes. For
+UE, `q_UE(w)/P^raw_UE(w)=rho_UE(w)`; for US,
+`q_US(w)/P^raw_US(w)=rho_site(w)*rho_within(w)=rho_US(w)`, giving the raw
+identities. Dividing by `Q_L` and writing `P^cond_L=P^raw_L/Z_L` gives
+`q^norm_L(w)=q_L(w)/Q_L=(P^raw_L(w)*rho_L(w))/Q_L
+=P^cond_L(w)*rho_L(w)*(Z_L/Q_L)`, the normalized identity. Summing over
+`H_L^R` gives `Q_L=sum_w P^raw_L(w)*rho_L(w)` and
+`Q_L=sum_w P^cond_L(w)*rho_L(w)*Z_L`. Raw equality `q_L(w)=P^cond_L(w)` on
+every feasible word is equivalent to `rho_L=1/Z_L`; summing then forces
+`Q_L=1`. Raw equality `q_L(w)=P^raw_L(w)` is equivalent to `rho_L=1` (so
+`Q_L=Z_L`). Normalized equality `q_L(w)/Q_L=P^cond_L(w)` is equivalent to
+`rho_L/Q_L=1/Z_L`, i.e. `rho_L` constant with value `Q_L/Z_L`; summing that
+constant times `P^cond_L` or `P^raw_L` gives `Q_L` automatically. Constant
+`rho_UE` only controls the event-uniform law; `P_US` needs the separate site
+and within-site products `rho_site` and `rho_within`. Early termination is
+exactly `Q_L<1`: **C13** shows constant `rho` with `Q<1` leaves raw sequential
+weights unequal to conditioned while normalized weights agree; **C14** shows
+that even with `rho=1` and `Q=Z=1/2` the raw unrestricted weight `1/6` differs
+from the conditional `1/3`, so the named conventions must not be mixed. QED.
 
 *Boundary.* The theorem needs order-independent additive accounting. If the
 resource update depends on order (`a:r:=r+1`, `b:r:=2r`) both orders can remain
@@ -497,8 +623,10 @@ word is excluded; they do not test heterogeneous-cost restriction of
 `P_UE`/`P_US`, which **C10** refutes. **C11** shows an affordable-set change
 need not change the conditioned law; **C12** shows even constant event-count
 and site-count ratios do not determine `P_US` because the within-site factor is
-site-dependent; **C13** shows constant `rho` with early-termination mass
-`Q<1` separates raw from normalized equality. The exact conditions are
+site-dependent; **C13** shows constant `rho` with early-termination mass `Q<1`
+separates raw from normalized sequential equality; **C14** shows the raw
+unrestricted/normalized conditional distinction with `Z=Q=1/2`, `rho=1`, raw
+UE `1/6` vs normalized `1/3`. The exact identities and conditions are
 Theorem 1(4)(a)-(b).
 
 ### Theorem 2 (Serialising the scheduler degenerates causal equivalence)
@@ -526,42 +654,49 @@ L5/L6 has the unique word `disrupt_0^L` and zero goal probability.
 
 For any finite resource-constrained world at fixed horizon `L`, let `H_L^R` be
 the set of legal length-`L` words, `q_UE(w)=prod_t 1/|A(s_t,r_t)|` the raw
-sequential UE weights, `Q_UE=sum_{w in H_L^R} q_UE(w)>0` the completion mass,
-and `P_UE(w)=q_UE(w)/Q_UE` the normalized fixed-horizon law on `H_L^R`. For
+sequential UE subprobability weights, `Q_UE=sum_{w in H_L^R} q_UE(w)>0` the
+completion mass, and `q^norm_UE(w)=q_UE(w)/Q_UE` the normalized sequential
+fixed-horizon law on `H_L^R` (this is the `P_UE` column of the tables). For
 `w in H_L^R` define
-`I_UE(w)=-log2 P_UE(w)=log2(Q_UE*B_UE(w))`, where
-`B_UE(w)=prod_t |A(s_t,r_t)|` is the raw prefix branch product. Let `G_R` be
-the goal subset of `H_L^R`, `N_G=|G_R|`, and `p=P_UE(G_R)`. If `p>0`, define
-`b_min=min_{w in G_R} 2^{I_UE(w)}=min_{w in G_R} 1/P_UE(w)
-=Q_UE*min_{w in G_R} B_UE(w)`. Then any scheduler distribution `Q` on `H_L^R`
-with `Q(G_R)=1` has `D_KL(Q||P_UE) >= log2(1/p)`, and
+`I^norm_UE(w)=-log2 q^norm_UE(w)=log2(Q_UE*B^seq_UE(w))`, where
+`B^seq_UE(w)=prod_t |A(s_t,r_t)|` is the sequential prefix branch product. Let
+`G_R` be the goal subset of `H_L^R`, `N_G=|G_R|`, and `p=q^norm_UE(G_R)`. If
+`p>0`, define
+`b_min=min_{w in G_R} 2^{I^norm_UE(w)}=min_{w in G_R} 1/q^norm_UE(w)
+=Q_UE*min_{w in G_R} B^seq_UE(w)`. Then any scheduler distribution `Q` on
+`H_L^R` with `Q(G_R)=1` has `D_KL(Q||q^norm_UE) >= log2(1/p)`, and
 `log2(1/p) <= c <= log2(1/p)+log2 N_G`, where
-`c=min_{w in G_R} I_UE(w)=log2 b_min`; exact certificate
+`c=min_{w in G_R} I^norm_UE(w)=log2 b_min`; exact certificate
 `1 <= p*b_min <= N_G` with `N_eff=p*b_min`. If `G_R` is empty, `p=0`, the
 lower bound is infinite, and no admissible scheduler succeeds without changing
 the resource model.
 
-*Raw-product scope boundary.* When `Q_UE=1`, `b_min=min_{w in G_R} B_UE(w)`
-and the theorem reduces to the Round-1 raw branch-product certificate. When
-`Q_UE<1`, `I_UE(w)=log2 Q_UE + log2 B_UE(w)` differs from the raw prefix
-`log2 B_UE(w)` by `log2 Q_UE<0`; substituting raw `B_min` for `b_min` can
-violate the upper bound. C13 is the exact witness: `Q_UE=2/3`,
-`B_UE(ab)=B_UE(ba)=3`, normalized `P_UE(ab)=P_UE(ba)=1/2`, so `p=1`,
-`b_min=2`, `N_G=2` and `1<=p*b_min=2<=2`; raw `B_min=3` instead gives
-`p*3=3>2`. The implementation reports both quantities and flags the raw-product
-bound (`raw_prefix_product_upper_bound_holds_exact`).
+*Raw-product scope boundary.* When `Q_UE=1`, `q^norm_UE=q_UE` and
+`b_min=min_{w in G_R} B^seq_UE(w)`, so the theorem reduces to the Round-1 raw
+branch-product certificate. When `Q_UE<1`, `I^norm_UE(w)=log2 Q_UE +
+log2 B^seq_UE(w)` differs from the raw prefix `log2 B^seq_UE(w)` by
+`log2 Q_UE<0`; substituting raw `B^seq_min` for `b_min` can violate the upper
+bound. C13 and C14 are exact witnesses: for C13, `Q_UE=2/3`,
+`B^seq_UE(ab)=B^seq_UE(ba)=3`, normalized `q^norm_UE(ab)=q^norm_UE(ba)=1/2`,
+so `p=1`, `b_min=2`, `N_G=2` and `1<=p*b_min=2<=2`, while raw `B^seq_min=3`
+gives `p*3=3>2`; for C14, `Q_UE=1/2`, `B^seq_min=6`, `q^norm_UE` has maximum
+`1/3`, so `p=1`, `b_min=3`, `N_G=4` and `1<=p*b_min=3<=4`, while raw
+`B^seq_min=6` gives `p*6=6>4`. The implementation reports both quantities and
+flags the raw-product bound (`raw_prefix_product_upper_bound_holds_exact`).
+Note also that `B^seq_UE` is the *sequential* branch product `prod |A|`, not the
+unrestricted `B^raw_UE=prod |E|`; Theorem 3 concerns `q^norm_UE`, not `P^raw_UE`.
 
 *Proof.* Conditioning on `G_R` gives the KL lower bound. Since
-`p = sum_{w in G_R} P_UE(w) = sum_{w in G_R} 2^{-I_UE(w)}` and
-`c = min_{w in G_R} I_UE(w)`, every goal word has `2^{-I_UE(w)} <= 2^{-c}`
-while the minimising word contributes `2^{-c}`; hence
-`2^{-c} <= p <= N_G 2^{-c}`, equivalently `1 <= p*b_min <= N_G` with
-`b_min = 2^c = min_{w in G_R} 1/P_UE(w)=Q_UE*min_{w in G_R} B_UE(w)`.
+`p = sum_{w in G_R} q^norm_UE(w) = sum_{w in G_R} 2^{-I^norm_UE(w)}` and
+`c = min_{w in G_R} I^norm_UE(w)`, every goal word has
+`2^{-I^norm_UE(w)} <= 2^{-c}` while the minimising word contributes `2^{-c}`;
+hence `2^{-c} <= p <= N_G 2^{-c}`, equivalently `1 <= p*b_min <= N_G` with
+`b_min = 2^c = min_{w in G_R} 1/q^norm_UE(w)=Q_UE*min_{w in G_R} B^seq_UE(w)`.
 Taking `log2` gives `log2(1/p) <= c <= log2(1/p)+log2 N_G`. For the reproduced
 path growth L6 values (`p=7/32`, `Q_UE=1`, `b_min=64`, `N_G=35`) this reads
 `1/64 <= 7/32 <= 35/64`. This is the finite Round-1 selection bound applied
-to the normalized resource-restricted history law; no novelty is claimed for
-the KL identity.
+to the normalized sequential resource-restricted history law; no novelty is
+claimed for the KL identity.
 
 ### Counterexamples (ordinary language, exact witnesses)
 
@@ -610,27 +745,29 @@ the KL identity.
   scheduling laws by restriction."** False. Take four independent one-shot
   events `a,b,c,d` on four sites with additive costs `1,1,2,2`, initial budget
   `R=3`, horizon `L=2`, target = both cheap sites `a,b` active. Under sequential
-  budgeted selection (`P_UE`; `P_US` coincides here because each site has one
+  budgeted selection (`q^norm_UE`, equal to the raw `q_UE` here because
+  `Q=1`; `q^norm_US` coincides for the same reason and each site has one
   event), the first event is uniform over all four: with probability `1/2` a
   cheap event fires, leaving budget `2` and all three remaining events
   affordable, so the second cheap event has probability `1/3`; hence the target
   probability is `1/2 * 1/3 = 1/6`. If an expensive event fires first, remaining
   budget `1` leaves only the two cheap events affordable, so the target is
-  unreachable. Under unrestricted `P_UE` there are `4*3=12` equally likely
-  ordered pairs (each `1/12`); the feasible slice of total cost at most `3` has
-  `10` words (only the two expensive-expensive orders are excluded), of which
-  `2` are the cheap-cheap orders; conditioning on that slice gives `2/10 = 1/5`.
-  The weights already differ per feasible word: cheap-first feasible words have
-  budgeted weight `1/12`, expensive-first feasible words have `1/8`
-  (`1/4 * 1/2`), whereas conditioned unrestricted gives every feasible word
-  `1/10`. Thus **Counterexample 1/6 vs 1/5**: budgeted `P_UE = 1/6` is not
-  equal to `1/5` (conditioned unrestricted `P_UE`; identically for `P_US`),
-  while budgeted `P_UH = P_UC = 1/5` equals the conditioned unrestricted
-  values, confirming the narrower Theorem 1(3). Here `Q_UE=Q_US=1`,
-  `Z_UE=Z_US=5/6` and `rho_UE=rho_US` is `1` on cheap-first feasible words and
-  `3/2` on expensive-first (both nonconstant), so raw and normalized
-  sequential laws both differ from conditioned (Theorem 1(4)(a)-(b)). Exact
-  data: `data/e3_results.json`
+  unreachable. In the unrestricted world the raw `P^raw_UE` weights give
+  `4*3=12` equally likely ordered pairs (each `1/12`, `Z_UE=1`); the feasible
+  slice of total cost at most `3` has `10` words (only the two
+  expensive-expensive orders are excluded), of which `2` are the cheap-cheap
+  orders; conditioning on that slice (`P^cond_UE`) gives `2/10 = 1/5`. The raw
+  weights already differ per feasible word: cheap-first feasible words have
+  budgeted `q_UE=1/12`, expensive-first feasible words have `1/8`
+  (`1/4 * 1/2`), whereas the normalized conditional unrestricted law gives
+  every feasible word `1/10`. Thus **Counterexample 1/6 vs 1/5**: budgeted
+  `P_UE=1/6` is not equal to `1/5` (conditioned unrestricted `P^cond_UE`;
+  identically for `P_US`), while budgeted `P_UH = P_UC = 1/5` equals the
+  conditioned unrestricted values, confirming the narrower Theorem 1(3). Here
+  `Q_UE=Q_US=1`, `Z_UE=Z_US=5/6` and `rho_UE=rho_US` is `1` on cheap-first
+  feasible words and `3/2` on expensive-first (both nonconstant), so raw and
+  normalized sequential laws both differ from conditioned (Theorem 1(4)(a)-(b)).
+  Exact data: `data/e3_results.json`
   `additive_budget_law_restriction_counterexample`; independently checked by
   `check_e3.py` (including literal word and class enumeration) and `test_e3.py`.
 - **C11 — Counterexample 1/2 vs 1/2: "A change in the affordable set necessarily
@@ -643,15 +780,17 @@ the KL identity.
   the unrestricted enabled set is `{c,d}`, but remaining budget `1` removes the
   continuation `d` from each branch, leaving only `c` affordable. Thus the
   affordable set changes on every branch. Unrestricted horizon-2 words are
-  `ac,ad,bc,bd` with `P_UE=P_US=1/4` each. Sequential budgeted `P_UE=P_US`
-  assigns `1/2` to each of the two remaining words `ac,bc`. The feasible slice
-  (total cost `<=2`) is exactly `{ac,bc}`, with unrestricted mass `Z_R=1/2`;
-  conditioning the unrestricted law on that slice gives `(1/4)/(1/2)=1/2` to
-  each word. Hence both laws assign probability `1/2` each to the remaining
-  words despite the affordable-set change (`TV=0`). Under the corrected
-  condition, `Q_UE=Q_US=1`, `Z_UE=Z_US=1/2`, `rho_UE=rho_US=2` (with
-  `rho_site=2`, `rho_within=1`), so `rho=1/Z=2` and raw as well as normalized
-  sequential weights both coincide with conditioned. Contrast C10 (nonconstant
+  `ac,ad,bc,bd` with raw `P^raw_UE=P^raw_US=1/4` each (`Z=1`). Sequential
+  budgeted `q_UE=q_US=q^norm_UE=q^norm_US` assigns `1/2` to each of the two
+  remaining words `ac,bc`. The feasible slice (total cost `<=2`) is exactly
+  `{ac,bc}`, with unrestricted mass `Z_R=1/2`; conditioning the unrestricted law
+  on that slice gives `(1/4)/(1/2)=1/2` to each word. Hence both laws assign
+  probability `1/2` each to the remaining words despite the affordable-set
+  change (`TV=0`). Under the corrected condition, `Q_UE=Q_US=1`,
+  `Z_UE=Z_US=1/2`, `rho_UE=rho_US=2` (with `rho_site=2`, `rho_within=1`), so
+  `rho=1/Z=2` and raw as well as normalized sequential weights both coincide
+  with conditioned; e.g. the raw identity is
+  `q_UE(ac)=1/2=P^raw_UE(ac)*rho_UE=(1/4)*2`. Contrast C10 (nonconstant
   `rho` `1` vs `3/2`, `Q=1`, differs), C12 (constant `rho_UE=3/2` and
   `rho_site=1` but nonconstant `rho_US=2` vs `1`, so `P_US` differs), and C13
   (constant `rho=2` but `Q=2/3<1`, so raw weights differ while normalized
@@ -663,47 +802,88 @@ the KL identity.
   site `0` have events `a` (cost `1`) and `b` (cost `2`), mutually exclusive
   (`a:0->1`, `b:0->2`, enabled only at site 0 value `0`), and let site `1` have
   one event `c` (cost `1`, `c:0->1`). Initial state `(0,0)`, budget `R=1`,
-  horizon `L=1`, goal = `a` fired. Unrestricted `E={a,b,c}` with `P_UE` weights
-  `1/3` each; enabled sites are `{0,1}` with site 0 holding two events and site
-  1 one, so `P_US` weights are `a=1/4, b=1/4, c=1/2`. The feasible slice
-  `{a,c}` has `Z_UE=2/3` and `Z_US=3/4`, giving conditioned weights `P_UE`
-  `(1/2,1/2)` and `P_US` `(1/3,2/3)`. Budgeted `A={a,c}` on sites `{0,1}` has
-  raw sequential weights `q_UE=(1/2,1/2)` and `q_US=(1/2,1/2)` with `Q=1`. At
-  the single prefix `rho_UE=|E|/|A|=3/2` constant and `rho_site=|S|/|S_A|=1`
-  constant, but `rho_within(a)=|E_0|/|A_0|=2/1=2` while
-  `rho_within(c)=1/1=1`; hence `rho_US` is `2` on `a` and `1` on `c`, and
-  `q_US(w)=P_US(w)*rho_US(w)` gives `(1/2,1/2)` vs conditioned `(1/3,2/3)`.
-  `P_UE` agrees at `(1/2,1/2)` because `rho_UE=3/2=1/Z_UE` is constant with
-  `Q=1`. Thus a constant event-count or site-count ratio is not enough for
-  `P_US`; the within-site factor is load-bearing (TV(P_US)=1/6). Exact data:
-  `data/e3_results.json` `site_branching_law_ratio_counterexample`;
-  independently checked by `check_e3.py` (literal words plus direct ratio
-  recomputation) and `test_e3.py`.
+  horizon `L=1`, goal = `a` fired. Unrestricted `E={a,b,c}` gives raw
+  `P^raw_UE` weights `1/3` each; enabled sites are `{0,1}` with site 0 holding
+  two events and site 1 one, so raw `P^raw_US` weights are
+  `a=1/4, b=1/4, c=1/2`. The feasible slice `{a,c}` has `Z_UE=2/3` and
+  `Z_US=3/4`, giving normalized conditional weights `P^cond_UE` `(1/2,1/2)`
+  and `P^cond_US` `(1/3,2/3)`. Budgeted `A={a,c}` on sites `{0,1}` has raw
+  sequential weights `q_UE=(1/2,1/2)` and `q_US=(1/2,1/2)` with `Q=1` (so the
+  normalized sequential weights coincide with them). At the single prefix
+  `rho_UE=|E|/|A|=3/2` constant and `rho_site=|S|/|S_A|=1` constant, but
+  `rho_within(a)=|E_0|/|A_0|=2/1=2` while `rho_within(c)=1/1=1`; hence
+  `rho_US` is `2` on `a` and `1` on `c`, and
+  `q_US(w)=P^raw_US(w)*rho_US(w)` gives `(1/2,1/2)` vs conditioned
+  `(1/3,2/3)`. `q^norm_UE` agrees at `(1/2,1/2)` because
+  `rho_UE=3/2=1/Z_UE` is constant with `Q=1`. Thus a constant event-count or
+  site-count ratio is not enough for `P_US`; the within-site factor is
+  load-bearing (TV(P_US)=1/6). Exact data: `data/e3_results.json`
+  `site_branching_law_ratio_counterexample`; independently checked by
+  `check_e3.py` (literal words plus direct ratio recomputation) and
+  `test_e3.py`.
 - **C13 — Counterexample early termination: "Constant `rho` suffices for raw
   sequential equality, and its value is `1/Z_R`."** False. Take three
   independent one-shot events `a,b` (cost `1` each) and `c` (cost `2`) on
   sites `0,1,2`, initial `(0,0,0)`, budget `R=2`, horizon `L=2`, goal = both
   cheap sites `a,b` active. Unrestricted length-2 words are the six ordered
-  pairs of distinct events, each `P_UE=P_US=1/6`; the feasible slice
-  `{ab,ba}` has `Z_UE=Z_US=1/3` and conditioned weights `(1/2,1/2)`. In the
-  budgeted world all three events are initially affordable; after `a` (or
-  `b`), remaining budget `1` leaves `E={b,c}` but `A={b}` (or `{a}`), so raw
-  weights are `q(ab)=q(ba)=1/3`. If `c` fires first, budget is `0` while `a,b`
-  remain enabled but unaffordable, so the sequential process terminates at
-  length `1` with mass `1/3`; completion mass `Q_UE=Q_US=2/3<1`. On `{ab,ba}`
-  the ratios are `rho_UE=rho_site=rho_US=2` constant (`rho_within=1`), but
-  `1/Z=3`, and the constant equals `Q/Z=(2/3)/(1/3)=2`. Raw weights
-  `(1/3,1/3)` differ from conditioned `(1/2,1/2)`; normalizing `q/Q` gives
-  `(1/2,1/2)`, which equals conditioned. Thus constant `rho` does not give raw
-  equality unless `Q=1`, and the constant is `Q/Z`, not `1/Z`; a fixed-horizon
-  sequential law must state whether it is normalized by `Q`. For the normalized
-  selection sandwich, `p=1`, `b_min=min 1/P_UE(w)=2` and `N_G=2`, so
-  `1<=p*b_min=2<=2` holds; the raw prefix branch-product min is `3` and
-  `p*3=3>2`, showing exactly why Theorem 3 uses normalized `I_UE(w)` and
-  `b_min=Q_UE*B_min`. Exact data:
+  pairs of distinct events, each with raw `P^raw_UE=P^raw_US=1/6` (`Z=1`);
+  the feasible slice `{ab,ba}` has `Z_UE=Z_US=1/3` and normalized conditional
+  weights `(1/2,1/2)`. In the budgeted world all three events are initially
+  affordable; after `a` (or `b`), remaining budget `1` leaves `E={b,c}` but
+  `A={b}` (or `{a}`), so raw sequential weights are `q(ab)=q(ba)=1/3`. If `c`
+  fires first, budget is `0` while `a,b` remain enabled but unaffordable, so
+  the sequential process terminates at length `1` with mass `1/3`; completion
+  mass `Q_UE=Q_US=2/3<1`. On `{ab,ba}` the ratios are
+  `rho_UE=rho_site=rho_US=2` constant (`rho_within=1`), but `1/Z=3`, and the
+  constant equals `Q/Z=(2/3)/(1/3)=2`. Raw sequential weights `(1/3,1/3)`
+  differ from conditioned `(1/2,1/2)`; normalizing `q/Q` gives `(1/2,1/2)`,
+  which equals conditioned. For `w=ab`, the raw identity reads
+  `q_UE=1/3=P^raw_UE*rho_UE=(1/6)*2` and the normalized identity reads
+  `q^norm_UE=1/2=P^cond_UE*rho_UE*(Z/Q)=(1/2)*2*(1/2)`. Thus constant `rho`
+  does not give raw sequential equality with conditioned unless `Q=1` (and
+  `Z`-normalized equality unless `Q=1`), and the constant is `Q/Z`, not
+  `1/Z`; a fixed-horizon sequential law must state whether it is normalized
+  by `Q`. For the normalized selection sandwich, `p=q^norm_UE(G)=1`,
+  `b_min=min 1/q^norm_UE(w)=2` and `N_G=2`, so `1<=p*b_min=2<=2` holds; the
+  raw sequential prefix branch-product min is `3` and `p*3=3>2`, showing
+  exactly why Theorem 3 uses normalized `I^norm_UE(w)` and
+  `b_min=Q_UE*B^seq_min`. Exact data:
   `data/e3_results.json` `early_termination_mass_counterexample`;
   independently checked by `check_e3.py` (literal words, ratio recomputation and
   terminal-prefix check) and `test_e3.py`.
+- **C14 — Counterexample restricted path6 horizon/budget 5: raw unrestricted
+  `1/6`, normalized/conditioned `1/3`, `Q=Z=1/2`, `rho=1`.** The mixed reading
+  `q_raw=P^cond*rho` of the Theorem 1(4) identity is false even when the budget
+  never binds: the raw unrestricted weight and the normalized conditional law
+  differ whenever `Z<1`. Restrict the path6 growth-only world to
+  `{catalyze_3, grow_0, grow_2, nucleate_1, role_2, role_4}` at horizon `L=5`
+  with unit additive costs and budget `5`; the unrestricted reference is the
+  same restricted action-subset world without the budget. The restricted
+  world has four legal
+  length-5 words, all goal words, with raw `P^raw_UE` weights
+  `{1/6,1/6,1/12,1/12}` (and `Z_UE=1/2`) and raw `P^raw_US` weights
+  `{1/4,1/8,1/16,1/16}` (`Z_US=1/2`). Two prefixes that reach
+  `(2,2,2,0,0,0)` — `nucleate_1,grow_0,grow_2` (raw UE mass `1/6`) and
+  `nucleate_1,grow_2,grow_0` (raw UE mass `1/3`) — have no enabled event in the
+  restricted action subset, so the sequential process terminates before the
+  horizon with total mass `1/2`; the unit budget `5` is never exhausted before
+  horizon `5` (the budget does not bind). Hence `Q_UE=Q_US=1/2`, `A_t=E_t` on
+  every feasible prefix, `rho_UE=rho_site=rho_within=rho_US=1` on every
+  feasible word, `q_UE=P^raw_UE` and `q_US=P^raw_US`. The normalized
+  sequential and conditioned weights are `{1/3,1/3,1/6,1/6}` for UE and
+  `{1/2,1/4,1/8,1/8}` for US. For the raw-`1/6` UE word `w`, the named raw
+  identity is `q_UE=1/6=P^raw_UE*rho_UE=(1/6)*1` and the named normalized
+  identity is
+  `q^norm_UE=1/3=P^cond_UE*rho_UE*(Z_UE/Q_UE)=(1/3)*1*(1/2)/(1/2)`; reading
+  `P` as the normalized conditional value `1/3` in `q=P*rho` would give the
+  false `1/6=(1/3)*1`. Constant `rho=1=Q/Z` makes normalized sequential equal
+  conditioned even though `Q=Z=1/2<1`; raw sequential differs from conditioned
+  because `Z<1` (not because `Q<1`). In the selection sandwich row,
+  `p=q^norm_UE(G)=1`, `b_min=3`, `N_G=4`, `N_eff=3`, while the raw sequential
+  prefix branch-product min is `6` and `p*6=6>4` (flagged false). Exact data:
+  `data/e3_results.json` `restricted_path6_budget5_counterexample`;
+  independently checked by `check_e3.py` (literal words, DP, dead-end prefix
+  enumeration, ratio recomputation, both named identities) and `test_e3.py`.
 
 ## 4. Prior art (primary sources read; no novelty claims)
 
@@ -792,32 +972,43 @@ the KL identity.
 Run from this directory:
 
 ```bash
-python3 run_study.py        # ~110 s; writes data/e3_results.json (~743 KB)
-python3 check_e3.py         # independent DP + literal swap-closure checks: 757 passed, 0 errors
-python3 -m pytest -q test_e3.py   # 15 passed
+python3 run_study.py        # ~112 s; writes data/e3_results.json (~764 KB)
+python3 check_e3.py         # independent DP + literal swap-closure checks: 803 passed, 0 errors
+python3 -m pytest -q test_e3.py   # 16 passed
 ```
 
-`check_e3.py` recomputes fixed-horizon `P_UE/P_US/P_UH` by state-distribution
-dynamic programming (not word enumeration), recomputes operational class counts
-by literal swap closure on the growth and local-budget worlds, verifies exact
-rational identities, refinement, global-budget invariance and negative-case
-witnesses, independently recomputes **Counterexample 1/6 vs 1/5** (budgeted DP
-and literal word/class enumeration, checking `1/6` vs `1/5` and the `P_UH`/`P_UC`
-restrictions at `1/5`), **Counterexample 1/2 vs 1/2** (budgeted DP plus literal
-word enumeration, checking the affordable-set branch removal and the exact
-`1/2` vs `1/2` word laws), **Counterexample site branching** (literal words and
-direct `rho_UE/rho_site/rho_within/rho_US` recomputation, checking `P_UE`
-agreement and `P_US` `1/2,1/2` vs conditioned `1/3,2/3`), and **Counterexample
-early termination** (literal words, ratio recomputation, terminal-prefix check,
+`check_e3.py` recomputes fixed-horizon normalized sequential laws
+`q^norm_UE=q_UE/Q_UE` and `q^norm_US=q_US/Q_US` (and raw masses in `*_raw`
+fields) by state-distribution dynamic programming (not word enumeration),
+recomputes operational class counts by literal swap closure on the growth and
+local-budget worlds, verifies exact rational identities, refinement,
+global-budget invariance and negative-case witnesses, independently recomputes
+**Counterexample 1/6 vs 1/5** (budgeted DP and literal word/class enumeration,
+checking `1/6` vs `1/5` and the `P_UH`/`P_UC` restrictions at `1/5`),
+**Counterexample 1/2 vs 1/2** (budgeted DP plus literal word enumeration,
+checking the affordable-set branch removal and the exact `1/2` vs `1/2` word
+laws), **Counterexample site branching** (literal words and direct
+`rho_UE/rho_site/rho_within/rho_US` recomputation, checking `P_UE` agreement
+and `P_US` `1/2,1/2` vs conditioned `1/3,2/3`), **Counterexample early
+termination** (literal words, ratio recomputation, terminal-prefix check,
 checking `Q=2/3`, raw weights `1/3` vs conditioned `1/2`, normalized `1/2`;
 normalized DP `P_UE_goal=P_US_goal=1`, `P_UE_goal_raw=P_US_goal_raw=2/3`,
-`Q_UE=Q_US=2/3`; and selection accounting normalized `p=1`, `b_min=2`,
+`Q_UE=Q_US=2/3`; selection accounting normalized `p=1`, `b_min=2`,
 `N_eff=2<=N_G=2` while raw prefix product `p*3=3>N_G` is flagged false), and
-scans for undocumented floats. The DP drops early-terminating mass and divides
-by completion mass `Q` exactly as the word enumeration does, so normalized
-fixed-horizon comparisons agree in all cases including C13.
-`data/e3_results.json` is the single generated data artifact; all leaves are
-exact integers/strings except `*_bits_approx` and `runtime_seconds_approx`.
+**Counterexample C14 restricted path6 horizon/budget 5** (literal four-word
+enumeration, DP summary, dead-end prefix enumeration with masses `1/6,1/3`
+total `1/2`, direct `rho=1` recomputation, raw identity `q_raw=P^raw*rho` and
+normalized identity `q_norm=P^cond*rho*(Z/Q)` on every feasible word, raw UE
+`1/6` vs normalized/conditioned `1/3`, `Q=Z=1/2`, selection accounting
+normalized `p=1`, `b_min=3`, `N_eff=3<=N_G=4` while raw prefix product
+`p*6=6>N_G` is flagged false), and scans for undocumented floats, plus checks
+that the mixed identity `q_raw=P^cond*rho` fails for C13/C14. The DP drops
+early-terminating mass and divides by completion mass `Q` exactly as the word
+enumeration does, so normalized fixed-horizon comparisons agree in all cases
+including C13 and C14.
+`data/e3_results.json` is the single generated data artifact and includes a
+`law_conventions` block; all leaves are exact integers/strings except
+`*_bits_approx` and `runtime_seconds_approx`.
 
 ## 6. Scope limits and residual risks
 
@@ -838,10 +1029,15 @@ exact integers/strings except `*_bits_approx` and `runtime_seconds_approx`.
   commutation, and its soundness is model-relative; class counts are therefore
   reported under both relations.
 - The selection-information sandwich is a finite corollary of Round-1 Theorem 1
-  stated for the normalized fixed-horizon law `P_UE(w)=q_UE(w)/Q_UE` with
-  `I_UE(w)=-log2 P_UE(w)` and `b_min=Q_UE*min B_UE(w)`; using raw prefix
-  branch products when `Q_UE<1` fails (C13: `p*B_min=3>2`) and is reported as a
-  separate false diagnostic. No novelty is claimed for the KL identity, trace theory, diamond semantics,
+  stated for the normalized sequential fixed-horizon law
+  `q^norm_UE(w)=q_UE(w)/Q_UE` (reported as `P_UE` in the tables) with
+  `I^norm_UE(w)=-log2 q^norm_UE(w)=log2(Q_UE*B^seq_UE(w))` and
+  `b_min=Q_UE*min B^seq_UE(w)`; using raw sequential prefix branch products
+  when `Q_UE<1` fails (C13: `p*B^seq_min=3>2`; C14: `p*6=6>4`) and is reported
+  as a separate false diagnostic. The sandwich is not a statement about raw
+  unrestricted `P^raw_UE` or conditioned unrestricted `P^cond_UE` except where
+  the named identities of Theorem 1(4) make them equal to `q^norm_UE`. No
+  novelty is claimed for the KL identity, trace theory, diamond semantics,
   abelian networks or energy games. No Round-2 Lean formalization was produced
   (the task requested an ordinary-language theorem/counterexample and no audit
   loop). Round-3 `experiments/spontaneous_organization/round3/lean/Round3Lean.lean`
@@ -851,30 +1047,54 @@ exact integers/strings except `*_bits_approx` and `runtime_seconds_approx`.
   refuted by **Counterexample 1/6 vs 1/5**.
 - Additive-budget preservation is a statement about feasible support, endpoints,
   remaining budgets and the operational trace quotient, not about scheduler
-  probabilities: `P_UE`/`P_US` need not equal the conditioned unrestricted laws
-  under heterogeneous costs. Exact condition (Theorem 1(4)): separate the
-  event-count ratio `rho_UE(w)=prod_t |E(s_t)|/|A(s_t,r_t)|` from the `P_US`
-  ratio `rho_US(w)=rho_site(w)*rho_within(w)` with
-  `rho_site=prod_t |S|/|S_A|` and
-  `rho_within=prod_t |E_{e_t}|/|A_{e_t}|`; raw sequential weights equal
-  conditioned weights iff the relevant `rho=1/Z_R` (hence completion mass
-  `Q=1`), while normalized fixed-horizon weights `q/Q` equal conditioned iff
-  the relevant `rho` is constant (constant `Q/Z_R`). `P_UE`/`P_US` differ from
-  conditioned when `rho` is nonconstant with `Q=1` (**Counterexample 1/6 vs
+  probabilities: sequential laws need not equal the conditioned unrestricted
+  laws under heterogeneous costs. Named conventions (Theorem 1(4)): raw
+  unrestricted per-word weights `P^raw_UE(w)=prod_t 1/|E_t|`,
+  `P^raw_US(w)=prod_t 1/(|S_t|*|E_{e_t,t}|)` with totals `Z_UE`, `Z_US` on the
+  feasible slice; normalized conditional unrestricted laws `P^cond=P^raw/Z`;
+  raw sequential subprobability weights `q_UE(w)=prod_t 1/|A_t|`,
+  `q_US(w)=prod_t 1/(|S_A_t|*|A_{e_t,t}|)` with totals `Q_UE`, `Q_US`;
+  normalized sequential laws `q^norm=q/Q`. Ratio products:
+  `rho_UE(w)=prod_t |E_t|/|A_t|`, `rho_site=prod_t |S_t|/|S_A_t|`,
+  `rho_within=prod_t |E_{e_t,t}|/|A_{e_t,t}|`, `rho_US=rho_site*rho_within`.
+  Exact identities: `q_L(w)=P^raw_L(w)*rho_L(w)` and
+  `q^norm_L(w)=P^cond_L(w)*rho_L(w)*(Z_L/Q_L)`. Raw sequential equals
+  conditioned unrestricted (`q_L=P^cond_L`) iff `rho_L=1/Z_L` on the feasible
+  slice (hence `Q_L=1`); raw sequential equals raw unrestricted (`q_L=P^raw_L`)
+  iff `rho_L=1` (then `Q_L=Z_L`); normalized sequential equals conditioned
+  unrestricted iff `rho_L` is constant (constant `Q_L/Z_L`). `P_UE`/`P_US` differ
+  from conditioned when `rho` is nonconstant with `Q=1` (**Counterexample 1/6 vs
   1/5**, `rho=1` vs `3/2`); an affordable-set change alone is not sufficient
   (**Counterexample 1/2 vs 1/2**, `rho=2`, `Q=1`, both laws `1/2` each);
   constant `rho_UE=3/2` and `rho_site=1` do not determine `P_US`
   (**Counterexample site branching**, `rho_US=2` vs `1`, `P_US` `1/2,1/2` vs
-  `1/3,2/3`); and constant `rho=2` with early termination `Q=2/3<1`
+  `1/3,2/3`); constant `rho=2` with early termination `Q=2/3<1`
   (**Counterexample early termination**) makes raw weights `1/3,1/3` differ from
-  conditioned `1/2,1/2` while normalized weights agree. Only `P_UH`/`P_UC`
-  coincide with conditioned restrictions in general. Unit-cost
-  `budget = horizon` calibration equalities do not generalise to `P_UE`/`P_US`.
+  conditioned `1/2,1/2` while normalized weights agree; and `Q=Z=1/2` with
+  `rho=1` (**Counterexample C14 restricted path6 horizon/budget 5**) separates
+  raw unrestricted UE `1/6` from normalized conditional `1/3`, so the mixed
+  reading `q=P^cond*rho` fails (`1/6 != 1/3`) while both named identities hold.
+  Only `P_UH`/`P_UC` coincide with conditioned restrictions in general.
+  Unit-cost `budget = horizon` calibration equalities do not generalise to
+  `P_UE`/`P_US`.
+- **Local-clock qualification.** Sequential budgeted selection (the raw weights
+  `q_UE`, `q_US`) is implementable by local event/site clocks only up to
+  stopping at the fixed horizon or at early termination. Conditioning on
+  completion to the horizon — `q/Q` normalization (dividing by `Q_UE`/`Q_US`)
+  or conditioning the unrestricted law by `Z_UE`/`Z_US` to obtain `P^cond` —
+  requires the global completion mass and is a global
+  post-selection/renormalization step, not a local online clock. `P_UH`/`P_UC`
+  require global word/class counting. C14's dead-end termination at horizon 5
+  is from the restricted action subset, not from budget exhaustion, and its
+  normalized/conditioned values `1/3` are post-selected from the four-word
+  feasibility slice.
 - Peer files `attribution.py` (E2) and `scheduler_checks.py` (E4) in this shared
   directory pre-existed this subprogram and were not modified. No physical,
   quantum, gravitational, agency or evolutionary-selection claim is made.
 
 ## 7. Changed files
+
+Correction change set (all within `round2/e_scheduler_information/`):
 
 - `experiments/spontaneous_organization/round2/e_scheduler_information/e3_core.py`
 - `experiments/spontaneous_organization/round2/e_scheduler_information/run_study.py`
@@ -883,4 +1103,8 @@ exact integers/strings except `*_bits_approx` and `runtime_seconds_approx`.
 - `experiments/spontaneous_organization/round2/e_scheduler_information/data/e3_results.json`
 - `experiments/spontaneous_organization/round2/e_scheduler_information/E3_README.md`
 - `experiments/spontaneous_organization/round2/e_scheduler_information/E3_MANIFEST.json`
-- `notes/spontaneous_organization/round2/E3_resource_constrained_scheduling.md`
+
+Preserved unchanged (outside this write scope):
+`notes/spontaneous_organization/round2/E3_resource_constrained_scheduling.md`
+(its earlier short summary predates the raw/normalized convention split and
+C14) and the peer files `attribution.py`, `scheduler_checks.py`.

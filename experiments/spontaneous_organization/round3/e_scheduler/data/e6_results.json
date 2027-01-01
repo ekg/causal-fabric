@@ -35,7 +35,7 @@
         "P_UH": "1/3",
         "P_US": "1/2"
       },
-      "q_order": "P_UE = P_UH < P_US (opposite of W_tri)"
+      "q_order": "P_UE = P_UH < P_US (US/UE flip relative to W_tri)"
     },
     "W_tri": {
       "P_UE_is_state_feedback": true,
@@ -129,7 +129,7 @@
         "P_UH": "3/5",
         "P_US": "5/8"
       },
-      "q_order": "P_US < P_UE < P_UH",
+      "q_order": "P_UH < P_US < P_UE",
       "word_weights": {
         "a a'": {
           "P_UE": "1/3",
@@ -164,8 +164,8 @@
       }
     },
     "ordering_counterexample": {
-      "W_site": "q_US=1/2 > q_UE=1/3",
-      "W_tri": "q_US=5/8 < q_UE=2/3",
+      "W_site": "q_US=1/2 > q_UE=q_UH=1/3",
+      "W_tri": "q_UH=3/5 < q_US=5/8 < q_UE=2/3",
       "no_universal_site_vs_event_ordering": true
     }
   },
@@ -311,22 +311,163 @@
         "fail",
         "rescue"
       ],
-      "description": "first-event memory flag, fixed horizon 2",
+      "decision_state_count": 3,
+      "description": "five-state first-event memory flag, fixed horizon 2",
       "distinguishing_states_after_first_event": {
         "a": 1,
         "b": 2
       },
+      "doob_kl_phase_decomposition": {
+        "state_0_initial_decision": {
+          "conditional_KL_D": 3,
+          "conditional_KL_R": "32/27",
+          "contribution_bits_approx": 0.08170416594551055,
+          "contribution_bits_exact": "(1/3) log2(32/27)",
+          "kernel": {
+            "a1": "2/3",
+            "b1": "1/3"
+          },
+          "state_tuple": [
+            0
+          ],
+          "visit_probability": "1"
+        },
+        "state_1_first_event_memory_a1": {
+          "conditional_KL_D": 2,
+          "conditional_KL_R": "1",
+          "contribution_bits_approx": 0.0,
+          "contribution_bits_exact": "0",
+          "kernel": {
+            "a2": "1/2",
+            "b2": "1/2"
+          },
+          "state_tuple": [
+            1
+          ],
+          "visit_probability": "2/3"
+        },
+        "state_2_first_event_memory_b1": {
+          "conditional_KL_D": 1,
+          "conditional_KL_R": "2",
+          "contribution_bits_approx": 0.3333333333333333,
+          "contribution_bits_exact": "1/3",
+          "kernel": {
+            "fail": "0",
+            "rescue": "1"
+          },
+          "state_tuple": [
+            2
+          ],
+          "visit_probability": "1/3"
+        },
+        "sum_identity": "(1/3) log2(32/27) + 1/3 = log2(4/3)",
+        "sum_identity_check": "(4/3)^3 = 64/27 = 2 * 32/27",
+        "total_exact": "log2(4/3)"
+      },
+      "first_event_memory_states": {
+        "a1": 1,
+        "b1": 2
+      },
       "fixed_length": 2,
       "internal_memory_advantage_over_W_raw_consistent_is_log2": "3",
       "n_sites": 1,
+      "one_bit_accounting": {
+        "ceil_log2_decision_state_count": 2,
+        "ceil_log2_state_count": 3,
+        "decision_state_count": 3,
+        "explanation": "Five executable states 0-4 (decision states 0,1,2; terminal states 3,4). The 1-bit first-event memory separates states 1 and 2 only; state 0 is a separate initial decision phase with kernel (a1:2/3,b1:1/3), contributing (1/3) log2(32/27) bits, state 1 contributes 0, and state 2 (kernel rescue:1,fail:0 reached with probability 1/3) contributes 1/3 bit; total log2(4/3).",
+        "first_event_memory_distinction_bits": 1,
+        "first_event_memory_states": {
+          "a1": 1,
+          "b1": 2
+        },
+        "initial_decision_phase_separate": true,
+        "initial_decision_state": 0,
+        "initial_phase_conditional_KL_D": 3,
+        "initial_phase_conditional_KL_R": "32/27",
+        "initial_phase_contribution_bits_exact": "(1/3) log2(32/27)",
+        "post_b1_phase_contribution_bits_exact": "1/3",
+        "raw_state_count": 5,
+        "terminal_state_count": 2,
+        "total_doob_KL_exact": "log2(4/3)"
+      },
       "q": "3/4",
       "same_uniform_word_law_as_W_raw_up_to_label_iso": true,
+      "state_count": 5,
       "state_feedback_doob": {
+        "KL_bits_approx": 0.4150374992788439,
         "KL_is_log2": "4/3",
         "attains_lower_bound": true,
         "goal_probability": "1",
         "state_feedback_implementable": true
       },
+      "state_structure": {
+        "0": {
+          "action_count": 2,
+          "decision_state": true,
+          "enabled_actions": [
+            "a1",
+            "b1"
+          ],
+          "goal": false,
+          "role": "initial_decision",
+          "state_tuple": [
+            0
+          ],
+          "terminal": false
+        },
+        "1": {
+          "action_count": 2,
+          "decision_state": true,
+          "enabled_actions": [
+            "a2",
+            "b2"
+          ],
+          "goal": false,
+          "role": "first_event_memory_a1_seen",
+          "state_tuple": [
+            1
+          ],
+          "terminal": false
+        },
+        "2": {
+          "action_count": 2,
+          "decision_state": true,
+          "enabled_actions": [
+            "fail",
+            "rescue"
+          ],
+          "goal": false,
+          "role": "first_event_memory_b1_seen",
+          "state_tuple": [
+            2
+          ],
+          "terminal": false
+        },
+        "3": {
+          "action_count": 0,
+          "decision_state": false,
+          "enabled_actions": [],
+          "goal": true,
+          "role": "goal_terminal",
+          "state_tuple": [
+            3
+          ],
+          "terminal": true
+        },
+        "4": {
+          "action_count": 0,
+          "decision_state": false,
+          "enabled_actions": [],
+          "goal": false,
+          "role": "fail_terminal",
+          "state_tuple": [
+            4
+          ],
+          "terminal": true
+        }
+      },
+      "terminal_state_count": 2,
       "word_weights": {
         "a1 a2": {
           "P_UE": "1/4",
@@ -365,12 +506,32 @@
         "mark",
         "rescue"
       ],
-      "description": "forced build event then first-event memory flag, fixed horizon 3",
+      "description": "six-state forced-build first-event memory flag, fixed horizon 3",
+      "enabled_actions_by_state": {
+        "0": [
+          "mark"
+        ],
+        "1": [
+          "a1",
+          "b1"
+        ],
+        "2": [
+          "a2",
+          "b2"
+        ],
+        "3": [
+          "fail",
+          "rescue"
+        ],
+        "4": [],
+        "5": []
+      },
       "fixed_length": 3,
       "forced_build_events_per_goal_history": 1,
       "goal_path_event_count": 3,
       "n_sites": 1,
       "q": "3/4",
+      "state_count": 6,
       "state_feedback_doob_KL_is_log2": "4/3",
       "word_weights": {
         "mark a1 a2": {

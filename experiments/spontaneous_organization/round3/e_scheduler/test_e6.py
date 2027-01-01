@@ -17,6 +17,7 @@ if HERE not in sys.path:
 from e6_core import (
     conditional_law,
     doob_kernel,
+    doob_state_kl_contributions,
     fstr,
     goal_law,
     histories,
@@ -50,6 +51,7 @@ def test_w_tri_baselines_and_plan_costs():
     recs, laws, gm = prepared(w, 2)
     q = {k: goal_law(laws[k], gm) for k in laws}
     assert q == {"P_UE": Fraction(2, 3), "P_US": Fraction(5, 8), "P_UH": Fraction(3, 5)}
+    assert q["P_UH"] < q["P_US"] < q["P_UE"]
     assert len(recs) == 5
     for k in laws:
         cond = conditional_law(laws[k], gm)
@@ -145,6 +147,55 @@ def test_flag_build_adds_forced_event_not_kl():
     assert kl_equal_log2(law, laws["P_UE"], Fraction(4, 3))
     goal_words = [r["word"] for r in records_with_uniform(histories(wfb, 3), wfb) if r["goal"]]
     assert all(w[0] == "mark" and len(w) == 3 for w in goal_words)
+    states_fb = sorted({s for r in records_with_uniform(histories(wfb, 3), wfb) for s in r["prefix_states"]})
+    assert states_fb == [(0,), (1,), (2,), (3,), (4,), (5,)]
+
+
+def test_w_flag_five_states_and_phase_accounting():
+    wf = make_w_flag()
+    recs = records_with_uniform(histories(wf, 2), wf)
+    states = sorted({s for r in recs for s in r["prefix_states"]})
+    assert states == [(0,), (1,), (2,), (3,), (4,)]
+    assert wf.enabled((0,)) == ("a1", "b1")
+    assert wf.enabled((1,)) == ("a2", "b2")
+    assert wf.enabled((2,)) == ("fail", "rescue")
+    assert sum(1 for s in states if wf.enabled(s)) == 3
+    assert sum(1 for s in states if wf.is_terminal(s)) == 2
+    phases = doob_state_kl_contributions(wf)
+    assert [p["state"] for p in phases] == [(0,), (1,), (2,)]
+    assert [p["visit_probability"] for p in phases] == [Fraction(1), Fraction(2, 3), Fraction(1, 3)]
+    assert [(p["conditional_KL_R"], p["conditional_KL_D"]) for p in phases] == [
+        (Fraction(32, 27), 3),
+        (Fraction(1), 2),
+        (Fraction(2), 1),
+    ]
+    assert Fraction(4, 3) ** 3 == Fraction(64, 27) == 2 * Fraction(32, 27)
+    with open(os.path.join(HERE, "data", "e6_results.json"), encoding="utf-8") as f:
+        data = json.load(f)
+    flag = data["external_vs_internal"]["W_flag"]
+    assert flag["state_count"] == 5
+    assert flag["decision_state_count"] == 3
+    assert flag["terminal_state_count"] == 2
+    assert sorted(flag["state_structure"]) == ["0", "1", "2", "3", "4"]
+    assert flag["state_structure"]["0"]["role"] == "initial_decision"
+    assert flag["state_structure"]["0"]["enabled_actions"] == ["a1", "b1"]
+    oba = flag["one_bit_accounting"]
+    assert oba["raw_state_count"] == 5
+    assert oba["decision_state_count"] == 3
+    assert oba["ceil_log2_state_count"] == 3
+    assert oba["ceil_log2_decision_state_count"] == 2
+    assert oba["first_event_memory_distinction_bits"] == 1
+    assert oba["initial_decision_phase_separate"] is True
+    assert oba["initial_phase_conditional_KL_R"] == "32/27"
+    assert oba["initial_phase_conditional_KL_D"] == 3
+    decomp = flag["doob_kl_phase_decomposition"]
+    assert decomp["state_0_initial_decision"]["visit_probability"] == "1"
+    assert decomp["state_1_first_event_memory_a1"]["visit_probability"] == "2/3"
+    assert decomp["state_2_first_event_memory_b1"]["visit_probability"] == "1/3"
+    assert decomp["state_0_initial_decision"]["conditional_KL_R"] == "32/27"
+    assert decomp["state_0_initial_decision"]["conditional_KL_D"] == 3
+    assert decomp["state_2_first_event_memory_b1"]["contribution_bits_exact"] == "1/3"
+    assert decomp["total_exact"] == "log2(4/3)"
 
 
 def test_ladder_token_bound_tight():
@@ -197,6 +248,10 @@ def test_data_json_and_checker_pass():
     assert data["scope"]["exact_arithmetic"] is True
     assert data["scope"]["physical_lift"] is False
     assert data["baseline_separation"]["W_tri"]["q"] == {"P_UE": "2/3", "P_US": "5/8", "P_UH": "3/5"}
+    assert data["baseline_separation"]["W_tri"]["q_order"] == "P_UH < P_US < P_UE"
+    assert data["baseline_separation"]["ordering_counterexample"]["W_tri"] == "q_UH=3/5 < q_US=5/8 < q_UE=2/3"
+    assert data["external_vs_internal"]["W_flag"]["state_count"] == 5
+    assert data["external_vs_internal"]["W_flag_build"]["state_count"] == 6
     assert data["structure_reuse"]["worlds"]["5"]["net_credit_is_log2"] == "16"
     proc = subprocess.run(
         [sys.executable, "check_e6.py"],

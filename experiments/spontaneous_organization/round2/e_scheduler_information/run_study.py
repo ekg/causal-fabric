@@ -20,14 +20,30 @@ Generates ``data/e3_results.json`` with exact rational/integer results for:
     site-count ratio constancy omits within-site P_US selection: exact
     Counterexample site branching; constant ratio with early termination mass
     separates raw from normalized sequential weights: exact Counterexample
-    early termination), serialisation collapsing classes and trapping on no-op
-    disrupts, non-additive resource updates splitting classes, single-site
-    budget deficits with equal total budget but unequal viability;
+    early termination; restricted path6 horizon/budget-5 world separates raw
+    unrestricted P^raw_UE (1/6) and normalized conditional P^cond_UE (1/3)
+    with Q=Z=1/2 and rho=1: Counterexample C14), serialisation collapsing
+    classes and trapping on no-op disrupts, non-additive resource updates
+    splitting classes, single-site budget deficits with equal total budget but
+    unequal viability;
   * selection-information (UE sandwich) accounting for every goal-bearing
-    scenario, including all four counterexamples, computed from the normalized
-    fixed-horizon P_UE word probabilities (I(w)=-log2 P_UE(w), b_min=min
-    1/P_UE(w)=Q_UE*B_min); C13 records why the raw prefix branch product alone
-    (3) gives p*B_min=3>N_G=2 while normalized b_min=2 satisfies the bound.
+    scenario, including all five counterexample worlds, computed from the
+    normalized sequential fixed-horizon probabilities q^norm_UE(w)=q_UE(w)/Q_UE
+    (I(w)=-log2 q^norm_UE(w), b_min=min 1/q^norm_UE(w)=Q_UE*B^seq_min, where
+    B^seq=prod_t |A|); C13 and C14 record why the raw prefix branch product
+    alone can exceed N_G while normalized b_min satisfies the bound.
+
+Law conventions (README 1.1, Theorem 1(4), Theorem 3): raw unrestricted
+per-word weights are P^raw_UE(w)=prod_t 1/|E_t| and P^raw_US(w)=prod_t
+1/(|S_t|*|E_{e_t,t}|) with unrestricted completion masses Z_UE, Z_US on the
+feasible slice; P^cond=P^raw/Z are the normalized conditional unrestricted
+laws.  Raw sequential budgeted weights q_UE(w)=prod_t 1/|A_t| and q_US(w)=
+prod_t 1/(|S_A_t|*|A_{e_t,t}|) have completion masses Q_UE, Q_US and
+normalized sequential fixed-horizon laws q^norm=q/Q.  Exact identities:
+q_L=P^raw_L*rho_L and q^norm_L=P^cond_L*rho_L*(Z_L/Q_L); mixing P^cond into
+the raw identity is invalid.  Sequential raw selection is local-event/site-
+clock implementable up to stopping at horizon/early termination; conditioning
+on completion/horizon Q or on Z is global post-selection/renormalization.
 
 All numeric values are exact strings/integers; floats appear only in fields
 whose name ends with ``_bits_approx``.
@@ -61,6 +77,10 @@ from e3_core import (  # noqa: E402
     FOUR_EVENT_BUDGET,
     FOUR_EVENT_BUDGET_COSTS,
     FOUR_EVENT_HORIZON,
+    LAW_CONVENTIONS,
+    RESTRICTED_PATH6_ACTIONS,
+    RESTRICTED_PATH6_BUDGET,
+    RESTRICTED_PATH6_HORIZON,
     SITE_BRANCHING_BUDGET,
     SITE_BRANCHING_BUDGET_COSTS,
     SITE_BRANCHING_HORIZON,
@@ -81,6 +101,7 @@ from e3_core import (  # noqa: E402
     make_enabling_vacuity_world,
     make_four_event_budget_world,
     make_generational_world,
+    make_restricted_path6_world,
     make_site_branching_budget_world,
     operational_independent,
     partition_refines,
@@ -156,18 +177,21 @@ def selection_accounting(
     world: Optional[ScheduledWorld] = None,
     length: Optional[int] = None,
 ) -> Dict[str, Any]:
-    """Exact normalized fixed-horizon UE selection-information sandwich.
+    """Exact normalized sequential fixed-horizon UE selection-information sandwich.
 
-    On the legal length-L words H_L^R let q_UE(w)=1/B_UE(w) be the raw
-    sequential weight, Q_UE=sum_w q_UE(w) the completion mass, and
-    P_UE(w)=q_UE(w)/Q_UE the normalized fixed-horizon law (requires Q_UE>0).
-    With I_UE(w)=-log2 P_UE(w)=log2(Q_UE*B_UE(w)), G_R the goal words,
-    N_G=|G_R|, p=P_UE(G_R)>0, and
-        b_min = min_{w in G_R} 2^{I_UE(w)} = 1/max_{w in G_R} P_UE(w)
-              = Q_UE * min_{w in G_R} B_UE(w),
+    On the feasible legal length-L words H_L^R let q_UE(w)=prod_t 1/|A_t| be
+    the raw sequential subprobability weight, Q_UE=sum_w q_UE(w) the completion
+    mass, and q^norm_UE(w)=q_UE(w)/Q_UE the normalized sequential fixed-horizon
+    law (this is the value reported in the ``P_UE_goal`` field of summaries and
+    tables; requires Q_UE>0).  With I_UE(w)=-log2 q^norm_UE(w)=
+    log2(Q_UE*B^seq_UE(w)), G_R the goal words, N_G=|G_R|,
+    p=q^norm_UE(G_R)>0, and
+        b_min = min_{w in G_R} 2^{I_UE(w)} = 1/max_{w in G_R} q^norm_UE(w)
+              = Q_UE * min_{w in G_R} B^seq_UE(w),
     the exact certificate is 1 <= p*b_min <= N_G.  If Q_UE=1 this reduces to
-    the raw prefix branch-product certificate; when Q_UE<1 (e.g. C13) the raw
-    product alone can violate the upper bound and is reported separately.
+    the raw sequential prefix branch-product certificate; when Q_UE<1 (C13,
+    C14) the raw prefix product alone can violate the upper bound and is
+    reported separately.
     """
     p_ue = Fraction(summary["P_UE_goal"])
     p_uh = Fraction(summary["P_UH_goal"])
@@ -228,7 +252,7 @@ def selection_accounting(
                 "selection_accounting: normalized b_min disagrees with summary"
             )
     out: Dict[str, Any] = {
-        "selection_law": "normalized_fixed_horizon_P_UE",
+        "selection_law": "normalized_fixed_horizon_q_norm_UE",
         "P_UH_goal": fstr(p_uh),
         "P_UE_goal": fstr(p_ue),
         "P_US_goal": fstr(p_us),
@@ -270,7 +294,8 @@ def selection_accounting(
             "min_goal_branch_product": fstr(b_min),
             "b_min": fstr(b_min),
             "b_min_definition": (
-                "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)"
+                "min_{w in G} 1/q^norm_UE(w) = Q_UE * min_{w in G} B^seq_UE(w), "
+                "where q^norm_UE=q_UE/Q_UE is the normalized sequential law"
             ),
             "max_goal_word_probability_P_UE": fstr(Fraction(1, 1) / b_min),
             "raw_min_prefix_branch_product": int(raw_b_min_frac),
@@ -336,7 +361,8 @@ def main() -> None:
         "schema": "spontaneous_organization_round2_E3_resource_constrained_scheduling_v1",
         "generated_by": "experiments/spontaneous_organization/round2/e_scheduler_information/run_study.py",
         "exactness": "all load-bearing quantities are exact integers/Fraction strings; floats only in *_bits_approx fields",
-        "calibration_scope": "path6/cycle6 Stage-1 supplied-topology worlds; calibration only, not spontaneous-organization discovery evidence",
+        "calibration_scope": "path6/cycle6 Stage-1 supplied-topology worlds (plus the declared restricted path6 counterexample world); calibration only, not spontaneous-organization discovery evidence",
+        "law_conventions": dict(LAW_CONVENTIONS),
     }
 
     base: Dict[str, LocalWorld] = {}
@@ -757,12 +783,20 @@ def main() -> None:
     ce_cond_weight_values = sorted(
         {v for v in ce_cond_weights_by_word.values()}
     )
-    ce_ratio_by_word = {
-        "".join(r[0]): law_ratio_terms(ce_base, ce_budgeted_world, r[0])
-        for r in ce_feasible_recs
-    }
     ce_q_ue = sum((r[2] for r in ce_budget_recs), Fraction(0))
     ce_q_us = sum((r[3] for r in ce_budget_recs), Fraction(0))
+    ce_ratio_by_word = {
+        "".join(r[0]): law_ratio_terms(
+            ce_base,
+            ce_budgeted_world,
+            r[0],
+            Z_UE=ce_feasible_pue_mass,
+            Z_US=ce_feasible_pus_mass,
+            Q_UE=ce_q_ue,
+            Q_US=ce_q_us,
+        )
+        for r in ce_feasible_recs
+    }
     if ce_q_ue != Fraction(1) or ce_q_us != Fraction(1):
         raise AssertionError("counterexample 1/6 vs 1/5 completion mass should be 1")
     if {t["rho_UE"] for t in ce_ratio_by_word.values()} != {
@@ -1008,7 +1042,15 @@ def main() -> None:
     if ce2_tv != Fraction(0):
         raise AssertionError("budgeted and conditioned laws should coincide exactly")
     ce2_ratio_by_word = {
-        "".join(r[0]): law_ratio_terms(ce2_base, ce2_budgeted, r[0])
+        "".join(r[0]): law_ratio_terms(
+            ce2_base,
+            ce2_budgeted,
+            r[0],
+            Z_UE=ce2_feasible_pue_mass,
+            Z_US=sum((x[3] for x in ce2_feasible_recs), Fraction(0)),
+            Q_UE=sum((x[2] for x in ce2_budget_recs), Fraction(0)),
+            Q_US=sum((x[3] for x in ce2_budget_recs), Fraction(0)),
+        )
         for r in ce2_budget_recs
     }
     ce2_q_ue = sum((r[2] for r in ce2_budget_recs), Fraction(0))
@@ -1116,16 +1158,16 @@ def main() -> None:
             "normalized_US_equals_conditioned": True,
         },
         "qualification": (
-            "Exact condition (corrected): for a feasible word w, budgeted "
-            "q_UE(w) = prod_t 1/|A(s_t,r_t)| = P_UE(w)*rho_UE(w) with "
-            "rho_UE(w)=prod_t |E(s_t)|/|A(s_t,r_t)|; similarly budgeted "
-            "q_US(w) = P_US(w)*rho_US(w) where rho_US(w)=prod_t "
-            "[|S(s_t)|*|E_{e_t}(s_t)|]/[|S_A(s_t,r_t)|*|A_{e_t}(s_t,r_t)|] "
-            "= rho_site(w)*rho_within(w). Raw sequential weights equal "
-            "conditioned weights P(w)/Z_R iff rho(w)=1/Z_R on the feasible "
-            "slice (so completion mass Q_R=1); normalized fixed-horizon weights "
-            "q(w)/Q_R equal conditioned weights iff rho(w) is constant over "
-            "feasible words (then the constant is Q_R/Z_R, not necessarily "
+            "Exact identities under the named conventions: for a feasible word "
+            "w, raw sequential q_UE(w)=prod_t 1/|A(s_t,r_t)|="
+            "P^raw_UE(w)*rho_UE(w) with rho_UE(w)=prod_t "
+            "|E(s_t)|/|A(s_t,r_t)| (and q_US=P^raw_US*rho_US); "
+            "normalized sequential q^norm_L=q_L/Q_L satisfies "
+            "q^norm_L=P^cond_L*rho_L*(Z_L/Q_L). Raw sequential weights equal "
+            "conditioned weights P^cond(w)=P^raw(w)/Z_R iff rho(w)=1/Z_R on the "
+            "feasible slice (so completion mass Q_R=1); normalized fixed-horizon "
+            "weights q(w)/Q_R equal conditioned weights iff rho(w) is constant "
+            "over feasible words (then the constant is Q_R/Z_R, not necessarily "
             "1/Z_R). Here rho_UE=rho_US=2 is constant, Q_UE=Q_US=1 and "
             "Z_R=1/2, so raw and normalized budgeted laws both assign 1/2 to "
             "ac and bc. Counterexample 1/6 vs 1/5 has nonconstant rho_UE="
@@ -1208,7 +1250,15 @@ def main() -> None:
         k: ce3_budget_pus_by_word[k] / ce3_q_us for k in ce3_feasible_keys
     }
     ce3_ratio_by_word = {
-        "".join(w): law_ratio_terms(ce3_base, ce3_budgeted, w)
+        "".join(w): law_ratio_terms(
+            ce3_base,
+            ce3_budgeted,
+            w,
+            Z_UE=ce3_z_ue,
+            Z_US=ce3_z_us,
+            Q_UE=ce3_q_ue,
+            Q_US=ce3_q_us,
+        )
         for w in ce3_budget_words
     }
     ce3_rho_ue_values = {
@@ -1532,7 +1582,15 @@ def main() -> None:
         k: ce4_budget_pus_by_word[k] / ce4_q_us for k in ce4_feasible_keys
     }
     ce4_ratio_by_word = {
-        "".join(w): law_ratio_terms(ce4_base, ce4_budgeted, w)
+        "".join(w): law_ratio_terms(
+            ce4_base,
+            ce4_budgeted,
+            w,
+            Z_UE=ce4_z_ue,
+            Z_US=ce4_z_us,
+            Q_UE=ce4_q_ue,
+            Q_US=ce4_q_us,
+        )
         for w in ce4_budget_words
     }
     ce4_rho_ue_values = {
@@ -1811,6 +1869,458 @@ def main() -> None:
             "Q_R=2/3, while Z_R=2*(1/6)=1/3 and 1/Z_R=3. Constant rho=2 "
             "equals Q_R/Z_R, not 1/Z_R. Dividing by Q_R gives 1/2 each, "
             "matching the conditioned unrestricted weights."
+        ),
+    }
+
+    # ------------------------------------------------------------------
+    # D6. Counterexample restricted path6 horizon/budget 5 (C14): named raw
+    # vs normalized conventions.  Declared restriction of the path6
+    # growth-only world to {catalyze_3, grow_0, grow_2, nucleate_1, role_2,
+    # role_4}, horizon 5, unit budget 5.  Dead-end prefixes give completion
+    # mass Q=Z=1/2; budget never binds before horizon 5, so A_t=E_t on every
+    # feasible prefix, rho=1, raw UE weights {1/6,1/12}, normalized and
+    # conditioned weights {1/3,1/6}; a 1/6 word exposes the mixed identity
+    # q_raw=P^cond*rho as 1/6 != 1/3 while the named raw and normalized
+    # identities hold.
+    # ------------------------------------------------------------------
+    r6_base = make_restricted_path6_world()
+    r6_budget = RESTRICTED_PATH6_BUDGET
+    r6_horizon = RESTRICTED_PATH6_HORIZON
+    r6_budgeted = GlobalBudgetWorld(r6_base, r6_budget)
+    r6_base_recs = legal_words_with_data(r6_base, r6_horizon)
+    r6_budget_recs = legal_words_with_data(r6_budgeted, r6_horizon)
+
+    def r6_key(word: Tuple[str, ...]) -> str:
+        return "".join(word)
+
+    r6_base_pue_by_word = {
+        r6_key(w): pu for w, _st, pu, _ps, _pr in r6_base_recs
+    }
+    r6_base_pus_by_word = {
+        r6_key(w): ps for w, _st, _pu, ps, _pr in r6_base_recs
+    }
+    r6_budget_pue_by_word = {
+        r6_key(w): pu for w, _st, pu, _ps, _pr in r6_budget_recs
+    }
+    r6_budget_pus_by_word = {
+        r6_key(w): ps for w, _st, _pu, ps, _pr in r6_budget_recs
+    }
+    r6_base_keys = sorted(r6_base_pue_by_word)
+    r6_budget_keys = sorted(r6_budget_pue_by_word)
+    if r6_base_keys != r6_budget_keys:
+        raise AssertionError(
+            "restricted path6: budgeted words differ from restricted base words"
+        )
+    r6_z_ue = sum((r[2] for r in r6_base_recs), Fraction(0))
+    r6_z_us = sum((r[3] for r in r6_base_recs), Fraction(0))
+    r6_q_ue = sum((r[2] for r in r6_budget_recs), Fraction(0))
+    r6_q_us = sum((r[3] for r in r6_budget_recs), Fraction(0))
+    if (
+        r6_z_ue != Fraction(1, 2)
+        or r6_z_us != Fraction(1, 2)
+        or r6_q_ue != Fraction(1, 2)
+        or r6_q_us != Fraction(1, 2)
+    ):
+        raise AssertionError(
+            "restricted path6: Z_UE=Z_US=Q_UE=Q_US should be 1/2"
+        )
+    r6_goal_word_count = sum(
+        1 for r in r6_base_recs if r6_base.goal(r[1][-1])
+    )
+    if len(r6_base_recs) != 4 or r6_goal_word_count != 4:
+        raise AssertionError(
+            "restricted path6: expected 4 complete words, all goal words"
+        )
+    r6_cond_pue_by_word = {
+        k: r6_base_pue_by_word[k] / r6_z_ue for k in r6_base_keys
+    }
+    r6_cond_pus_by_word = {
+        k: r6_base_pus_by_word[k] / r6_z_us for k in r6_base_keys
+    }
+    r6_norm_pue_by_word = {
+        k: r6_budget_pue_by_word[k] / r6_q_ue for k in r6_base_keys
+    }
+    r6_norm_pus_by_word = {
+        k: r6_budget_pus_by_word[k] / r6_q_us for k in r6_base_keys
+    }
+    if set(r6_base_pue_by_word.values()) != {
+        Fraction(1, 6), Fraction(1, 12)
+    }:
+        raise AssertionError(
+            "restricted path6: raw UE weights should be 1/6 and 1/12"
+        )
+    if r6_base_pue_by_word != r6_budget_pue_by_word or r6_base_pus_by_word != r6_budget_pus_by_word:
+        raise AssertionError(
+            "restricted path6: budget 5 should not bind before horizon 5"
+        )
+    if r6_cond_pue_by_word != r6_norm_pue_by_word or r6_cond_pus_by_word != r6_norm_pus_by_word:
+        raise AssertionError(
+            "restricted path6: normalized and conditioned laws should coincide"
+        )
+
+    r6_ratio_by_word = {
+        r6_key(w): law_ratio_terms(
+            r6_base,
+            r6_budgeted,
+            w,
+            Z_UE=r6_z_ue,
+            Z_US=r6_z_us,
+            Q_UE=r6_q_ue,
+            Q_US=r6_q_us,
+        )
+        for w, _st, _pu, _ps, _pr in r6_budget_recs
+    }
+    if not all(
+        t["rho_UE"] == Fraction(1)
+        and t["rho_site"] == Fraction(1)
+        and t["rho_within"] == Fraction(1)
+        and t["rho_US"] == Fraction(1)
+        and t["raw_identity_holds"]
+        and t["normalized_identity_holds"]
+        for t in r6_ratio_by_word.values()
+    ):
+        raise AssertionError(
+            "restricted path6: rho should be 1 and both named identities hold"
+        )
+    r6_witness_words = [
+        k for k in r6_base_keys if r6_base_pue_by_word[k] == Fraction(1, 6)
+    ]
+    if len(r6_witness_words) != 2:
+        raise AssertionError("restricted path6: expected two raw-1/6 UE words")
+    r6_witness_word = r6_witness_words[0]
+    r6_witness_terms = r6_ratio_by_word[r6_witness_word]
+    if not (
+        r6_witness_terms["P_UE_raw"] == Fraction(1, 6)
+        and r6_witness_terms["P_UE_cond"] == Fraction(1, 3)
+        and r6_witness_terms["q_UE_raw"] == Fraction(1, 6)
+        and r6_witness_terms["q_UE_norm"] == Fraction(1, 3)
+        and r6_witness_terms["rho_UE"] == Fraction(1)
+        and r6_witness_terms["mixed_identity_q_raw_equals_P_cond_rho_UE"]
+        is False
+    ):
+        raise AssertionError(
+            "restricted path6: witness word values should be raw 1/6, "
+            "conditional 1/3, rho 1, mixed identity false"
+        )
+
+    r6_dead_ends: List[Dict[str, Any]] = []
+
+    def r6_collect_dead(
+        state: Any,
+        prefix: Tuple[str, ...],
+        mass_ue: Fraction,
+        mass_us: Fraction,
+    ) -> None:
+        en_base = r6_base.enabled(state)
+        budget_state = (state, r6_budget - len(prefix))
+        en_budget = r6_budgeted.enabled(budget_state)
+        if not en_base:
+            if len(prefix) < r6_horizon:
+                r6_dead_ends.append(
+                    {
+                        "prefix": list(prefix),
+                        "prefix_key": r6_key(prefix),
+                        "length": len(prefix),
+                        "state": list(state),
+                        "raw_UE_mass": fstr(mass_ue),
+                        "raw_US_mass": fstr(mass_us),
+                        "reason": (
+                            "no enabled event in the restricted action subset "
+                            "(dead end; no unaffordable event at an enabled "
+                            "state)"
+                        ),
+                    }
+                )
+            return
+        if len(prefix) == r6_horizon:
+            return
+        if list(en_budget) != list(en_base):
+            raise AssertionError(
+                "restricted path6: budget should not bind before horizon"
+            )
+        by_site: Dict[int, List[str]] = defaultdict(list)
+        for e in en_base:
+            by_site[r6_base.site(e)].append(e)
+        for a in en_base:
+            nxt = r6_base.apply(state, a)
+            if nxt is None:
+                raise AssertionError("restricted path6: enabled event failed")
+            site = r6_base.site(a)
+            r6_collect_dead(
+                nxt,
+                prefix + (a,),
+                mass_ue * Fraction(1, len(en_base)),
+                mass_us * Fraction(1, len(by_site) * len(by_site[site])),
+            )
+
+    r6_collect_dead(r6_base.initial, (), Fraction(1), Fraction(1))
+    if len(r6_dead_ends) != 2:
+        raise AssertionError("restricted path6: expected exactly two dead-end prefixes")
+    if sum((Fraction(d["raw_UE_mass"]) for d in r6_dead_ends), Fraction(0)) != Fraction(1, 2):
+        raise AssertionError("restricted path6: dead-end UE mass should be 1/2")
+    if sum((Fraction(d["raw_US_mass"]) for d in r6_dead_ends), Fraction(0)) != Fraction(1, 2):
+        raise AssertionError("restricted path6: dead-end US mass should be 1/2")
+
+    r6_summary = fixed_length_summary(r6_budgeted, r6_horizon)
+    if not (
+        r6_summary["legal_word_count"] == 4
+        and r6_summary["goal_word_count"] == 4
+        and r6_summary["completion_mass_Q_UE"] == "1/2"
+        and r6_summary["completion_mass_Q_US"] == "1/2"
+        and r6_summary["P_UE_goal_raw"] == "1/2"
+        and r6_summary["P_US_goal_raw"] == "1/2"
+        and r6_summary["P_UE_goal"] == "1"
+        and r6_summary["P_US_goal"] == "1"
+        and r6_summary["min_goal_branch_product"] == 6
+        and r6_summary["normalized_goal_b_min"] == "3"
+    ):
+        raise AssertionError("restricted path6: summary values mismatch")
+    r6_selection = selection_accounting(
+        r6_summary, None, r6_budgeted, r6_horizon
+    )
+    if not (
+        r6_selection["P_UE_goal"] == "1"
+        and r6_selection["min_goal_branch_product"] == "3"
+        and r6_selection["raw_min_prefix_branch_product"] == 6
+        and r6_selection["raw_prefix_product_times_p"] == "6"
+        and r6_selection["raw_prefix_product_upper_bound_holds_exact"] is False
+        and r6_selection["N_eff_exact"] == "3"
+        and r6_selection["goal_word_count"] == 4
+        and r6_selection["sandwich_holds_exact"] is True
+    ):
+        raise AssertionError("restricted path6: selection accounting mismatch")
+    selection_rows["restricted_path6_budget5_horizon5"] = r6_selection
+
+    r6_unrestricted_goal_pue_raw = sum(
+        (r[2] for r in r6_base_recs if r6_base.goal(r[1][-1])), Fraction(0)
+    )
+    r6_unrestricted_goal_pus_raw = sum(
+        (r[3] for r in r6_base_recs if r6_base.goal(r[1][-1])), Fraction(0)
+    )
+    r6_budget_goal_pue_raw = sum(
+        (r[2] for r in r6_budget_recs if r6_budgeted.goal(r[1][-1])),
+        Fraction(0),
+    )
+    r6_budget_goal_pus_raw = sum(
+        (r[3] for r in r6_budget_recs if r6_budgeted.goal(r[1][-1])),
+        Fraction(0),
+    )
+    r6_cond_goal_pue = r6_unrestricted_goal_pue_raw / r6_z_ue
+    r6_cond_goal_pus = r6_unrestricted_goal_pus_raw / r6_z_us
+    r6_budget_goal_pue_norm = r6_budget_goal_pue_raw / r6_q_ue
+    r6_budget_goal_pus_norm = r6_budget_goal_pus_raw / r6_q_us
+    r6_tv_raw_ue = sum(
+        (
+            abs(r6_budget_pue_by_word[k] - r6_cond_pue_by_word[k])
+            for k in r6_base_keys
+        ),
+        Fraction(0),
+    ) / 2
+    r6_tv_norm_ue = sum(
+        (
+            abs(r6_norm_pue_by_word[k] - r6_cond_pue_by_word[k])
+            for k in r6_base_keys
+        ),
+        Fraction(0),
+    ) / 2
+    r6_tv_raw_us = sum(
+        (
+            abs(r6_budget_pus_by_word[k] - r6_cond_pus_by_word[k])
+            for k in r6_base_keys
+        ),
+        Fraction(0),
+    ) / 2
+    r6_tv_norm_us = sum(
+        (
+            abs(r6_norm_pus_by_word[k] - r6_cond_pus_by_word[k])
+            for k in r6_base_keys
+        ),
+        Fraction(0),
+    ) / 2
+    if not (
+        r6_cond_goal_pue == Fraction(1)
+        and r6_cond_goal_pus == Fraction(1)
+        and r6_budget_goal_pue_norm == Fraction(1)
+        and r6_budget_goal_pus_norm == Fraction(1)
+        and r6_budget_goal_pue_raw == Fraction(1, 2)
+        and r6_budget_goal_pus_raw == Fraction(1, 2)
+        and r6_tv_raw_ue == Fraction(1, 4)
+        and r6_tv_norm_ue == Fraction(0)
+        and r6_tv_raw_us == Fraction(1, 4)
+        and r6_tv_norm_us == Fraction(0)
+    ):
+        raise AssertionError(
+            "restricted path6: goal masses or TV values mismatch"
+        )
+
+    results["restricted_path6_budget5_counterexample"] = {
+        "id": (
+            "counterexample_restricted_path6_budget5_raw_vs_normalized_definitions"
+        ),
+        "name": (
+            "Counterexample C14 restricted path6 horizon/budget 5 "
+            "(Q=Z=1/2, raw UE 1/6, normalized/conditioned 1/3, rho=1)"
+        ),
+        "statement": (
+            "The restricted path6 world with action subset "
+            "{catalyze_3, grow_0, grow_2, nucleate_1, role_2, role_4} at "
+            "horizon 5 and unit additive budget 5 has completion mass "
+            "Q_UE=Q_US=1/2 from dead-end prefixes (the budget never binds). "
+            "Raw unrestricted UE weights are (1/6,1/6,1/12,1/12), so the "
+            "conditioned and normalized sequential UE weights are "
+            "(1/3,1/3,1/6,1/6); rho_UE=rho_site=rho_within=rho_US=1 on every "
+            "feasible word. The named raw identity is "
+            "q_UE_raw=P^raw_UE*rho_UE (1/6=1/6*1) and the named normalized "
+            "identity is q_UE_norm=P^cond_UE*rho_UE*(Z_UE/Q_UE) "
+            "(1/3=1/3*1*(1/2)/(1/2)); mixing the normalized conditional "
+            "P^cond_UE=1/3 into the raw identity would falsely assert "
+            "1/6=(1/3)*1."
+        ),
+        "declared_restriction": {
+            "base_world": (
+                "Stage-1 path6 intact generational world restricted to the "
+                "declared action subset"
+            ),
+            "unrestricted_reference": (
+                "the same restricted action-subset world without the "
+                "additive budget"
+            ),
+            "action_subset": list(RESTRICTED_PATH6_ACTIONS),
+            "events_removed": "all disrupt actions and all other growth/role/catalyze/nucleate actions",
+            "horizon": r6_horizon,
+            "budget": r6_budget,
+            "event_costs": "unit cost 1 for every action",
+            "budget_binds_before_horizon": False,
+            "supplied_calibration_restriction_only": True,
+        },
+        "summary": r6_summary,
+        "selection_accounting": r6_selection,
+        "unrestricted": {
+            "legal_word_count": len(r6_base_recs),
+            "goal_word_count": r6_goal_word_count,
+            "legal_words": r6_base_keys,
+            "P_UE_raw_by_word": {
+                k: fstr(v) for k, v in r6_base_pue_by_word.items()
+            },
+            "P_US_raw_by_word": {
+                k: fstr(v) for k, v in r6_base_pus_by_word.items()
+            },
+            "Z_UE": fstr(r6_z_ue),
+            "Z_US": fstr(r6_z_us),
+            "P_UE_cond_by_word": {
+                k: fstr(v) for k, v in r6_cond_pue_by_word.items()
+            },
+            "P_US_cond_by_word": {
+                k: fstr(v) for k, v in r6_cond_pus_by_word.items()
+            },
+            "goal_probability_P_UE_raw": fstr(r6_unrestricted_goal_pue_raw),
+            "goal_probability_P_US_raw": fstr(r6_unrestricted_goal_pus_raw),
+            "goal_probability_P_UE_cond": fstr(r6_cond_goal_pue),
+            "goal_probability_P_US_cond": fstr(r6_cond_goal_pus),
+        },
+        "budgeted_sequential": {
+            "legal_word_count": len(r6_budget_recs),
+            "goal_word_count": r6_summary["goal_word_count"],
+            "q_UE_raw_by_word": {
+                k: fstr(v) for k, v in r6_budget_pue_by_word.items()
+            },
+            "q_US_raw_by_word": {
+                k: fstr(v) for k, v in r6_budget_pus_by_word.items()
+            },
+            "Q_UE": fstr(r6_q_ue),
+            "Q_US": fstr(r6_q_us),
+            "q_UE_norm_by_word": {
+                k: fstr(v) for k, v in r6_norm_pue_by_word.items()
+            },
+            "q_US_norm_by_word": {
+                k: fstr(v) for k, v in r6_norm_pus_by_word.items()
+            },
+            "goal_probability_q_UE_raw": fstr(r6_budget_goal_pue_raw),
+            "goal_probability_q_US_raw": fstr(r6_budget_goal_pus_raw),
+            "goal_probability_q_UE_norm": fstr(r6_budget_goal_pue_norm),
+            "goal_probability_q_US_norm": fstr(r6_budget_goal_pus_norm),
+            "dead_end_prefixes": r6_dead_ends,
+            "early_termination_mass_UE": fstr(1 - r6_q_ue),
+            "early_termination_mass_US": fstr(1 - r6_q_us),
+            "termination_reason": (
+                "dead-end prefix states with no enabled event in the "
+                "restricted action subset; the unit budget 5 is never "
+                "exhausted before horizon 5"
+            ),
+        },
+        "ratio_diagnostics": {
+            "rho_UE_by_word": {
+                k: fstr(t["rho_UE"]) for k, t in r6_ratio_by_word.items()
+            },
+            "rho_site_by_word": {
+                k: fstr(t["rho_site"]) for k, t in r6_ratio_by_word.items()
+            },
+            "rho_within_by_word": {
+                k: fstr(t["rho_within"]) for k, t in r6_ratio_by_word.items()
+            },
+            "rho_US_by_word": {
+                k: fstr(t["rho_US"]) for k, t in r6_ratio_by_word.items()
+            },
+            "rho_UE_constant": True,
+            "rho_site_constant": True,
+            "rho_within_constant": True,
+            "rho_US_constant": True,
+            "Z_UE": fstr(r6_z_ue),
+            "Z_US": fstr(r6_z_us),
+            "Q_UE": fstr(r6_q_ue),
+            "Q_US": fstr(r6_q_us),
+            "Q_equals_Z": True,
+            "Q_equals_one": False,
+            "raw_identity_holds_by_word": True,
+            "normalized_identity_holds_by_word": True,
+            "identity_witness": {
+                "word": r6_witness_word,
+                "P_UE_raw": fstr(r6_witness_terms["P_UE_raw"]),
+                "P_UE_cond": fstr(r6_witness_terms["P_UE_cond"]),
+                "q_UE_raw": fstr(r6_witness_terms["q_UE_raw"]),
+                "q_UE_norm": fstr(r6_witness_terms["q_UE_norm"]),
+                "rho_UE": fstr(r6_witness_terms["rho_UE"]),
+                "Z_UE": fstr(r6_z_ue),
+                "Q_UE": fstr(r6_q_ue),
+                "raw_identity": (
+                    "q_UE_raw = P^raw_UE * rho_UE = 1/6 * 1 = 1/6"
+                ),
+                "normalized_identity": (
+                    "q_UE_norm = P^cond_UE * rho_UE * (Z_UE/Q_UE) "
+                    "= 1/3 * 1 * (1/2)/(1/2) = 1/3"
+                ),
+                "mixed_identity_q_raw_equals_P_cond_rho_UE": r6_witness_terms[
+                    "mixed_identity_q_raw_equals_P_cond_rho_UE"
+                ],
+                "mixed_identity_value_if_normalized_used": "1/3",
+            },
+        },
+        "comparison": {
+            "raw_q_UE_equals_P_UE_cond": False,
+            "raw_q_US_equals_P_US_cond": False,
+            "normalized_q_UE_equals_P_UE_cond": True,
+            "normalized_q_US_equals_P_US_cond": True,
+            "TV_raw_q_UE_vs_P_UE_cond": fstr(r6_tv_raw_ue),
+            "TV_normalized_q_UE_vs_P_UE_cond": fstr(r6_tv_norm_ue),
+            "TV_raw_q_US_vs_P_US_cond": fstr(r6_tv_raw_us),
+            "TV_normalized_q_US_vs_P_US_cond": fstr(r6_tv_norm_us),
+            "rho_constant_one_with_Q_equals_Z_half": True,
+            "raw_differs_from_conditioned_because_Z_lt_1_not_Q_lt_Z": True,
+        },
+        "explanation": (
+            "The retained action subset makes the tree at depth 1 branch "
+            "three ways (grow_0, grow_2, role_2); grow_0 then grow_2 and "
+            "grow_2 then grow_0 reach (2,2,2,0,0,0), where no retained "
+            "action is enabled, terminating with raw UE masses 1/6 and 1/3 "
+            "(total 1/2). Every length-5 word costs 5, so the budget 5 never "
+            "binds: A_t=E_t on every feasible prefix and rho=1. Thus "
+            "P^raw_UE=q_UE in {1/6, 1/12}, Z_UE=Q_UE=1/2, conditioned and "
+            "normalized weights are {1/3, 1/6}. For the 1/6 UE word, "
+            "q_UE_raw=P^raw_UE*rho_UE=1/6 and "
+            "q_UE_norm=P^cond_UE*rho_UE*(Z_UE/Q_UE)=1/3, while the mixed "
+            "reading q_UE_raw=P^cond_UE*rho_UE would give 1/6=1/3. The P_US "
+            "weights differ (1/4,1/8,1/16,1/16) but obey the same identities "
+            "with Z_US=Q_US=1/2 and rho_US=1."
         ),
     }
 
@@ -2102,27 +2612,39 @@ def main() -> None:
                 "additive_budget_law_restriction_counterexample refutes the "
                 "general restriction claim; P_UE/P_US are not restrictions, "
                 "while P_UH/P_UC are conditioned restrictions on the feasible "
-                "slice. Exact condition (corrected): for feasible w, raw "
-                "sequential q_UE(w)=P_UE(w)*rho_UE(w) with rho_UE(w)="
-                "prod_t |E(s_t)|/|A(s_t,r_t)|, and q_US(w)=P_US(w)*rho_US(w) "
-                "with rho_US(w)=prod_t [|S(s_t)|*|E_{e_t}(s_t)|]/"
-                "[|S_A(s_t,r_t)|*|A_{e_t}(s_t,r_t)|]=rho_site(w)*rho_within(w). "
-                "Raw weights equal conditioned P(w)/Z_R iff rho(w)=1/Z_R on the "
-                "feasible slice (which implies completion mass Q_R=1); "
-                "normalized fixed-horizon weights q(w)/Q_R equal conditioned "
-                "iff rho(w) is constant over feasible words (then the constant "
-                "is Q_R/Z_R, not necessarily 1/Z_R). Constant event-count ratio "
-                "does not imply constant P_US ratio: Counterexample site "
-                "branching has rho_UE=3/2 and rho_site=1 constant while rho_US "
-                "is 2 vs 1 and P_US is (1/2,1/2) vs conditioned (1/3,2/3). "
-                "Constant rho with Q<1 leaves raw weights unequal but "
-                "normalized weights equal: Counterexample early termination "
-                "has rho=2 constant, Z=1/3, Q=2/3; raw weights (1/3,1/3) vs "
-                "conditioned (1/2,1/2), normalized (1/2,1/2). Counterexample "
-                "1/2 vs 1/2 has rho_UE=rho_US=2, Q=1, Z=1/2, so raw and "
-                "normalized laws both assign 1/2 to ac and bc; an "
-                "affordable-set change is not sufficient. Counterexample "
-                "1/6 vs 1/5 has nonconstant rho (1 vs 3/2), Q=1, and differs."
+                "slice. Law conventions (corrected): raw unrestricted per-word "
+                "weights P^raw_UE(w)=prod_t 1/|E_t| and P^raw_US(w)="
+                "prod_t 1/(|S_t|*|E_{e_t,t}|) have totals Z_UE=sum P^raw_UE, "
+                "Z_US=sum P^raw_US on the feasible slice; P^cond=P^raw/Z are "
+                "the normalized conditional unrestricted laws. Raw sequential "
+                "subprobability weights q_UE(w)=prod_t 1/|A_t| and q_US(w)="
+                "prod_t 1/(|S_A_t|*|A_{e_t,t}|) have totals Q_UE, Q_US; "
+                "q^norm=q/Q is the normalized sequential fixed-horizon law. "
+                "Ratio products: rho_UE=prod_t |E_t|/|A_t|, rho_site="
+                "prod_t |S_t|/|S_A_t|, rho_within=prod_t |E_{e_t,t}|/"
+                "|A_{e_t,t}|, rho_US=rho_site*rho_within. Exact identities: "
+                "q_UE=P^raw_UE*rho_UE, q_US=P^raw_US*rho_US; "
+                "q^norm_L=P^cond_L*rho_L*(Z_L/Q_L). Raw sequential equals "
+                "conditioned unrestricted (q_L=P^cond_L) iff rho_L=1/Z_L on "
+                "the feasible slice (which implies Q_L=1); raw sequential "
+                "equals raw unrestricted (q_L=P^raw_L) iff rho_L=1 (then "
+                "Q_L=Z_L); normalized sequential equals conditioned unrestricted "
+                "iff rho_L is constant over feasible words (constant Q_L/Z_L, "
+                "not necessarily 1/Z_L). Constant event-count ratio does not "
+                "imply constant P_US ratio: Counterexample site branching has "
+                "rho_UE=3/2 and rho_site=1 constant while rho_US is 2 vs 1 "
+                "and P_US is (1/2,1/2) vs conditioned (1/3,2/3). Constant rho "
+                "with Q<1 leaves raw weights unequal but normalized weights "
+                "equal: Counterexample early termination has rho=2 constant, "
+                "Z=1/3, Q=2/3; raw weights (1/3,1/3) vs conditioned "
+                "(1/2,1/2), normalized (1/2,1/2). Counterexample 1/2 vs 1/2 "
+                "has rho_UE=rho_US=2, Q=1, Z=1/2, so raw and normalized laws "
+                "both assign 1/2 to ac and bc; an affordable-set change is not "
+                "sufficient. Counterexample 1/6 vs 1/5 has nonconstant rho "
+                "(1 vs 3/2), Q=1, and differs. Counterexample restricted path6 "
+                "budget 5 has Z=Q=1/2 and rho=1 constant: raw UE 1/6, "
+                "conditioned/normalized 1/3; the named identities hold while "
+                "the mixed reading q_raw=P^cond*rho fails (1/6 != 1/3)."
             ),
         },
     }
@@ -2137,22 +2659,35 @@ def main() -> None:
                 "operational causal classes, endpoints and remaining budget, and "
                 "P_UH/P_UC equal the unrestricted laws conditioned on that slice. "
                 "P_UE/P_US are NOT preserved by restriction in general: see "
-                "Counterexample 1/6 vs 1/5. Exact condition (corrected): separate "
+                "Counterexample 1/6 vs 1/5. Exact identities under the named "
+                "raw/normalized conventions: raw unrestricted weights "
+                "P^raw_UE(w)=prod_t 1/|E_t|, P^raw_US(w)=prod_t "
+                "1/(|S_t|*|E_{e_t,t}|) with totals Z_UE,Z_US; raw sequential "
+                "weights q_UE(w)=prod_t 1/|A_t|, q_US(w)=prod_t "
+                "1/(|S_A_t|*|A_{e_t,t}|) with totals Q_UE,Q_US; normalized "
+                "conditional laws P^cond=P^raw/Z and q^norm=q/Q. With "
                 "rho_UE(w)=prod_t |E_t|/|A_t| and rho_US(w)=rho_site(w)*"
-                "rho_within(w) with rho_site=prod_t |S_t|/|S_A_t| and "
-                "rho_within=prod_t |E_{e_t,t}|/|A_{e_t,t}|; raw sequential "
-                "weights equal conditioned weights iff rho=1/Z_R on the feasible "
-                "slice (hence completion mass Q=1), while normalized fixed-horizon "
-                "weights equal conditioned iff the relevant rho is constant "
-                "(constant Q/Z_R). Counterexample site branching has constant "
-                "rho_UE=3/2 and rho_site=1 but nonconstant rho_US (2 vs 1), so "
-                "P_US differs while P_UE agrees; Counterexample early termination "
-                "has constant rho=2 with Q=2/3<1, so raw weights differ while "
-                "normalized weights agree; Counterexample 1/2 vs 1/2 has "
-                "rho=2 constant, Q=1 and agrees; Counterexample 1/6 vs 1/5 has "
-                "nonconstant rho and differs. Round3Lean formalises only the "
-                "narrower feasibility/endpoint/cost/remaining-budget quotient "
-                "core."
+                "rho_within(w), rho_site=prod_t |S_t|/|S_A_t|, "
+                "rho_within=prod_t |E_{e_t,t}|/|A_{e_t,t}|: "
+                "q_L(w)=P^raw_L(w)*rho_L(w) and "
+                "q^norm_L(w)=P^cond_L(w)*rho_L(w)*(Z_L/Q_L). Raw sequential "
+                "equals conditioned unrestricted (q_L=P^cond_L) iff "
+                "rho_L=1/Z_L on the feasible slice (hence Q_L=1); raw "
+                "sequential equals raw unrestricted (q_L=P^raw_L) iff rho_L=1; "
+                "normalized sequential equals conditioned unrestricted iff the "
+                "relevant rho_L is constant (constant Q_L/Z_L). Counterexample "
+                "site branching has constant rho_UE=3/2 and rho_site=1 but "
+                "nonconstant rho_US (2 vs 1), so P_US differs while P_UE "
+                "agrees; Counterexample early termination has constant rho=2 "
+                "with Q=2/3<1, so raw weights differ while normalized weights "
+                "agree; Counterexample 1/2 vs 1/2 has rho=2 constant, Q=1 and "
+                "agrees; Counterexample 1/6 vs 1/5 has nonconstant rho and "
+                "differs; Counterexample restricted path6 budget 5 has "
+                "Q=Z=1/2, rho=1 constant, raw UE 1/6 and conditioned/normalized "
+                "1/3, so the raw and normalized identities hold while the mixed "
+                "reading q_raw=P^cond*rho fails. Round3Lean formalises only "
+                "the narrower feasibility/endpoint/cost/remaining-budget "
+                "quotient core."
             ),
             "evidence": [
                 "cycle_growth_L6_budget6: partition digest equal, P_UC equal",
@@ -2287,6 +2822,45 @@ def main() -> None:
             ]["comparison"]["normalized_P_UE_equals_conditioned"],
             "counterexample_statement": results[
                 "early_termination_mass_counterexample"
+            ]["statement"],
+        },
+        "counterexample_restricted_path6_budget5_raw_vs_normalized": {
+            "name": results["restricted_path6_budget5_counterexample"]["name"],
+            "action_subset": results["restricted_path6_budget5_counterexample"][
+                "declared_restriction"
+            ]["action_subset"],
+            "horizon": results["restricted_path6_budget5_counterexample"][
+                "declared_restriction"
+            ]["horizon"],
+            "budget": results["restricted_path6_budget5_counterexample"][
+                "declared_restriction"
+            ]["budget"],
+            "Z_UE": results["restricted_path6_budget5_counterexample"][
+                "ratio_diagnostics"
+            ]["Z_UE"],
+            "Q_UE": results["restricted_path6_budget5_counterexample"][
+                "ratio_diagnostics"
+            ]["Q_UE"],
+            "rho_UE_by_word": results[
+                "restricted_path6_budget5_counterexample"
+            ]["ratio_diagnostics"]["rho_UE_by_word"],
+            "identity_witness": results[
+                "restricted_path6_budget5_counterexample"
+            ]["ratio_diagnostics"]["identity_witness"],
+            "raw_identity_holds_by_word": results[
+                "restricted_path6_budget5_counterexample"
+            ]["ratio_diagnostics"]["raw_identity_holds_by_word"],
+            "normalized_identity_holds_by_word": results[
+                "restricted_path6_budget5_counterexample"
+            ]["ratio_diagnostics"]["normalized_identity_holds_by_word"],
+            "raw_q_UE_equals_P_UE_cond": results[
+                "restricted_path6_budget5_counterexample"
+            ]["comparison"]["raw_q_UE_equals_P_UE_cond"],
+            "normalized_q_UE_equals_P_UE_cond": results[
+                "restricted_path6_budget5_counterexample"
+            ]["comparison"]["normalized_q_UE_equals_P_UE_cond"],
+            "counterexample_statement": results[
+                "restricted_path6_budget5_counterexample"
             ]["statement"],
         },
         "counterexample_serialisation_collapses_classes_and_traps": {

@@ -519,6 +519,79 @@ def check_biased_walk(errors: List[str]) -> int:
     return n
 
 
+def harmonic_number(N: int) -> Fraction:
+    return sum((Fraction(1, k) for k in range(1, N + 1)), Fraction(0))
+
+
+def validate_death_only_record(record: Dict[str, object]) -> List[str]:
+    """Validate the infinite-rate death-only full-occupancy record.
+
+    Total exit rate q(x)=sum_{i in Z} 1 is infinite, so no embedded jump
+    chain/first event and no event-indexed survival probability exist: only
+    continuous-time survival and separate finite-capacity statements are
+    permitted.
+    """
+    errs: List[str] = []
+    if record.get("total_initial_exit_rate") != "infinity":
+        errs.append("death-only infinite exit rate must be infinity")
+    if record.get("event_indexed_jump_chain_defined") is not False:
+        errs.append("death-only infinite jump chain must be undefined")
+    if record.get("event_indexed_extinction_time_T") != "undefined":
+        errs.append("death-only infinite event-indexed T must be undefined")
+    if record.get("event_indexed_FT_ev") != "undefined":
+        errs.append("death-only infinite event-indexed FT_ev must be undefined")
+    if record.get("continuous_time_only") is not True:
+        errs.append("death-only infinite record must be continuous-time only")
+    if record.get("tau_infinity_a_s") is not True:
+        errs.append("death-only infinite tau=infinity a.s. must hold")
+    if record.get("each_fixed_site_eventually_inactive_a_s") is not True:
+        errs.append("death-only each fixed site eventually inactive must hold")
+    for key in ("event_indexed_survival", "event_indexed_survival_table",
+                "event_indexed_survival_dp", "FT_ev_table", "P_T_gt_h", "E_T"):
+        if key in record:
+            errs.append(f"death-only infinite record has forbidden event-indexed key {key}")
+    return errs
+
+
+def check_death_only_scope(errors: List[str]) -> int:
+    """Check the infinite-rate death-only witness and finite-capacity family.
+
+    The infinite system has q(x)=infinity (no first jump/event index): only
+    continuous-time finite-window identities and survival are recorded.  The
+    N-site all-active death-only family has finite exit rate N, so its event
+    index T_N=N exists and is checked separately.
+    """
+    n = 0
+    for w in [1, 2, 4, 8, 16, 32]:
+        if core.death_only_window_probability(w, "log2") != Fraction(1, 2 ** w):
+            errors.append(f"death-only window identity mismatch w={w}")
+        n += 1
+    status = core.death_only_full_occupancy_status()
+    for msg in validate_death_only_record(status):
+        errors.append(msg)
+    n += 1
+    # Truncated N-site total exit rates are finite (N) and unbounded, so the
+    # countably infinite sum diverges: no finite-rate embedded jump chain.
+    for N in [1, 2, 4, 8, 16]:
+        cap = core.death_only_finite_capacity_status(N, "log2")
+        if cap["total_initial_exit_rate"] != str(N):
+            errors.append(f"death-only finite capacity total rate mismatch N={N}")
+        if cap["event_indexed_jump_chain_defined"] is not True:
+            errors.append(f"death-only finite capacity jump chain missing N={N}")
+        if cap["event_indexed_extinction_time_T"] != str(N):
+            errors.append(f"death-only finite capacity T_N mismatch N={N}")
+        if cap["P_T_gt_h_lt_N"] != "1" or cap["P_T_gt_N"] != "0":
+            errors.append(f"death-only finite capacity T_N tail mismatch N={N}")
+        if Fraction(cap["P_tau_gt_log2"]) != Fraction(1) - Fraction(1, 2 ** N):
+            errors.append(f"death-only finite capacity P_tau_gt_log2 mismatch N={N}")
+        if Fraction(cap["E_tau_harmonic"]) != harmonic_number(N):
+            errors.append(f"death-only finite capacity E_tau mismatch N={N}")
+        if cap["tau_finite_a_s"] is not True:
+            errors.append(f"death-only finite capacity tau_finite missing N={N}")
+        n += 6
+    return n
+
+
 def run_tamper_probes(errors: List[str]) -> int:
     """Return number of deliberately wrong formulas detected by independent checks."""
     probes: List[Tuple[str, bool]] = []
@@ -580,6 +653,20 @@ def run_tamper_probes(errors: List[str]) -> int:
     probes.append(("wrong_occupancy_two_events",
                    Fraction(5) != core.interval_expected_events_infinite(Fraction(1, 2), 2)))
 
+    # 12-13. assigning event-indexed jump chain/survival or a finite total
+    # exit rate to the countably infinite death-only full-occupancy system.
+    tampered = dict(core.death_only_full_occupancy_status())
+    tampered["event_indexed_jump_chain_defined"] = True
+    tampered["event_indexed_FT_ev"] = "=1"
+    tampered["event_indexed_extinction_time_T"] = "0"
+    tampered["P_T_gt_h"] = "1"
+    probes.append(("wrong_infinite_rate_event_indexed_FT_ev",
+                   len(validate_death_only_record(tampered)) > 0))
+    tampered2 = dict(core.death_only_full_occupancy_status())
+    tampered2["total_initial_exit_rate"] = "1"
+    probes.append(("wrong_infinite_rate_finite_total_exit_rate",
+                   len(validate_death_only_record(tampered2)) > 0))
+
     caught = sum(1 for _, detected in probes if detected)
     if caught != len(probes):
         errors.append(f"tamper probes not all caught: {caught}/{len(probes)}")
@@ -597,6 +684,7 @@ def main() -> int:
     total += check_interval_occupancy_lifetimes(errors)
     total += check_event_dp(errors)
     total += check_biased_walk(errors)
+    total += check_death_only_scope(errors)
     tamper = run_tamper_probes(errors)
 
     # Compare stored results.json key identities
@@ -691,6 +779,47 @@ def main() -> int:
                 if any(v != "1" for v in vals):
                     errors.append(f"stored absorption prob not 1 lam={tbl['lam']} N={N}")
         total += 10  # account for results.json cross-check group
+        # Death-only infinite full-occupancy witness: continuous-time only;
+        # no event-indexed survival for the infinite system.
+        death = r.get("death_only_full_occupancy")
+        if not isinstance(death, dict):
+            errors.append("results missing death_only_full_occupancy")
+        else:
+            for msg in validate_death_only_record(death):
+                errors.append(f"stored death-only: {msg}")
+            fw = death.get("finite_window_identity", [])
+            if not isinstance(fw, list) or len(fw) != 6:
+                errors.append("stored death-only finite window table malformed")
+            else:
+                for row in fw:
+                    w = row.get("window_size")
+                    if row.get("P_all_window_sites_dead_by_t_eq_log2") != str(Fraction(1, 2 ** w)):
+                        errors.append(f"stored death-only window mismatch w={w}")
+                    total += 1
+            caps = death.get("finite_capacity_family_separately", [])
+            if not isinstance(caps, list) or len(caps) != 5:
+                errors.append("stored death-only finite-capacity family malformed")
+            else:
+                for row in caps:
+                    N = row.get("N")
+                    if row.get("total_initial_exit_rate") != str(N):
+                        errors.append(f"stored death-only cap rate mismatch N={N}")
+                    if row.get("event_indexed_jump_chain_defined") is not True:
+                        errors.append(f"stored death-only cap jump missing N={N}")
+                    if row.get("event_indexed_extinction_time_T") != str(N):
+                        errors.append(f"stored death-only cap T_N mismatch N={N}")
+                    if row.get("P_tau_gt_log2") != str(Fraction(1) - Fraction(1, 2 ** N)):
+                        errors.append(f"stored death-only cap P_tau mismatch N={N}")
+                    if row.get("E_tau_harmonic") != str(harmonic_number(N)):
+                        errors.append(f"stored death-only cap E_tau mismatch N={N}")
+                    total += 5
+            total += 1
+        # explicit event-indexing scope recorded
+        scope = r.get("event_indexing_scope", "")
+        if (not isinstance(scope, str) or "finite-state/finite-rate" not in scope
+                or "no first event" not in scope):
+            errors.append("results missing qualified event-indexing scope")
+        total += 1
     else:
         errors.append("results.json missing")
 

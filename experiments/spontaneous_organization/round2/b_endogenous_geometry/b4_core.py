@@ -22,9 +22,11 @@ site; all costs are the exact integer 1):
   occurred, every seed action is disabled forever: extinction back to all-zero
   is absorbing and there is no global reseeding after extinction.  Because the
   physical all-zero state cannot by itself distinguish initial empty history
-  from post-extinction return, replay/BFS carry an explicit empty-history
-  ``first_distinction_available`` phase; state-only evaluation defaults that
-  phase to false.
+  from post-extinction return, replay/BFS carry an explicit history phase
+  (``initial_empty_history`` vs ``post_first_event``) and never infer
+  initialization permission from physical state equality.  A replay resumed
+  from any supplied state, including an extinct all-zero state, starts in
+  ``post_first_event``; state-only evaluation defaults permission to false.
 * ``form_e``: enabled when l_e=0 and exactly one endpoint of e is active.
   Writes l_e:=1 (a boundary pathway can only form at an active/inactive edge).
 * ``renew_e``: enabled when 0<l_e<2 and both endpoints are active.
@@ -87,6 +89,42 @@ ENDOGENOUS_CONSTRUCTIVE = ("form", "renew", "conduct")
 DAMAGE = ("decay_edge", "decay_node")
 
 BUDGETS = (3, 4, 11, 16, 18, 20, 21, 36)
+
+
+@dataclass(frozen=True)
+class HistoryPhase:
+    """Explicit history phase, independent of the physical state tuple.
+
+    The all-zero state occurs both at the declared initial condition and after
+    extinction.  First-distinction initialization permission is a property of
+    the event history, not of the state: only ``INITIAL_HISTORY_PHASE`` (empty
+    event history at the declared all-zero initial condition) permits ``seed``
+    events.  After any event the phase is ``POST_FIRST_EVENT_PHASE`` forever,
+    even if the physical state later returns to all-zero.
+    """
+
+    name: str
+    first_distinction_available: bool
+
+    def __post_init__(self) -> None:
+        if self.name not in ("initial_empty_history", "post_first_event"):
+            raise ValueError(f"unknown history phase {self.name!r}")
+        if self.first_distinction_available != (
+            self.name == "initial_empty_history"
+        ):
+            raise ValueError("inconsistent history phase permission")
+
+    @property
+    def initial_empty_history(self) -> bool:
+        return self.name == "initial_empty_history"
+
+
+INITIAL_HISTORY_PHASE = HistoryPhase(
+    name="initial_empty_history", first_distinction_available=True
+)
+POST_FIRST_EVENT_PHASE = HistoryPhase(
+    name="post_first_event", first_distinction_available=False
+)
 
 
 # ---------------------------------------------------------------------------
@@ -238,10 +276,11 @@ def enabled_actions(
     """All locally enabled actions under the declared first-distinction rule.
 
     ``seed_i`` actions are the external first-distinction channel and are
-    enabled only when ``first_distinction_available`` is true on the all-zero
-    initial state.  Replay/BFS set the flag only for the empty history before
-    the first event; after any event it is false forever, so extinction back to
-    all-zero cannot reseed.  State-only callers default to false.
+    enabled only when ``first_distinction_available`` is explicitly true on
+    the all-zero initial state.  The flag is an explicit history-phase
+    declaration supplied by replay/BFS nodes; it is never inferred from state
+    equality.  After any event the phase is false forever, so extinction back
+    to all-zero cannot reseed.  State-only callers default to false.
     """
     kinds = set(KINDS if allowed_kinds is None else allowed_kinds)
     if any(state[i] not in (0, 1) for i in range(topo.n)):
@@ -399,27 +438,61 @@ def replay_history(
     topo: Topology,
     actions: Sequence[Action],
     state: Optional[State] = None,
+    phase: Optional[HistoryPhase] = None,
 ) -> Dict[str, object]:
     """Replay a finite local-event history with exact state/action accounting.
 
-    The first-distinction phase is true only before the first event when the
-    start state is the declared all-zero initial state; it becomes false after
-    any event and never returns, so a history that decays back to all-zero
-    cannot reseed.
+    History-phase rule (explicit, never inferred from physical state equality):
+
+    * A fresh replay from the declared initial condition is ``state=None``;
+      with no explicit ``phase`` it starts in ``INITIAL_HISTORY_PHASE`` (empty
+      event history, all-zero state, first-distinction permission available).
+    * A replay resumed from a supplied ``state`` starts in
+      ``POST_FIRST_EVENT_PHASE`` by default.  A supplied state that happens to
+      equal the all-zero tuple (e.g. extinction or seed-decay) does not restore
+      initialization permission.
+    * Passing ``INITIAL_HISTORY_PHASE`` together with a supplied ``state`` is
+      rejected: a continuation cannot claim the empty initial history.
+    * After any event the phase becomes ``POST_FIRST_EVENT_PHASE`` and never
+      returns, even if the physical state later returns to all-zero.
     """
-    cur = topo.zero_state() if state is None else tuple(state)
+    if phase is None:
+        start_phase = (
+            INITIAL_HISTORY_PHASE if state is None else POST_FIRST_EVENT_PHASE
+        )
+    else:
+        if not isinstance(phase, HistoryPhase):
+            raise TypeError("phase must be a HistoryPhase")
+        start_phase = phase
+    if state is None:
+        cur = topo.zero_state()
+    else:
+        cur = tuple(state)
+        if start_phase.initial_empty_history:
+            raise ValueError(
+                "a supplied start state is a continuation and cannot restore "
+                "the initial empty-history first-distinction phase"
+            )
+    if start_phase.first_distinction_available and cur != topo.zero_state():
+        raise ValueError(
+            "first_distinction_available=True requires the all-zero initial state"
+        )
+    phase_now = start_phase
     trace: List[State] = [cur]
     counts: Counter = Counter()
-    first_distinction_available = cur == topo.zero_state()
     for idx, a in enumerate(actions):
         nxt = apply_action(
-            cur, a, topo, first_distinction_available=first_distinction_available
+            cur,
+            a,
+            topo,
+            first_distinction_available=phase_now.first_distinction_available,
         )
         if nxt is None:
             raise ValueError(
                 f"action {action_name(a, topo)!r} at step {idx} not enabled "
-                f"in state {cur} (first_distinction_available="
-                f"{first_distinction_available})"
+                f"in state {cur} (history_phase={phase_now.name}, "
+                f"first_distinction_available="
+                f"{phase_now.first_distinction_available})"
             )
         # one-site write check: at most the declared write site changed
         changed = [j for j in range(topo.state_len) if nxt[j] != cur[j]]
@@ -428,7 +501,7 @@ def replay_history(
             raise AssertionError("local event changed more than its write site")
         counts[a[0]] += 1
         cur = nxt
-        first_distinction_available = False
+        phase_now = POST_FIRST_EVENT_PHASE
         trace.append(cur)
     return {
         "initial": trace[0],
@@ -437,6 +510,14 @@ def replay_history(
         "events": len(actions),
         "counts": {k: counts.get(k, 0) for k in KINDS},
         "total_accounted": sum(counts.values()),
+        "history_phase_at_start": start_phase.name,
+        "first_distinction_available_at_start": (
+            start_phase.first_distinction_available
+        ),
+        "history_phase_at_end": phase_now.name,
+        "first_distinction_available_at_end": (
+            phase_now.first_distinction_available
+        ),
     }
 
 
@@ -849,14 +930,22 @@ def equivariance_checks(
     topo: Topology,
     sample_states: Sequence[State],
     auts: Optional[Sequence[Sequence[int]]] = None,
+    sample_phases: Optional[Sequence[HistoryPhase]] = None,
 ) -> Dict[str, int]:
     """Exact structural closure and sampled transition equivariance checks.
 
     Every action image under every automorphism must be a valid action; for
     each sampled state and every enabled action, applying the mapped action to
-    the mapped state must equal the mapped result.
+    the mapped state must equal the mapped result.  ``sample_phases`` supplies
+    the explicit history phase for each sample; if omitted, every sample is
+    evaluated in ``POST_FIRST_EVENT_PHASE`` (no physical state, including
+    all-zero, is assumed to carry first-distinction permission).
     """
     auts = automorphisms(topo) if auts is None else auts
+    if sample_phases is None:
+        sample_phases = [POST_FIRST_EVENT_PHASE] * len(sample_states)
+    if len(sample_phases) != len(sample_states):
+        raise ValueError("sample_phases must align with sample_states")
     all_actions = set()
     # collect one action per legal site/edge/direction independent of state
     for i in range(topo.n):
@@ -876,9 +965,9 @@ def equivariance_checks(
             if ma not in all_actions:
                 raise AssertionError(f"mapped action {ma!r} not in action schema")
             closure_checks += 1
-        for s in sample_states:
+        for s, phase in zip(sample_states, sample_phases):
             ps = permute_state(s, topo, p)
-            first_phase = s == topo.zero_state()
+            first_phase = phase.first_distinction_available
             for a in enabled_actions(
                 s, topo, first_distinction_available=first_phase
             ):
@@ -1159,12 +1248,15 @@ def bfs_constructive_calibration(topo: Topology) -> Dict[str, object]:
     closed-collective state.
     """
     start = topo.zero_state()
-    node_dist: Dict[Tuple[State, bool], int] = {(start, True): 0}
+    node_dist: Dict[Tuple[State, HistoryPhase], int] = {
+        (start, INITIAL_HISTORY_PHASE): 0
+    }
     dist: Dict[State, int] = {start: 0}
-    q = deque([(start, True)])
+    q = deque([(start, INITIAL_HISTORY_PHASE)])
     while q:
-        s, first_phase = q.popleft()
-        d = node_dist[(s, first_phase)]
+        s, phase = q.popleft()
+        d = node_dist[(s, phase)]
+        first_phase = phase.first_distinction_available
         for a in enabled_actions(
             s, topo, CONSTRUCTIVE, first_distinction_available=first_phase
         ):
@@ -1172,7 +1264,7 @@ def bfs_constructive_calibration(topo: Topology) -> Dict[str, object]:
                 s, a, topo, first_distinction_available=first_phase
             )
             assert ns is not None
-            node = (ns, False)
+            node = (ns, POST_FIRST_EVENT_PHASE)
             if node not in node_dist:
                 node_dist[node] = d + 1
                 q.append(node)
@@ -1410,20 +1502,23 @@ def prevented_controls(topo: Topology, budget: int) -> Dict[str, object]:
     ]
 
     def history_class(withheld_kinds: Sequence[str]) -> Dict[str, object]:
-        """Exact bounded BFS over (state, first-distinction phase) nodes.
+        """Exact bounded BFS over explicit (state, HistoryPhase) nodes.
 
-        Only the initial all-zero node has the first-distinction phase true;
-        every successor has it false, so extinction to all-zero is revisited
-        as a distinct phase node with no seed action enabled.
+        Only the initial all-zero node has ``INITIAL_HISTORY_PHASE``; every
+        successor has ``POST_FIRST_EVENT_PHASE``, so extinction to all-zero is
+        revisited as a distinct phase node with no seed action enabled.
         """
         withheld = set(withheld_kinds)
-        node_dist: Dict[Tuple[State, bool], int] = {(zero, True): 0}
-        q = deque([(zero, True)])
+        node_dist: Dict[Tuple[State, HistoryPhase], int] = {
+            (zero, INITIAL_HISTORY_PHASE): 0
+        }
+        q = deque([(zero, INITIAL_HISTORY_PHASE)])
         withheld_enabled_observed = 0
         states_with_withheld_enabled = 0
         while q:
-            s, first_phase = q.popleft()
-            d = node_dist[(s, first_phase)]
+            s, phase = q.popleft()
+            d = node_dist[(s, phase)]
+            first_phase = phase.first_distinction_available
             full_acts = enabled_actions(
                 s, topo, first_distinction_available=first_phase
             )
@@ -1440,16 +1535,11 @@ def prevented_controls(topo: Topology, budget: int) -> Dict[str, object]:
                     s, a, topo, first_distinction_available=first_phase
                 )
                 assert ns is not None
-                node = (ns, False)
+                node = (ns, POST_FIRST_EVENT_PHASE)
                 if node not in node_dist:
                     node_dist[node] = d + 1
                     q.append(node)
         unique_states = {s for s, _ in node_dist}
-        extinct_zero_phases = [
-            first_phase
-            for s, first_phase in node_dist
-            if s == zero
-        ]
         closed_states = [s for s in unique_states if closed_collective(s, topo)]
         renewed_states = [s for s in unique_states if renewed_collective(s, topo)]
         return {
@@ -1457,7 +1547,10 @@ def prevented_controls(topo: Topology, budget: int) -> Dict[str, object]:
             "reachable_states_within_budget": len(unique_states),
             "reachable_history_phase_nodes_within_budget": len(node_dist),
             "extinct_all_zero_after_first_distinction_reachable": (
-                False in extinct_zero_phases
+                any(
+                    s == zero and not phase.initial_empty_history
+                    for s, phase in node_dist
+                )
             ),
             "closed_states": len(closed_states),
             "renewed_states": len(renewed_states),
@@ -1512,17 +1605,20 @@ def prevented_controls(topo: Topology, budget: int) -> Dict[str, object]:
     failure_idx: Optional[int] = None
     failure_name: Optional[str] = None
     cur = zero
-    first_phase = True
+    mini_phase = INITIAL_HISTORY_PHASE
     for idx, a in enumerate(forbidden_actions):
         nxt = apply_action(
-            cur, a, topo, first_distinction_available=first_phase
+            cur,
+            a,
+            topo,
+            first_distinction_available=mini_phase.first_distinction_available,
         )
         if nxt is None:
             failure_idx = idx
             failure_name = action_name(a, topo)
             break
         cur = nxt
-        first_phase = False
+        mini_phase = POST_FIRST_EVENT_PHASE
     forbidden_accepted = failure_idx is None
     try:
         replay_history(topo, forbidden_actions)
@@ -1542,11 +1638,106 @@ def prevented_controls(topo: Topology, budget: int) -> Dict[str, object]:
     physical_zero_enabled = enabled_actions(physical_zero_state, topo)
 
     seed_v_name = action_name(("seed", v), topo)
+
+    # Explicit-history-phase resumption probe: a supplied all-zero state after
+    # extinction is not the initial empty-history phase.  Fresh empty replay
+    # starts in initial_empty_history; a replay resumed from any supplied state
+    # (including extinct all-zero) starts in post_first_event and cannot reseed.
+    fresh_empty_rep = replay_history(topo, [])
+    resume_extinct_empty_rep = replay_history(
+        topo, [], state=full_extinction_state
+    )
+    resume_phys_empty_rep = replay_history(
+        topo, [], state=physical_zero_state
+    )
+    resume_attempts: Dict[str, Dict[str, object]] = {}
+    for label, start_state in (
+        ("extinct_all_zero", full_extinction_state),
+        ("physical_all_zero_after_seed_decay", physical_zero_state),
+        ("supplied_zero_state", zero),
+    ):
+        try:
+            rep_attempt = replay_history(
+                topo, [("seed", v)], state=start_state
+            )
+            accepted = True
+            err: Optional[str] = None
+            final_if_accepted: Optional[List[int]] = list(
+                rep_attempt["final"]
+            )
+            phase_if_accepted: Optional[str] = str(
+                rep_attempt["history_phase_at_end"]
+            )
+        except ValueError as exc:
+            accepted = False
+            err = str(exc)
+            final_if_accepted = None
+            phase_if_accepted = None
+        resume_attempts[label] = {
+            "actions_attempted": [seed_v_name],
+            "accepted": accepted,
+            "error": err,
+            "final_state_if_accepted": final_if_accepted,
+            "history_phase_at_end_if_accepted": phase_if_accepted,
+        }
+    try:
+        replay_history(
+            topo, [], state=zero, phase=INITIAL_HISTORY_PHASE
+        )
+        explicit_initial_restore_rejected = False
+    except ValueError:
+        explicit_initial_restore_rejected = True
+    assert explicit_initial_restore_rejected
+    resume_from_supplied_all_zero_probe = {
+        "rule": (
+            "a replay resumed from a supplied state, including an extinct "
+            "all-zero state, starts in post_first_event phase; physical state "
+            "equality with all-zero never restores first-distinction permission"
+        ),
+        "fresh_empty_history_replay_phase_at_start": fresh_empty_rep[
+            "history_phase_at_start"
+        ],
+        "fresh_empty_history_replay_phase_at_end": fresh_empty_rep[
+            "history_phase_at_end"
+        ],
+        "fresh_empty_history_replay_first_distinction_available_at_end": (
+            fresh_empty_rep["first_distinction_available_at_end"]
+        ),
+        "resumed_extinct_all_zero_empty_history_phase_at_start": (
+            resume_extinct_empty_rep["history_phase_at_start"]
+        ),
+        "resumed_extinct_all_zero_empty_history_phase_at_end": (
+            resume_extinct_empty_rep["history_phase_at_end"]
+        ),
+        "resumed_extinct_all_zero_empty_history_first_distinction_available_at_end": (
+            resume_extinct_empty_rep["first_distinction_available_at_end"]
+        ),
+        "resumed_physical_all_zero_after_seed_decay_phase_at_end": (
+            resume_phys_empty_rep["history_phase_at_end"]
+        ),
+        "resume_attempts": resume_attempts,
+        "resume_from_extinct_all_zero_seed_1_accepted": resume_attempts[
+            "extinct_all_zero"
+        ]["accepted"],
+        "resume_from_physical_all_zero_after_seed_decay_seed_1_accepted": (
+            resume_attempts["physical_all_zero_after_seed_decay"]["accepted"]
+        ),
+        "resume_from_directly_supplied_zero_state_seed_1_accepted": (
+            resume_attempts["supplied_zero_state"]["accepted"]
+        ),
+        "explicit_initial_phase_with_supplied_state_rejected": (
+            explicit_initial_restore_rejected
+        ),
+        "supplied_state_cannot_restore_initial_phase": True,
+    }
+
     first_distinction_probe = {
         "rule": (
             "seed actions for any site enabled only on the empty event history "
             "from the all-zero initial state; after any event all seed "
-            "actions are disabled forever (no reseeding after extinction)"
+            "actions are disabled forever (no reseeding after extinction); "
+            "resumed replay from a supplied all-zero state starts in "
+            "post_first_event phase and cannot restore initialization permission"
         ),
         "edge": [u, v],
         "initial_all_zero_seed_actions": [
@@ -1593,6 +1784,9 @@ def prevented_controls(topo: Topology, budget: int) -> Dict[str, object]:
             ("seed", v) in physical_zero_enabled
         ),
         "seed_1_name": seed_v_name,
+        "resume_from_supplied_all_zero_probe": (
+            resume_from_supplied_all_zero_probe
+        ),
     }
 
     return {
@@ -1601,9 +1795,11 @@ def prevented_controls(topo: Topology, budget: int) -> Dict[str, object]:
         "event_alphabet": list(KINDS),
         "controlled_alphabet_note": (
             "full KINDS evaluated by guarded enabled_actions in every control; "
-            "first-distinction-only seed phase tracked by replay/BFS; prevented "
-            "history classes withhold action kinds from execution rather than "
-            "removing kinds from the declared alphabet"
+            "first-distinction-only seed phase tracked by explicit "
+            "HistoryPhase replay/BFS nodes (supplied start states never "
+            "restore initial permission); prevented history classes withhold "
+            "action kinds from execution rather than removing kinds from the "
+            "declared alphabet"
         ),
         "full_alphabet_at_zero": {
             "enabled_action_count": len(full_zero_actions),

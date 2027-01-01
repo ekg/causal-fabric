@@ -204,17 +204,20 @@ def build_topology_report(topo: core.Topology) -> Dict[str, Any]:
     removal = core.removal_and_renewal_controls(topo, budget=20)
 
     # ---- exact locality and symmetry sample checks --------------------------
-    sample_states: List[core.State] = [topo.zero_state()]
-    sample_states += [
-        core.state_with_architecture(topo, [i], {}) for i in range(topo.n)
+    sample_nodes: List[Tuple[core.State, core.HistoryPhase]] = [
+        (topo.zero_state(), core.INITIAL_HISTORY_PHASE)
+    ]
+    sample_nodes += [
+        (core.state_with_architecture(topo, [i], {}), core.POST_FIRST_EVENT_PHASE)
+        for i in range(topo.n)
     ]
     # seed-orbit witness finals, full-potential final, and matched witnesses
     for ow in orbit_witnesses:
         rep = core.replay_history(
             topo, [core.parse_action_name(a, topo) for a in ow["history_actions"]]
         )
-        sample_states.append(rep["final"])
-    sample_states.append(full_rep["final"])
+        sample_nodes.append((rep["final"], core.POST_FIRST_EVENT_PHASE))
+    sample_nodes.append((full_rep["final"], core.POST_FIRST_EVENT_PHASE))
     for B in ("16", "20"):
         kw = key_witnesses.get(B)
         if kw:
@@ -231,12 +234,21 @@ def build_topology_report(topo: core.Topology) -> Dict[str, Any]:
                             for a in kw[key]["history_actions"]
                         ],
                     )
-                    sample_states.append(rep["final"])
-    # unique states only
-    sample_states = list(dict.fromkeys(sample_states))
+                    sample_nodes.append((rep["final"], core.POST_FIRST_EVENT_PHASE))
+    # unique (state, explicit history phase) nodes only
+    seen_nodes = set()
+    unique_nodes: List[Tuple[core.State, core.HistoryPhase]] = []
+    for s, phase in sample_nodes:
+        key_node = (tuple(s), phase)
+        if key_node not in seen_nodes:
+            seen_nodes.add(key_node)
+            unique_nodes.append((s, phase))
+    sample_nodes = unique_nodes
+    sample_states = [s for s, _ in sample_nodes]
+    sample_phases = [phase for _, phase in sample_nodes]
     locality_checks = 0
-    for s in sample_states:
-        first_phase = s == topo.zero_state()
+    for s, phase in sample_nodes:
+        first_phase = phase.first_distinction_available
         for a in core.enabled_actions(
             s, topo, first_distinction_available=first_phase
         ):
@@ -249,7 +261,9 @@ def build_topology_report(topo: core.Topology) -> Dict[str, Any]:
             if any(j != w for j in changed):
                 raise AssertionError("non-local event changed multiple sites")
             locality_checks += 1
-    equiv = core.equivariance_checks(topo, sample_states, auts)
+    equiv = core.equivariance_checks(
+        topo, sample_states, auts, sample_phases=sample_phases
+    )
     pred_checks = core.predicate_invariance_check(topo, sample_states, auts)
 
     return {
@@ -279,6 +293,16 @@ def build_topology_report(topo: core.Topology) -> Dict[str, Any]:
             **equiv,
             "predicate_invariance_checks": pred_checks,
             "sample_state_count": len(sample_states),
+            "sample_initial_phase_count": sum(
+                1 for ph in sample_phases if ph.initial_empty_history
+            ),
+            "sample_post_first_event_phase_count": sum(
+                1 for ph in sample_phases if not ph.initial_empty_history
+            ),
+            "history_phase_tracking": (
+                "explicit (state, HistoryPhase) sample nodes; no state-equality "
+                "inference of seed permission"
+            ),
         },
     }
 
@@ -363,12 +387,24 @@ def main() -> None:
             "first_distinction_rule": (
                 "first-distinction-only: seed_i actions are the declared external "
                 "initialization channel and are enabled uniformly for any site "
-                "only on the empty event history at the all-zero initial state; "
-                "after any event all seed actions are disabled forever, so "
-                "extinction back to physical all-zero is absorbing and there is "
-                "no global reseeding after extinction. Replay/BFS track the "
-                "empty-history phase explicitly; state-only evaluation defaults "
-                "first_distinction_available=false."
+                "only on the empty event history at the all-zero initial state. "
+                "Initialization permission is tracked as an explicit history "
+                "phase, never inferred from physical state equality: after any "
+                "event all seed actions are disabled forever, so extinction back "
+                "to physical all-zero is absorbing and there is no global "
+                "reseeding after extinction. A fresh replay (state=None) starts "
+                "in initial_empty_history; a replay resumed from any supplied "
+                "state (including an extinct all-zero state) starts in "
+                "post_first_event and cannot restore seed permission. State-only "
+                "evaluation defaults first_distinction_available=false."
+            ),
+            "history_phase_tracking": (
+                "History phase is explicit in replay results and BFS nodes: "
+                "initial_empty_history (empty event history at declared all-zero "
+                "initial state) versus post_first_event (after any event, "
+                "including extinction to all-zero). Supplied start states never "
+                "restore the initial phase; replay_history rejects an explicit "
+                "initial_empty_history phase together with a supplied state."
             ),
             "rootless_declaration": (
                 "no event kind, guard, or predicate names a root/site order/"
@@ -494,7 +530,12 @@ def main() -> None:
             "the no-form/no-renew counterfactual history class (kinds withheld, "
             "alphabet still full) reaches 7 physical states (8 phase nodes, "
             "including extinct all-zero with first distinction used) with at "
-            "most one active site and 0 collectives. Removed pathway to lifetime "
+            "most one active site and 0 collectives. Replay-resumption boundary: "
+            "a replay resumed from a supplied state, including the extinct "
+            "all-zero state, starts in post_first_event phase and rejects seed_1 "
+            "at step 0; a fresh empty replay is initial_empty_history while a "
+            "supplied extinct-all-zero empty replay is post_first_event, so "
+            "permission is tracked by history, not by state equality. Removed pathway to lifetime "
             "0 is not constructively restorable (CONSTRUCTIVE-subset diagnostic: "
             "0 cases; both endpoints active, form disabled, renew disabled at 0); "
             "with decay allowed as repair under the full alphabet exact "

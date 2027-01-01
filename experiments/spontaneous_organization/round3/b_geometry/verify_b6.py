@@ -506,7 +506,7 @@ def ind_interleaved_cycle(w, target):
 
 
 def ind_link_distance(w, src, dst):
-    """Independent shortest-path distance on a MiniWorld's declared links."""
+    """Independent shortest-path hop distance on a MiniWorld's declared potential links."""
     nbrs = {}
     for u, v in w.links:
         nbrs.setdefault(u, set()).add(v)
@@ -524,6 +524,132 @@ def ind_link_distance(w, src, dst):
                     return dist[y]
                 q.append(y)
     return None
+
+
+def ind_executable_propagation_distance(w, src, dst):
+    """Independent 0-1 BFS over link-install (0) and propagation (1) events.
+
+    Starts from one live signal seed at ``src`` with no installed registers;
+    only link-install and propagation events are allowed, respecting each
+    event's declared reads/writes and gating rule.  Returns the minimum count
+    of propagation events that makes ``dst`` live, or None.
+    """
+    reg_sites = set(w.regs.values())
+
+    def reads_reg(nm):
+        return any(r in reg_sites for r in w.events[nm][0])
+
+    def writes_reg(nm):
+        return w.events[nm][1] in reg_sites
+
+    props = {nm for nm in w.events if reads_reg(nm)}
+    installs = {nm for nm in w.events if writes_reg(nm) and not reads_reg(nm)}
+    allowed = sorted(props | installs)
+    st = list(w.initial)
+    for s in range(w.n):
+        if s not in reg_sites:
+            st[s] = 1 if s == src else 0
+    start = tuple(st)
+    INF = 10 ** 9
+    dist = {start: 0}
+    dq = deque([start])
+    while dq:
+        cur = dq.popleft()
+        for nm in allowed:
+            nxt = w.apply_event(cur, nm)
+            if nxt is None or nxt == cur:
+                continue
+            wgt = 1 if nm in props else 0
+            nd = dist[cur] + wgt
+            if nd < dist.get(nxt, INF):
+                dist[nxt] = nd
+                if wgt == 0:
+                    dq.appendleft(nxt)
+                else:
+                    dq.append(nxt)
+    vals = [d for s, d in dist.items() if s[dst] == 1]
+    return min(vals) if vals else None
+
+
+def ind_break_counterexample(n, edges, chosen_edges, break_edge):
+    """Independent tuple-state check of the same-cost break-repair counterexample."""
+    epairs = list(edges)
+    lookup = {tuple(sorted(e)): i for i, e in enumerate(epairs)}
+    r = len(epairs)
+    chosen_idx = {lookup[tuple(sorted(e))] for e in chosen_edges}
+    goal_live = tuple([1] * n)
+
+    def is_goal(st):
+        live, reg = st
+        if live != goal_live:
+            return False
+        sub = [epairs[i] for i in range(r) if reg[i]]
+        return ind_connected(n, sub)
+
+    def constructive_nexts(st):
+        live, reg = st
+        out = []
+        for i, (u, v) in enumerate(epairs):
+            if (live[u] or live[v]) and not reg[i]:
+                nr = list(reg)
+                nr[i] = 1
+                out.append((live, tuple(nr)))
+            if reg[i]:
+                if live[u] and not live[v]:
+                    nl = list(live)
+                    nl[v] = 1
+                    out.append((tuple(nl), reg))
+                if live[v] and not live[u]:
+                    nl = list(live)
+                    nl[u] = 1
+                    out.append((tuple(nl), reg))
+        return out
+
+    target_reg = tuple(1 if i in chosen_idx else 0 for i in range(r))
+    target = (goal_live, target_reg)
+    start = (tuple([1] + [0] * (n - 1)), tuple([0] * r))
+    dist = {start: 0}
+    q = deque([start])
+    min_formation = None
+    while q:
+        st = q.popleft()
+        if st == target:
+            min_formation = dist[st]
+            break
+        for nxt in constructive_nexts(st):
+            if nxt not in dist:
+                dist[nxt] = dist[st] + 1
+                q.append(nxt)
+    bi = lookup[tuple(sorted(break_edge))]
+    broken_reg = list(target_reg)
+    broken_reg[bi] = 0
+    broken = (goal_live, tuple(broken_reg))
+    if is_goal(broken):
+        repair = 0
+    else:
+        repair = None
+        rd = {broken: 0}
+        rq = deque([broken])
+        while rq and repair is None:
+            st = rq.popleft()
+            for nxt in constructive_nexts(st):
+                if nxt in rd:
+                    continue
+                rd[nxt] = rd[st] + 1
+                if is_goal(nxt):
+                    repair = rd[nxt]
+                    break
+                rq.append(nxt)
+    remaining = [tuple(sorted(e)) for e in chosen_edges
+                 if tuple(sorted(e)) != tuple(sorted(break_edge))]
+    return {
+        "goal_satisfied": is_goal(target),
+        "min_formation_events": min_formation,
+        "register_count": len(chosen_idx),
+        "edge_is_bridge": not ind_connected(n, remaining),
+        "goal_after_break": is_goal(broken),
+        "repair_events": repair,
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -732,6 +858,19 @@ def run_checks(R: Dict[str, Any]) -> List[Dict[str, Any]]:
     add("dead_supplied_link_equivalent",
         dead["equivalent"] and L["supplied_dead_link_unobservable"]["equivalence_reads_0_2"]["equivalent"],
         str(dead))
+    dsu = L["supplied_dead_link_unobservable"]
+    relay_pot = ind_link_distance(ws["relay"], 0, 2)
+    dead_pot = ind_link_distance(ws["dead"], 0, 2)
+    relay_exec = ind_executable_propagation_distance(ws["relay"], 0, 2)
+    dead_exec = ind_executable_propagation_distance(ws["dead"], 0, 2)
+    add("dead_supplied_potential_hop_distinction",
+        dsu["relay_potential_hop_distance_0_to_2"] == relay_pot == 2
+        and dsu["dead_supplied_potential_hop_distance_0_to_2"] == dead_pot == 1,
+        f"relay {relay_pot} dead {dead_pot}")
+    add("dead_supplied_executable_propagation_distinction",
+        dsu["relay_executable_propagation_distance_0_to_2"] == relay_exec == 2
+        and dsu["dead_supplied_executable_propagation_distance_0_to_2"] == dead_exec == 2,
+        f"relay {relay_exec} dead {dead_exec}")
     # observer-world transition semantics: propagation requires active link
     # registers, installs require a live endpoint, and all resource claims are
     # computed from the raw transition system (direct all-live is unreachable).
@@ -787,9 +926,21 @@ def run_checks(R: Dict[str, Any]) -> List[Dict[str, Any]]:
             data["pulse_propagation_event_count"] ==
             sum(1 for nm in mw.protocols["pulse"]
                 if any(r in set(mw.regs.values()) for r in mw.events[nm][0])))
-        add(f"link_distance_0_2:{label}",
-            data["internal_propagation_distance_0_to_2"] == ind_link_distance(mw, 0, 2),
-            f"{data['internal_propagation_distance_0_to_2']} vs {ind_link_distance(mw, 0, 2)}")
+        exec_prop_ind = ind_executable_propagation_distance(mw, 0, 2)
+        pot_ind = ind_link_distance(mw, 0, 2)
+        add(f"executable_propagation_distance_0_2:{label}",
+            data["executable_propagation_distance_0_to_2"] == exec_prop_ind,
+            f"{data['executable_propagation_distance_0_to_2']} vs {exec_prop_ind}")
+        add(f"potential_hop_distance_0_2:{label}",
+            data["potential_hop_distance_0_to_2"] == pot_ind,
+            f"{data['potential_hop_distance_0_to_2']} vs {pot_ind}")
+        rep = data["executable_propagation_report_0_to_2"]
+        add(f"executable_propagation_report:{label}",
+            rep["executable_propagation_events"] == exec_prop_ind
+            and rep["potential_hop_distance"] == pot_ind
+            and rep["witness_propagation_event_count"] == exec_prop_ind
+            and rep["witness_constructive_events"] == len(rep["witness_events"]),
+            f"{rep['executable_propagation_events']} vs {exec_prop_ind}")
         cyc_all = ind_interleaved_cycle(mw, all_live)
         stored_all_costs = {
             int(k): v for k, v in
@@ -830,6 +981,40 @@ def run_checks(R: Dict[str, Any]) -> List[Dict[str, Any]]:
     g = L["same_supplied_different_realized"]
     add("same_supplied_diff_realized", g["realized_tree_registers_7_diameter"] != g["realized_8_registers_diameter"],
         str(g))
+
+    # ---- writable-damage same-cost break-repair counterexample on complete5 ----
+    cx = R["writable_damage_break_counterexample"]
+    n5, edges5 = E["complete5"]
+    break_edge = tuple(sorted(cx["break_edge"]))
+    add("break_cex:world_and_edge",
+        cx["world"] == "complete5" and cx["n"] == 5 and break_edge == (3, 4)
+        and cx["m_supplied_edges"] == 10 and cx["same_register_count"] == 5
+        and cx["same_construction_cost_events"] == 9)
+    repair_vals_expected = []
+    formation_vals = []
+    for name, rec in cx["networks"].items():
+        es = [tuple(sorted(e)) for e in rec["edges"]]
+        ind = ind_break_counterexample(n5, edges5, es, break_edge)
+        add(f"break_cex:{name}:construction",
+            rec["min_construction_events_from_one_seed"] == ind["min_formation_events"] == 9,
+            f"{rec['min_construction_events_from_one_seed']} vs {ind['min_formation_events']}")
+        add(f"break_cex:{name}:repair",
+            rec["repair_events_after_break34"] == ind["repair_events"],
+            f"{rec['repair_events_after_break34']} vs {ind['repair_events']}")
+        add(f"break_cex:{name}:bridge",
+            rec["edge34_is_bridge"] == ind["edge_is_bridge"]
+            and rec["goal_satisfied"] is True and rec["goal_satisfied_after_break34"] == ind["goal_after_break"],
+            f"{rec['edge34_is_bridge']} vs {ind['edge_is_bridge']}")
+        add(f"break_cex:{name}:register_count",
+            rec["register_count"] == ind["register_count"] == 5
+            and rec["goal_satisfied"] == ind["goal_satisfied"] is True)
+        repair_vals_expected.append(rec["repair_events_after_break34"])
+        formation_vals.append(rec["min_construction_events_from_one_seed"])
+    add("break_cex:same_cost_0_vs_1_repair",
+        sorted(repair_vals_expected) == [0, 1]
+        and cx["repair_event_values"] == [0, 1]
+        and formation_vals == [9, 9],
+        f"repair={sorted(repair_vals_expected)} formation={formation_vals}")
 
     # ---- stochastic ----
     st = R["stochastic"]
@@ -1003,6 +1188,12 @@ def tamper_probes(R: Dict[str, Any]) -> List[Dict[str, Any]]:
         ex = r["stochastic"]["penultimate_direction_example_p_1_16"]
         ex["M_20_wagner_e12"]["penultimate_drift_positive"] = True
         ex["more_registers_lowers_tolerable_p"] = False
+    def m16(r):
+        r["writable_damage_break_counterexample"]["networks"]["edge34_on_cycle"]["repair_events_after_break34"] = 1
+    def m17(r):
+        r["layer_separation"]["direct_vs_relay"]["direct"]["executable_propagation_distance_0_to_2"] = 2
+    def m18(r):
+        r["layer_separation"]["supplied_dead_link_unobservable"]["dead_supplied_executable_propagation_distance_0_to_2"] = 1
 
     try_probe("star8 diameter 2->3", m1)
     try_probe("grid2x4 frontier e=8 4->9", m2)
@@ -1019,6 +1210,9 @@ def tamper_probes(R: Dict[str, Any]) -> List[Dict[str, Any]]:
     try_probe("direct all-live/maintenance 4 hardcode", m13)
     try_probe("relay max live support/maintenance 5->4", m14)
     try_probe("p=1/16 M=20 penultimate direction flip", m15)
+    try_probe("break counterexample repair 0->1", m16)
+    try_probe("direct executable propagation distance 1->2", m17)
+    try_probe("dead supplied executable distance 2->1", m18)
     return probes
 
 
@@ -1045,8 +1239,10 @@ def main() -> int:
             "own Bareiss determinant spanning-tree count (vs Matrix-Tree Fraction code)",
             "own exhaustive subgraph frontier enumeration (vs Bitmask enumeration)",
             "own tuple-state endogenous BFS and per-state repair BFS (vs bitmask BFS + monotone DP)",
+            "own tuple-state complete5 same-cost break-repair counterexample BFS",
             "own product-BFS trace equivalence (vs b6_core observation_equivalence)",
             "own raw-event reachability and single-reset interleaved-cycle BFS for observer worlds",
+            "own 0-1 BFS executable propagation distance over link-install and propagation events",
             "own exact Fraction Gaussian solve with exact residual assertion and p=1/16 drift checks",
         ],
     }

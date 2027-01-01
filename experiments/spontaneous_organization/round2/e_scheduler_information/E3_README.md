@@ -31,9 +31,12 @@ negative cases; no audit loop, no physical/quantum/gravity lift, no novelty clai
    assumed.
 3. **Advance, boundary or failure.** Advance: an exact comparison of the four
    uniform laws on path6/cycle6 under three declared resource architectures,
-   with the corrected operational causal quotient; a general ordinary-language
-   theorem that additive resource accounting commutes with the causal quotient,
-   with its two boundary counterexamples (non-additive updates split classes;
+   with the corrected operational causal quotient; a corrected ordinary-language
+   theorem that additive resource accounting preserves feasibility, endpoints,
+   remaining budgets and the operational causal quotient on the feasible slice,
+   together with the explicit qualification and exact **Counterexample 1/6 vs
+   1/5** showing it does *not* preserve `P_UE`/`P_US` by restriction, plus the
+   two boundary counterexamples (non-additive updates split classes;
    serialization collapses classes and can trap); and an exact resource-
    restricted selection-information sandwich. Boundary results: local budget 1
    is vacuous for disruption-free growth; resource caps can *raise* goal
@@ -94,7 +97,7 @@ For comparison we also compute the **static read/write footprint** relation
 used in Round-1 Lane B: `write(a)!=write(b)`, `write(a) not in reads(b)`,
 `write(b) not in reads(a)`. On path6/cycle6 this relation is sound: every
 adjacent statically independent pair occurring in a legal word was checked to
-be an operational diamond (`0` failures in every scenario, `358`-check suite).
+be an operational diamond (`0` failures in every scenario, `396`-check suite).
 It is conservative, not complete: at some states footprint-overlapping events
 still commute contextually. Hence footprint classes refine operational classes;
 both are sound quotients, but only the operational relation captures actual
@@ -110,8 +113,11 @@ the declared world state, and no external planner selects events.
    `(organisation value, m_i-1)`. This preserves one-site-write and keeps events
    at non-adjacent sites operationally independent. Budget 1 means each site can
    be written at most once.
-2. **Shared additive event budget** `g`. State `(x,g)`; event affordable iff
-   `g>0`, then `g:=g-1`. The budget is shared but consumption is additive and
+2. **Shared additive event budget** `g` with declared event costs `c(e)>=0`.
+   State `(x,g)`; event affordable iff `g>=c(e)`, then `g:=g-c(e)`. The
+   calibration scenarios below use unit costs `c(e)=1` and budget equal to the
+   fixed horizon; **Counterexample 1/6 vs 1/5** uses costs `1,1,2,2` with budget
+   `3` and horizon `2`. The budget is shared but consumption is additive and
    order-independent.
 3. **Serialised priority scheduler** (single activation token). At each state
    only events writing the least-index site that has any enabled event are
@@ -191,6 +197,9 @@ cycle = `[32,1,32,46,50,46]`.
 
 ### 2.4 Shared additive global budget
 
+These calibration scenarios have unit cost and `budget = horizon`, so every
+fixed-length legal word is feasible; equality here exercises preservation of
+operational classes and `P_UC`, not a general restriction of selection laws.
 Exact equality with the unconstrained fixed-length slice is verified for:
 - growth-only L6 with budget 6: summary and operational partition digest equal
   (`32` classes; `P_UC=7/32` path, `19/56` cycle; partition sha256 match);
@@ -198,8 +207,12 @@ Exact equality with the unconstrained fixed-length slice is verified for:
   (`1791` classes path, `2217` cycle; `P_UC` match);
 - full-action L6 with budget 6: summary equal (same fixed-length law as 2.2).
 
-This confirms the additive-budget preservation theorem on the calibration
-worlds; shared writable arithmetic need not destroy operational diamonds.
+This confirms the operational-class/`P_UC` part of the additive-budget theorem
+on these calibration worlds; shared writable arithmetic need not destroy
+operational diamonds. It does **not** show that `P_UE`/`P_US` are the
+unconstrained laws restricted to the feasible slice; **Counterexample 1/6 vs
+1/5** in Section 3 refutes that claim, while `P_UH`/`P_UC` do coincide with the
+conditioned restrictions.
 
 ### 2.5 Serialised single-active-site priority scheduler
 
@@ -257,7 +270,7 @@ Round-1 Theorem 1, no novelty claimed):
 | path priority growth L6 | 7/32 | 32 | 5.000000 | 2.192645 | 7 |
 | cycle priority growth L6 | 11/32 | 32 | 5.000000 | 1.540568 | 11 |
 
-All exact sandwich inequalities hold (`358`-check verifier; `1<=N_eff<=N_G`).
+All exact sandwich inequalities hold (`396`-check verifier; `1<=N_eff<=N_G`).
 If a resource budget excludes all goal histories (e.g. total budget `<5`), then
 `p=0` and selection information is infinite: no endogenous scheduler can reach
 the goal without changing the resource model. Local budget 1 raises `p`, hence
@@ -267,37 +280,81 @@ principle (the hard B<5 cap gives infinity, while LB1 reduces it).
 
 ## 3. Ordinary-language theorem and counterexamples
 
-### Theorem 1 (Additive resource accounting commutes with the causal quotient)
+*Round-3 audit correction (preserved in the record).* An earlier version of
+Theorem 1 claimed that fixed-horizon `P_UE`, `P_US`, `P_UH` and `P_UC` over
+feasible words are the unconstrained laws restricted to the feasible slice. The
+claim is **false** for `P_UE` and `P_US`: sequential resource-feasible
+selection re-normalises over the affordable enabled events/sites at each
+prefix, which is not endpoint conditioning. **Counterexample 1/6 vs 1/5** below
+refutes it exactly. `Round3Lean.lean` formalises only the narrower feasibility,
+endpoint, cost and remaining-budget quotient core, not any selection-law
+restriction. The corrected theorem states only what holds.
+
+### Theorem 1 (Additive resource accounting preserves feasibility and the feasible causal quotient; it does not restrict selection laws)
 
 Let `W` be a finite local-event world with the state-indexed operational diamond
 relation. Suppose a resource counter `r` (initial `R`) is updated by an
 order-independent additive cost `c(e) >= 0` for each event `e`; an event is
-affordable at `r` iff `r >= c(e)`. Then:
+affordable at `r` iff `r >= c(e)`, and firing it sends `(s,r)` to
+`(delta(s,e), r - c(e))`. Then:
 
-1. whenever two events `a,b` form an operational diamond at a state `s` without
-   the counter, they form an operational diamond at `(s,r)` whenever both are
-   affordable, because both orders end at the same organisation state and the
-   same remaining counter `r - c(a) - c(b)`;
-2. any legal word whose total cost is at most `R` has every prefix affordable;
-   every linearization of its causal class has the same event multiset and hence
-   the same total cost, so all linearizations remain legal and affordable;
-3. consequently, the operational causal classes of resource-feasible words are
-   exactly the trace classes of `W` restricted to feasible words. Fixed-horizon
-   `P_UE`, `P_US`, `P_UH` and `P_UC` over feasible words are therefore the
-   unconstrained laws restricted to the feasible slice.
+1. *(Diamond preservation needs the combined cost.)* Whenever two events `a,b`
+   form an operational diamond at a state `s` without the counter, they form an
+   operational diamond at `(s,r)` **iff** `c(a)+c(b) <= r`; both orders then end
+   at the same organisation state and the same remaining counter
+   `r - c(a) - c(b)`. The `if` direction is Lean `diamond_additive_resource`
+   (which carries the combined-cost hypothesis); the `only if` direction is
+   immediate because `ResourceStep` projects to the base step. Individual
+   affordability `c(a),c(b) <= r` is not enough: with `c(a)=c(b)=2` and `r=3`,
+   both are individually affordable but neither two-step order is legal.
+2. *(Feasible slice and linearizations.)* A base-legal finite word `w` is
+   resource-legal iff its total cost `C(w)` is at most `R`; every prefix is
+   affordable because costs are nonnegative. Every base history `w'` in the same
+   operational trace class as a feasible `w` has the same event multiset, hence
+   the same total
+   cost and endpoint, and remains legal with the same remaining budget
+   `R-C(w)`. (Lean: `run_resource_of_run`, `additive_resource_quotient_sound`.)
+3. *(Causal quotient on the feasible slice.)* Consequently the operational
+   causal classes of resource-feasible words are exactly the trace classes of
+   `W` lying in the feasible slice: every base-diamond swap inside a feasible
+   word stays affordable at its prefix, and cost is trace-invariant, so each
+   base trace class is wholly feasible or wholly infeasible. Fixed-horizon
+   `P_UH` and `P_UC` over feasible words therefore equal the unrestricted `P_UH`
+   and `P_UC` conditioned (re-normalised) on the feasible slice.
+4. *(Qualification: `P_UE`/`P_US` are not restrictions.)* Fixed-horizon `P_UE`
+   and `P_US` under sequential resource-feasible selection are **not** in
+   general the unrestricted laws conditioned on the feasible slice. At each
+   prefix the sequential law re-normalises over the currently affordable
+   enabled events/sites, so word weights depend on remaining budget and cannot
+   be obtained by endpoint conditioning. **Counterexample 1/6 vs 1/5** below
+   gives an exact refutation. No Lean theorem asserts selection-law restriction;
+   Round-3 `Round3Lean.lean` proves only the narrower feasibility/endpoint/
+   cost/remaining-budget quotient statement of parts 1-2 (plus witnesses and
+   boundaries).
 
-*Proof in ordinary language.* Adjacent swaps preserve the multiset of events
-and therefore the total nonnegative cost; since every prefix of a word has cost
-at most its total, a feasible word's prefixes are all affordable. The two orders
-of an independent pair change the counter by the same sum, so the diamond
-survives. Nothing else in the operational relation changes. QED.
+*Proof in ordinary language.* (1) Resource executability of both orders is
+base executability plus affordability of `c(a)+c(b)` at each step; both orders
+subtract the same sum. (2) Nonnegative costs make every prefix cost at most the
+total cost; adjacent diamond swaps preserve the event multiset, so they preserve
+total cost, endpoint and remaining budget; `run_resource_of_run` executes the
+word from `(s,R)` with remaining budget `R-C(w)`. (3) A base diamond at a prefix
+state of a feasible word has combined cost at most the remaining budget, so it
+remains a resource diamond; conversely every resource diamond is a base diamond.
+Trace invariance of cost partitions base trace classes into wholly feasible and
+wholly infeasible classes. (4) Sequential probabilities multiply branch factors
+over the affordable enabled set at each prefix, while endpoint conditioning
+multiplies unrestricted word probabilities and divides by the total feasible
+mass; these differ whenever the affordable set changes along feasible prefixes,
+as in **Counterexample 1/6 vs 1/5**. QED.
 
 *Boundary.* The theorem needs order-independent additive accounting. If the
 resource update depends on order (`a:r:=r+1`, `b:r:=2r`) both orders can remain
 legal but end in different resource states, so the class splits (two-site
 counterexample above). If a resource serialises access, classes collapse
-(Theorem 2). Exact path6/cycle6 checks: global budget 5/6 preserves partition
-digests and `P_UC` (Section 2.4).
+(Theorem 2). Exact path6/cycle6 checks at unit cost with budget equal to horizon
+(global budget 5/6) preserve partition digests and `P_UC` because no fixed-length
+word is excluded; they do not test heterogeneous-cost restriction of
+`P_UE`/`P_US`, which **Counterexample 1/6 vs 1/5** refutes.
 
 ### Theorem 2 (Serialising the scheduler degenerates causal equivalence)
 
@@ -379,6 +436,30 @@ novelty is claimed for the KL identity.
   `a:0->1`, `b:1->2` are never co-enabled, so the naive global relation marks
   them independent, yet `ab` is legal and `ba` is not. Operational diamonds at
   the actual state avoid this.
+- **C10 — Counterexample 1/6 vs 1/5: "An additive budget preserves fixed-horizon
+  scheduling laws by restriction."** False. Take four independent one-shot
+  events `a,b,c,d` on four sites with additive costs `1,1,2,2`, initial budget
+  `R=3`, horizon `L=2`, target = both cheap sites `a,b` active. Under sequential
+  budgeted selection (`P_UE`; `P_US` coincides here because each site has one
+  event), the first event is uniform over all four: with probability `1/2` a
+  cheap event fires, leaving budget `2` and all three remaining events
+  affordable, so the second cheap event has probability `1/3`; hence the target
+  probability is `1/2 * 1/3 = 1/6`. If an expensive event fires first, remaining
+  budget `1` leaves only the two cheap events affordable, so the target is
+  unreachable. Under unrestricted `P_UE` there are `4*3=12` equally likely
+  ordered pairs (each `1/12`); the feasible slice of total cost at most `3` has
+  `10` words (only the two expensive-expensive orders are excluded), of which
+  `2` are the cheap-cheap orders; conditioning on that slice gives `2/10 = 1/5`.
+  The weights already differ per feasible word: cheap-first feasible words have
+  budgeted weight `1/12`, expensive-first feasible words have `1/8`
+  (`1/4 * 1/2`), whereas conditioned unrestricted gives every feasible word
+  `1/10`. Thus **Counterexample 1/6 vs 1/5**: budgeted `P_UE = 1/6` is not
+  equal to `1/5` (conditioned unrestricted `P_UE`; identically for `P_US`),
+  while budgeted `P_UH = P_UC = 1/5` equals the conditioned unrestricted
+  values, confirming the narrower Theorem 1(3). Exact data:
+  `data/e3_results.json` `additive_budget_law_restriction_counterexample`;
+  independently checked by `check_e3.py` (including literal word and class
+  enumeration) and `test_e3.py`.
 
 ## 4. Prior art (primary sources read; no novelty claims)
 
@@ -467,18 +548,20 @@ novelty is claimed for the KL identity.
 Run from this directory:
 
 ```bash
-python3 run_study.py        # ~94 s; writes data/e3_results.json (~645 KB)
-python3 check_e3.py         # independent DP + literal swap-closure checks: 358 passed, 0 errors
-python3 -m pytest -q test_e3.py   # 11 passed
+python3 run_study.py        # ~94 s; writes data/e3_results.json (~656 KB)
+python3 check_e3.py         # independent DP + literal swap-closure checks: 396 passed, 0 errors
+python3 -m pytest -q test_e3.py   # 12 passed
 ```
 
 `check_e3.py` recomputes fixed-horizon `P_UE/P_US/P_UH` by state-distribution
 dynamic programming (not word enumeration), recomputes operational class counts
 by literal swap closure on the growth and local-budget worlds, verifies exact
 rational identities, refinement, global-budget invariance and negative-case
-witnesses, and scans for undocumented floats. `data/e3_results.json` is the
-single generated data artifact; all leaves are exact integers/strings except
-`*_bits_approx` and `runtime_seconds_approx`.
+witnesses, independently recomputes **Counterexample 1/6 vs 1/5** (budgeted DP
+and literal word/class enumeration, checking `1/6` vs `1/5` and the `P_UH`/`P_UC`
+restrictions at `1/5`), and scans for undocumented floats.
+`data/e3_results.json` is the single generated data artifact; all leaves are
+exact integers/strings except `*_bits_approx` and `runtime_seconds_approx`.
 
 ## 6. Scope limits and residual risks
 
@@ -500,8 +583,19 @@ single generated data artifact; all leaves are exact integers/strings except
   reported under both relations.
 - The selection-information sandwich is a finite corollary of Round-1 Theorem 1;
   no novelty is claimed for the KL identity, trace theory, diamond semantics,
-  abelian networks or energy games. No Lean formalization was produced (the
-  task requested an ordinary-language theorem/counterexample and no audit loop).
+  abelian networks or energy games. No Round-2 Lean formalization was produced
+  (the task requested an ordinary-language theorem/counterexample and no audit
+  loop). Round-3 `experiments/spontaneous_organization/round3/lean/Round3Lean.lean`
+  formalises only the narrower feasibility/endpoint/cost/remaining-budget
+  quotient core (`additive_resource_quotient_sound`,
+  `diamond_additive_resource`), not selection-law restriction; the latter is
+  refuted by **Counterexample 1/6 vs 1/5**.
+- Additive-budget preservation is a statement about feasible support, endpoints,
+  remaining budgets and the operational trace quotient, not about scheduler
+  probabilities: `P_UE`/`P_US` differ from the conditioned unrestricted laws
+  under heterogeneous costs (**Counterexample 1/6 vs 1/5**); only `P_UH`/`P_UC`
+  coincide with conditioned restrictions. Unit-cost `budget = horizon`
+  calibration equalities do not generalise to `P_UE`/`P_US`.
 - Peer files `attribution.py` (E2) and `scheduler_checks.py` (E4) in this shared
   directory pre-existed this subprogram and were not modified. No physical,
   quantum, gravitational, agency or evolutionary-selection claim is made.

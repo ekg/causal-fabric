@@ -1152,169 +1152,25 @@
       },
       "statement": "min formation cost from one live seed to all n live and realized register graph connected equals 2(n-1) in every connected supplied world; goal states at that distance equal the number of spanning trees."
     },
-    "geometry_idle_writable_damage": {
-      "n6_kill_all_unreachable": {
-        "K3,3": true,
-        "cycle6": true,
-        "grid2x3": true,
-        "path6": true,
-        "star6": true
-      },
-      "n6_kill_by_size": {
-        "K3,3": {
-          "1": [
-            1
-          ],
-          "2": [
-            2
-          ],
-          "3": [
-            3
-          ],
-          "4": [
-            4
-          ],
-          "5": [
-            5
-          ],
-          "6": []
-        },
-        "cycle6": {
-          "1": [
-            1
-          ],
-          "2": [
-            2
-          ],
-          "3": [
-            3
-          ],
-          "4": [
-            4
-          ],
-          "5": [
-            5
-          ],
-          "6": []
-        },
-        "grid2x3": {
-          "1": [
-            1
-          ],
-          "2": [
-            2
-          ],
-          "3": [
-            3
-          ],
-          "4": [
-            4
-          ],
-          "5": [
-            5
-          ],
-          "6": []
-        },
-        "path6": {
-          "1": [
-            1
-          ],
-          "2": [
-            2
-          ],
-          "3": [
-            3
-          ],
-          "4": [
-            4
-          ],
-          "5": [
-            5
-          ],
-          "6": []
-        },
-        "star6": {
-          "1": [
-            1
-          ],
-          "2": [
-            2
-          ],
-          "3": [
-            3
-          ],
-          "4": [
-            4
-          ],
-          "5": [
-            5
-          ],
-          "6": []
-        }
-      },
-      "n6_pair_kill_costs": {
-        "K3,3": [
-          2
-        ],
-        "cycle6": [
-          2
-        ],
-        "grid2x3": [
-          2
-        ],
-        "path6": [
-          2
-        ],
-        "star6": [
-          2
-        ]
-      },
-      "n6_single_kill_costs": {
-        "K3,3": [
-          1
-        ],
-        "cycle6": [
-          1
-        ],
-        "grid2x3": [
-          1
-        ],
-        "path6": [
-          1
-        ],
-        "star6": [
-          1
-        ]
-      },
-      "n6_single_tree_break_costs": {
-        "K3,3": [
-          1
-        ],
-        "cycle6": [
-          1
-        ],
-        "grid2x3": [
-          1
-        ],
-        "path6": [
-          1
-        ],
-        "star6": [
-          1
-        ]
-      }
-    },
     "layer_separation_brief": {
+      "dead_supplied_executable_propagation_distance_0_to_2": 2,
       "dead_supplied_link_equivalent": true,
+      "dead_supplied_potential_hop_distance_0_to_2": 1,
+      "direct_all_live_maintenance_writes": null,
       "direct_all_live_reachable": false,
+      "direct_executable_propagation_distance_0_to_2": 1,
       "direct_interleaved_cycle_writes_max_support": 3,
       "direct_max_reachable_live_bits": 3,
+      "direct_potential_hop_distance_0_to_2": 1,
       "direct_registers": 1,
       "direct_vs_relay_equivalent": true,
       "direct_vs_relay_relation_size": 6,
+      "relay_all_live_maintenance_writes": 5,
       "relay_all_live_reachable": true,
+      "relay_executable_propagation_distance_0_to_2": 2,
       "relay_interleaved_cycle_writes_max_support": 5,
       "relay_max_reachable_live_bits": 5,
+      "relay_potential_hop_distance_0_to_2": 2,
       "relay_registers": 2,
       "same_realized_path_worlds": [
         "path8",
@@ -1329,6 +1185,268 @@
       "n6_minimum_writes_per_cycle": 11,
       "n8_minimum_writes_per_cycle": 15,
       "statement": "writes per interleaved full-reset maintenance cycle (each live bit reset individually with a live enabler remaining) = n + e where e is the number of realized link registers; minimum e = n-1 (spanning tree), so minimum = 2n-1, attained in every connected supplied world. Simultaneous reset of all live bits leaves no live enabler and is the absorbing loss class."
+    },
+    "writable_damage_boundary": {
+      "canonical_tree_single_tree_break_costs": {
+        "K3,3": [
+          1
+        ],
+        "cycle6": [
+          1
+        ],
+        "grid2x3": [
+          1
+        ],
+        "path6": [
+          1
+        ],
+        "star6": [
+          1
+        ]
+      },
+      "complete5_same_cost_break_counterexample": {
+        "break_edge": [
+          3,
+          4
+        ],
+        "break_edge_index": 9,
+        "distinction": "Two reachable five-register goal states on complete5, both constructed in exactly 9 events from one live seed, require 0 vs 1 repair events after breaking supplied edge (3,4): the edge lies on a cycle in one realization (non-bridge, O still holds) and is a bridge in the other (O disconnects). Geometry is not universally idle under writable damage.",
+        "m_supplied_edges": 10,
+        "n": 5,
+        "networks": {
+          "edge34_bridge": {
+            "edge34_is_bridge": true,
+            "edges": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            "formation_witness_word": [
+              "install:0",
+              "install:2",
+              "prop:0:1",
+              "install:4",
+              "prop:2:3",
+              "install:7",
+              "install:9",
+              "prop:4:2",
+              "prop:9:4"
+            ],
+            "goal_satisfied": true,
+            "goal_satisfied_after_break34": false,
+            "min_construction_events_from_one_seed": 9,
+            "register_count": 5,
+            "register_mask": 661,
+            "repair_events_after_break34": 1,
+            "repair_witness_word": [
+              "install:3"
+            ]
+          },
+          "edge34_on_cycle": {
+            "edge34_is_bridge": false,
+            "edges": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            "formation_witness_word": [
+              "install:0",
+              "install:3",
+              "prop:0:1",
+              "install:4",
+              "prop:3:4",
+              "install:9",
+              "prop:4:2",
+              "install:7",
+              "prop:7:3"
+            ],
+            "goal_satisfied": true,
+            "goal_satisfied_after_break34": true,
+            "min_construction_events_from_one_seed": 9,
+            "register_count": 5,
+            "register_mask": 665,
+            "repair_events_after_break34": 0,
+            "repair_witness_word": []
+          }
+        },
+        "repair_event_values": [
+          0,
+          1
+        ],
+        "same_construction_cost_events": 9,
+        "same_register_count": 5,
+        "world": "complete5"
+      },
+      "kill_costs_geometry_invariant": {
+        "n6_kill_all_unreachable": {
+          "K3,3": true,
+          "cycle6": true,
+          "grid2x3": true,
+          "path6": true,
+          "star6": true
+        },
+        "n6_kill_by_size": {
+          "K3,3": {
+            "1": [
+              1
+            ],
+            "2": [
+              2
+            ],
+            "3": [
+              3
+            ],
+            "4": [
+              4
+            ],
+            "5": [
+              5
+            ],
+            "6": []
+          },
+          "cycle6": {
+            "1": [
+              1
+            ],
+            "2": [
+              2
+            ],
+            "3": [
+              3
+            ],
+            "4": [
+              4
+            ],
+            "5": [
+              5
+            ],
+            "6": []
+          },
+          "grid2x3": {
+            "1": [
+              1
+            ],
+            "2": [
+              2
+            ],
+            "3": [
+              3
+            ],
+            "4": [
+              4
+            ],
+            "5": [
+              5
+            ],
+            "6": []
+          },
+          "path6": {
+            "1": [
+              1
+            ],
+            "2": [
+              2
+            ],
+            "3": [
+              3
+            ],
+            "4": [
+              4
+            ],
+            "5": [
+              5
+            ],
+            "6": []
+          },
+          "star6": {
+            "1": [
+              1
+            ],
+            "2": [
+              2
+            ],
+            "3": [
+              3
+            ],
+            "4": [
+              4
+            ],
+            "5": [
+              5
+            ],
+            "6": []
+          }
+        },
+        "n6_pair_kill_costs": {
+          "K3,3": [
+            2
+          ],
+          "cycle6": [
+            2
+          ],
+          "grid2x3": [
+            2
+          ],
+          "path6": [
+            2
+          ],
+          "star6": [
+            2
+          ]
+        },
+        "n6_single_kill_costs": {
+          "K3,3": [
+            1
+          ],
+          "cycle6": [
+            1
+          ],
+          "grid2x3": [
+            1
+          ],
+          "path6": [
+            1
+          ],
+          "star6": [
+            1
+          ]
+        }
+      },
+      "summary": "Geometry is not universally idle under writable damage: complete5 has two reachable five-register goal states, both constructed in exactly 9 events, with repair cost 0 vs 1 after breaking supplied edge (3,4) (non-bridge vs bridge). Signal kills and canonical spanning-tree realization repairs remain geometry-invariant."
     }
   },
   "layer_separation": {
@@ -1341,7 +1459,32 @@
           1,
           1
         ],
-        "internal_propagation_distance_0_to_2": 1,
+        "executable_propagation_distance_0_to_2": 1,
+        "executable_propagation_report_0_to_2": {
+          "dst": 2,
+          "executable_propagation_events": 1,
+          "link_install_event_names": [
+            "d_install"
+          ],
+          "potential_hop_distance": 1,
+          "propagation_event_names": [
+            "d_prop"
+          ],
+          "scope": "exact 0-1 BFS over link-install (cost 0) and propagation (cost 1) events from one live seed at src with no installed registers; potential hop distance is schema metadata only",
+          "src": 0,
+          "start_state": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "witness_constructive_events": 2,
+          "witness_events": [
+            "d_install",
+            "d_prop"
+          ],
+          "witness_propagation_event_count": 1
+        },
         "maintenance_cycle_report_all_live": {
           "all_single_resets_repairable": false,
           "exact_interleaved_cycle_writes": null,
@@ -1419,6 +1562,7 @@
         "n_required_live_bits_for_pulse": 3,
         "n_signal_sites": 3,
         "n_sites": 4,
+        "potential_hop_distance_0_to_2": 1,
         "pulse_event_cost": 3,
         "pulse_event_count": 3,
         "pulse_final_state": [
@@ -1474,7 +1618,37 @@
           1,
           1
         ],
-        "internal_propagation_distance_0_to_2": 2,
+        "executable_propagation_distance_0_to_2": 2,
+        "executable_propagation_report_0_to_2": {
+          "dst": 2,
+          "executable_propagation_events": 2,
+          "link_install_event_names": [
+            "r_install_a",
+            "r_install_b"
+          ],
+          "potential_hop_distance": 2,
+          "propagation_event_names": [
+            "r_copy01",
+            "r_copy12"
+          ],
+          "scope": "exact 0-1 BFS over link-install (cost 0) and propagation (cost 1) events from one live seed at src with no installed registers; potential hop distance is schema metadata only",
+          "src": 0,
+          "start_state": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "witness_constructive_events": 4,
+          "witness_events": [
+            "r_install_a",
+            "r_copy01",
+            "r_install_b",
+            "r_copy12"
+          ],
+          "witness_propagation_event_count": 2
+        },
         "maintenance_cycle_report_all_live": {
           "all_single_resets_repairable": true,
           "exact_interleaved_cycle_writes": 5,
@@ -1569,6 +1743,7 @@
         "n_required_live_bits_for_pulse": 5,
         "n_signal_sites": 3,
         "n_sites": 5,
+        "potential_hop_distance_0_to_2": 2,
         "pulse_event_cost": 5,
         "pulse_event_count": 5,
         "pulse_final_state": [
@@ -1719,6 +1894,39 @@
     },
     "supplied_dead_link_unobservable": {
       "base": "relay",
+      "dead_supplied_executable_propagation_distance_0_to_2": 2,
+      "dead_supplied_executable_propagation_report_0_to_2": {
+        "dst": 2,
+        "executable_propagation_events": 2,
+        "link_install_event_names": [
+          "r_install_a",
+          "r_install_b"
+        ],
+        "potential_hop_distance": 1,
+        "propagation_event_names": [
+          "r_copy01",
+          "r_copy12"
+        ],
+        "scope": "exact 0-1 BFS over link-install (cost 0) and propagation (cost 1) events from one live seed at src with no installed registers; potential hop distance is schema metadata only",
+        "src": 0,
+        "start_state": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "witness_constructive_events": 4,
+        "witness_events": [
+          "r_install_a",
+          "r_copy01",
+          "r_install_b",
+          "r_copy12"
+        ],
+        "witness_propagation_event_count": 2
+      },
+      "dead_supplied_potential_hop_distance_0_to_2": 1,
       "equivalence_reads_0_2": {
         "equivalent": true,
         "minimal_depth": null,
@@ -1726,6 +1934,9 @@
         "witness_word": null
       },
       "extended": "relay_plus_dead_supplied (extra supplied potential link 0-2 with register site 5 that no event writes)",
+      "note": "Potential graph hop distance 0->2 drops from 2 to 1 with the extra supplied link, but no propagation event reads its register, so executable propagation distance remains 2; potential hop distance is not executable propagation distance.",
+      "relay_executable_propagation_distance_0_to_2": 2,
+      "relay_potential_hop_distance_0_to_2": 2,
       "supplied_links_base": [
         [
           0,
@@ -6596,5 +6807,112 @@
       "spanning_tree_count": 392,
       "vertex_connectivity": 3
     }
+  },
+  "writable_damage_break_counterexample": {
+    "break_edge": [
+      3,
+      4
+    ],
+    "break_edge_index": 9,
+    "distinction": "Two reachable five-register goal states on complete5, both constructed in exactly 9 events from one live seed, require 0 vs 1 repair events after breaking supplied edge (3,4): the edge lies on a cycle in one realization (non-bridge, O still holds) and is a bridge in the other (O disconnects). Geometry is not universally idle under writable damage.",
+    "m_supplied_edges": 10,
+    "n": 5,
+    "networks": {
+      "edge34_bridge": {
+        "edge34_is_bridge": true,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "formation_witness_word": [
+          "install:0",
+          "install:2",
+          "prop:0:1",
+          "install:4",
+          "prop:2:3",
+          "install:7",
+          "install:9",
+          "prop:4:2",
+          "prop:9:4"
+        ],
+        "goal_satisfied": true,
+        "goal_satisfied_after_break34": false,
+        "min_construction_events_from_one_seed": 9,
+        "register_count": 5,
+        "register_mask": 661,
+        "repair_events_after_break34": 1,
+        "repair_witness_word": [
+          "install:3"
+        ]
+      },
+      "edge34_on_cycle": {
+        "edge34_is_bridge": false,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "formation_witness_word": [
+          "install:0",
+          "install:3",
+          "prop:0:1",
+          "install:4",
+          "prop:3:4",
+          "install:9",
+          "prop:4:2",
+          "install:7",
+          "prop:7:3"
+        ],
+        "goal_satisfied": true,
+        "goal_satisfied_after_break34": true,
+        "min_construction_events_from_one_seed": 9,
+        "register_count": 5,
+        "register_mask": 665,
+        "repair_events_after_break34": 0,
+        "repair_witness_word": []
+      }
+    },
+    "repair_event_values": [
+      0,
+      1
+    ],
+    "same_construction_cost_events": 9,
+    "same_register_count": 5,
+    "world": "complete5"
   }
 }

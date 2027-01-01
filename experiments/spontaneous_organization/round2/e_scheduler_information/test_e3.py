@@ -14,13 +14,18 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 from e3_core import (  # noqa: E402
+    FOUR_EVENT_BUDGET,
+    FOUR_EVENT_BUDGET_COSTS,
+    FOUR_EVENT_HORIZON,
     GlobalBudgetWorld,
     LocalBudgetWorld,
     LocalWorld,
     PrioritySerialWorld,
     TwoSiteBitWorld,
     class_partition,
+    fixed_length_summary,
     make_enabling_vacuity_world,
+    make_four_event_budget_world,
     make_generational_world,
     operational_independent,
     partition_refines,
@@ -124,6 +129,44 @@ def test_global_additive_budget_preserves_partition():
     # Direct small verification: additive two-site resource retains the size-2 class.
     tr = trace_class_analysis(TwoSiteBitWorld("additive"), 2, "operational")
     assert tr["trace_class_count"] == 1 and tr["class_size_histogram"] == {2: 1}
+
+
+def test_counterexample_1_6_vs_1_5_additive_budget_does_not_restrict_selection_laws():
+    ce = RESULTS["additive_budget_law_restriction_counterexample"]
+    assert ce["name"] == "Counterexample 1/6 vs 1/5"
+    assert ce["event_costs"] == {"a": 1, "b": 1, "c": 2, "d": 2}
+    assert ce["budget"] == 3 and ce["horizon"] == 2
+    b = ce["budgeted_sequential"]
+    f = ce["feasible_slice"]
+    cmp = ce["comparison"]
+    assert b["target_probability_P_UE"] == "1/6"
+    assert b["target_probability_P_US"] == "1/6"
+    assert b["target_probability_P_UH"] == "1/5"
+    assert b["target_probability_P_UC"] == "1/5"
+    assert f["conditioned_target_probability_P_UE"] == "1/5"
+    assert f["conditioned_target_probability_P_US"] == "1/5"
+    assert f["conditioned_target_probability_P_UH"] == "1/5"
+    assert f["conditioned_target_probability_P_UC"] == "1/5"
+    assert cmp["budgeted_P_UE_equals_conditioned_unrestricted_P_UE"] is False
+    assert cmp["budgeted_P_US_equals_conditioned_unrestricted_P_US"] is False
+    assert cmp["budgeted_P_UH_equals_conditioned_unrestricted_P_UH"] is True
+    assert cmp["budgeted_P_UC_equals_conditioned_unrestricted_P_UC"] is True
+    assert cmp["budgeted_P_UE_minus_conditioned_unrestricted_P_UE"] == "-1/30"
+    wm = ce["word_weight_mechanism"]
+    assert wm["cheap_first_budgeted_weight"] == ["1/12"]
+    assert wm["expensive_first_budgeted_weight"] == ["1/8"]
+    assert wm["conditioned_unrestricted_weight_values"] == ["1/10"]
+    w = GlobalBudgetWorld(
+        make_four_event_budget_world(),
+        FOUR_EVENT_BUDGET,
+        FOUR_EVENT_BUDGET_COSTS,
+    )
+    summary = fixed_length_summary(w, FOUR_EVENT_HORIZON)
+    assert summary["legal_word_count"] == 10
+    assert summary["goal_word_count"] == 2
+    assert summary["P_UE_goal"] == "1/6"
+    assert summary["P_US_goal"] == "1/6"
+    assert summary["P_UH_goal"] == "1/5"
 
 
 def test_nonadditive_resource_splits_class():

@@ -24,12 +24,16 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 from e3_core import (  # noqa: E402
+    FOUR_EVENT_BUDGET,
+    FOUR_EVENT_BUDGET_COSTS,
+    FOUR_EVENT_HORIZON,
     GlobalBudgetWorld,
     LocalBudgetWorld,
     LocalWorld,
     PrioritySerialWorld,
     TwoSiteBitWorld,
     make_enabling_vacuity_world,
+    make_four_event_budget_world,
     make_generational_world,
 )
 
@@ -177,6 +181,60 @@ def literal_trace_classes(world: Any, length: int) -> Dict[str, Any]:
         ),
         "endpoint_count": len(endpoints),
     }
+
+
+def literal_trace_class_members(
+    world: Any, length: int
+) -> List[List[Tuple[str, ...]]]:
+    """Independent literal swap-closure returning member words per class."""
+    words = literal_word_list(world, length)
+    index = {w: i for i, w in enumerate(words)}
+
+    def prefix_states(word: Tuple[str, ...]) -> Tuple[Any, ...]:
+        st = world.initial
+        states = [st]
+        for a in word:
+            st = world.apply(st, a)
+            assert st is not None
+            states.append(st)
+        return tuple(states)
+
+    pstates = [prefix_states(w) for w in words]
+
+    def diamond(i: int, k: int) -> bool:
+        a, b = words[i][k], words[i][k + 1]
+        s = pstates[i][k]
+        sa = world.apply(s, a)
+        sb = world.apply(s, b)
+        if sa is None or sb is None:
+            return False
+        sab = world.apply(sa, b)
+        sba = world.apply(sb, a)
+        return sab is not None and sba is not None and sab == sba
+
+    seen = [False] * len(words)
+    out: List[List[Tuple[str, ...]]] = []
+    for i in range(len(words)):
+        if seen[i]:
+            continue
+        stack = [i]
+        seen[i] = True
+        comp = []
+        while stack:
+            j = stack.pop()
+            comp.append(j)
+            w = words[j]
+            for k in range(length - 1):
+                if not diamond(j, k):
+                    continue
+                sw = w[:k] + (w[k + 1], w[k]) + w[k + 2 :]
+                jj = index.get(sw)
+                assert jj is not None, "diamond swap missing from legal words"
+                if not seen[jj]:
+                    seen[jj] = True
+                    stack.append(jj)
+        out.append([words[j] for j in sorted(comp)])
+    return out
 
 
 def frac(s: Any) -> Fraction:
@@ -338,6 +396,166 @@ def main() -> int:
               f"{g} additive global budget preserves full L5 operational partition")
         check(ind[f"{g}_global_additive_budget_full_L5"]["P_UC_equals_unconstrained"],
               f"{g} additive global budget preserves full L5 P_UC")
+
+    # --- Counterexample 1/6 vs 1/5: additive budget does NOT restrict P_UE/P_US ---
+    ce = R["additive_budget_law_restriction_counterexample"]
+    check(ce["name"] == "Counterexample 1/6 vs 1/5",
+          "counterexample name matches Counterexample 1/6 vs 1/5")
+    check(ce["event_costs"] == {"a": 1, "b": 1, "c": 2, "d": 2},
+          "counterexample 1/6 vs 1/5 event costs are 1,1,2,2")
+    check(ce["budget"] == 3 and ce["horizon"] == 2,
+          "counterexample 1/6 vs 1/5 has budget 3 and horizon 2")
+    ce_base = make_four_event_budget_world()
+    ce_budgeted = GlobalBudgetWorld(
+        ce_base, FOUR_EVENT_BUDGET, FOUR_EVENT_BUDGET_COSTS
+    )
+    ce_dp = dp_fixed_horizon(ce_budgeted, FOUR_EVENT_HORIZON)
+    check(ce_dp["legal_word_count"] == 10,
+          "counterexample 1/6 vs 1/5 budgeted legal words 10")
+    check(ce_dp["goal_word_count"] == 2,
+          "counterexample 1/6 vs 1/5 budgeted target words 2")
+    check(ce_dp["P_UE_goal"] == Fraction(1, 6),
+          "counterexample 1/6 vs 1/5 budgeted P_UE = 1/6")
+    check(ce_dp["P_US_goal"] == Fraction(1, 6),
+          "counterexample 1/6 vs 1/5 budgeted P_US = 1/6")
+    check(ce_dp["P_UH_goal"] == Fraction(1, 5),
+          "counterexample 1/6 vs 1/5 budgeted P_UH = 1/5")
+
+    # Independent literal enumeration of the unrestricted feasible slice.
+    ce_words = literal_word_list(ce_base, FOUR_EVENT_HORIZON)
+
+    def ce_word_cost(word: Tuple[str, ...]) -> int:
+        return sum(FOUR_EVENT_BUDGET_COSTS[a] for a in word)
+
+    def ce_endpoint(word: Tuple[str, ...]) -> Any:
+        st = ce_base.initial
+        for a in word:
+            st = ce_base.apply(st, a)
+            assert st is not None
+        return st
+
+    def ce_word_prob(word: Tuple[str, ...], site_uniform: bool) -> Fraction:
+        st = ce_base.initial
+        p = Fraction(1)
+        for a in word:
+            en = ce_base.enabled(st)
+            if site_uniform:
+                by_site: Dict[int, List[str]] = defaultdict(list)
+                for e in en:
+                    by_site[ce_base.site(e)].append(e)
+                site = ce_base.site(a)
+                p *= Fraction(1, len(by_site) * len(by_site[site]))
+            else:
+                p *= Fraction(1, len(en))
+            st = ce_base.apply(st, a)
+            assert st is not None
+        return p
+
+    ce_feasible = [w for w in ce_words if ce_word_cost(w) <= FOUR_EVENT_BUDGET]
+    ce_target_feasible = [w for w in ce_feasible if ce_base.goal(ce_endpoint(w))]
+    ce_feasible_pue_mass = sum(
+        (ce_word_prob(w, False) for w in ce_feasible), Fraction(0)
+    )
+    ce_feasible_pus_mass = sum(
+        (ce_word_prob(w, True) for w in ce_feasible), Fraction(0)
+    )
+    ce_cond_pue = (
+        sum((ce_word_prob(w, False) for w in ce_target_feasible), Fraction(0))
+        / ce_feasible_pue_mass
+    )
+    ce_cond_pus = (
+        sum((ce_word_prob(w, True) for w in ce_target_feasible), Fraction(0))
+        / ce_feasible_pus_mass
+    )
+    ce_cond_puh = Fraction(len(ce_target_feasible), len(ce_feasible))
+    check(len(ce_words) == 12 and len(ce_feasible) == 10,
+          "counterexample 1/6 vs 1/5 12 unrestricted / 10 feasible words")
+    check(len(ce_target_feasible) == 2,
+          "counterexample 1/6 vs 1/5 2 feasible target words")
+    check(ce_feasible_pue_mass == Fraction(5, 6),
+          "counterexample 1/6 vs 1/5 feasible UE mass 5/6")
+    check(ce_cond_pue == Fraction(1, 5),
+          "counterexample 1/6 vs 1/5 conditioned unrestricted P_UE = 1/5")
+    check(ce_cond_pus == Fraction(1, 5),
+          "counterexample 1/6 vs 1/5 conditioned unrestricted P_US = 1/5")
+    check(ce_cond_puh == Fraction(1, 5),
+          "counterexample 1/6 vs 1/5 conditioned unrestricted P_UH = 1/5")
+    check(ce_cond_pue != ce_dp["P_UE_goal"],
+          "counterexample 1/6 vs 1/5 budgeted P_UE differs from conditioned")
+    check(ce_cond_pus != ce_dp["P_US_goal"],
+          "counterexample 1/6 vs 1/5 budgeted P_US differs from conditioned")
+
+    # Literal trace-class feasibility split (cost is class invariant).
+    ce_base_classes = literal_trace_class_members(ce_base, FOUR_EVENT_HORIZON)
+    ce_class_costs_invariant = True
+    ce_feasible_classes = 0
+    ce_goal_feasible_classes = 0
+    for members in ce_base_classes:
+        if len({ce_word_cost(w) for w in members}) != 1:
+            ce_class_costs_invariant = False
+        if ce_word_cost(members[0]) <= FOUR_EVENT_BUDGET:
+            ce_feasible_classes += 1
+            if ce_base.goal(ce_endpoint(members[0])):
+                ce_goal_feasible_classes += 1
+    ce_budget_classes = literal_trace_class_members(
+        ce_budgeted, FOUR_EVENT_HORIZON
+    )
+    check(len(ce_base_classes) == 6 and ce_class_costs_invariant,
+          "counterexample 1/6 vs 1/5 base has 6 classes with invariant cost")
+    check(ce_feasible_classes == 5 and ce_goal_feasible_classes == 1,
+          "counterexample 1/6 vs 1/5 feasible slice has 5 classes, 1 target class")
+    check(len(ce_budget_classes) == 5,
+          "counterexample 1/6 vs 1/5 budgeted literal class count 5")
+    ce_cond_puc = Fraction(ce_goal_feasible_classes, ce_feasible_classes)
+    check(ce_cond_puc == Fraction(1, 5),
+          "counterexample 1/6 vs 1/5 conditioned unrestricted P_UC = 1/5")
+    check(ce_cond_puh == ce_cond_puc and ce_cond_puh == ce_dp["P_UH_goal"],
+          "counterexample 1/6 vs 1/5 P_UH/P_UC restrictions coincide at 1/5")
+
+    # Recorded fields agree with independent recomputation.
+    ce_b = ce["budgeted_sequential"]
+    ce_f = ce["feasible_slice"]
+    ce_cmp = ce["comparison"]
+    check(frac(ce_b["target_probability_P_UE"]) == ce_dp["P_UE_goal"] == Fraction(1, 6),
+          "counterexample 1/6 vs 1/5 recorded budgeted P_UE = 1/6")
+    check(frac(ce_b["target_probability_P_US"]) == ce_dp["P_US_goal"] == Fraction(1, 6),
+          "counterexample 1/6 vs 1/5 recorded budgeted P_US = 1/6")
+    check(frac(ce_b["target_probability_P_UH"]) == Fraction(1, 5),
+          "counterexample 1/6 vs 1/5 recorded budgeted P_UH = 1/5")
+    check(frac(ce_b["target_probability_P_UC"]) == ce_cond_puc == Fraction(1, 5),
+          "counterexample 1/6 vs 1/5 recorded budgeted P_UC = 1/5")
+    check(frac(ce_f["conditioned_target_probability_P_UE"]) == ce_cond_pue == Fraction(1, 5),
+          "counterexample 1/6 vs 1/5 recorded conditioned P_UE = 1/5")
+    check(frac(ce_f["conditioned_target_probability_P_US"]) == ce_cond_pus == Fraction(1, 5),
+          "counterexample 1/6 vs 1/5 recorded conditioned P_US = 1/5")
+    check(frac(ce_f["conditioned_target_probability_P_UH"]) == ce_cond_puh == Fraction(1, 5),
+          "counterexample 1/6 vs 1/5 recorded conditioned P_UH = 1/5")
+    check(frac(ce_f["conditioned_target_probability_P_UC"]) == ce_cond_puc == Fraction(1, 5),
+          "counterexample 1/6 vs 1/5 recorded conditioned P_UC = 1/5")
+    check(ce_cmp["budgeted_P_UE_equals_conditioned_unrestricted_P_UE"] is False,
+          "counterexample 1/6 vs 1/5 flags P_UE restriction false")
+    check(ce_cmp["budgeted_P_US_equals_conditioned_unrestricted_P_US"] is False,
+          "counterexample 1/6 vs 1/5 flags P_US restriction false")
+    check(ce_cmp["budgeted_P_UH_equals_conditioned_unrestricted_P_UH"] is True,
+          "counterexample 1/6 vs 1/5 flags P_UH restriction true")
+    check(ce_cmp["budgeted_P_UC_equals_conditioned_unrestricted_P_UC"] is True,
+          "counterexample 1/6 vs 1/5 flags P_UC restriction true")
+    check(ce_cmp["budgeted_P_UE_minus_conditioned_unrestricted_P_UE"] == "-1/30",
+          "counterexample 1/6 vs 1/5 difference equals -1/30")
+    wm = ce["word_weight_mechanism"]
+    check(wm["cheap_first_budgeted_weight"] == ["1/12"]
+          and wm["expensive_first_budgeted_weight"] == ["1/8"],
+          "counterexample 1/6 vs 1/5 per-word budgeted weights 1/12 vs 1/8")
+    check(wm["conditioned_unrestricted_weight_values"] == ["1/10"],
+          "counterexample 1/6 vs 1/5 conditioned per-word weight 1/10")
+    check(wm["budgeted_word_weights_P_UE"].get("ab") == "1/12"
+          and wm["budgeted_word_weights_P_UE"].get("ca") == "1/8"
+          and wm["conditioned_unrestricted_word_weights_P_UE"].get("ca") == "1/10",
+          "counterexample 1/6 vs 1/5 word weight examples "
+          "ab=1/12 ca=1/8 vs conditioned ca=1/10")
+    check(ce["unrestricted"]["target_probability_P_UE"] == "1/6"
+          and ce["unrestricted"]["target_probability_P_UH"] == "1/6",
+          "counterexample 1/6 vs 1/5 unrestricted target appears 1/6")
 
     # --- negative-case exact witnesses ---
     ab = R["abstract_negative_cases"]

@@ -27,6 +27,8 @@ errors: List[str] = []
 
 ALL_KINDS = ("seed", "form", "renew", "decay_edge", "decay_node", "conduct")
 CONSTRUCTIVE_KINDS = ("seed", "form", "renew", "conduct")
+PHASE_INITIAL = "initial_empty_history"
+PHASE_POST = "post_first_event"
 
 
 def check(cond: bool, msg: str) -> None:
@@ -121,18 +123,45 @@ def apply_event(
     return tuple(vals)
 
 
-def replay(actions: Sequence[str], n: int, edges, start=None):
+def replay_full(actions: Sequence[str], n: int, edges, start=None, phase=None):
+    """Independent replay with explicit history phase.
+
+    A fresh replay (``start=None``) defaults to ``PHASE_INITIAL``; any supplied
+    start state is a continuation in ``PHASE_POST`` and never restores
+    first-distinction permission merely because it equals all-zero.  An
+    explicit ``PHASE_INITIAL`` with a supplied start is rejected.
+    """
     zero = (0,) * (n + len(edges))
-    s = zero if start is None else tuple(start)
+    if start is None:
+        s = zero
+        if phase is None:
+            start_phase = PHASE_INITIAL
+        else:
+            if phase not in (PHASE_INITIAL, PHASE_POST):
+                raise ValueError(f"unknown history phase {phase!r}")
+            start_phase = phase
+    else:
+        if phase not in (None, PHASE_POST):
+            raise ValueError(
+                "a supplied start state is a continuation and cannot restore "
+                "the initial empty-history phase"
+            )
+        s = tuple(start)
+        start_phase = PHASE_POST
+    first_distinction_available = start_phase == PHASE_INITIAL
+    if first_distinction_available and s != zero:
+        raise ValueError(
+            "first_distinction_available=True requires the all-zero initial state"
+        )
+    phase_now = start_phase
     counts: Dict[str, int] = {}
-    first_distinction_available = s == zero
     for a in actions:
         ns = apply_event(
             s, a, n, edges,
             first_distinction_available=first_distinction_available,
         )
         if ns is None:
-            return None, counts
+            return None, counts, start_phase, phase_now
         # one-site write: exactly one or zero changed, and identify site from action
         changed = [j for j in range(len(s)) if s[j] != ns[j]]
         kind, rest = split_action(a)
@@ -144,10 +173,18 @@ def replay(actions: Sequence[str], n: int, edges, start=None):
         else:
             w = int(rest.split("_to_")[1])
         if any(j != w for j in changed):
-            return None, counts
+            return None, counts, start_phase, phase_now
         counts[kind] = counts.get(kind, 0) + 1
         s = ns
         first_distinction_available = False
+        phase_now = PHASE_POST
+    return s, counts, start_phase, phase_now
+
+
+def replay(actions: Sequence[str], n: int, edges, start=None, phase=None):
+    s, counts, _, _ = replay_full(
+        actions, n, edges, start=start, phase=phase
+    )
     return s, counts
 
 
@@ -457,8 +494,18 @@ def verify() -> None:
     check(
         "first_distinction_rule" in data["model"]
         and "no global reseeding after extinction"
-        in data["model"]["first_distinction_rule"],
+        in data["model"]["first_distinction_rule"]
+        and "explicit history phase"
+        in data["model"]["first_distinction_rule"]
+        and "supplied state" in data["model"]["first_distinction_rule"],
         "model: first-distinction-only no-reseeding rule declared",
+    )
+    check(
+        "history_phase_tracking" in data["model"]
+        and "initial_empty_history" in data["model"]["history_phase_tracking"]
+        and "post_first_event" in data["model"]["history_phase_tracking"]
+        and "never restore" in data["model"]["history_phase_tracking"],
+        "model: explicit history-phase tracking declared",
     )
     check(
         "empty event history" in data["model"]["event_kinds"]["seed"],
@@ -807,6 +854,100 @@ def verify() -> None:
         forbidden_replay_state, _ = replay(expected_forbidden, n, edges)
         check(forbidden_replay_state is None,
               f"{name}: independent auditor word replay rejected")
+        # explicit history-phase resumption probe: supplied extinct all-zero
+        # state is post_first_event and cannot seed
+        rp = pr["resume_from_supplied_all_zero_probe"]
+        fresh_zero, _, fresh_start_phase, fresh_end_phase = replay_full(
+            [], n, edges
+        )
+        check(fresh_zero == zero and fresh_start_phase == PHASE_INITIAL
+              and fresh_end_phase == PHASE_INITIAL,
+              f"{name}: fresh empty replay initial phase")
+        check(
+            rp["fresh_empty_history_replay_phase_at_start"] == PHASE_INITIAL
+            and rp["fresh_empty_history_replay_phase_at_end"] == PHASE_INITIAL
+            and rp[
+                "fresh_empty_history_replay_first_distinction_available_at_end"
+            ] is True,
+            f"{name}: data fresh empty replay phase/permission",
+        )
+        resumed_zero, _, resumed_start_phase, resumed_end_phase = replay_full(
+            [], n, edges, start=extinct_state
+        )
+        check(resumed_zero == zero and resumed_start_phase == PHASE_POST
+              and resumed_end_phase == PHASE_POST,
+              f"{name}: resumed extinct-zero empty replay post phase")
+        check(
+            rp[
+                "resumed_extinct_all_zero_empty_history_phase_at_start"
+            ] == PHASE_POST
+            and rp[
+                "resumed_extinct_all_zero_empty_history_phase_at_end"
+            ] == PHASE_POST
+            and rp[
+                "resumed_extinct_all_zero_empty_history_first_distinction_available_at_end"
+            ] is False,
+            f"{name}: data resumed extinct-zero empty replay phase/permission",
+        )
+        check(
+            rp[
+                "resumed_physical_all_zero_after_seed_decay_phase_at_end"
+            ] == PHASE_POST,
+            f"{name}: data seed-decay zero empty replay post phase",
+        )
+        resume_extinct, _ = replay(
+            [f"seed_{ev}"], n, edges, start=extinct_state
+        )
+        check(
+            resume_extinct is None
+            and rp["resume_from_extinct_all_zero_seed_1_accepted"] is False,
+            f"{name}: resumed extinct-zero seed_1 rejected",
+        )
+        resume_phys, _ = replay(
+            [f"seed_{ev}"], n, edges, start=physical_zero
+        )
+        check(
+            resume_phys is None
+            and rp[
+                "resume_from_physical_all_zero_after_seed_decay_seed_1_accepted"
+            ] is False,
+            f"{name}: resumed seed-decay all-zero seed_1 rejected",
+        )
+        resume_direct, _ = replay([f"seed_{ev}"], n, edges, start=zero)
+        check(
+            resume_direct is None
+            and rp[
+                "resume_from_directly_supplied_zero_state_seed_1_accepted"
+            ] is False,
+            f"{name}: directly supplied zero seed_1 rejected",
+        )
+        try:
+            replay_full([], n, edges, start=zero, phase=PHASE_INITIAL)
+            verifier_explicit_rejected = False
+        except ValueError:
+            verifier_explicit_rejected = True
+        check(
+            verifier_explicit_rejected
+            and rp[
+                "explicit_initial_phase_with_supplied_state_rejected"
+            ] is True
+            and rp["supplied_state_cannot_restore_initial_phase"] is True,
+            f"{name}: supplied state cannot restore initial phase flags",
+        )
+        for rlabel in (
+            "extinct_all_zero",
+            "physical_all_zero_after_seed_decay",
+            "supplied_zero_state",
+        ):
+            ratt = rp["resume_attempts"][rlabel]
+            check(
+                ratt["accepted"] is False
+                and isinstance(ratt["error"], str)
+                and f"seed_{ev}" in ratt["error"]
+                and "first_distinction_available=False" in ratt["error"]
+                and ratt["final_state_if_accepted"] is None,
+                f"{name}: resume attempt {rlabel} rejected with post phase",
+            )
         ipw = pc["intact_full_alphabet_pair_witness"]
         s_pair, pair_counts = replay(ipw["actions"], n, edges)
         check(s_pair is not None and closed(s_pair, n, edges)
@@ -1073,9 +1214,10 @@ def main() -> None:
         "errors": errors,
         "results_sha256": hashlib.sha256(RESULTS.read_bytes()).hexdigest(),
         "method": (
-            "independent local-event semantics with empty-history first-distinction "
-            "phase, executable conduct-only BFS accessibility, full-alphabet "
-            "prevented and removed control replay, exact architecture enumeration, "
+            "independent local-event semantics with explicit empty-history "
+            "history-phase permission (supplied all-zero resume is post-first-event), "
+            "executable conduct-only BFS accessibility, full-alphabet prevented "
+            "and removed control replay, exact architecture enumeration, "
             "n=4 constructive BFS"
         ),
     }

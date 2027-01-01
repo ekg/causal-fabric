@@ -812,8 +812,134 @@ def interleaved_reset_cycle_report(w: OWorld, target: State) -> Dict[str, Any]:
     }
 
 
-def oworld_link_distance(w: OWorld, src: int, dst: int) -> Optional[int]:
-    """Shortest-path distance on the declared potential link graph."""
+def _shortest_constructive_word_to_target(
+    w: EndogenousWorld, start: Tuple[int, int], target: Tuple[int, int]
+) -> Tuple[Optional[int], Optional[List[str]]]:
+    """Exact BFS over constructive (install/prop) events from ``start`` to ``target``."""
+    if start == target:
+        return 0, []
+    allowed = [ev for ev in w.event_names() if ev.startswith(("install:", "prop:"))]
+    dist: Dict[Tuple[int, int], int] = {start: 0}
+    parent: Dict[Tuple[int, int], Tuple[Tuple[int, int], str]] = {}
+    q: deque[Tuple[int, int]] = deque([start])
+    while q:
+        st = q.popleft()
+        for ev in allowed:
+            nxt = w.apply(st, ev)
+            if nxt is None or nxt == st or nxt in dist:
+                continue
+            dist[nxt] = dist[st] + 1
+            parent[nxt] = (st, ev)
+            if nxt == target:
+                word: List[str] = []
+                cur = target
+                while cur != start:
+                    prev, pev = parent[cur]
+                    word.append(pev)
+                    cur = prev
+                word.reverse()
+                return dist[target], word
+            q.append(nxt)
+    return None, None
+
+
+def _shortest_constructive_word_to_goal(
+    w: EndogenousWorld, start: Tuple[int, int]
+) -> Tuple[Optional[int], Optional[List[str]]]:
+    """Exact BFS over constructive events from ``start`` to the organisation predicate O."""
+    if w.is_goal(start):
+        return 0, []
+    allowed = [ev for ev in w.event_names() if ev.startswith(("install:", "prop:"))]
+    dist: Dict[Tuple[int, int], int] = {start: 0}
+    parent: Dict[Tuple[int, int], Tuple[Tuple[int, int], str]] = {}
+    q: deque[Tuple[int, int]] = deque([start])
+    while q:
+        st = q.popleft()
+        for ev in allowed:
+            nxt = w.apply(st, ev)
+            if nxt is None or nxt == st or nxt in dist:
+                continue
+            dist[nxt] = dist[st] + 1
+            parent[nxt] = (st, ev)
+            if w.is_goal(nxt):
+                word: List[str] = []
+                cur = nxt
+                while cur != start:
+                    prev, pev = parent[cur]
+                    word.append(pev)
+                    cur = prev
+                word.reverse()
+                return dist[nxt], word
+            q.append(nxt)
+    return None, None
+
+
+def writable_break_counterexample_complete5() -> Dict[str, Any]:
+    """Same-cost, different-repair five-register networks on complete5.
+
+    Two reachable goal states with exactly five realized link registers, both
+    at exact construction distance 9 events from one live seed, require 0 vs 1
+    constructive repair events after breaking supplied edge (3,4): the edge is
+    a non-bridge on a cycle in the first realization (O still holds) and a
+    bridge in the second (O fails).  Thus writable-damage repair is not
+    geometry-invariant, refuting an unqualified geometry-idle claim.
+    """
+    n, edges = world_specs5()["complete5"]
+    w = EndogenousWorld("complete5", n, edges)
+    break_edge = (3, 4)
+    bi = w.edges.index(break_edge)
+    specs = {
+        "edge34_on_cycle": [(0, 1), (1, 2), (2, 3), (3, 4), (0, 4)],
+        "edge34_bridge": [(0, 1), (1, 2), (2, 3), (3, 4), (0, 3)],
+    }
+    start = (1, 0)
+    nets: Dict[str, Any] = {}
+    for name, es in specs.items():
+        es_norm = norm_edges(n, es)
+        reg = w.reg_mask(es_norm)
+        target = (w.full_live, reg)
+        goal = w.is_goal(target)
+        d, word = _shortest_constructive_word_to_target(w, start, target)
+        broken = w.apply(target, f"break:{bi}")
+        assert broken is not None
+        after_goal = w.is_goal(broken)
+        repair_cost, repair_word = _shortest_constructive_word_to_goal(w, broken)
+        remaining = [e for e in es_norm if e != break_edge]
+        is_bridge = not is_connected(n, remaining)
+        nets[name] = {
+            "edges": [list(e) for e in es_norm],
+            "register_count": bin(reg).count("1"),
+            "register_mask": reg,
+            "goal_satisfied": goal,
+            "min_construction_events_from_one_seed": d,
+            "formation_witness_word": word,
+            "edge34_is_bridge": is_bridge,
+            "goal_satisfied_after_break34": after_goal,
+            "repair_events_after_break34": repair_cost,
+            "repair_witness_word": repair_word,
+        }
+    repair_values = sorted({v["repair_events_after_break34"] for v in nets.values()})
+    return {
+        "world": "complete5",
+        "n": n,
+        "m_supplied_edges": len(w.edges),
+        "break_edge": list(break_edge),
+        "break_edge_index": bi,
+        "networks": nets,
+        "same_register_count": 5,
+        "same_construction_cost_events": 9,
+        "repair_event_values": repair_values,
+        "distinction": "Two reachable five-register goal states on complete5, both "
+                      "constructed in exactly 9 events from one live seed, require "
+                      "0 vs 1 repair events after breaking supplied edge (3,4): the "
+                      "edge lies on a cycle in one realization (non-bridge, O still "
+                      "holds) and is a bridge in the other (O disconnects). Geometry "
+                      "is not universally idle under writable damage.",
+    }
+
+
+def oworld_potential_hop_distance(w: OWorld, src: int, dst: int) -> Optional[int]:
+    """Shortest-path hop distance on the declared potential link graph (schema only)."""
     nbrs: Dict[int, Set[int]] = {s: set() for s in w.signal_sites}
     for u, v in w.potential_links:
         nbrs.setdefault(u, set()).add(v)
@@ -831,6 +957,103 @@ def oworld_link_distance(w: OWorld, src: int, dst: int) -> Optional[int]:
                     return dist[y]
                 q.append(y)
     return None
+
+
+def _oworld_propagation_events(w: OWorld) -> List[str]:
+    reg_sites = set(w.link_registers.values())
+    return [nm for nm in sorted(w.events)
+            if any(r in reg_sites for r in w.events[nm].reads)]
+
+
+def _oworld_link_install_events(w: OWorld) -> List[str]:
+    reg_sites = set(w.link_registers.values())
+    return [nm for nm in sorted(w.events)
+            if w.events[nm].write in reg_sites
+            and not any(r in reg_sites for r in w.events[nm].reads)]
+
+
+def oworld_executable_propagation_distance(w: OWorld, src: int, dst: int) -> Dict[str, Any]:
+    """Executable propagation distance 0-1 BFS from live ``src`` to live ``dst``.
+
+    Start state: one live signal seed at ``src``, all other signal sites dead,
+    register sites as in ``w.initial`` (no supplied active geometry in these
+    worlds).  Alphabet: declared link-install events (cost 0) and propagation
+    events (cost 1), respecting each event's register-gating and live-enabler
+    rules; set/reset/toggle events are excluded so the path cannot flip the
+    destination directly.  The potential link-graph hop distance is reported
+    separately and is never equated with this executable quantity.
+    """
+    if src == dst:
+        return {
+            "src": src, "dst": dst,
+            "executable_propagation_events": 0,
+            "witness_events": [],
+            "witness_constructive_events": 0,
+            "witness_propagation_event_count": 0,
+            "potential_hop_distance": 0,
+            "scope": "executable 0-1 BFS over link-install and propagation events",
+        }
+    reg_sites = set(w.link_registers.values())
+    props = set(_oworld_propagation_events(w))
+    installs = set(_oworld_link_install_events(w))
+    allowed = sorted(props | installs)
+    start_state = list(w.initial)
+    for s in w.signal_sites:
+        start_state[s] = 1 if s == src else 0
+    start = tuple(start_state)
+    INF = 10 ** 9
+    dist: Dict[State, int] = {start: 0}
+    parent: Dict[State, Tuple[State, str]] = {}
+    q: deque[State] = deque([start])
+    while q:
+        st = q.popleft()
+        for nm in allowed:
+            nxt = apply_raw_event(w, st, nm)
+            if nxt is None or nxt == st:
+                continue
+            wgt = 1 if nm in props else 0
+            nd = dist[st] + wgt
+            if nd < dist.get(nxt, INF):
+                dist[nxt] = nd
+                parent[nxt] = (st, nm)
+                if wgt == 0:
+                    q.appendleft(nxt)
+                else:
+                    q.append(nxt)
+    live_targets = [st for st in dist if st[dst] == 1]
+    if not live_targets:
+        return {
+            "src": src, "dst": dst,
+            "executable_propagation_events": None,
+            "witness_events": [],
+            "witness_constructive_events": None,
+            "witness_propagation_event_count": None,
+            "potential_hop_distance": oworld_potential_hop_distance(w, src, dst),
+            "scope": "executable 0-1 BFS over link-install and propagation events",
+        }
+    best_state = min(live_targets, key=lambda st: (dist[st], st))
+    word: List[str] = []
+    cur = best_state
+    while cur in parent:
+        prev, pev = parent[cur]
+        word.append(pev)
+        cur = prev
+    word.reverse()
+    return {
+        "src": src,
+        "dst": dst,
+        "start_state": list(start),
+        "executable_propagation_events": dist[best_state],
+        "witness_events": word,
+        "witness_constructive_events": len(word),
+        "witness_propagation_event_count": sum(1 for nm in word if nm in props),
+        "potential_hop_distance": oworld_potential_hop_distance(w, src, dst),
+        "propagation_event_names": sorted(props),
+        "link_install_event_names": sorted(installs),
+        "scope": "exact 0-1 BFS over link-install (cost 0) and propagation (cost 1) "
+                 "events from one live seed at src with no installed registers; "
+                 "potential hop distance is schema metadata only",
+    }
 
 
 def oworld_pulse_summary(w: OWorld, label: str = "pulse") -> Dict[str, Any]:
@@ -875,6 +1098,7 @@ def observer_world_summary(w: OWorld) -> Dict[str, Any]:
     sites_written = sorted({ev.write for ev in w.events.values()})
     sites_ever_live = sorted({i for s in reach for i, val in enumerate(s) if val == 1})
     pulse = oworld_pulse_summary(w, "pulse")
+    exec_prop = oworld_executable_propagation_distance(w, 0, 2)
     return {
         "n_sites": w.n,
         "n_signal_sites": len(w.signal_sites),
@@ -887,7 +1111,9 @@ def observer_world_summary(w: OWorld) -> Dict[str, Any]:
         "n_max_reachable_live_state_witnesses": len(witnesses),
         "sites_written_by_some_event": sites_written,
         "sites_ever_live": sites_ever_live,
-        "link_distance_0_to_2": oworld_link_distance(w, 0, 2),
+        "potential_hop_distance_0_to_2": oworld_potential_hop_distance(w, 0, 2),
+        "executable_propagation_distance_0_to_2": exec_prop["executable_propagation_events"],
+        "executable_propagation_report_0_to_2": exec_prop,
         "pulse": pulse,
     }
 

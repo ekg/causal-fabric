@@ -20,7 +20,8 @@ Contents
     - ``LocalBudgetWorld``: per-site activation budgets ``m_i`` decremented by
       events at site i (still one-site-write over composite local values);
     - ``GlobalBudgetWorld``: a shared additive event budget ``g`` decremented
-      by every event;
+      by each event's declared additive cost (default 1; weighted costs for the
+      1/6 vs 1/5 restriction counterexample);
     - ``PrioritySerialWorld``: a serialized (single-active-site) scheduler
       resource that authorises only events at the least-index site that has an
       enabled event.
@@ -280,6 +281,44 @@ def make_enabling_vacuity_world() -> LocalWorld:
     )
 
 
+# Costs and geometry of the Round-3 audit counterexample (README C10): four
+# independent one-shot events a,b (cost 1 each) and c,d (cost 2 each), budget 3,
+# horizon 2; target = both cheap sites active.
+FOUR_EVENT_BUDGET_COSTS: Dict[str, int] = {"a": 1, "b": 1, "c": 2, "d": 2}
+FOUR_EVENT_BUDGET = 3
+FOUR_EVENT_HORIZON = 2
+
+
+def make_four_event_budget_world() -> LocalWorld:
+    """Four independent one-shot events on four sites for Counterexample 1/6 vs 1/5.
+
+    Events ``a,b,c,d`` write sites 0,1,2,3 respectively and are enabled once
+    (while their own site is 0). Their additive costs are 1,1,2,2. Goal: sites
+    0 and 1 (the two cheap sites) are both active. All pairs of unused events
+    commute, so the unrestricted operational quotient has one class per event
+    multiset; with budget 3 and horizon 2 the sequential budgeted law is not
+    the unrestricted law conditioned on the feasible slice.
+    """
+    events: Dict[str, EventSpec] = {}
+    for name, site in (("a", 0), ("b", 1), ("c", 2), ("d", 3)):
+        events[name] = EventSpec(
+            name,
+            (site,),
+            site,
+            lambda reads, old: 1 if old == 0 else None,
+        )
+    return LocalWorld(
+        n=4,
+        initial=(0, 0, 0, 0),
+        events=events,
+        goal=lambda s: s[0] == 1 and s[1] == 1,
+        description=(
+            "four independent one-shot events a,b (cost 1) and c,d (cost 2); "
+            "goal = both cheap sites 0 and 1 active"
+        ),
+    )
+
+
 class TwoSiteBitWorld(ScheduledWorld):
     """Two independent bit-setting events (a writes site 0, b writes site 1)."""
 
@@ -391,20 +430,42 @@ class LocalBudgetWorld(ScheduledWorld):
 
 
 class GlobalBudgetWorld(ScheduledWorld):
-    """Shared additive event budget ``g`` decremented by every event.
+    """Shared additive event budget ``g`` decremented by declared event cost.
 
-    State ``(x, g)``; an event is affordable iff ``g > 0``.  The budget is a
-    shared resource but consumption is additive and order-independent, so two
-    organisationally independent events remain operationally independent when
-    both are affordable (both orders defined, same final state and same budget).
-    This is the contrast case for a *serialising* resource.
+    State ``(x, g)``; an event ``a`` is affordable iff ``g >= c(a)`` and firing
+    it sends ``(x, g)`` to ``(x', g - c(a))``, where ``c(a)`` defaults to 1.
+    The budget is a shared resource but consumption is additive and
+    order-independent: two organisationally independent events remain
+    operationally independent when their combined cost ``c(a) + c(b)`` fits in
+    the budget (both orders defined, same final state and same remaining
+    budget). This is the contrast case for a *serialising* resource.
+
+    The original calibration use has unit costs and ``budget = horizon``, so
+    every fixed-length word is feasible. The weighted four-event world used in
+    the 1/6 vs 1/5 counterexample has costs ``1,1,2,2`` and budget 3; there the
+    sequential feasible law is *not* the unrestricted law conditioned on the
+    feasible slice (see README Counterexample 1/6 vs 1/5).
     """
 
-    def __init__(self, base: LocalWorld, budget: int) -> None:
+    def __init__(
+        self,
+        base: LocalWorld,
+        budget: int,
+        costs: Optional[Mapping[str, int]] = None,
+    ) -> None:
         self.base = base
         self.n = base.n
         self.initial_budget = int(budget)
         self._actions = base.actions()
+        if costs is None:
+            self.costs = {a: 1 for a in self._actions}
+        else:
+            unknown = set(costs) - set(self._actions)
+            if unknown:
+                raise ValueError(f"costs for unknown actions: {sorted(unknown)}")
+            self.costs = {a: int(costs.get(a, 1)) for a in self._actions}
+        if any(c < 0 for c in self.costs.values()):
+            raise ValueError("additive event costs must be nonnegative")
 
     @property
     def initial(self) -> Tuple[Tuple[int, ...], int]:
@@ -420,18 +481,21 @@ class GlobalBudgetWorld(ScheduledWorld):
         self, state: Tuple[Tuple[int, ...], int], action: str
     ) -> Optional[Tuple[Tuple[int, ...], int]]:
         x, g = state
-        if g <= 0:
+        cost = self.costs[action]
+        if g < cost:
             return None
         nx = self.base.apply(x, action)
         if nx is None:
             return None
-        return (nx, g - 1)
+        return (nx, g - cost)
 
     def enabled(self, state: Tuple[Tuple[int, ...], int]) -> Tuple[str, ...]:
         x, g = state
-        if g <= 0:
-            return ()
-        return self.base.enabled(x)
+        return tuple(
+            a
+            for a in self._actions
+            if g >= self.costs[a] and self.base.apply(x, a) is not None
+        )
 
     def goal(self, state: Tuple[Tuple[int, ...], int]) -> bool:
         return self.base.goal(state[0])

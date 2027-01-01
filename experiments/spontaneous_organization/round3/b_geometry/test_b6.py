@@ -95,7 +95,12 @@ def test_endogenous_formation_identity():
             assert w.is_goal(st)
 
 
-def test_repair_invariance_and_loss_boundary():
+def test_repair_on_canonical_tree_realization_and_loss_boundary():
+    """Repair values for the canonical spanning-tree realization (e=n-1).
+
+    This tests the tree special case only; the general same-cost break-repair
+    distinction is tested by test_writable_break_counterexample_same_cost.
+    """
     INF = 10 ** 9
     for specs in (C.world_specs6(), C.world_specs5()):
         for name, (n, edges) in specs.items():
@@ -138,6 +143,12 @@ def test_layer_separation():
     # resource differences across the observer-equivalent pair
     assert len(D.link_registers) == 1 and len(R.link_registers) == 2
     assert C.action_cost(D, "pulse") == 3 and C.action_cost(R, "pulse") == 5
+    # executable propagation distance (0-1 BFS over install/propagation events)
+    exD = C.oworld_executable_propagation_distance(D, 0, 2)
+    exR = C.oworld_executable_propagation_distance(R, 0, 2)
+    assert exD["executable_propagation_events"] == 1
+    assert exR["executable_propagation_events"] == 2
+    assert exD["potential_hop_distance"] == 1 and exR["potential_hop_distance"] == 2
     # same realized path geometry in six supplied worlds with distinct diameters
     struct8 = {}
     for name, (n, edges) in C.world_specs8().items():
@@ -168,6 +179,67 @@ def test_layer_separation():
             struct8[name] = (C.diameter(n, edges), C.vertex_connectivity(n, edges))
     assert set(struct8) == {"path8", "cycle8", "grid2x4", "complete8", "cube_Q3", "wagner_M8"}
     assert len({v[0] for v in struct8.values()}) == 5  # supplied diameters 7,4,4,1,3,2
+
+
+def test_writable_break_counterexample_same_cost():
+    """Same construction cost (9 events), same register count (5), repair 0 vs 1."""
+    cx = C.writable_break_counterexample_complete5()
+    assert cx["world"] == "complete5" and cx["break_edge"] == [3, 4]
+    assert cx["same_register_count"] == 5
+    assert cx["same_construction_cost_events"] == 9
+    assert cx["repair_event_values"] == [0, 1]
+    nets = cx["networks"]
+    assert set(nets) == {"edge34_on_cycle", "edge34_bridge"}
+    # independent replay of the BFS distances and words in core
+    n, edges = C.world_specs5()["complete5"]
+    w = C.EndogenousWorld("complete5", n, edges)
+    for name, rec in nets.items():
+        assert rec["register_count"] == 5
+        assert rec["min_construction_events_from_one_seed"] == 9
+        assert rec["goal_satisfied"] is True
+        st = (1, 0)
+        word = rec["formation_witness_word"]
+        assert len(word) == 9
+        for ev in word:
+            st = w.apply(st, ev)
+            assert st is not None
+        assert w.is_goal(st)
+    assert nets["edge34_on_cycle"]["edge34_is_bridge"] is False
+    assert nets["edge34_bridge"]["edge34_is_bridge"] is True
+    assert nets["edge34_on_cycle"]["goal_satisfied_after_break34"] is True
+    assert nets["edge34_on_cycle"]["repair_events_after_break34"] == 0
+    assert nets["edge34_bridge"]["goal_satisfied_after_break34"] is False
+    assert nets["edge34_bridge"]["repair_events_after_break34"] == 1
+
+
+def test_executable_propagation_distance_and_dead_supplied_link():
+    ws = C.build_direct_relay_worlds()
+    D, R = ws["direct"], ws["relay"]
+    lr = dict(R.link_registers)
+    lr[(0, 2)] = 5
+    dead = C.OWorld(
+        name="relay_plus_dead_supplied", n=6, initial=R.initial + (0,),
+        events=dict(R.events), protocols=R.protocols, signal_sites=R.signal_sites,
+        potential_links=R.potential_links + ((0, 2),), link_registers=lr,
+    )
+    exD = C.oworld_executable_propagation_distance(D, 0, 2)
+    exR = C.oworld_executable_propagation_distance(R, 0, 2)
+    exDead = C.oworld_executable_propagation_distance(dead, 0, 2)
+    assert exD["executable_propagation_events"] == 1
+    assert exR["executable_propagation_events"] == 2
+    assert exDead["executable_propagation_events"] == 2
+    assert exD["potential_hop_distance"] == 1
+    assert exR["potential_hop_distance"] == 2
+    assert exDead["potential_hop_distance"] == 1  # supplied dead link shortens schema hop only
+    # replay the executable witness words from one live seed at src=0
+    for w, rep in ((D, exD), (R, exR), (dead, exDead)):
+        st = tuple(rep["start_state"])
+        props = set(rep["propagation_event_names"])
+        assert sum(1 for nm in rep["witness_events"] if nm in props) == rep["executable_propagation_events"]
+        for nm in rep["witness_events"]:
+            st = C.apply_raw_event(w, st, nm)
+            assert st is not None
+        assert st[2] == 1
 
 
 def test_observer_propagation_requires_active_registers():
@@ -311,15 +383,24 @@ def test_results_and_verification_consistency():
     assert V["n_errors"] == 0
     assert V["n_caught"] == V["n_tamper"]
     h = R["headline"]
+    assert "geometry_idle_writable_damage" not in h
     assert h["formation_identity"]["n6_min_formation"] == {
         "K3,3": 10, "cycle6": 10, "grid2x3": 10, "path6": 10, "star6": 10}
-    assert h["geometry_idle_writable_damage"]["n6_single_kill_costs"] == {
-        k: [1] for k in h["geometry_idle_writable_damage"]["n6_single_kill_costs"]}
+    wdb = h["writable_damage_boundary"]
+    assert wdb["kill_costs_geometry_invariant"]["n6_single_kill_costs"] == {
+        k: [1] for k in wdb["kill_costs_geometry_invariant"]["n6_single_kill_costs"]}
+    assert wdb["complete5_same_cost_break_counterexample"]["repair_event_values"] == [0, 1]
     assert h["diameter_register_frontier_brief"]["wagner_M8"]["min_registers_diameter_le_2"] == 12
     assert h["diameter_register_frontier_brief"]["grid2x4"]["min_registers_diameter_le_2"] is None
     assert h["fault_tolerance_registers"]["complete8"]["min_edges_kappa_ge_3"] == 12
     assert h["layer_separation_brief"]["direct_vs_relay_equivalent"] is True
     assert h["layer_separation_brief"]["direct_vs_relay_relation_size"] == 6
+    assert h["layer_separation_brief"]["direct_executable_propagation_distance_0_to_2"] == 1
+    assert h["layer_separation_brief"]["relay_executable_propagation_distance_0_to_2"] == 2
+    assert h["layer_separation_brief"]["direct_potential_hop_distance_0_to_2"] == 1
+    assert h["layer_separation_brief"]["relay_potential_hop_distance_0_to_2"] == 2
+    assert h["layer_separation_brief"]["dead_supplied_potential_hop_distance_0_to_2"] == 1
+    assert h["layer_separation_brief"]["dead_supplied_executable_propagation_distance_0_to_2"] == 2
     dvr = R["layer_separation"]["direct_vs_relay"]
     assert dvr["direct"]["all_live_reachable"] is False
     assert dvr["relay"]["all_live_reachable"] is True
@@ -329,6 +410,18 @@ def test_results_and_verification_consistency():
     assert dvr["relay"]["maintenance_writes_per_cycle_max_reachable_live_support"] == 5
     assert dvr["direct"]["max_reachable_live_bits"] == 3
     assert dvr["relay"]["max_reachable_live_bits"] == 5
+    assert dvr["direct"]["executable_propagation_distance_0_to_2"] == 1
+    assert dvr["relay"]["executable_propagation_distance_0_to_2"] == 2
+    dead = R["layer_separation"]["supplied_dead_link_unobservable"]
+    assert dead["relay_potential_hop_distance_0_to_2"] == 2
+    assert dead["dead_supplied_potential_hop_distance_0_to_2"] == 1
+    assert dead["relay_executable_propagation_distance_0_to_2"] == 2
+    assert dead["dead_supplied_executable_propagation_distance_0_to_2"] == 2
+    cx = R["writable_damage_break_counterexample"]
+    assert cx["same_construction_cost_events"] == 9
+    assert cx["repair_event_values"] == [0, 1]
+    assert cx["networks"]["edge34_on_cycle"]["repair_events_after_break34"] == 0
+    assert cx["networks"]["edge34_bridge"]["repair_events_after_break34"] == 1
     ex = R["stochastic"]["penultimate_direction_example_p_1_16"]
     assert ex["k_cap"] == 15
     assert ex["M_15_tree_e7"]["penultimate_drift_positive"] is True

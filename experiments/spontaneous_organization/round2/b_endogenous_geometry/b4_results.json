@@ -242,7 +242,8 @@
       "renew": "0<l_e<2 and both endpoints active -> write l_e=2",
       "seed": "enabled only on the empty event history from the all-zero initial state (first-distinction-only; no reseeding after extinction) -> write one site active"
     },
-    "first_distinction_rule": "first-distinction-only: seed_i actions are the declared external initialization channel and are enabled uniformly for any site only on the empty event history at the all-zero initial state; after any event all seed actions are disabled forever, so extinction back to physical all-zero is absorbing and there is no global reseeding after extinction. Replay/BFS track the empty-history phase explicitly; state-only evaluation defaults first_distinction_available=false.",
+    "first_distinction_rule": "first-distinction-only: seed_i actions are the declared external initialization channel and are enabled uniformly for any site only on the empty event history at the all-zero initial state. Initialization permission is tracked as an explicit history phase, never inferred from physical state equality: after any event all seed actions are disabled forever, so extinction back to physical all-zero is absorbing and there is no global reseeding after extinction. A fresh replay (state=None) starts in initial_empty_history; a replay resumed from any supplied state (including an extinct all-zero state) starts in post_first_event and cannot restore seed permission. State-only evaluation defaults first_distinction_available=false.",
+    "history_phase_tracking": "History phase is explicit in replay results and BFS nodes: initial_empty_history (empty event history at declared all-zero initial state) versus post_first_event (after any event, including extinction to all-zero). Supplied start states never restore the initial phase; replay_history rejects an explicit initial_empty_history phase together with a supplied state.",
     "metric_layers": {
       "potential_graph": "declared topology edges; hop metrics are structural opportunity, not realized execution",
       "realized_active_pathway_graph": "subgraph of potential edges with lifetime>0; architecture diameter and pair distance sum are abstract register-graph hop metrics, NOT executable conduct costs",
@@ -259,7 +260,7 @@
   },
   "study": "Round 2 B4 rootless local-event geometry-maintenance prototype",
   "summary": {
-    "control_boundary": "All controls evaluate the same full declared six-kind alphabet under the first-distinction-only rule. On the empty history at the all-zero initial state exactly the 6 seed actions are enabled; after any event (including decay to physical all-zero) all seed actions are disabled, so extinction is absorbing and there is no global reseeding. The auditor-reproduced word seed_0, form_01, decay_node_0, seed_1, conduct_1_to_0, renew_01 is rejected at step 4 seed_1 on every topology. Zero-seed histories stay at all-zero (1 state, 0 collectives). From any single-active state the full alphabet enables form on all incident potential edges (degree 2 ring, 2-3 grid, 1/5 star, 5 complete) plus one decay_node; the no-form/no-renew counterfactual history class (kinds withheld, alphabet still full) reaches 7 physical states (8 phase nodes, including extinct all-zero with first distinction used) with at most one active site and 0 collectives. Removed pathway to lifetime 0 is not constructively restorable (CONSTRUCTIVE-subset diagnostic: 0 cases; both endpoints active, form disabled, renew disabled at 0); with decay allowed as repair under the full alphabet exact restoration costs 4 events for every edge, matching the 4-write lower bound. One decrement 2->1 is repairable by one renew for every edge. Intact renewed pair reports 0 enabled conduct events and operational min conduct count 0 (target already active in causal closure; not distance 1); after one decay_node of the target, intact enables 1 conduct witness while removed enables 0.",
+    "control_boundary": "All controls evaluate the same full declared six-kind alphabet under the first-distinction-only rule. On the empty history at the all-zero initial state exactly the 6 seed actions are enabled; after any event (including decay to physical all-zero) all seed actions are disabled, so extinction is absorbing and there is no global reseeding. The auditor-reproduced word seed_0, form_01, decay_node_0, seed_1, conduct_1_to_0, renew_01 is rejected at step 4 seed_1 on every topology. Zero-seed histories stay at all-zero (1 state, 0 collectives). From any single-active state the full alphabet enables form on all incident potential edges (degree 2 ring, 2-3 grid, 1/5 star, 5 complete) plus one decay_node; the no-form/no-renew counterfactual history class (kinds withheld, alphabet still full) reaches 7 physical states (8 phase nodes, including extinct all-zero with first distinction used) with at most one active site and 0 collectives. Replay-resumption boundary: a replay resumed from a supplied state, including the extinct all-zero state, starts in post_first_event phase and rejects seed_1 at step 0; a fresh empty replay is initial_empty_history while a supplied extinct-all-zero empty replay is post_first_event, so permission is tracked by history, not by state equality. Removed pathway to lifetime 0 is not constructively restorable (CONSTRUCTIVE-subset diagnostic: 0 cases; both endpoints active, form disabled, renew disabled at 0); with decay allowed as repair under the full alphabet exact restoration costs 4 events for every edge, matching the 4-write lower bound. One decrement 2->1 is repairable by one renew for every edge. Intact renewed pair reports 0 enabled conduct events and operational min conduct count 0 (target already active in causal closure; not distance 1); after one decay_node of the target, intact enables 1 conduct witness while removed enables 0.",
     "full_potential_included_at_B20_renewed": {
       "complete6": false,
       "grid2x3": true,
@@ -1835,7 +1836,7 @@
       ],
       "prevented_controls": {
         "budget": 20,
-        "controlled_alphabet_note": "full KINDS evaluated by guarded enabled_actions in every control; first-distinction-only seed phase tracked by replay/BFS; prevented history classes withhold action kinds from execution rather than removing kinds from the declared alphabet",
+        "controlled_alphabet_note": "full KINDS evaluated by guarded enabled_actions in every control; first-distinction-only seed phase tracked by explicit HistoryPhase replay/BFS nodes (supplied start states never restore initial permission); prevented history classes withhold action kinds from execution rather than removing kinds from the declared alphabet",
         "event_alphabet": [
           "seed",
           "form",
@@ -1958,7 +1959,51 @@
             0,
             0
           ],
-          "rule": "seed actions for any site enabled only on the empty event history from the all-zero initial state; after any event all seed actions are disabled forever (no reseeding after extinction)",
+          "resume_from_supplied_all_zero_probe": {
+            "explicit_initial_phase_with_supplied_state_rejected": true,
+            "fresh_empty_history_replay_first_distinction_available_at_end": true,
+            "fresh_empty_history_replay_phase_at_end": "initial_empty_history",
+            "fresh_empty_history_replay_phase_at_start": "initial_empty_history",
+            "resume_attempts": {
+              "extinct_all_zero": {
+                "accepted": false,
+                "actions_attempted": [
+                  "seed_1"
+                ],
+                "error": "action 'seed_1' at step 0 not enabled in state (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) (history_phase=post_first_event, first_distinction_available=False)",
+                "final_state_if_accepted": null,
+                "history_phase_at_end_if_accepted": null
+              },
+              "physical_all_zero_after_seed_decay": {
+                "accepted": false,
+                "actions_attempted": [
+                  "seed_1"
+                ],
+                "error": "action 'seed_1' at step 0 not enabled in state (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) (history_phase=post_first_event, first_distinction_available=False)",
+                "final_state_if_accepted": null,
+                "history_phase_at_end_if_accepted": null
+              },
+              "supplied_zero_state": {
+                "accepted": false,
+                "actions_attempted": [
+                  "seed_1"
+                ],
+                "error": "action 'seed_1' at step 0 not enabled in state (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) (history_phase=post_first_event, first_distinction_available=False)",
+                "final_state_if_accepted": null,
+                "history_phase_at_end_if_accepted": null
+              }
+            },
+            "resume_from_directly_supplied_zero_state_seed_1_accepted": false,
+            "resume_from_extinct_all_zero_seed_1_accepted": false,
+            "resume_from_physical_all_zero_after_seed_decay_seed_1_accepted": false,
+            "resumed_extinct_all_zero_empty_history_first_distinction_available_at_end": false,
+            "resumed_extinct_all_zero_empty_history_phase_at_end": "post_first_event",
+            "resumed_extinct_all_zero_empty_history_phase_at_start": "post_first_event",
+            "resumed_physical_all_zero_after_seed_decay_phase_at_end": "post_first_event",
+            "rule": "a replay resumed from a supplied state, including an extinct all-zero state, starts in post_first_event phase; physical state equality with all-zero never restores first-distinction permission",
+            "supplied_state_cannot_restore_initial_phase": true
+          },
+          "rule": "seed actions for any site enabled only on the empty event history from the all-zero initial state; after any event all seed actions are disabled forever (no reseeding after extinction); resumed replay from a supplied all-zero state starts in post_first_event phase and cannot restore initialization permission",
           "seed_1_enabled_after_full_extinction": false,
           "seed_1_enabled_after_seed_form_decay": false,
           "seed_1_enabled_at_initial_all_zero": true,
@@ -2867,7 +2912,10 @@
       },
       "symmetry_checks": {
         "automorphisms": 720,
+        "history_phase_tracking": "explicit (state, HistoryPhase) sample nodes; no state-equality inference of seed permission",
         "predicate_invariance_checks": 14400,
+        "sample_initial_phase_count": 1,
+        "sample_post_first_event_phase_count": 9,
         "sample_state_count": 10,
         "schema_closure_checks": 62640,
         "transition_equivariance_checks": 62640
@@ -3902,7 +3950,7 @@
       ],
       "prevented_controls": {
         "budget": 20,
-        "controlled_alphabet_note": "full KINDS evaluated by guarded enabled_actions in every control; first-distinction-only seed phase tracked by replay/BFS; prevented history classes withhold action kinds from execution rather than removing kinds from the declared alphabet",
+        "controlled_alphabet_note": "full KINDS evaluated by guarded enabled_actions in every control; first-distinction-only seed phase tracked by explicit HistoryPhase replay/BFS nodes (supplied start states never restore initial permission); prevented history classes withhold action kinds from execution rather than removing kinds from the declared alphabet",
         "event_alphabet": [
           "seed",
           "form",
@@ -4001,7 +4049,51 @@
             0,
             0
           ],
-          "rule": "seed actions for any site enabled only on the empty event history from the all-zero initial state; after any event all seed actions are disabled forever (no reseeding after extinction)",
+          "resume_from_supplied_all_zero_probe": {
+            "explicit_initial_phase_with_supplied_state_rejected": true,
+            "fresh_empty_history_replay_first_distinction_available_at_end": true,
+            "fresh_empty_history_replay_phase_at_end": "initial_empty_history",
+            "fresh_empty_history_replay_phase_at_start": "initial_empty_history",
+            "resume_attempts": {
+              "extinct_all_zero": {
+                "accepted": false,
+                "actions_attempted": [
+                  "seed_1"
+                ],
+                "error": "action 'seed_1' at step 0 not enabled in state (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) (history_phase=post_first_event, first_distinction_available=False)",
+                "final_state_if_accepted": null,
+                "history_phase_at_end_if_accepted": null
+              },
+              "physical_all_zero_after_seed_decay": {
+                "accepted": false,
+                "actions_attempted": [
+                  "seed_1"
+                ],
+                "error": "action 'seed_1' at step 0 not enabled in state (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) (history_phase=post_first_event, first_distinction_available=False)",
+                "final_state_if_accepted": null,
+                "history_phase_at_end_if_accepted": null
+              },
+              "supplied_zero_state": {
+                "accepted": false,
+                "actions_attempted": [
+                  "seed_1"
+                ],
+                "error": "action 'seed_1' at step 0 not enabled in state (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) (history_phase=post_first_event, first_distinction_available=False)",
+                "final_state_if_accepted": null,
+                "history_phase_at_end_if_accepted": null
+              }
+            },
+            "resume_from_directly_supplied_zero_state_seed_1_accepted": false,
+            "resume_from_extinct_all_zero_seed_1_accepted": false,
+            "resume_from_physical_all_zero_after_seed_decay_seed_1_accepted": false,
+            "resumed_extinct_all_zero_empty_history_first_distinction_available_at_end": false,
+            "resumed_extinct_all_zero_empty_history_phase_at_end": "post_first_event",
+            "resumed_extinct_all_zero_empty_history_phase_at_start": "post_first_event",
+            "resumed_physical_all_zero_after_seed_decay_phase_at_end": "post_first_event",
+            "rule": "a replay resumed from a supplied state, including an extinct all-zero state, starts in post_first_event phase; physical state equality with all-zero never restores first-distinction permission",
+            "supplied_state_cannot_restore_initial_phase": true
+          },
+          "rule": "seed actions for any site enabled only on the empty event history from the all-zero initial state; after any event all seed actions are disabled forever (no reseeding after extinction); resumed replay from a supplied all-zero state starts in post_first_event phase and cannot restore initialization permission",
           "seed_1_enabled_after_full_extinction": false,
           "seed_1_enabled_after_seed_form_decay": false,
           "seed_1_enabled_at_initial_all_zero": true,
@@ -4766,7 +4858,10 @@
       },
       "symmetry_checks": {
         "automorphisms": 4,
+        "history_phase_tracking": "explicit (state, HistoryPhase) sample nodes; no state-equality inference of seed permission",
         "predicate_invariance_checks": 88,
+        "sample_initial_phase_count": 1,
+        "sample_post_first_event_phase_count": 10,
         "sample_state_count": 11,
         "schema_closure_checks": 188,
         "transition_equivariance_checks": 292
@@ -5692,7 +5787,7 @@
       ],
       "prevented_controls": {
         "budget": 20,
-        "controlled_alphabet_note": "full KINDS evaluated by guarded enabled_actions in every control; first-distinction-only seed phase tracked by replay/BFS; prevented history classes withhold action kinds from execution rather than removing kinds from the declared alphabet",
+        "controlled_alphabet_note": "full KINDS evaluated by guarded enabled_actions in every control; first-distinction-only seed phase tracked by explicit HistoryPhase replay/BFS nodes (supplied start states never restore initial permission); prevented history classes withhold action kinds from execution rather than removing kinds from the declared alphabet",
         "event_alphabet": [
           "seed",
           "form",
@@ -5788,7 +5883,51 @@
             0,
             0
           ],
-          "rule": "seed actions for any site enabled only on the empty event history from the all-zero initial state; after any event all seed actions are disabled forever (no reseeding after extinction)",
+          "resume_from_supplied_all_zero_probe": {
+            "explicit_initial_phase_with_supplied_state_rejected": true,
+            "fresh_empty_history_replay_first_distinction_available_at_end": true,
+            "fresh_empty_history_replay_phase_at_end": "initial_empty_history",
+            "fresh_empty_history_replay_phase_at_start": "initial_empty_history",
+            "resume_attempts": {
+              "extinct_all_zero": {
+                "accepted": false,
+                "actions_attempted": [
+                  "seed_1"
+                ],
+                "error": "action 'seed_1' at step 0 not enabled in state (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) (history_phase=post_first_event, first_distinction_available=False)",
+                "final_state_if_accepted": null,
+                "history_phase_at_end_if_accepted": null
+              },
+              "physical_all_zero_after_seed_decay": {
+                "accepted": false,
+                "actions_attempted": [
+                  "seed_1"
+                ],
+                "error": "action 'seed_1' at step 0 not enabled in state (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) (history_phase=post_first_event, first_distinction_available=False)",
+                "final_state_if_accepted": null,
+                "history_phase_at_end_if_accepted": null
+              },
+              "supplied_zero_state": {
+                "accepted": false,
+                "actions_attempted": [
+                  "seed_1"
+                ],
+                "error": "action 'seed_1' at step 0 not enabled in state (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) (history_phase=post_first_event, first_distinction_available=False)",
+                "final_state_if_accepted": null,
+                "history_phase_at_end_if_accepted": null
+              }
+            },
+            "resume_from_directly_supplied_zero_state_seed_1_accepted": false,
+            "resume_from_extinct_all_zero_seed_1_accepted": false,
+            "resume_from_physical_all_zero_after_seed_decay_seed_1_accepted": false,
+            "resumed_extinct_all_zero_empty_history_first_distinction_available_at_end": false,
+            "resumed_extinct_all_zero_empty_history_phase_at_end": "post_first_event",
+            "resumed_extinct_all_zero_empty_history_phase_at_start": "post_first_event",
+            "resumed_physical_all_zero_after_seed_decay_phase_at_end": "post_first_event",
+            "rule": "a replay resumed from a supplied state, including an extinct all-zero state, starts in post_first_event phase; physical state equality with all-zero never restores first-distinction permission",
+            "supplied_state_cannot_restore_initial_phase": true
+          },
+          "rule": "seed actions for any site enabled only on the empty event history from the all-zero initial state; after any event all seed actions are disabled forever (no reseeding after extinction); resumed replay from a supplied all-zero state starts in post_first_event phase and cannot restore initialization permission",
           "seed_1_enabled_after_full_extinction": false,
           "seed_1_enabled_after_seed_form_decay": false,
           "seed_1_enabled_at_initial_all_zero": true,
@@ -6535,7 +6674,10 @@
       },
       "symmetry_checks": {
         "automorphisms": 12,
+        "history_phase_tracking": "explicit (state, HistoryPhase) sample nodes; no state-equality inference of seed permission",
         "predicate_invariance_checks": 240,
+        "sample_initial_phase_count": 1,
+        "sample_post_first_event_phase_count": 9,
         "sample_state_count": 10,
         "schema_closure_checks": 504,
         "transition_equivariance_checks": 696
@@ -7417,7 +7559,7 @@
       ],
       "prevented_controls": {
         "budget": 20,
-        "controlled_alphabet_note": "full KINDS evaluated by guarded enabled_actions in every control; first-distinction-only seed phase tracked by replay/BFS; prevented history classes withhold action kinds from execution rather than removing kinds from the declared alphabet",
+        "controlled_alphabet_note": "full KINDS evaluated by guarded enabled_actions in every control; first-distinction-only seed phase tracked by explicit HistoryPhase replay/BFS nodes (supplied start states never restore initial permission); prevented history classes withhold action kinds from execution rather than removing kinds from the declared alphabet",
         "event_alphabet": [
           "seed",
           "form",
@@ -7510,7 +7652,51 @@
             0,
             0
           ],
-          "rule": "seed actions for any site enabled only on the empty event history from the all-zero initial state; after any event all seed actions are disabled forever (no reseeding after extinction)",
+          "resume_from_supplied_all_zero_probe": {
+            "explicit_initial_phase_with_supplied_state_rejected": true,
+            "fresh_empty_history_replay_first_distinction_available_at_end": true,
+            "fresh_empty_history_replay_phase_at_end": "initial_empty_history",
+            "fresh_empty_history_replay_phase_at_start": "initial_empty_history",
+            "resume_attempts": {
+              "extinct_all_zero": {
+                "accepted": false,
+                "actions_attempted": [
+                  "seed_1"
+                ],
+                "error": "action 'seed_1' at step 0 not enabled in state (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) (history_phase=post_first_event, first_distinction_available=False)",
+                "final_state_if_accepted": null,
+                "history_phase_at_end_if_accepted": null
+              },
+              "physical_all_zero_after_seed_decay": {
+                "accepted": false,
+                "actions_attempted": [
+                  "seed_1"
+                ],
+                "error": "action 'seed_1' at step 0 not enabled in state (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) (history_phase=post_first_event, first_distinction_available=False)",
+                "final_state_if_accepted": null,
+                "history_phase_at_end_if_accepted": null
+              },
+              "supplied_zero_state": {
+                "accepted": false,
+                "actions_attempted": [
+                  "seed_1"
+                ],
+                "error": "action 'seed_1' at step 0 not enabled in state (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) (history_phase=post_first_event, first_distinction_available=False)",
+                "final_state_if_accepted": null,
+                "history_phase_at_end_if_accepted": null
+              }
+            },
+            "resume_from_directly_supplied_zero_state_seed_1_accepted": false,
+            "resume_from_extinct_all_zero_seed_1_accepted": false,
+            "resume_from_physical_all_zero_after_seed_decay_seed_1_accepted": false,
+            "resumed_extinct_all_zero_empty_history_first_distinction_available_at_end": false,
+            "resumed_extinct_all_zero_empty_history_phase_at_end": "post_first_event",
+            "resumed_extinct_all_zero_empty_history_phase_at_start": "post_first_event",
+            "resumed_physical_all_zero_after_seed_decay_phase_at_end": "post_first_event",
+            "rule": "a replay resumed from a supplied state, including an extinct all-zero state, starts in post_first_event phase; physical state equality with all-zero never restores first-distinction permission",
+            "supplied_state_cannot_restore_initial_phase": true
+          },
+          "rule": "seed actions for any site enabled only on the empty event history from the all-zero initial state; after any event all seed actions are disabled forever (no reseeding after extinction); resumed replay from a supplied all-zero state starts in post_first_event phase and cannot restore initialization permission",
           "seed_1_enabled_after_full_extinction": false,
           "seed_1_enabled_after_seed_form_decay": false,
           "seed_1_enabled_at_initial_all_zero": true,
@@ -8239,7 +8425,10 @@
       },
       "symmetry_checks": {
         "automorphisms": 120,
+        "history_phase_tracking": "explicit (state, HistoryPhase) sample nodes; no state-equality inference of seed permission",
         "predicate_invariance_checks": 1920,
+        "sample_initial_phase_count": 1,
+        "sample_post_first_event_phase_count": 7,
         "sample_state_count": 8,
         "schema_closure_checks": 4440,
         "transition_equivariance_checks": 3960

@@ -8,7 +8,7 @@ Artifacts: `experiments/spontaneous_organization/round2/b_endogenous_geometry/`
 `notes/spontaneous_organization/round2/{orientation.md,OPERATOR_DIRECTIVE.md}`
 and `notes/spontaneous_organization/round3/orientation.md`.
 
-**Independent-auditor correction record (two corrections).** An earlier
+**Independent-auditor correction record (three corrections).** An earlier
 independent audit found that
 Round-2 B4 (i) equated abstract graph distance in the realized active-pathway
 graph with executable propagation cost, reporting distance 1 for an intact
@@ -36,6 +36,28 @@ rejected at its fourth event `seed_1` on every topology. Conduct-only
 accessibility and the full six-kind event alphabet are preserved. All numbers
 below are regenerated from `b4_results.json` and independently checked by
 `b4_verify.py` (`b4_verification.json`).
+
+A third independent audit found that although the original reseeding word was
+rejected, `replay_history` still derived its starting permission from physical
+state equality (`cur == topo.zero_state()`, formerly `b4_core.py:413`):
+resuming a replay with the extinct all-zero state supplied as `state` restored
+first-distinction permission and accepted `seed_1` on all four topologies.
+This note and the B4 artifacts were revised again: initialization permission is
+tracked as an explicit `HistoryPhase` (`initial_empty_history` vs
+`post_first_event`) in replay results and in explicit `(state, phase)` BFS and
+sample nodes, never inferred from state equality. A fresh replay (`state=None`)
+starts in `initial_empty_history`; a replay resumed from any supplied state,
+including an extinct all-zero state, starts in `post_first_event` and cannot
+restore seed permission; passing `initial_empty_history` together with a
+supplied state is rejected. `b4_verify.py` independently implements the same
+explicit-phase resumption rule. On all four topologies a fresh empty replay
+returns `initial_empty_history` with permission true while an empty replay
+resumed from extinct all-zero returns `post_first_event` with permission false;
+resuming from extinct all-zero, seed-decay all-zero, or a directly supplied zero
+state rejects `seed_1` at step 0. Conduct-only accessibility and the full
+six-kind event alphabet are unchanged. All numbers below are regenerated from
+`b4_results.json` and independently checked by `b4_verify.py`
+(`b4_verification.json`).
 
 ## Orientation record (required by `AGENTS.md`)
 
@@ -106,7 +128,7 @@ State `(a_0,...,a_5, l_{e_0},...,l_{e_{E-1}})`, `a_i in {0,1}`,
 
 | event | enabled when | write |
 |---|---|---|
-| `seed_i` | empty event history at the all-zero initial state only (first-distinction-only; no reseeding after extinction) | `a_i := 1` |
+| `seed_i` | empty event history at the all-zero initial state only (first-distinction-only; no reseeding after extinction; explicit history phase, supplied all-zero resume is post-first-event) | `a_i := 1` |
 | `form_e`, `e={u,v}` | `l_e=0` and exactly one endpoint active | `l_e := 1` |
 | `renew_e` | `0<l_e<2` and both endpoints active | `l_e := 2` |
 | `decay_edge_e` | `l_e>0` | `l_e := l_e-1` |
@@ -120,8 +142,11 @@ never again, so extinction back to physical all-zero is absorbing; the
 all-zero state is fixed by every graph automorphism. All endogenous events read
 only declared local sites/registers and change at most the declared write site;
 the external first-distinction channel is conditioned on the declared all-zero
-initial state and empty-history phase and also changes at most its declared
-write site (checked during every replay and in tests).
+initial state and the explicit `initial_empty_history` phase and also changes
+at most its declared write site (checked during every replay and in tests).
+History phase is explicit in replay/BFS (`initial_empty_history` vs
+`post_first_event`); a replay resumed from any supplied state, including extinct
+all-zero, starts `post_first_event` and cannot restore seed permission.
 
 Predicates: `closed_collective` = at least two active sites, every active
 pathway has both endpoints active (no boundary/orphan pathway), and active
@@ -328,7 +353,13 @@ diagnostic, never as a matched full-alphabet comparison.
   actions), and after `seed_0, decay_node_0` reaches physical all-zero
   (0 enabled actions). The auditor-reproduced word `seed_0, form_01,
   decay_node_0, seed_1, conduct_1_to_0, renew_01` is therefore rejected at its
-  fourth event `seed_1` on all four topologies. The intact pair witness
+  fourth event `seed_1` on all four topologies. Replay resumption carries the
+  explicit history phase: a fresh empty replay returns `initial_empty_history`
+  with permission true, whereas an empty replay resumed from the extinct
+  all-zero state returns `post_first_event` with permission false; attempts to
+  resume with `seed_1` from extinct all-zero, seed-decay all-zero, or a directly
+  supplied zero state are rejected at step 0 on all four topologies. The intact
+  pair witness
   `seed_0, form_01, conduct_0_to_1, renew_01` starts with the permitted initial
   seed and reaches a renewed collective in 4 events (final enabled conduct
   count 0).
@@ -400,9 +431,10 @@ invariance checked on the same samples (`240`, `88`, `1,920`, `14,400` checks);
 one-site-write locality checked on 33–87 enabled events over those samples. All
 checks passed with 0 mismatches. Sample states include all-zero, all single-site
 states, seed-orbit witness finals, full-potential finals and matched-budget
-witness finals. The all-zero sample is evaluated in the initial first-distinction
-phase so seed actions are included in symmetry checks; no nonzero state or
-post-event all-zero state enables seed. The all-zero state is
+witness finals. The all-zero sample carries the explicit `initial_empty_history`
+phase so seed actions are included in symmetry checks; all other samples carry
+`post_first_event`; no state-equality inference is used, and no nonzero state
+or post-event all-zero state enables seed. The all-zero state is
 automorphism-fixed; no rule or predicate
 names a site. Exhaustive predicate/formula checks are on `n=4` constructive BFS reachable
 states; `n=6` symmetry checks are structural plus declared samples, not all
@@ -415,30 +447,33 @@ Commands run from
 
 ```bash
 python3 b4_study.py        # writes b4_results.json (exact finite study)
-python3 b4_verify.py       # PASS 1666 independent checks, 0 errors; writes b4_verification.json
+python3 b4_verify.py       # PASS 1715 independent checks, 0 errors; writes b4_verification.json
 PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider test_b4.py
-# 14 passed
+# 15 passed
 ```
 
 `b4_verify.py` is a separate re-implementation (no import of `b4_core`) of edge
-constructors, event semantics with the empty-history first-distinction phase,
-first-distinction-only auditor-word rejection (action names for all six kinds
-roundtrip to actions and the auditor word replays to rejection at `seed_1`),
-predicates, connected-subgraph enumeration,
-bridge/diameter/pair-sum metrics, n=4 constructive BFS, witness replay, the
-independent executable-conduct operational accessibility BFS, and full-alphabet
-prevented/removed control replay; it recomputes all reported budget
+constructors, event semantics with explicit history-phase tracking
+(`initial_empty_history` vs `post_first_event`; supplied start states never
+restore first-distinction permission), first-distinction-only auditor-word
+rejection (action names for all six kinds roundtrip to actions and the auditor
+word replays to rejection at `seed_1`), explicit-phase resumption probes
+(rejection of `seed_1` from extinct/seed-decay/directly supplied zero states and
+fresh-vs-resumed empty-replay phase checks), predicates, connected-subgraph
+enumeration, bridge/diameter/pair-sum metrics, n=4 constructive BFS, witness
+replay, the independent executable-conduct operational accessibility BFS, and
+full-alphabet prevented/removed control replay; it recomputes all reported budget
 counts/statistics, layer labels, zero-enabled-conduct fields and controls and
 compares to `b4_results.json`. It writes `b4_verification.json` with
 `ok`, `checks`, `errors` and the `results_sha256` of the checked results. Counts
 are reproducibility scaffolding, not progress claims.
 
-Files: `b4_core.py` (semantics, symmetries, enumeration, histories, controls),
+Files: `b4_core.py` (semantics, explicit `HistoryPhase` replay/BFS, symmetries, enumeration, histories, controls),
 `b4_study.py` (study driver), `b4_verify.py` (independent verifier),
-`test_b4.py` (14 pytest contract tests), `b4_results.json` (exact machine
-results including every witness history), `b4_verification.json` (independent
-verifier summary and results hash). No other repository file was changed by
-this B4 work.
+`test_b4.py` (15 pytest contract tests), `b4_results.json` (exact machine
+results including every witness history and the replay-resumption probe),
+`b4_verification.json` (independent verifier summary and results hash). No
+other repository file was changed by this B4 work.
 
 ## External literature and prior-art evidence
 
@@ -511,7 +546,10 @@ qualification and model design, not transfer of theorems.
   enabled. Extinction is absorbing under this declared rule; no restart,
   reseeding, or endogenous re-origination mechanism is claimed. State-only
   `enabled_actions` defaults `first_distinction_available=false`; replay and
-  BFS carry the empty-history phase explicitly.
+  BFS carry the phase explicitly, and a replay resumed from any supplied state
+  (including an extinct all-zero state) starts in `post_first_event` and cannot
+  restore initial permission; an explicit `initial_empty_history` phase with a
+  supplied state is rejected.
 - Topology is a declared potential adjacency specialization; no claim that
   "ring/grid" is physical space or that diameter is dimension. Potential edges
   are supplied opportunities; only active pathway registers are endogenously

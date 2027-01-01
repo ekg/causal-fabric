@@ -64,8 +64,13 @@ def test_event_locality_one_site_write():
         states.append(core.state_with_architecture(topo, [u], {0: 1}))
         states.append(core.state_with_architecture(topo, [u, v], {0: 1}))
         checked = 0
-        for s in states:
-            first_phase = s == topo.zero_state()
+        for idx, s in enumerate(states):
+            phase = (
+                core.INITIAL_HISTORY_PHASE
+                if idx == 0
+                else core.POST_FIRST_EVENT_PHASE
+            )
+            first_phase = phase.first_distinction_available
             for a in core.enabled_actions(
                 s, topo, first_distinction_available=first_phase
             ):
@@ -137,13 +142,54 @@ def test_first_distinction_only_no_reseeding_after_extinction(topologies):
                 topo, prefix + [("decay_edge", e), ("seed", 1)]
             )
 
+        # Resuming replay from an extinct all-zero state must NOT restore
+        # first-distinction permission: a supplied state is a continuation in
+        # post_first_event phase even when its tuple equals all-zero.
+        with pytest.raises(
+            ValueError,
+            match="seed_1.*step 0.*history_phase=post_first_event",
+        ):
+            core.replay_history(topo, [("seed", 1)], state=full_ext_state)
+        with pytest.raises(
+            ValueError,
+            match="seed_1.*step 0.*history_phase=post_first_event",
+        ):
+            core.replay_history(topo, [("seed", 1)], state=zero)
+        fresh_empty = core.replay_history(topo, [])
+        assert fresh_empty["history_phase_at_start"] == "initial_empty_history"
+        assert fresh_empty["history_phase_at_end"] == "initial_empty_history"
+        assert fresh_empty["first_distinction_available_at_end"] is True
+        resumed_empty = core.replay_history(topo, [], state=full_ext_state)
+        assert resumed_empty["final"] == zero
+        assert resumed_empty["history_phase_at_start"] == "post_first_event"
+        assert resumed_empty["history_phase_at_end"] == "post_first_event"
+        assert resumed_empty["first_distinction_available_at_end"] is False
+        # A supplied state cannot be labeled as the initial empty-history phase.
+        with pytest.raises(ValueError, match="cannot restore"):
+            core.replay_history(
+                topo, [], state=zero, phase=core.INITIAL_HISTORY_PHASE
+            )
+        with pytest.raises(ValueError, match="seed_1.*step 0"):
+            core.replay_history(
+                topo,
+                [("seed", 1)],
+                state=zero,
+                phase=core.POST_FIRST_EVENT_PHASE,
+            )
+
         # Physical all-zero reached by seed-decay without any pathway also
         # cannot reseed: the empty-history phase was consumed by seed_0.
         seed_decay = [("seed", 0), ("decay_node", 0)]
-        assert core.replay_history(topo, seed_decay)["final"] == zero
+        physical_zero = core.replay_history(topo, seed_decay)["final"]
+        assert physical_zero == zero
         assert core.enabled_actions(zero, topo) == []
         with pytest.raises(ValueError, match="seed_1.*step 2"):
             core.replay_history(topo, seed_decay + [("seed", 1)])
+        with pytest.raises(
+            ValueError,
+            match="seed_1.*step 0.*history_phase=post_first_event",
+        ):
+            core.replay_history(topo, [("seed", 1)], state=physical_zero)
 
         # Once a site is active, further seeds are disabled as well.
         single = core.replay_history(topo, [("seed", 0)])["final"]
@@ -179,7 +225,13 @@ def test_automorphism_equivariance_and_predicate_invariance():
             core.state_with_architecture(topo, [u, v], {0: 2}),
             core.state_with_architecture(topo, list(range(topo.n)), {0: 1}),
         ]
-        res = core.equivariance_checks(topo, samples, auts)
+        res = core.equivariance_checks(
+            topo,
+            samples,
+            auts,
+            sample_phases=[core.INITIAL_HISTORY_PHASE]
+            + [core.POST_FIRST_EVENT_PHASE for _ in samples[1:]],
+        )
         assert res["schema_closure_checks"] == len(auts) * len(all_actions)
         assert res["transition_equivariance_checks"] > 0
         assert core.predicate_invariance_check(topo, samples, auts) > 0
@@ -466,6 +518,60 @@ def test_prevented_controls_full_alphabet(topologies):
             pr["seed_1_enabled_at_physical_all_zero_after_first_distinction"]
             is False
         )
+        rp = pr["resume_from_supplied_all_zero_probe"]
+        assert (
+            rp["fresh_empty_history_replay_phase_at_start"]
+            == "initial_empty_history"
+        )
+        assert (
+            rp["fresh_empty_history_replay_phase_at_end"]
+            == "initial_empty_history"
+        )
+        assert (
+            rp["fresh_empty_history_replay_first_distinction_available_at_end"]
+            is True
+        )
+        assert (
+            rp["resumed_extinct_all_zero_empty_history_phase_at_start"]
+            == "post_first_event"
+        )
+        assert (
+            rp["resumed_extinct_all_zero_empty_history_phase_at_end"]
+            == "post_first_event"
+        )
+        assert (
+            rp[
+                "resumed_extinct_all_zero_empty_history_first_distinction_available_at_end"
+            ]
+            is False
+        )
+        assert (
+            rp["resumed_physical_all_zero_after_seed_decay_phase_at_end"]
+            == "post_first_event"
+        )
+        assert rp["resume_from_extinct_all_zero_seed_1_accepted"] is False
+        assert (
+            rp["resume_from_physical_all_zero_after_seed_decay_seed_1_accepted"]
+            is False
+        )
+        assert (
+            rp["resume_from_directly_supplied_zero_state_seed_1_accepted"]
+            is False
+        )
+        assert (
+            rp["explicit_initial_phase_with_supplied_state_rejected"] is True
+        )
+        assert rp["supplied_state_cannot_restore_initial_phase"] is True
+        for rlabel in (
+            "extinct_all_zero",
+            "physical_all_zero_after_seed_decay",
+            "supplied_zero_state",
+        ):
+            ratt = rp["resume_attempts"][rlabel]
+            assert ratt["accepted"] is False
+            assert "seed_1" in ratt["error"]
+            assert "post_first_event" in ratt["error"]
+            assert "first_distinction_available=False" in ratt["error"]
         ipw = pc["intact_full_alphabet_pair_witness"]
         assert ipw["events"] == 4
         assert ipw["final_closed_collective"] is True
@@ -536,6 +642,37 @@ def test_full_potential_witness_costs(topologies):
         assert core.renewed_collective(rep["final"], topo)
 
 
+def test_independent_verifier_replay_no_permission_restore(topologies):
+    import b4_verify
+
+    for name, topo in topologies.items():
+        zero = topo.zero_state()
+        # Verifier: fresh empty replay is initial phase; supplied zero is post.
+        s0, _, sp0, ep0 = b4_verify.replay_full([], topo.n, topo.edges)
+        assert s0 == zero
+        assert sp0 == "initial_empty_history"
+        assert ep0 == "initial_empty_history"
+        s1, _, sp1, ep1 = b4_verify.replay_full(
+            [], topo.n, topo.edges, start=zero
+        )
+        assert s1 == zero
+        assert sp1 == "post_first_event"
+        assert ep1 == "post_first_event"
+        # Resuming from a supplied extinct all-zero state cannot seed.
+        seeded, _ = b4_verify.replay(
+            ["seed_1"], topo.n, topo.edges, start=zero
+        )
+        assert seeded is None
+        with pytest.raises(ValueError, match="cannot restore"):
+            b4_verify.replay_full(
+                [],
+                topo.n,
+                topo.edges,
+                start=zero,
+                phase="initial_empty_history",
+            )
+
+
 def test_verify_json_consistency_if_present():
     results = HERE / "b4_results.json"
     if not results.exists():
@@ -556,10 +693,18 @@ def test_verify_json_consistency_if_present():
     assert "no global reseeding after extinction" in data["model"][
         "first_distinction_rule"
     ]
+    assert "explicit history phase" in data["model"]["first_distinction_rule"]
+    assert "history_phase_tracking" in data["model"]
     for rep in data["topology_reports"].values():
         pr = rep["prevented_controls"]["first_distinction_only_probe"]
         assert pr["forbidden_word_replay_accepted"] is False
         assert pr["forbidden_word_first_disabled_action"] == "seed_1"
+        rp = pr["resume_from_supplied_all_zero_probe"]
+        assert rp["resume_from_extinct_all_zero_seed_1_accepted"] is False
+        assert (
+            rp["resumed_extinct_all_zero_empty_history_phase_at_start"]
+            == "post_first_event"
+        )
     verification = HERE / "b4_verification.json"
     if verification.exists():
         import hashlib

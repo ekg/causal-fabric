@@ -27,8 +27,11 @@ complete `1`, path/ring `2λ_c(Z)` in units of `δ`. Exact tables show
 finite-size crossings, and that per-edge comparisons confound geometry with
 total capacity. Boundaries separate finite-`n` metastability from declared
 infinite measures: finite graphs absorb a.s.; single-seed `ℤ^d` survival needs
-`λ>λ_c` and critical extinction is a.s.; full-occupancy `ℤ^d` survives globally
-a.s. for every `λ≥0` with vanishing local density. No physical lift is claimed.
+`λ>λ_c` and critical extinction is a.s.; full-occupancy `ℤ^d` has global
+survival `P^V(τ=∞)=1` for every `λ≥0`, with vanishing local density for
+`λ≤λ_c(ℤ^d)` and convergence to a nontrivial stationary distribution with
+positive fixed-site density for `λ>λ_c(ℤ^d)` (not necessarily full occupancy).
+No physical lift is claimed.
 
 ---
 
@@ -573,14 +576,20 @@ delta-distribution on full occupancy.
 
 - **`K_n` with `β=c/n`, `c>1`.** For each finite `n`, `P_n(τ=∞)=0`; yet
   `E_n` is exponential with rate `g(c)=log c−1+1/c`, and
-  `P_n(τ>e^{bn})→1` for suitable `b`. There is no locally finite infinite
+  `P_n(τ>e^{bn})→1` for suitable `b` **for the declared macroscopic/full-
+  occupancy initial law** `P_n`. A single finite-seed law has a fixed positive
+  early-extinction probability and therefore does not give `P(τ>e^{bn})→1`
+  without conditioning or an explicit survival-probability factor. There is no
+  locally finite infinite
   graph whose contact process is the `K_n` limit; the mean-field ODE/density is
   a moment closure, not a probability measure. One may state the finite-`n`
   event, not "the infinite complete graph survives".
 - **Star fixed `β>0`.** Every finite `S_N` absorbs a.s.; Jo's Theorem 2.1 gives
   finite but exponentially large expectation for macroscopic initial states,
   and our subexponential-probability bridge gives the same log rate for single
-  seeds. There is no standard
+  seeds. High-probability exponential survival `P_n(τ>e^{bn})→1` likewise
+  requires a declared macroscopic/full-occupancy initial law; a single finite
+  seed has positive early-extinction probability. There is no standard
   locally finite infinite star graph: with infinitely many leaves an active hub
   has unbounded total activation rate. A declared infinite construction is
   required before any "infinite star persistence" claim. The legitimate

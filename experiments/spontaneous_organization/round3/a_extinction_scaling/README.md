@@ -81,8 +81,11 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider test_a6.py
   metastability. True infinite persistence requires declared infinite graph,
   initial law and limit order: single-seed `Z^d` survives iff
   `lambda > lambda_c(Z)`; at `lambda = lambda_c` extinction is a.s.
-  (Bezuidenhout-Grimmett); full-occupancy `Z^d` survives globally a.s. for
-  every `lambda >= 0` while fixed-site infection probability tends to 0.
+  (Bezuidenhout-Grimmett); full-occupancy `Z^d` has `P^V(tau=inf)=1` for
+  every `lambda >= 0`. Its fixed-site infection probability tends to 0 for
+  `lambda <= lambda_c(Z^d)`, while for `lambda > lambda_c(Z^d)` the
+  full-occupancy law converges to a nontrivial stationary distribution with
+  positive fixed-site density (Harris 1974; not necessarily full occupancy).
   Critical finite-box scaling (`tau/n -> infinity`, `tau/n^4 -> 0`) is a
   full-occupancy statement (Mountford et al. define `tau = tau^{\underline{1}}`)
   and is not transferred to a single seed.

@@ -321,7 +321,9 @@ def layer_separation_study(struct8: Dict[str, Any]) -> Dict[str, Any]:
             "pulse_install_event_count": len(summary["pulse"]["install_event_names"]),
             "pulse_propagation_event_count": len(summary["pulse"]["propagation_event_names"]),
             "pulse_final_state": summary["pulse"]["final_state"],
-            "internal_propagation_distance_0_to_2": summary["link_distance_0_to_2"],
+            "potential_hop_distance_0_to_2": summary["potential_hop_distance_0_to_2"],
+            "executable_propagation_distance_0_to_2": summary["executable_propagation_distance_0_to_2"],
+            "executable_propagation_report_0_to_2": summary["executable_propagation_report_0_to_2"],
             "maintenance_writes_per_cycle_all_live": cycle_all["exact_interleaved_cycle_writes"],
             "maintenance_cycle_report_all_live": cycle_all,
             "maintenance_writes_per_cycle_max_reachable_live_support": (
@@ -339,10 +341,13 @@ def layer_separation_study(struct8: Dict[str, Any]) -> Dict[str, Any]:
         "relay": _observer_resource_record(Rsum, R_cycle_all, R_cycle_max),
     }
 
-    # (d) supplied dead-link unobservability
+    # (d) supplied dead-link unobservability: the extra potential link changes
+    # the potential graph hop distance but has no executable propagation event,
+    # so the executable propagation distance is unchanged.
     Rdead = _world_with_dead_supplied_register()
     eq_dead = C.observation_equivalence(R, R.initial, Rdead, Rdead.initial, reads=(0, 2),
                                         actions=("pulse", "reset1", "toggle"))
+    Rsum_dead = C.observer_world_summary(Rdead)
     out["supplied_dead_link_unobservable"] = {
         "base": "relay",
         "extended": "relay_plus_dead_supplied (extra supplied potential link 0-2 with "
@@ -350,6 +355,18 @@ def layer_separation_study(struct8: Dict[str, Any]) -> Dict[str, Any]:
         "supplied_links_base": [list(x) for x in R.potential_links],
         "supplied_links_extended": [list(x) for x in Rdead.potential_links],
         "equivalence_reads_0_2": eq_dead,
+        "relay_potential_hop_distance_0_to_2": Rsum["potential_hop_distance_0_to_2"],
+        "dead_supplied_potential_hop_distance_0_to_2": Rsum_dead["potential_hop_distance_0_to_2"],
+        "relay_executable_propagation_distance_0_to_2":
+            Rsum["executable_propagation_distance_0_to_2"],
+        "dead_supplied_executable_propagation_distance_0_to_2":
+            Rsum_dead["executable_propagation_distance_0_to_2"],
+        "dead_supplied_executable_propagation_report_0_to_2":
+            Rsum_dead["executable_propagation_report_0_to_2"],
+        "note": "Potential graph hop distance 0->2 drops from 2 to 1 with the extra "
+                "supplied link, but no propagation event reads its register, so "
+                "executable propagation distance remains 2; potential hop distance "
+                "is not executable propagation distance.",
     }
     return out
 
@@ -643,6 +660,7 @@ def main() -> Dict[str, Any]:
     layers = layer_separation_study(struct8)
     stoch = stochastic_study()
     complete_witnesses = complete_graph_witnesses()
+    break_cex = C.writable_break_counterexample_complete5()
 
     # compact "headline" summary
     headline = {
@@ -668,13 +686,23 @@ def main() -> Dict[str, Any]:
             "n6_minimum_writes_per_cycle": 2 * 6 - 1,
             "n8_minimum_writes_per_cycle": 2 * 8 - 1,
         },
-        "geometry_idle_writable_damage": {
-            "n6_single_kill_costs": {k: v["repair_single_kill"]["finite_costs"] for k, v in endo6.items()},
-            "n6_single_tree_break_costs": {k: v["repair_single_tree_break"]["finite_costs"] for k, v in endo6.items()},
-            "n6_pair_kill_costs": {k: v["repair_pair_kill"]["finite_costs"] for k, v in endo6.items()},
-            "n6_kill_by_size": {k: {s: v["finite_costs"] for s, v in rec["kill_by_size"].items()}
-                               for k, rec in endo6.items()},
-            "n6_kill_all_unreachable": {k: v["kill_all_unreachable"] for k, v in endo6.items()},
+        "writable_damage_boundary": {
+            "summary": "Geometry is not universally idle under writable damage: "
+                       "complete5 has two reachable five-register goal states, both "
+                       "constructed in exactly 9 events, with repair cost 0 vs 1 after "
+                       "breaking supplied edge (3,4) (non-bridge vs bridge). Signal "
+                       "kills and canonical spanning-tree realization repairs remain "
+                       "geometry-invariant.",
+            "complete5_same_cost_break_counterexample": break_cex,
+            "kill_costs_geometry_invariant": {
+                "n6_single_kill_costs": {k: v["repair_single_kill"]["finite_costs"] for k, v in endo6.items()},
+                "n6_pair_kill_costs": {k: v["repair_pair_kill"]["finite_costs"] for k, v in endo6.items()},
+                "n6_kill_by_size": {k: {s: v["finite_costs"] for s, v in rec["kill_by_size"].items()}
+                                   for k, rec in endo6.items()},
+                "n6_kill_all_unreachable": {k: v["kill_all_unreachable"] for k, v in endo6.items()},
+            },
+            "canonical_tree_single_tree_break_costs": {
+                k: v["repair_single_tree_break"]["finite_costs"] for k, v in endo6.items()},
         },
         "diameter_register_frontier_brief": {
             k: {
@@ -707,6 +735,14 @@ def main() -> Dict[str, Any]:
             "relay_max_reachable_live_bits": layers["direct_vs_relay"]["relay"]["max_reachable_live_bits"],
             "direct_interleaved_cycle_writes_max_support": layers["direct_vs_relay"]["direct"]["maintenance_writes_per_cycle_max_reachable_live_support"],
             "relay_interleaved_cycle_writes_max_support": layers["direct_vs_relay"]["relay"]["maintenance_writes_per_cycle_max_reachable_live_support"],
+            "direct_all_live_maintenance_writes": layers["direct_vs_relay"]["direct"]["maintenance_writes_per_cycle_all_live"],
+            "relay_all_live_maintenance_writes": layers["direct_vs_relay"]["relay"]["maintenance_writes_per_cycle_all_live"],
+            "direct_potential_hop_distance_0_to_2": layers["direct_vs_relay"]["direct"]["potential_hop_distance_0_to_2"],
+            "relay_potential_hop_distance_0_to_2": layers["direct_vs_relay"]["relay"]["potential_hop_distance_0_to_2"],
+            "direct_executable_propagation_distance_0_to_2": layers["direct_vs_relay"]["direct"]["executable_propagation_distance_0_to_2"],
+            "relay_executable_propagation_distance_0_to_2": layers["direct_vs_relay"]["relay"]["executable_propagation_distance_0_to_2"],
+            "dead_supplied_potential_hop_distance_0_to_2": layers["supplied_dead_link_unobservable"]["dead_supplied_potential_hop_distance_0_to_2"],
+            "dead_supplied_executable_propagation_distance_0_to_2": layers["supplied_dead_link_unobservable"]["dead_supplied_executable_propagation_distance_0_to_2"],
             "same_realized_path_worlds": list(layers["same_realized_path_different_supplied"].keys()),
             "dead_supplied_link_equivalent": layers["supplied_dead_link_unobservable"]["equivalence_reads_0_2"]["equivalent"],
         },
@@ -733,6 +769,7 @@ def main() -> Dict[str, Any]:
         "layer_separation": layers,
         "stochastic": stoch,
         "complete_graph_witnesses": complete_witnesses,
+        "writable_damage_break_counterexample": break_cex,
     }
     path = os.path.join(DATA, "results.json")
     with open(path, "w") as fh:

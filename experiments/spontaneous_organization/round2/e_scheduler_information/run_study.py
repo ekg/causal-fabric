@@ -9,13 +9,16 @@ Generates ``data/e3_results.json`` with exact rational/integer results for:
     static-footprint quotient;
   * three resource-constrained endogenous scheduler models:
       - local per-site activation budgets (one-site-write preserving),
-      - a shared additive event budget (order-independent cost),
+      - a shared additive event budget (order-independent cost; weighted
+        costs in the Counterexample 1/6 vs 1/5 audit world),
       - a serialised single-active-site priority scheduler;
   * negative cases: budget 1 vacuous on disruption-free growth, resource
     constraints raising goal probability, shared additive budgets preserving
-    causal equivalence, serialisation collapsing classes and trapping on
-    no-op disrupts, non-additive resource updates splitting classes, single-
-    site budget deficits with equal total budget but unequal viability;
+    operational classes/P_UC on the feasible slice (but NOT preserving P_UE/P_US
+    by restriction: exact Counterexample 1/6 vs 1/5), serialisation collapsing
+    classes and trapping on no-op disrupts, non-additive resource updates
+    splitting classes, single-site budget deficits with equal total budget but
+    unequal viability;
   * selection-information (UE sandwich) accounting for every goal-bearing
     scenario.
 
@@ -42,6 +45,9 @@ from e3_core import (  # noqa: E402
     RAW,
     SCAF,
     ROLE,
+    FOUR_EVENT_BUDGET,
+    FOUR_EVENT_BUDGET_COSTS,
+    FOUR_EVENT_HORIZON,
     GlobalBudgetWorld,
     LocalBudgetWorld,
     LocalWorld,
@@ -54,6 +60,7 @@ from e3_core import (  # noqa: E402
     legal_words_with_data,
     log2_approx,
     make_enabling_vacuity_world,
+    make_four_event_budget_world,
     make_generational_world,
     operational_independent,
     partition_refines,
@@ -527,6 +534,209 @@ def main() -> None:
     results["global_additive_budget_model"] = global_budget
 
     # ------------------------------------------------------------------
+    # D2. Counterexample 1/6 vs 1/5: additive budget does not restrict
+    # fixed-horizon P_UE/P_US to the feasible slice by conditioning.
+    # ------------------------------------------------------------------
+    ce_base = make_four_event_budget_world()
+    ce_costs = dict(FOUR_EVENT_BUDGET_COSTS)
+    ce_budget = FOUR_EVENT_BUDGET
+    ce_horizon = FOUR_EVENT_HORIZON
+    ce_budgeted_world = GlobalBudgetWorld(ce_base, ce_budget, ce_costs)
+    ce_base_recs = legal_words_with_data(ce_base, ce_horizon)
+    ce_budget_recs = legal_words_with_data(ce_budgeted_world, ce_horizon)
+
+    def ce_word_cost(word: Tuple[str, ...]) -> int:
+        return sum(ce_costs[a] for a in word)
+
+    def ce_goal_state(states: Tuple[Any, ...]) -> bool:
+        return ce_base.goal(states[-1])
+
+    ce_feasible_recs = [
+        r for r in ce_base_recs if ce_word_cost(r[0]) <= ce_budget
+    ]
+    ce_feasible_words = [r[0] for r in ce_feasible_recs]
+    ce_target_feasible_recs = [
+        r for r in ce_feasible_recs if ce_goal_state(r[1])
+    ]
+    ce_unrestricted_pue_all = sum(
+        (r[2] for r in ce_base_recs if ce_goal_state(r[1])), Fraction(0)
+    )
+    ce_unrestricted_pus_all = sum(
+        (r[3] for r in ce_base_recs if ce_goal_state(r[1])), Fraction(0)
+    )
+    ce_feasible_pue_mass = sum((r[2] for r in ce_feasible_recs), Fraction(0))
+    ce_feasible_pus_mass = sum((r[3] for r in ce_feasible_recs), Fraction(0))
+    ce_cond_pue_target = (
+        sum((r[2] for r in ce_target_feasible_recs), Fraction(0))
+        / ce_feasible_pue_mass
+    )
+    ce_cond_pus_target = (
+        sum((r[3] for r in ce_target_feasible_recs), Fraction(0))
+        / ce_feasible_pus_mass
+    )
+    ce_cond_puh_target = Fraction(
+        len(ce_target_feasible_recs), len(ce_feasible_recs)
+    )
+    # Additive cost is trace/class invariant; group base words into operational
+    # classes and split them into feasible/infeasible classes.
+    ce_base_partition = class_partition(ce_base, ce_horizon, "operational")
+    ce_classes: Dict[int, List[Tuple[str, ...]]] = defaultdict(list)
+    for w, lab in ce_base_partition.items():
+        ce_classes[lab].append(w)
+    ce_feasible_class_labels: List[int] = []
+    ce_goal_feasible_class_labels: List[int] = []
+    for lab, ws in ce_classes.items():
+        class_costs = {ce_word_cost(w) for w in ws}
+        if len(class_costs) != 1:
+            raise AssertionError("additive cost is not invariant on a trace class")
+        if next(iter(class_costs)) <= ce_budget:
+            ce_feasible_class_labels.append(lab)
+            end = ce_base.initial
+            for a in ws[0]:
+                end = ce_base.apply(end, a)
+                assert end is not None
+            if ce_base.goal(end):
+                ce_goal_feasible_class_labels.append(lab)
+    ce_cond_puc_target = Fraction(
+        len(ce_goal_feasible_class_labels), len(ce_feasible_class_labels)
+    )
+    ce_budget_summary = fixed_length_summary(ce_budgeted_world, ce_horizon)
+    ce_budget_trace = trace_class_analysis(
+        ce_budgeted_world, ce_horizon, "operational"
+    )
+    ce_base_trace = trace_class_analysis(ce_base, ce_horizon, "operational")
+    ce_budget_word_set = {r[0] for r in ce_budget_recs}
+    if ce_budget_word_set != set(ce_feasible_words):
+        raise AssertionError("resource-legal words differ from feasible slice")
+    ce_budget_weights_by_word = {
+        "".join(w): fstr(pu) for w, _st, pu, _ps, _pr in ce_budget_recs
+    }
+    ce_cond_weights_by_word = {
+        "".join(r[0]): fstr(r[2] / ce_feasible_pue_mass)
+        for r in ce_feasible_recs
+    }
+    ce_cheap_first_weights = sorted(
+        {
+            ce_budget_weights_by_word["".join(w)]
+            for w in ce_feasible_words
+            if w[0] in ("a", "b")
+        }
+    )
+    ce_expensive_first_weights = sorted(
+        {
+            ce_budget_weights_by_word["".join(w)]
+            for w in ce_feasible_words
+            if w[0] in ("c", "d")
+        }
+    )
+    ce_cond_weight_values = sorted(
+        {v for v in ce_cond_weights_by_word.values()}
+    )
+    if ce_unrestricted_pue_all != Fraction(1, 6):
+        raise AssertionError("unrestricted target P_UE should be 1/6")
+    if ce_cond_pue_target != Fraction(1, 5):
+        raise AssertionError("conditioned unrestricted target P_UE should be 1/5")
+    if ce_budget_summary["P_UE_goal"] != "1/6":
+        raise AssertionError("budgeted target P_UE should be 1/6")
+    if ce_budget_summary["P_US_goal"] != "1/6":
+        raise AssertionError("budgeted target P_US should be 1/6")
+    if ce_budget_summary["P_UH_goal"] != "1/5":
+        raise AssertionError("budgeted target P_UH should be 1/5")
+    if ce_budget_trace["P_UC_goal"] != "1/5":
+        raise AssertionError("budgeted target P_UC should be 1/5")
+    results["additive_budget_law_restriction_counterexample"] = {
+        "id": "counterexample_1_6_vs_1_5_additive_budget_law_restriction",
+        "name": "Counterexample 1/6 vs 1/5",
+        "statement": (
+            "Sequential additive-budget selection does not restrict fixed-horizon "
+            "P_UE/P_US to the unrestricted law conditioned on the feasible slice: "
+            "Counterexample 1/6 vs 1/5."
+        ),
+        "event_costs": dict(ce_costs),
+        "budget": ce_budget,
+        "horizon": ce_horizon,
+        "target": "both cheap sites 0 and 1 active (events a and b)",
+        "unrestricted": {
+            "legal_word_count": len(ce_base_recs),
+            "target_word_count": sum(
+                1 for r in ce_base_recs if ce_goal_state(r[1])
+            ),
+            "target_probability_P_UE": fstr(ce_unrestricted_pue_all),
+            "target_probability_P_US": fstr(ce_unrestricted_pus_all),
+            "target_probability_P_UH": ce_base_trace["P_UH_goal"],
+            "target_probability_P_UC": ce_base_trace["P_UC_goal"],
+            "trace_class_count": ce_base_trace["trace_class_count"],
+            "target_trace_class_count": ce_base_trace["goal_trace_class_count"],
+        },
+        "feasible_slice": {
+            "feasible_word_count": len(ce_feasible_recs),
+            "feasible_target_word_count": len(ce_target_feasible_recs),
+            "unrestricted_P_UE_mass_on_feasible_slice": fstr(
+                ce_feasible_pue_mass
+            ),
+            "unrestricted_P_US_mass_on_feasible_slice": fstr(
+                ce_feasible_pus_mass
+            ),
+            "feasible_trace_class_count": len(ce_feasible_class_labels),
+            "feasible_target_trace_class_count": len(
+                ce_goal_feasible_class_labels
+            ),
+            "conditioned_target_probability_P_UE": fstr(ce_cond_pue_target),
+            "conditioned_target_probability_P_US": fstr(ce_cond_pus_target),
+            "conditioned_target_probability_P_UH": fstr(ce_cond_puh_target),
+            "conditioned_target_probability_P_UC": fstr(ce_cond_puc_target),
+        },
+        "budgeted_sequential": {
+            "legal_word_count": ce_budget_summary["legal_word_count"],
+            "target_word_count": ce_budget_summary["goal_word_count"],
+            "target_probability_P_UE": ce_budget_summary["P_UE_goal"],
+            "target_probability_P_US": ce_budget_summary["P_US_goal"],
+            "target_probability_P_UH": ce_budget_summary["P_UH_goal"],
+            "target_probability_P_UC": ce_budget_trace["P_UC_goal"],
+            "trace_class_count": ce_budget_trace["trace_class_count"],
+            "target_trace_class_count": ce_budget_trace[
+                "goal_trace_class_count"
+            ],
+            "summary": ce_budget_summary,
+            "trace_operational": compact_trace(ce_budget_trace),
+        },
+        "comparison": {
+            "budgeted_P_UE_minus_conditioned_unrestricted_P_UE": fstr(
+                Fraction(ce_budget_summary["P_UE_goal"])
+                - ce_cond_pue_target
+            ),
+            "budgeted_P_UE_equals_conditioned_unrestricted_P_UE": (
+                ce_budget_summary["P_UE_goal"] == fstr(ce_cond_pue_target)
+            ),
+            "budgeted_P_US_equals_conditioned_unrestricted_P_US": (
+                ce_budget_summary["P_US_goal"] == fstr(ce_cond_pus_target)
+            ),
+            "budgeted_P_UH_equals_conditioned_unrestricted_P_UH": (
+                ce_budget_summary["P_UH_goal"] == fstr(ce_cond_puh_target)
+            ),
+            "budgeted_P_UC_equals_conditioned_unrestricted_P_UC": (
+                ce_budget_trace["P_UC_goal"] == fstr(ce_cond_puc_target)
+            ),
+        },
+        "word_weight_mechanism": {
+            "budgeted_word_weights_P_UE": ce_budget_weights_by_word,
+            "conditioned_unrestricted_word_weights_P_UE": ce_cond_weights_by_word,
+            "cheap_first_budgeted_weight": ce_cheap_first_weights,
+            "expensive_first_budgeted_weight": ce_expensive_first_weights,
+            "conditioned_unrestricted_weight_values": ce_cond_weight_values,
+            "explanation": (
+                "After an expensive first event (cost 2), remaining budget 1 "
+                "leaves exactly the two cheap events affordable, so the "
+                "sequential law re-normalises over 2 rather than 3 enabled "
+                "events: expensive-first feasible words get 1/4*1/2=1/8 while "
+                "cheap-first words get 1/4*1/3=1/12. Conditioning the "
+                "unrestricted law on the feasible slice would give every "
+                "feasible word (1/12)/(5/6)=1/10 instead."
+            ),
+        },
+    }
+
+    # ------------------------------------------------------------------
     # E. Serialised single-active-site priority scheduler
     # ------------------------------------------------------------------
     priority: Dict[str, Any] = {}
@@ -805,6 +1015,16 @@ def main() -> None:
                 "classes whose linearizations differ on whether some prefix "
                 "reached the goal (full-action L6 only listed scenarios)."
             ),
+            "additive_budget_scope": (
+                "Global-budget calibration scenarios have unit cost and budget "
+                "equal to the fixed horizon, so every fixed-length word is "
+                "feasible; their equal summaries/partitions confirm operational "
+                "class and P_UC preservation but do not test heterogeneous-cost "
+                "restriction of P_UE/P_US. Counterexample 1/6 vs 1/5 in "
+                "additive_budget_law_restriction_counterexample refutes the "
+                "latter; P_UE/P_US are not restrictions, while P_UH/P_UC are "
+                "conditioned restrictions on the feasible slice."
+            ),
         },
     }
 
@@ -813,6 +1033,14 @@ def main() -> None:
     # Negative/positive thesis checks (exact witnesses)
     results["claims_witnesses"] = {
         "theorem_additive_budget_preserves_operational_classes": {
+            "qualified_claim": (
+                "On the feasible slice, additive order-independent costs preserve "
+                "operational causal classes, endpoints and remaining budget, and "
+                "P_UH/P_UC equal the unrestricted laws conditioned on that slice. "
+                "P_UE/P_US are NOT preserved by restriction: see Counterexample "
+                "1/6 vs 1/5. Round3Lean formalises only the narrower feasibility/"
+                "endpoint/cost/remaining-budget quotient core."
+            ),
             "evidence": [
                 "cycle_growth_L6_budget6: partition digest equal, P_UC equal",
                 "path_full_L5_budget5: partition digest equal, P_UC equal",
@@ -832,6 +1060,35 @@ def main() -> None:
                     "operational_trace_class_count"
                 ],
             },
+        },
+        "counterexample_1_6_vs_1_5_additive_budget_does_not_restrict_selection_laws": {
+            "name": "Counterexample 1/6 vs 1/5",
+            "budgeted_P_UE_target": results[
+                "additive_budget_law_restriction_counterexample"
+            ]["budgeted_sequential"]["target_probability_P_UE"],
+            "conditioned_unrestricted_P_UE_target": results[
+                "additive_budget_law_restriction_counterexample"
+            ]["feasible_slice"]["conditioned_target_probability_P_UE"],
+            "budgeted_P_US_target": results[
+                "additive_budget_law_restriction_counterexample"
+            ]["budgeted_sequential"]["target_probability_P_US"],
+            "conditioned_unrestricted_P_US_target": results[
+                "additive_budget_law_restriction_counterexample"
+            ]["feasible_slice"]["conditioned_target_probability_P_US"],
+            "budgeted_P_UH_equals_conditioned": results[
+                "additive_budget_law_restriction_counterexample"
+            ]["comparison"][
+                "budgeted_P_UH_equals_conditioned_unrestricted_P_UH"
+            ],
+            "budgeted_P_UC_equals_conditioned": results[
+                "additive_budget_law_restriction_counterexample"
+            ]["comparison"][
+                "budgeted_P_UC_equals_conditioned_unrestricted_P_UC"
+            ],
+            "counterexample_statement": (
+                "Counterexample 1/6 vs 1/5: sequential budgeted P_UE=1/6 != "
+                "1/5=unrestricted P_UE conditioned on feasible slice."
+            ),
         },
         "counterexample_nonadditive_resource_splits_class": {
             "no_resource": two_site["no_resource"],

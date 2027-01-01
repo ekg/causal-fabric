@@ -5,15 +5,17 @@
     "own Bareiss determinant spanning-tree count (vs Matrix-Tree Fraction code)",
     "own exhaustive subgraph frontier enumeration (vs Bitmask enumeration)",
     "own tuple-state endogenous BFS and per-state repair BFS (vs bitmask BFS + monotone DP)",
+    "own tuple-state complete5 same-cost break-repair counterexample BFS",
     "own product-BFS trace equivalence (vs b6_core observation_equivalence)",
     "own raw-event reachability and single-reset interleaved-cycle BFS for observer worlds",
+    "own 0-1 BFS executable propagation distance over link-install and propagation events",
     "own exact Fraction Gaussian solve with exact residual assertion and p=1/16 drift checks"
   ],
-  "n_caught": 15,
-  "n_checks": 276,
+  "n_caught": 18,
+  "n_checks": 292,
   "n_errors": 0,
-  "n_ok": 276,
-  "n_tamper": 15,
+  "n_ok": 292,
+  "n_tamper": 18,
   "ok": true,
   "tamper_probes": [
     {
@@ -143,6 +145,31 @@
       ],
       "n_failed_checks": 1,
       "probe": "p=1/16 M=20 penultimate direction flip"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "break_cex:edge34_on_cycle:repair",
+        "break_cex:same_cost_0_vs_1_repair"
+      ],
+      "n_failed_checks": 2,
+      "probe": "break counterexample repair 0->1"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "executable_propagation_distance_0_2:direct"
+      ],
+      "n_failed_checks": 1,
+      "probe": "direct executable propagation distance 1->2"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "dead_supplied_executable_propagation_distinction"
+      ],
+      "n_failed_checks": 1,
+      "probe": "dead supplied executable distance 2->1"
     }
   ]
 }

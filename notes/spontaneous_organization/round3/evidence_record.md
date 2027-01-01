@@ -1,7 +1,8 @@
 # Round 3 evidence record
 
-*Snapshot: 2027-01-01, latest verification snapshot 19:05 UTC; HEAD `a90fd49d`,
-lane corrections committed; only the eight summary documents modified by this sync.
+*Snapshot: 2027-01-01, latest verification snapshot 19:40 UTC; HEAD `4bb10745`
+plus the 13 uncommitted E3/F6 correction files; only the eight summary
+documents modified by this sync.
 Governing vision: `DIRECTION.md`; operator acceptance recorded in
 `notes/autonomous_organization/dialectic/stage1/OPERATOR_ACCEPTANCE_20261231.md`.*
 
@@ -88,19 +89,34 @@ Governing vision: `DIRECTION.md`; operator acceptance recorded in
   single-input-guard MGR gives SED=MD 90/90; AND-guard seeding fails 9/64,
   1080/4096.
 - D7: partial; 13 tests passed; study rc0; no verifier/data/README.
-- E3 (Round-2, current corrected): 16 tests passed; `check_e3.py` 803/0;
-  data sha `ceb0ae4b…`; E3_README sha `9402aa76…`; canonical run_study
-  no-runtime JSON sha `821ce652…`; `E3_MANIFEST.json` matches all 6/6 current
-  artifact hashes (manifest sha `2c601a4a…`); the Round-2 E3 note remains the
-  earlier historical short summary (sha `4e0b184d…`, 245 words; no C10-C14/
-  four-convention wording). Verified: feasibility, combined-cost diamonds
-  (`c(a)+c(b)<=r`), endpoints, remaining budget and causal classes preserved
-  on the feasible slice; fixed-horizon `P_UH`/`P_UC` equal the unrestricted
-  laws conditioned on the feasible slice. Four fixed-horizon objects are
-  distinguished: raw unrestricted weights `P^raw_L` with mass
-  `Z_L=sum_w P^raw_L(w)`, normalized conditional `P^cond_L=P^raw_L/Z_L`, raw
-  sequential budgeted weights `q_L` with completion mass
-  `Q_L=sum_w q_L(w)<=1`, and normalized sequential `q^norm_L=q_L/Q_L`. Ratios
+- E3 (Round-2, current corrected): 17 tests passed; `check_e3.py` 818/0;
+  data sha `22f3ddf4…` (770,226 bytes); E3_README sha `e2b27436…` (80,319
+  bytes); e3_core sha `2979148b…`; run_study sha `6f21fbb8…`; check_e3 sha
+  `ffc0eea7…`; test_e3 sha `e6433835…`; new
+  `horizon_vs_feasible_mass_distinction` JSON block; `E3_MANIFEST.json`
+  refreshed and matches all 6/6 current artifact hashes plus historical
+  Round2 note hash `4e0b184d…` (manifest sha `f46dbb94…`); the Round-2 E3
+  note remains intentionally historical (sha `4e0b184d…`, 245 words; no
+  C10-C14/four-convention wording). Verified: feasibility, combined-cost
+  diamonds (`c(a)+c(b)<=r`), endpoints, remaining budget and causal classes
+  preserved on the feasible slice; fixed-horizon `P_UH`/`P_UC` equal the
+  unrestricted laws conditioned on the feasible slice. Four fixed-horizon
+  objects are distinguished: raw unrestricted weights `P^raw_L` with mass
+  `Z_L=sum_{w in H_L^R} P^raw_L(w)`, normalized conditional
+  `P^cond_L=P^raw_L/Z_L`, raw sequential budgeted weights `q_L` with
+  completion mass `Q_L=sum_{w in H_L^R} q_L(w)<=1`, and normalized sequential
+  `q^norm_L=q_L/Q_L`. `Z_L` is the raw unrestricted feasible-slice mass: the
+  probability the unrestricted local law produces a length-`L` word in
+  `H_L^R`, i.e. reaches horizon `L` AND stays within the resource budget at
+  every prefix; it is NOT the bare horizon-completion mass and NOT merely
+  "no branch stops before `L`" (`Z_L=1` iff every unrestricted branch reaches
+  horizon `L` and stays resource-feasible through `L`). `Q_L` is the budgeted
+  sequential completion mass under budgeted local selection; the two are
+  different laws/events and need not agree. Exact horizon-versus-feasible-mass
+  witnesses: C10 base horizon mass `1` (both UE/US), `Z=5/6`, `Q=1`; C11 `1`
+  vs `Z=1/2`, `Q=1`; C12 `1` vs `Z_UE=2/3`, `Z_US=3/4`, `Q=1`; C13 `1` vs
+  `Z=1/3`, `Q=2/3`; C14 dead-end control base horizon=`Z=Q=1/2` (budget
+  non-binding). Ratios
   `rho_UE=prod_t |E_t|/|A_t|`, `rho_site=prod_t |S_t|/|S_A,t|`,
   `rho_within=prod_t |E_{e_t,t}|/|A_{e_t,t}|`, `rho_US=rho_site*rho_within`;
   exact identities `q_UE=P^raw_UE*rho_UE`, `q_US=P^raw_US*rho_US`,
@@ -123,7 +139,9 @@ Governing vision: `DIRECTION.md`; operator acceptance recorded in
   US `{1/4,1/8,1/16,1/16}`, normalized/conditioned US `{1/2,1/4,1/8,1/8}`. On
   a raw-`1/6` word `q_UE=1/6=(1/6)*1` and
   `q^norm_UE=1/3=(1/3)*1*(1/2)/(1/2)`; mixing `q_raw=P^cond*rho` would
-  falsely assert `1/6=1/3`. Selection-information theorem normalized:
+  falsely assert `1/6=1/3`. The compact `horizon_vs_feasible_mass_distinction`
+  JSON block records these executable C10-C14 witnesses.
+  Selection-information theorem normalized:
   `P_UE(w)=q^norm_UE(w)`, `I_UE(w)=-log2 P_UE(w)=log2(Q_UE*B^seq_UE(w))`,
   `b_min=Q_UE*min B^seq_UE(w)`, certificate `1<=p*b_min<=N_G`; path growth L6
   `1/64<=7/32<=35/64`, cycle growth L6 `1/512<=11/32<=53/128`, C13 raw
@@ -155,8 +173,17 @@ Governing vision: `DIRECTION.md`; operator acceptance recorded in
   `[[-4,4],[3,-3]]`, trace `-7`, det `0`, eigenvalues `0,-7`, eigenpairs
   `0*(1,1)`, `-7*(4,-3)`); strictly negative `lambda*` is a linear saddle at
   `lam=0`; all finite chains absorb a.s.; uniqueness numeric; mean-field
-  linear-vs-quadratic caveats preserved. F6: 13 tests passed; check_f6 543/0, 13 tamper; results sha `bd14e152…`;
-  f6_study rerun byte-identical; note sha `0059f266…`. Event-indexed jump
+  linear-vs-quadratic caveats preserved. F6: 17 tests passed; check_f6 788/0,
+  18 tamper; results sha `83db94bd…`; note sha `bdc88254…`; f6_core sha
+  `308fe992…`; f6_study sha `1765f236…`; check_f6 sha `f8778b9e…`; test_f6 sha
+  `5e5f4e52…`; new rational `persistence_definition_witnesses` L0-L5 block in
+  results.json. L0-L5 definition texts separate event-indexed horizons h>=1
+  from continuous-time horizons t>0 (L1 excludes h=0/t=0 as vacuous): L0
+  finite-N absorption; L1 fixed-horizon limit exists and is positive (strong
+  form 1); L2 growing-horizon metastability requires limit 1 and may use
+  N-dependent initial laws (positive-probability diagonal p with 0<p<1, or
+  limsup<=p<1, explicitly NOT L2); L3 infinite-volume survival; L4 local
+  persistence in the limit; L5 iterated-limit asymmetry. Event-indexed jump
   chain/T/FT_ev/E[T]/recurrence are defined only for finite-state finite-rate
   worlds with 0<q(x)<∞ (next jump exists); FT_ev `P(T>h)>0` for all finite
   event horizons is split from continuous-time FT_ct `P(tau>t)>0` for all
@@ -168,14 +195,20 @@ Governing vision: `DIRECTION.md`; operator acceptance recorded in
   finite-window `P(all W inactive at ln2)=2^{-|W|}`). Finite-capacity N-site
   full-occupancy family is separate: finite total rate N, jump chain exists,
   `T_N=N` deterministically, `P(T_N>h)=1` for h<N and 0 for h>=N,
-  `P(tau_N>ln2)=1-2^{-N}`, `E[tau_N]=H_N`; realizes continuous-time (L2)->1
-  separately, no event-indexed infinite-system limit claimed. General initial
+  `P(tau_N>ln2)=1-2^{-N}`, `E[tau_N]=H_N`; it realizes continuous-time
+  L2->1 via the explicit rational sequence `N_m=m^2`, `t_m=log m`
+  (`P(tau_{N_m}>t_m)=1-(1-1/m)^{m^2}->1` with exact bound
+  `0<=(1-1/m)^{m^2}<=2^{-m}->0`), alongside deterministic `T_N=N` (so L0
+  holds and event-indexed L2 holds trivially via `h_N=N-1`); different
+  model/initial law from the single-seed colony, no event-indexed
+  infinite-system limit claimed. General initial
   occupancy `lambda<1`: `E_k[tau]=(k+1)/(2(1-lambda))`,
   `E_k[events]=[k(1+lambda)+2lambda]/(1-lambda)` (lambda=1/2,k=2: E_tau=3,
-  E_events=8). K vs L tails/bracket, single-seed `(L2)->1` refutation
-  (first-event death 1/5, limsup<=2/3), positive-probability diagonal/fixed
-  horizon/conditioning/noncommuting limits (2/3 vs 0), and jump vs continuous
-  returns (2 events vs (1+epsilon)/epsilon) preserved.
+  E_events=8). K vs L tails/bracket, single-seed L2 refutation in both forms
+  (first-event death 1/5, limsup<=2/3), positive-probability diagonal (limit
+  2/3; explicitly NOT L2)/fixed horizon/conditioning/noncommuting limits (2/3
+  vs 0), and jump vs continuous returns (2 events vs
+  (1+epsilon)/epsilon) preserved.
 - F7: 9 tests; verify 13/13.
 - H3: 19 tests; verify_rcr 609/18 worlds. H4: 13 tests; verify_tsf 648.
 - Round-2 completed repairs: B1 12 tests; b1_verify 693/0 checks, 12/12
@@ -207,16 +240,13 @@ Governing vision: `DIRECTION.md`; operator acceptance recorded in
   nonadditive `r>=1`), and the Python witness `ab`,`ba` is legal in all
   variants (no-resource, additive, nonadditive).
 - Verification total snapshot: no unified total across all snapshots is
-  asserted. The latest 19:05 UTC snapshot re-verified the targeted corrected
-  E3/E6/F6 lanes: E3 16 tests, `check_e3` 803/0; E6 12 tests, `check_e6` 397/0
-  (21 display floats); F6 13 tests, `check_f6` 543/0, 13 tamper probes.
-  `f6_study.py` and E6 `run_study.py` reran in `/tmp` byte-identically
-  (results sha `bd14e152…` and `4d3328dd…`); E3 `run_study.py` reran in
-  `/tmp` rc0, stored raw sha `ceb0ae4b…`, rerun raw sha `979f61e9…` equal
-  except `runtime_seconds_approx` (108.16 vs 108.59), canonical no-runtime
-  JSON sha `821ce652…` identical both. Other lane counts above remain their
-  last recorded snapshots, not re-run here. `VERIFICATION_ROUND3.md` carries
-  the 19:05 UTC final sync snapshot superseding earlier in-file counts.
+  asserted. The latest 19:40 UTC snapshot re-verified the targeted corrected
+  E3/F6 lanes: E3 17 tests, `check_e3` 818/0; F6 17 tests, `check_f6` 788/0,
+  18 tamper probes (checkers/tests run read-only with
+  `PYTHONDONTWRITEBYTECODE=1` and pytest `-q -p no:cacheprovider`; study
+  reruns were not run in this sync). Other lane counts above remain their last
+  recorded snapshots, not re-run here. `VERIFICATION_ROUND3.md` carries the
+  19:40 UTC final sync snapshot superseding earlier in-file counts.
   Incomplete lanes remain A3 (py_compile only), D7 partial, G6 code/results
   only, G2 note absent, and absent lanes C5/B5/B7/D5/E5/G5/F4/E1.
 
@@ -260,8 +290,17 @@ leaf formation); only the leaf seed has fixed positive early-extinction
 probability `1/(1+lambda)` (thresholds dimension-indexed `lambda_c(Z^d)`;
 path/ring `d=1` use `lambda_c(Z)`). E3 additive preservation covers feasibility/diamonds/endpoints/remaining
 budget/causal classes, not `P_UE`/`P_US` restriction: four fixed-horizon
-objects `P^raw_L` (mass `Z_L`), `P^cond_L=P^raw_L/Z_L`, raw sequential `q_L`
-(mass `Q_L`), normalized `q^norm_L=q_L/Q_L`; identities
+objects `P^raw_L` (mass `Z_L=sum_{w in H_L^R} P^raw_L(w)`),
+`P^cond_L=P^raw_L/Z_L`, raw sequential `q_L` (completion mass `Q_L`),
+normalized `q^norm_L=q_L/Q_L`; `Z_L` is the raw unrestricted feasible-slice
+mass = probability unrestricted local law produces length-L word in H_L^R
+(reaches horizon L AND stays within budget at every prefix), NOT bare
+horizon-completion mass and NOT merely "no branch stops before L"; `Q_L` is
+the budgeted sequential completion mass under budgeted local selection
+(different law/event; Z_L and Q_L differ: C10 base horizon 1 both UE/US,
+Z=5/6,Q=1; C11 1 vs Z=1/2,Q=1; C12 1 vs Z_UE=2/3,Z_US=3/4,Q=1; C13 1 vs
+Z=1/3,Q=2/3; C14 dead-end control base horizon=Z=Q=1/2 budget non-binding;
+`horizon_vs_feasible_mass_distinction` JSON block). Identities
 `q_UE=P^raw_UE*rho_UE`, `q_US=P^raw_US*rho_US` and
 `q^norm_L=P^cond_L*rho_L*(Z_L/Q_L)`; raw equality iff `rho_L=1/Z_L`
 identically (hence `Q_L=1`); normalized equality iff `rho_L` constant (value
@@ -284,15 +323,21 @@ failures, priority growth-L6 `32` path6/`40` cycle6 failures). F5 threshold
 equality `lambda*=0` is neutral (`0,-7`, trace `-7`, det `0`), not linearly
 unstable; all finite chains absorb a.s.; ODE thresholds are candidate
 mean-field statements. F6 event-indexed jump chain/T/FT_ev/E[T]/recurrence are
-defined only for finite-state finite-rate worlds with 0<q(x)<∞; death-only
+defined only for finite-state finite-rate worlds with 0<q(x)<∞; L0-L5
+definition texts separate event-indexed h>=1 from continuous t>0, L1 excludes
+h=0/t=0, L2 requires limit 1 and may use N-dependent initial laws, and a
+positive-probability diagonal p<1 is explicitly NOT L2; death-only
 full occupancy on `Z` has q=∞, undefined p, no first event and undefined
 T/FT_ev (continuous-time survival only: `P(tau>t)=1`, `P(tau=∞)=1`, every
 fixed site dies a.s., finite-window `2^{-|W|}` at ln2); finite-capacity N-site
 full-occupancy is separate (`T_N=N`, `P(tau_N>ln2)=1-2^{-N}`, `E[tau_N]=H_N`,
-continuous-time (L2)->1 separately, no event-indexed infinite-system limit).
+realizes continuous-time L2->1 via `N_m=m^2`, `t_m=log m`,
+`P=1-(1-1/m)^{m^2}->1` with bound `<=2^{-m}`, alongside deterministic
+`T_N=N`; no event-indexed infinite-system limit).
 F6 separates K from L (`E[K]=2` but `E[L]~2.22` at `lambda=1/2`), provides the
 supermartingale tail certificate, preserves general initial-occupancy
-formulas, refutes strict single-seed `(L2)->1` (first-event death `1/5`,
-`limsup<=2/3`), retains positive-probability diagonal/noncommuting statements,
+formulas, refutes strict single-seed L2 in both forms (first-event death
+`1/5`, `limsup<=2/3`), retains positive-probability diagonal (limit 2/3;
+explicitly NOT L2)/noncommuting statements,
 and separates jump-chain returns (`2` events) from continuous
 `(1+epsilon)/epsilon`.

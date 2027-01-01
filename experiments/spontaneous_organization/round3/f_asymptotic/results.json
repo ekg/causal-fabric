@@ -190,7 +190,7 @@
       }
     ],
     "model": "sites Z all active at time 0; independent rate-1 death clocks; no repair",
-    "proof_note": "continuous-time product of independent rate-1 clocks: for every fixed t, P(all sites in window w dead by t)=(1-e^{-t})^w -> 0; sup_i D_i=infinity a.s.; each fixed site death time D_i<infinity a.s.  The total initial exit rate is infinity, so there is no embedded jump chain/first event and no event-indexed survival table; finite-capacity N-site statements are listed separately.",
+    "proof_note": "continuous-time product of independent rate-1 clocks: for every fixed t, P(all sites in window w dead by t)=(1-e^{-t})^w -> 0; sup_i D_i=infinity a.s.; each fixed site death time D_i<infinity a.s. and P(site active at t)=e^{-t}->0 (1/2 at t=log2); the total initial exit rate is infinity, so there is no embedded jump chain/first event and no event-indexed survival table; finite-capacity N-site statements are listed separately.",
     "reason": "q(x)=sum_{i in Z} 1 = infinity; p(x,y)=q(x,y)/q(x) undefined; no first event; no embedded jump chain",
     "site_count": "countably_infinite",
     "site_death_rate": "1",
@@ -1265,7 +1265,7 @@
     "lam": "2",
     "p_survival_infinite": "2/3",
     "single_seed_growing_horizon": {
-      "claim": "From the single seed k=1, (L2) in the strict form P(tau_N>t_N)->1 is FALSE for every capacity N>1: first-event death has probability 1/5 at lambda=2, giving P_N(T>h)<=4/5 for all h>=1.  Coupling to the infinite line gives the sharper limsup bound P_N(tau_N>t)->p_1=2/3.  Positive persistence is still exact: fixed-horizon limits equal P_inf(tau>t)>0, and positive-probability growing horizons along a diagonal have limit p_1=2/3; conditioned on infinite-line survival tau=inf. The model does NOT realize (L2)->1 from a single seed.",
+      "claim": "From the single seed k=1, (L2) in the strict form P(T_N>h_N)->1 or P(tau_N>t_N)->1 is FALSE for every capacity N>1: first-event death has probability 1/5 at lambda=2, giving P_N(T>h)<=4/5 for all h>=1.  Coupling to the infinite line gives the sharper limsup bound P_N(tau_N>t)->p_1=2/3.  Positive persistence is still exact: fixed-horizon limits equal P_inf(tau>t)>0 for t>0, and a positive-probability diagonal growing-horizon limit has value p_1=2/3; conditioned on infinite-line survival tau=inf.  The diagonal result has limit p_1<1 and is NOT (L2); the model does NOT realize (L2)->1 from a single seed.",
       "first_event_death_probability_by_capacity": {
         "1": "1",
         "2": "1/5",
@@ -1277,6 +1277,471 @@
       "p_survival_infinite_limit": "2/3",
       "upper_bound_on_P_N_T_gt_h_for_h_ge_1_and_N_gt_1": "4/5"
     }
+  },
+  "persistence_definition_witnesses": {
+    "L0": {
+      "death_only_finite_capacity": {
+        "N_values": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "P_T_N_infinity": "0",
+        "T_N_equals_N_deterministic": true,
+        "continuous_time_tau_finite_a_s": true,
+        "event_indexed_T_N": {
+          "1": "1",
+          "16": "16",
+          "2": "2",
+          "4": "4",
+          "8": "8"
+        }
+      },
+      "definition": "finite-N absorption: for every finite N, P(T_N < infinity)=1 (event-indexed; equivalently P(tau_N < infinity)=1 when the declared continuous-time process exists)",
+      "interval_finite_capacity": {
+        "N_values": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "absorption_probabilities_by_N": {
+          "1": [
+            "1"
+          ],
+          "2": [
+            "1",
+            "1"
+          ],
+          "3": [
+            "1",
+            "1",
+            "1"
+          ],
+          "4": [
+            "1",
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        "all_absorb_a_s": true,
+        "event_indexed_interpretation": "P(T_N<infinity)=1 for each finite N",
+        "lam": "2"
+      }
+    },
+    "L1": {
+      "death_only_full_occupancy_fixed_t_log2": {
+        "P_tau_N_gt_log2_by_N": {
+          "1": "1/2",
+          "16": "65535/65536",
+          "2": "3/4",
+          "4": "15/16",
+          "8": "255/256"
+        },
+        "fixed_t": "log2",
+        "form": "continuous-time (L1 strong form =1)",
+        "initial_law": "N-dependent full occupancy on N sites at time 0",
+        "limit_N_to_inf": "1",
+        "strong_form_equals_1": true
+      },
+      "definition": "fixed-horizon persistence (nontrivial horizons only): event-indexed: for every integer h>=1, lim_N P(T_N>h) exists and is positive (strong form =1); continuous-time: for every real t>0, lim_N P(tau_N>t) exists and is positive (strong form =1); h=0 and t=0 are excluded as vacuous",
+      "interval_single_seed_event_indexed": {
+        "P_N_equals_P_inf_for_N_ge_h_plus_1": true,
+        "all_fixed_horizon_limits_positive": true,
+        "form": "event-indexed (L1 weak positive, not strong)",
+        "h1_limit": "4/5",
+        "horizon_kind": "event-indexed h>=1",
+        "lam": "2",
+        "note": "for each fixed h>=1 the cap-N survival equals P_inf(T>h) once N>=h+1, so the fixed-horizon limit exists and equals P_inf(T>h) in (0,1); h=0 is excluded as vacuous",
+        "rows": [
+          {
+            "P_cap_N_ge_h_plus_1_T_gt_h": {
+              "2": "4/5",
+              "3": "4/5",
+              "4": "4/5"
+            },
+            "P_inf_T_gt_h": "4/5",
+            "exact_equal": true,
+            "h": 1,
+            "positive": true,
+            "verified_N_values": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "P_cap_N_ge_h_plus_1_T_gt_h": {
+              "3": "4/5",
+              "4": "4/5",
+              "5": "4/5"
+            },
+            "P_inf_T_gt_h": "4/5",
+            "exact_equal": true,
+            "h": 2,
+            "positive": true,
+            "verified_N_values": [
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "P_cap_N_ge_h_plus_1_T_gt_h": {
+              "4": "56/75",
+              "5": "56/75",
+              "6": "56/75"
+            },
+            "P_inf_T_gt_h": "56/75",
+            "exact_equal": true,
+            "h": 3,
+            "positive": true,
+            "verified_N_values": [
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "P_cap_N_ge_h_plus_1_T_gt_h": {
+              "5": "56/75",
+              "6": "56/75",
+              "7": "56/75"
+            },
+            "P_inf_T_gt_h": "56/75",
+            "exact_equal": true,
+            "h": 4,
+            "positive": true,
+            "verified_N_values": [
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "P_cap_N_ge_h_plus_1_T_gt_h": {
+              "6": "2432/3375",
+              "7": "2432/3375",
+              "8": "2432/3375"
+            },
+            "P_inf_T_gt_h": "2432/3375",
+            "exact_equal": true,
+            "h": 5,
+            "positive": true,
+            "verified_N_values": [
+              6,
+              7,
+              8
+            ]
+          },
+          {
+            "P_cap_N_ge_h_plus_1_T_gt_h": {
+              "7": "2432/3375",
+              "8": "2432/3375",
+              "9": "2432/3375"
+            },
+            "P_inf_T_gt_h": "2432/3375",
+            "exact_equal": true,
+            "h": 6,
+            "positive": true,
+            "verified_N_values": [
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "P_cap_N_ge_h_plus_1_T_gt_h": {
+              "10": "107104/151875",
+              "8": "107104/151875",
+              "9": "107104/151875"
+            },
+            "P_inf_T_gt_h": "107104/151875",
+            "exact_equal": true,
+            "h": 7,
+            "positive": true,
+            "verified_N_values": [
+              8,
+              9,
+              10
+            ]
+          },
+          {
+            "P_cap_N_ge_h_plus_1_T_gt_h": {
+              "10": "107104/151875",
+              "11": "107104/151875",
+              "9": "107104/151875"
+            },
+            "P_inf_T_gt_h": "107104/151875",
+            "exact_equal": true,
+            "h": 8,
+            "positive": true,
+            "verified_N_values": [
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "P_cap_N_ge_h_plus_1_T_gt_h": {
+              "10": "4751488/6834375",
+              "11": "4751488/6834375",
+              "12": "4751488/6834375"
+            },
+            "P_inf_T_gt_h": "4751488/6834375",
+            "exact_equal": true,
+            "h": 9,
+            "positive": true,
+            "verified_N_values": [
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "P_cap_N_ge_h_plus_1_T_gt_h": {
+              "11": "4751488/6834375",
+              "12": "4751488/6834375",
+              "13": "4751488/6834375"
+            },
+            "P_inf_T_gt_h": "4751488/6834375",
+            "exact_equal": true,
+            "h": 10,
+            "positive": true,
+            "verified_N_values": [
+              11,
+              12,
+              13
+            ]
+          },
+          {
+            "P_cap_N_ge_h_plus_1_T_gt_h": {
+              "12": "211707136/307546875",
+              "13": "211707136/307546875",
+              "14": "211707136/307546875"
+            },
+            "P_inf_T_gt_h": "211707136/307546875",
+            "exact_equal": true,
+            "h": 11,
+            "positive": true,
+            "verified_N_values": [
+              12,
+              13,
+              14
+            ]
+          },
+          {
+            "P_cap_N_ge_h_plus_1_T_gt_h": {
+              "13": "211707136/307546875",
+              "14": "211707136/307546875",
+              "15": "211707136/307546875"
+            },
+            "P_inf_T_gt_h": "211707136/307546875",
+            "exact_equal": true,
+            "h": 12,
+            "positive": true,
+            "verified_N_values": [
+              13,
+              14,
+              15
+            ]
+          }
+        ],
+        "strong_form_limit_equals_1": false
+      }
+    },
+    "L2": {
+      "definition": "growing-horizon persistence (metastability): the initial law of the N-indexed family may depend on N; event-indexed form: there exist integer h_N->infinity with P(T_N>h_N)->1; continuous-time form: there exist real t_N->infinity with P(tau_N>t_N)->1. The limit must be 1. A positive-probability diagonal growing-horizon limit P(...)->p with 0<p<1 (or limsup<=p<1) is NOT L2.",
+      "realizing_sequence_death_only_full_occupancy": {
+        "L2_satisfied": true,
+        "all_residual_le_2_to_minus_m": true,
+        "bound_proof": "For m>=2, Bernoulli gives (1+1/(m-1))^{m-1} >= 2, so ((m-1)/m)^{m-1} <= 1/2 and (1-1/m)^m <= 1/2.  Raising to the m-th power gives (1-1/m)^{m^2} <= 2^{-m} -> 0, hence P(tau_{N_m}>log m)=1-(1-1/m)^{m^2} -> 1.",
+        "definition": "growing-horizon persistence (metastability): the initial law of the N-indexed family may depend on N; event-indexed form: there exist integer h_N->infinity with P(T_N>h_N)->1; continuous-time form: there exist real t_N->infinity with P(tau_N>t_N)->1. The limit must be 1. A positive-probability diagonal growing-horizon limit P(...)->p with 0<p<1 (or limsup<=p<1) is NOT L2.",
+        "event_indexed_L2_satisfied": true,
+        "event_indexed_finite_T_N": "T_N=N=m^2 deterministically for each finite m (finite-rate embedded jump chain)",
+        "event_indexed_infinite_limit": "undefined: q(x)=infinity and no first jump",
+        "event_indexed_witness_horizon": "h_N=N-1 (h_N->infinity and P(T_N>h_N)=1 for all N>=2)",
+        "initial_law": "N-dependent full occupancy: all N sites active at time 0, independent rate-1 death clocks, no repair",
+        "limit": "1",
+        "m_values": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "probabilities_strictly_increasing": true,
+        "rows": [
+          {
+            "N_m": 4,
+            "P_tau_Nm_gt_t_m": "15/16",
+            "m": 2,
+            "residual_all_dead_by_t_m": "1/16",
+            "residual_le_bound": true,
+            "rigorous_residual_bound_2_to_minus_m": "1/4",
+            "t_m": "log 2"
+          },
+          {
+            "N_m": 9,
+            "P_tau_Nm_gt_t_m": "19171/19683",
+            "m": 3,
+            "residual_all_dead_by_t_m": "512/19683",
+            "residual_le_bound": true,
+            "rigorous_residual_bound_2_to_minus_m": "1/8",
+            "t_m": "log 3"
+          },
+          {
+            "N_m": 16,
+            "P_tau_Nm_gt_t_m": "4251920575/4294967296",
+            "m": 4,
+            "residual_all_dead_by_t_m": "43046721/4294967296",
+            "residual_le_bound": true,
+            "rigorous_residual_bound_2_to_minus_m": "1/16",
+            "t_m": "log 4"
+          },
+          {
+            "N_m": 25,
+            "P_tau_Nm_gt_t_m": "296897323970110501/298023223876953125",
+            "m": 5,
+            "residual_all_dead_by_t_m": "1125899906842624/298023223876953125",
+            "residual_le_bound": true,
+            "rigorous_residual_bound_2_to_minus_m": "1/32",
+            "t_m": "log 5"
+          },
+          {
+            "N_m": 36,
+            "P_tau_Nm_gt_t_m": "10299872883262168694365308431/10314424798490535546171949056",
+            "m": 6,
+            "residual_all_dead_by_t_m": "14551915228366851806640625/10314424798490535546171949056",
+            "residual_le_bound": true,
+            "rigorous_residual_bound_2_to_minus_m": "1/64",
+            "t_m": "log 6"
+          },
+          {
+            "N_m": 49,
+            "P_tau_Nm_gt_t_m": "256788863974814750745170953957492865272711/256923577521058878088611477224235621321607",
+            "m": 7,
+            "residual_all_dead_by_t_m": "134713546244127343440523266742756048896/256923577521058878088611477224235621321607",
+            "residual_le_bound": true,
+            "rigorous_residual_bound_2_to_minus_m": "1/128",
+            "t_m": "log 7"
+          },
+          {
+            "N_m": 64,
+            "P_tau_Nm_gt_t_m": "6275881974899044928135650849345103444281599829169903274495/6277101735386680763835789423207666416102355444464034512896",
+            "m": 8,
+            "residual_all_dead_by_t_m": "1219760487635835700138573862562971820755615294131238401/6277101735386680763835789423207666416102355444464034512896",
+            "residual_le_bound": true,
+            "rigorous_residual_bound_2_to_minus_m": "1/256",
+            "t_m": "log 8"
+          }
+        ],
+        "sequence": "N_m=m^2, t_m=log m"
+      },
+      "single_seed_interval_refutation": {
+        "L2_satisfied": false,
+        "P_N_T_gt_h_upper_bound_for_h_ge_1_and_N_gt_1": "4/5",
+        "continuous_time_upper_bound": "P_N(tau_N>t) <= 4/5 + (1/5)e^{-5t} for every t>=0 (total exit rate from k=1 is 5)",
+        "coupling_limsup_bound": "2/3",
+        "definition": "growing-horizon persistence (metastability): the initial law of the N-indexed family may depend on N; event-indexed form: there exist integer h_N->infinity with P(T_N>h_N)->1; continuous-time form: there exist real t_N->infinity with P(tau_N>t_N)->1. The limit must be 1. A positive-probability diagonal growing-horizon limit P(...)->p with 0<p<1 (or limsup<=p<1) is NOT L2.",
+        "diagonal_is_L2": false,
+        "diagonal_limit_equals_1": false,
+        "diagonal_positive_probability_limit": "2/3",
+        "event_indexed_bound_reason": "survival past h>=1 requires the first event to be a birth; P(first event birth)=4/5 for N>1 and N=1 has T_1=1 so P=0",
+        "first_event_death_probability_N_gt_1": "1/5",
+        "first_event_death_probability_by_capacity": {
+          "1": "1",
+          "2": "1/5",
+          "3": "1/5",
+          "4": "1/5"
+        },
+        "first_event_survival_at_h1": "4/5",
+        "lam": "2",
+        "limsup_bound_strictly_below_1": true,
+        "p1": "2/3",
+        "reason": "L2 requires P(...)->1.  At lambda=2 first-event death is 1/5 for every N>1, giving P_N(T_N>h)<=4/5 for every h>=1, and coupling gives limsup_N P_N(tau_N>t_N)<=p1=2/3<1 for every t_N->infinity.  The positive-probability diagonal limit p1=2/3 is NOT (L2)."
+      }
+    },
+    "L3": {
+      "death_only_infinite_full_occupancy": {
+        "P_tau_eq_inf": "1",
+        "P_tau_gt_t_for_every_finite_t": "1",
+        "continuous_time_L3_satisfied": true,
+        "event_indexed_FT_ev": "undefined",
+        "event_indexed_L3_defined": false,
+        "event_indexed_extinction_time_T": "undefined",
+        "event_indexed_jump_chain_defined": false,
+        "finite_window_all_dead_at_log2": {
+          "1": "1/2",
+          "16": "1/65536",
+          "2": "1/4",
+          "32": "1/4294967296",
+          "4": "1/16",
+          "8": "1/256"
+        },
+        "model": "death-only full occupancy on Z (continuous time only)",
+        "reason": "for every fixed t>0 and finite window W, P(all sites in W dead by t)=(1-e^{-t})^{|W|}->0 as |W|->infinity; the active set is decreasing in t, so P(tau>t)=1 for every finite t and P(tau=infinity)=1"
+      },
+      "definition": "infinite-volume survival: for a limit with a well-defined event-indexed jump chain (finite total exit rate at every occupied state), P(T_inf=infinity)>0 (weak) or =1 (almost sure); for an infinite-total-exit-rate limit with no first jump (death-only full occupancy on Z), only continuous-time P(tau_inf=infinity)>0 (or =1) is defined, and event-indexed T_inf and P(T_inf>h) are undefined.",
+      "interval_infinite_line": {
+        "L3_satisfied": true,
+        "P_T_inf_eq_inf": "2/3",
+        "event_indexed_jump_chain_defined": true,
+        "form": "event-indexed infinite-volume survival",
+        "lam": "2",
+        "model": "infinite interval colony, single seed k=1"
+      }
+    },
+    "L4": {
+      "death_only_fixed_site": {
+        "P_site_active_at_log2": "1/2",
+        "P_site_active_at_log_m_by_m": {
+          "2": "1/2",
+          "3": "1/3",
+          "4": "1/4",
+          "5": "1/5",
+          "6": "1/6",
+          "7": "1/7",
+          "8": "1/8"
+        },
+        "P_site_active_at_t": "e^{-t}",
+        "limit_t_to_inf": "0",
+        "local_persistence_holds": false,
+        "model": "death-only full occupancy on Z, each fixed site",
+        "note": "each fixed site is active with probability e^{-t}->0 (exact value 1/2 at t=log2 and 1/m at t=log m); no fixed site persists locally even though L3 holds globally"
+      },
+      "definition": "local persistence in the limit: for a fixed site i, limsup_{t->infinity} P_inf(i active at t)>0 (event-indexed analog when an event index exists), or a nontrivial upper invariant law; failure is lim_{t->infinity} P_inf(i active at t)=0 for every fixed site i even when L3 holds globally."
+    },
+    "L5": {
+      "definition": "iterated-limit asymmetry: lim_{t->infinity} lim_{N->infinity} P(tau_N>t)=p>0 while lim_{N->infinity} lim_{t->infinity} P(tau_N>t)=0 (continuous-time), and/or event-indexed lim_{h->infinity} lim_{N->infinity} P(T_N>h)=p>0 while lim_{N->infinity} lim_{h->infinity} P(T_N>h)=0.",
+      "interval_capacity_lambda_2": {
+        "inner_limit_N_to_inf_at_fixed_h_or_t": "P_inf(T>h) or P_inf(tau>t)",
+        "iterated_limit_values": [
+          "2/3",
+          "0"
+        ],
+        "model": "interval colony capacity N vs infinite line, lam=2, single seed",
+        "noncommuting": true,
+        "note": "P_N absorbs a.s. for every finite N (reverse limit 0), while for each fixed horizon lim_N P_N=P_inf and P_inf(T=infinity)=2/3 (outer limit p=2/3>0)",
+        "outer_limit_h_or_t_to_inf": "2/3",
+        "reverse_inner_limit_h_or_t_to_inf_at_fixed_N": "0",
+        "reverse_outer_limit_N_to_inf": "0"
+      }
+    },
+    "definitions": {
+      "L0": "finite-N absorption: for every finite N, P(T_N < infinity)=1 (event-indexed; equivalently P(tau_N < infinity)=1 when the declared continuous-time process exists)",
+      "L1": "fixed-horizon persistence (nontrivial horizons only): event-indexed: for every integer h>=1, lim_N P(T_N>h) exists and is positive (strong form =1); continuous-time: for every real t>0, lim_N P(tau_N>t) exists and is positive (strong form =1); h=0 and t=0 are excluded as vacuous",
+      "L2": "growing-horizon persistence (metastability): the initial law of the N-indexed family may depend on N; event-indexed form: there exist integer h_N->infinity with P(T_N>h_N)->1; continuous-time form: there exist real t_N->infinity with P(tau_N>t_N)->1. The limit must be 1. A positive-probability diagonal growing-horizon limit P(...)->p with 0<p<1 (or limsup<=p<1) is NOT L2.",
+      "L3": "infinite-volume survival: for a limit with a well-defined event-indexed jump chain (finite total exit rate at every occupied state), P(T_inf=infinity)>0 (weak) or =1 (almost sure); for an infinite-total-exit-rate limit with no first jump (death-only full occupancy on Z), only continuous-time P(tau_inf=infinity)>0 (or =1) is defined, and event-indexed T_inf and P(T_inf>h) are undefined.",
+      "L4": "local persistence in the limit: for a fixed site i, limsup_{t->infinity} P_inf(i active at t)>0 (event-indexed analog when an event index exists), or a nontrivial upper invariant law; failure is lim_{t->infinity} P_inf(i active at t)=0 for every fixed site i even when L3 holds globally.",
+      "L5": "iterated-limit asymmetry: lim_{t->infinity} lim_{N->infinity} P(tau_N>t)=p>0 while lim_{N->infinity} lim_{t->infinity} P(tau_N>t)=0 (continuous-time), and/or event-indexed lim_{h->infinity} lim_{N->infinity} P(T_N>h)=p>0 while lim_{N->infinity} lim_{h->infinity} P(T_N>h)=0."
+    },
+    "definitions_source": "f6_core.PERSISTENCE_DEFINITIONS; identical definitions are stated in F6 note section 1 and checked independently in check_f6.py"
   },
   "reflecting_cap_null_recurrence": {
     "limit_statement": "each finite cap M is positive recurrent with mean return 2M and P_1(hit 0 before M)=(M-1)/M -> 1; limit chain is recurrent with infinite mean return and no invariant probability (null recurrent)",

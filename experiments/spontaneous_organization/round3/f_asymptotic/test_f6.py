@@ -208,3 +208,105 @@ def test_biased_walk_escape_counterexample():
     assert core.biased_walk_expected_hit_time(Fraction(2, 3)) is None
     assert core.biased_walk_absorption_prob(Fraction(3, 4)) == Fraction(1, 3)
     assert core.biased_walk_survival_prob(Fraction(3, 4)) == Fraction(2, 3)
+
+
+def test_persistence_definition_witnesses_L0_L1():
+    # L0 interval finite-N absorption a.s.
+    for lam in [Fraction(1, 2), Fraction(1), Fraction(3, 2), Fraction(2)]:
+        for N in range(1, 5):
+            assert all(p == 1 for p in
+                       core.interval_finite_absorption_probabilities_direct(lam, N))
+    # L0 death-only finite-capacity T_N = N deterministically.
+    for N in [1, 2, 4, 8, 16]:
+        cap = core.death_only_finite_capacity_status(N, "log2")
+        assert cap["event_indexed_extinction_time_T"] == str(N)
+        assert cap["P_T_gt_h_lt_N"] == "1"
+        assert cap["P_T_gt_N"] == "0"
+    # L1 strong death-only fixed t=ln2: 1-2^{-N} -> 1.
+    ps = [Fraction(1) - Fraction(1, 2 ** N) for N in [1, 2, 4, 8, 16]]
+    assert ps == [Fraction(1, 2), Fraction(3, 4), Fraction(15, 16),
+                  Fraction(255, 256), Fraction(65535, 65536)]
+    assert all(ps[i] < ps[i + 1] < 1 for i in range(len(ps) - 1))
+    # L1 interval single seed: fixed-horizon equality P_N=P_inf for N>=h+1
+    # and positivity for every h>=1; h=0 is excluded as vacuous.
+    lam = Fraction(2)
+    for h in range(1, 11):
+        p_inf = core.event_survival_at_h(lam, None, h)
+        assert p_inf > 0
+        for Ncap in (h + 1, h + 2, h + 3):
+            assert core.event_survival_at_h(lam, Ncap, h) == p_inf
+    assert core.event_survival_at_h(lam, None, 1) == Fraction(4, 5)
+
+
+def test_persistence_definition_witness_L2_death_only_sequence():
+    w = core.l2_death_only_full_occupancy_witness(list(range(2, 9)))
+    assert w["sequence"] == "N_m=m^2, t_m=log m"
+    assert w["L2_satisfied"] is True
+    assert w["limit"] == "1"
+    assert w["all_residual_le_2_to_minus_m"] is True
+    assert w["probabilities_strictly_increasing"] is True
+    probs = []
+    for row in w["rows"]:
+        m = row["m"]
+        N = m * m
+        residual = Fraction(m - 1, m) ** N
+        assert core.death_only_full_capacity_log_horizon_probability(N, m) == Fraction(1) - residual
+        assert row["N_m"] == N
+        assert row["residual_all_dead_by_t_m"] == str(residual)
+        assert row["P_tau_Nm_gt_t_m"] == str(Fraction(1) - residual)
+        assert row["rigorous_residual_bound_2_to_minus_m"] == str(Fraction(1, 2 ** m))
+        assert residual <= Fraction(1, 2 ** m)
+        assert row["residual_le_bound"] is True
+        probs.append(Fraction(row["P_tau_Nm_gt_t_m"]))
+    assert all(probs[i] < probs[i + 1] for i in range(len(probs) - 1))
+    assert probs[-1] > Fraction(99, 100)
+    assert w["event_indexed_finite_T_N"].startswith("T_N=N")
+    assert w["event_indexed_L2_satisfied"] is True
+    assert "N-1" in w["event_indexed_witness_horizon"]
+    assert "undefined" in w["event_indexed_infinite_limit"]
+
+
+def test_persistence_definition_witness_L2_single_seed_refutation():
+    r = core.l2_single_seed_interval_refutation()
+    assert r["p1"] == "2/3"
+    assert r["first_event_death_probability_N_gt_1"] == "1/5"
+    assert r["first_event_survival_at_h1"] == "4/5"
+    assert r["P_N_T_gt_h_upper_bound_for_h_ge_1_and_N_gt_1"] == "4/5"
+    assert r["coupling_limsup_bound"] == "2/3"
+    assert r["limsup_bound_strictly_below_1"] is True
+    assert r["diagonal_positive_probability_limit"] == "2/3"
+    assert r["diagonal_limit_equals_1"] is False
+    assert r["diagonal_is_L2"] is False
+    assert r["L2_satisfied"] is False
+    assert r["first_event_death_probability_by_capacity"] == {
+        "1": "1", "2": "1/5", "3": "1/5", "4": "1/5"
+    }
+    lam = Fraction(2)
+    assert core.interval_first_event_death_probability(lam) == Fraction(1, 5)
+    # independent DP: P_N(T>h) <= 4/5 for every h>=1 and N>1.
+    for N in range(2, 7):
+        for h in range(1, 6):
+            assert core.event_survival_at_h(lam, N, h) <= Fraction(4, 5)
+
+
+def test_persistence_definition_witnesses_L3_L4_L5():
+    lam = Fraction(2)
+    # L3 interval infinite-line event-indexed survival p1=2/3>0.
+    assert core.interval_survival_prob(lam) == Fraction(2, 3)
+    assert core.interval_survival_prob_from(1, lam) == Fraction(2, 3)
+    # L3 death-only infinite system: continuous-time only, event index undefined.
+    status = core.death_only_full_occupancy_status()
+    assert status["event_indexed_jump_chain_defined"] is False
+    assert status["event_indexed_FT_ev"] == "undefined"
+    assert status["tau_infinity_a_s"] is True
+    # L4 each fixed site active probability e^{-t}->0 (1/2 at t=ln2).
+    assert core.death_only_site_active_probability_at_log(2) == Fraction(1, 2)
+    for m in range(2, 9):
+        assert core.death_only_site_active_probability_at_log(m) == Fraction(1, m)
+    # L5 noncommutation: outer limit 2/3>0, reverse finite-N limit 0.
+    assert core.interval_survival_prob(lam) > 0
+    assert core.interval_survival_prob(lam) == Fraction(2, 3)
+    for N in range(1, 5):
+        assert all(x == 1 for x in
+                   core.interval_finite_absorption_probabilities_direct(lam, N))
+

@@ -10,15 +10,20 @@ Under what conditions can an organization maintain and develop the causal
 fabric necessary for its own continued existence? Round 3 completed several
 interrupted Round-2 lanes and opened parallel alternative approaches.
 Verification snapshot: `VERIFICATION_ROUND3.md` (2027-01-01 preserved report;
-latest in-file snapshot 19:05 UTC supersedes earlier in-file counts; HEAD
-`a90fd49d`, lane corrections committed; only these eight summary documents modified by this sync). Latest corrected lane reruns: E3 (Round-2) 16
-tests passed (`check_e3` 803/0; data sha `ceb0ae4b…`; E3_README sha
-`9402aa76…`; canonical run_study no-runtime JSON sha `821ce652…`;
-E3_MANIFEST.json matches 6/6 current artifact hashes, manifest sha
-`2c601a4a…`), E6 12 tests passed (`check_e6` 397 checks/0 failures, 21 display
-floats; data sha `4d3328dd…`; E6_README sha `e2072940…`; manifest sha
-`7dcff592…`, 6/6 hashes), F6 13 tests passed (`check_f6` 543/0, 13 tamper
-probes; results sha `bd14e152…`; note sha `0059f266…`). Other lanes last
+latest in-file snapshot 19:40 UTC supersedes earlier in-file counts; HEAD
+`4bb10745` plus the 13 uncommitted E3/F6 correction files; only these eight
+summary documents modified by this sync). Latest corrected lane reruns: E3
+(Round-2) 17 tests passed (`check_e3` 818/0; data sha `22f3ddf4…`, 770,226
+bytes; E3_README sha `e2b27436…`, 80,319 bytes; e3_core `2979148b…`; run_study
+`6f21fbb8…`; check_e3 `ffc0eea7…`; test_e3 `e6433835…`; new
+`horizon_vs_feasible_mass_distinction` JSON block; E3_MANIFEST refreshed,
+matches 6/6 current artifact hashes + historical Round2 note hash `4e0b184d…`,
+manifest sha `f46dbb94…`), E6 12 tests passed (`check_e6` 397 checks/0
+failures, 21 display floats; data sha `4d3328dd…`; E6_README sha `e2072940…`;
+manifest sha `7dcff592…`, 6/6 hashes), F6 17 tests passed (`check_f6` 788/0, 18
+tamper probes; results sha `83db94bd…`; note sha `bdc88254…`; new rational
+`persistence_definition_witnesses` L0-L5 block; f6_core `308fe992…`; f6_study
+`1765f236…`; check_f6 `f8778b9e…`; test_f6 `5e5f4e52…`). Other lanes last
 recorded: B4 15 tests passed (`b4_verify` 1715 checks/0 errors; current
 explicit-history-phase worktree results sha `325e6fd2…`; committed correction
 baseline `1ae988a5…`), A6 15 tests passed (`verify.py` PASS 24 check groups;
@@ -185,10 +190,21 @@ matches `e3_core` (`aa`/`bb` disabled, `r>=1`), and the Python witness
   the feasible slice; `P_UE`/`P_US` do not in general because sequential
   resource-feasible selection re-normalises over currently affordable enabled
   events/sites. Four fixed-horizon objects are distinguished: raw unrestricted
-  weights `P^raw_L` (mass `Z_L=sum_w P^raw_L(w)`), normalized conditional
-  `P^cond_L=P^raw_L/Z_L`, raw sequential budgeted weights `q_L` (completion
-  mass `Q_L=sum_w q_L(w)<=1`), and normalized sequential `q^norm_L=q_L/Q_L`.
-  With `rho_UE=prod_t |E_t|/|A_t|`, `rho_site=prod_t |S_t|/|S_A,t|`,
+  weights `P^raw_L` (mass `Z_L=sum_{w in H_L^R} P^raw_L(w)`), normalized
+  conditional `P^cond_L=P^raw_L/Z_L`, raw sequential budgeted weights `q_L`
+  (completion mass `Q_L=sum_{w in H_L^R} q_L(w)<=1`), and normalized sequential
+  `q^norm_L=q_L/Q_L`. `Z_L` is the **raw unrestricted feasible-slice mass**:
+  the probability the unrestricted local law produces a length-`L` word in the
+  feasible slice `H_L^R`, i.e. reaches horizon `L` **and** stays within the
+  resource budget at every prefix; it is **not** the bare horizon-completion
+  mass and **not** merely "no branch stops before `L`" (`Z_L=1` iff every
+  unrestricted branch reaches horizon `L` and stays resource-feasible through
+  `L`). `Q_L` is the **budgeted sequential completion mass** under budgeted
+  local selection; the two are different laws and different events and need
+  not agree. Exact horizon-versus-feasible-mass witnesses: C10 base horizon
+  mass `1` (both UE/US), `Z=5/6`, `Q=1`; C11 `1` vs `Z=1/2`, `Q=1`; C12 `1`
+  vs `Z_UE=2/3`, `Z_US=3/4`, `Q=1`; C13 `1` vs `Z=1/3`, `Q=2/3`; C14 dead-end
+  control base horizon=`Z=Q=1/2` (budget non-binding). With `rho_UE=prod_t |E_t|/|A_t|`, `rho_site=prod_t |S_t|/|S_A,t|`,
   `rho_within=prod_t |E_{e_t,t}|/|A_{e_t,t}|`, `rho_US=rho_site*rho_within`,
   the exact identities are `q_UE=P^raw_UE*rho_UE`, `q_US=P^raw_US*rho_US` and
   `q^norm_L=P^cond_L*rho_L*(Z_L/Q_L)`; raw sequential equals conditioned iff
@@ -225,7 +241,9 @@ matches `e3_core` (`aa`/`bb` disabled, `r>=1`), and the Python witness
   `{1/3,1/3,1/6,1/6}`, raw US `{1/4,1/8,1/16,1/16}`, normalized/conditioned US
   `{1/2,1/4,1/8,1/8}`. On a raw-`1/6` word `q_UE=1/6=(1/6)*1` and
   `q^norm_UE=1/3=(1/3)*1*(1/2)/(1/2)`; mixing `q_raw=P^cond*rho` would falsely
-  assert `1/6=1/3`. Fixed-horizon `P_UE`/`P_US` goal/hit probabilities and TV
+  assert `1/6=1/3`. The compact `horizon_vs_feasible_mass_distinction` JSON
+  block records the executable C10-C14 horizon/Z/Q witnesses. Fixed-horizon
+  `P_UE`/`P_US` goal/hit probabilities and TV
   are normalized by completion mass `Q`, with raw masses and `Q` reported
   separately (`P_UE_goal_raw`, `P_US_goal_raw`, `P_UE_hit_raw`,
   `P_US_hit_raw`, `completion_mass_Q_UE`, `completion_mass_Q_US`,
@@ -243,11 +261,13 @@ matches `e3_core` (`aa`/`bb` disabled, `r>=1`), and the Python witness
   independence failures (`16`/`16` at L5). Round3Lean's one-shot bit-setting
   model matches `e3_core` (`aa`/`bb` disabled, `r>=1`), compiles rc0 with
   standard axioms only, and the Python witness `ab`,`ba` is legal in all
-  variants. E3 verified 16 tests, `check_e3` 803/0, data sha `ceb0ae4b…`,
-  E3_README sha `9402aa76…`, canonical run_study no-runtime JSON sha
-  `821ce652…`; `E3_MANIFEST.json` matches 6/6 current artifact hashes (manifest
-  sha `2c601a4a…`). The Round-2 E3 note remains the earlier historical short
-  summary (sha `4e0b184d…`; no C10-C14/four-convention wording).
+  variants. E3 verified 17 tests, `check_e3` 818/0, data sha `22f3ddf4…`
+  (770,226 bytes), E3_README sha `e2b27436…` (80,319 bytes), e3_core sha
+  `2979148b…`, run_study sha `6f21fbb8…`, check_e3 sha `ffc0eea7…`, test_e3 sha
+  `e6433835…`; `E3_MANIFEST.json` refreshed and matches 6/6 current artifact
+  hashes plus historical Round2 note hash `4e0b184d…` (manifest sha
+  `f46dbb94…`). The Round-2 E3 note remains the earlier historical short
+  summary (sha `4e0b184d…`, 245 words; no C10-C14/four-convention wording).
   E6 gives UE/US/UH separations with corrected ordering `q_UH < q_US < q_UE`
   everywhere (`W_tri`: `q_UH=3/5 < q_US=5/8 < q_UE=2/3`; forcing costs
   `log2(3/2) (UE) < log2(8/5) (US) < log2(5/3) (UH)`; `W_site` reverses to
@@ -275,8 +295,18 @@ matches `e3_core` (`aa`/`bb` disabled, `r>=1`), and the Python witness
   `beta=3,gamma=2,omega=0,delta_A=delta_B=1`, Jacobian `[[-4,4],[3,-3]]`,
   trace `-7`, det `0`, eigenvalues `0,-7`), whereas strictly negative
   `lambda*` has one positive eigenvalue; all finite chains absorb a.s.,
-  uniqueness is numeric, and no infinite-volume theorem is claimed. F6
-  separates event-indexed survival `FT_ev` (`P(T>h)>0` for every finite event
+  uniqueness is numeric, and no infinite-volume theorem is claimed. F6's
+  L0-L5 definition texts separate event-indexed integer horizons `h>=1` from
+  continuous-time real horizons `t>0` (L1 excludes `h=0`/`t=0` as vacuous):
+  L0 finite-N absorption; L1 fixed-horizon limit exists and is positive (strong
+  form 1); L2 growing-horizon metastability requires limit 1 and may use
+  N-dependent initial laws, while a positive-probability diagonal limit `p`
+  with `0<p<1` (or `limsup<=p<1`) is explicitly **not** L2; L3 infinite-volume
+  survival (event-indexed only where a jump chain exists); L4 local persistence
+  in the limit; L5 iterated-limit asymmetry. From the single seed the interval
+  colony at `lambda=2` fails L2 in both forms (first-event death `1/5` for
+  every `N>1`, `P_N(T>h)<=4/5`, coupling `limsup_N P_N(tau_N>t_N)<=p_1=2/3<1`).
+  F6 separates event-indexed survival `FT_ev` (`P(T>h)>0` for every finite event
   horizon) from holding-time positivity `FT_ct` (`P(tau>t)>0` for every finite
   `t`): the two-state chain has `T=1` exactly (FT_ev fails) yet
   `tau~Exp(q_1)=Exp(1)` gives `P(tau>t)=e^{-t}>0` for every finite `t` (FT_ct
@@ -290,8 +320,15 @@ matches `e3_core` (`aa`/`bb` disabled, `r>=1`), and the Python witness
   The finite-capacity `N`-site full-occupancy family is separate: finite total
   rate `N`, jump chain exists, `T_N=N` deterministically (`P(T_N>h)=1` for
   `h<N`, `0` for `h>=N`, `P(T_N=∞)=0`), `P(tau_N>ln2)=1-2^{-N}`,
-  `E[tau_N]=H_N`; it realizes continuous-time `(L2)->1` separately, with no
-  event-indexed infinite-system limit claimed. Preserved: maximum simultaneous
+  `E[tau_N]=H_N`. This family realizes continuous-time L2->1 separately via
+  the explicit rational sequence `N_m=m^2`, `t_m=log m`:
+  `P(tau_{N_m}>t_m)=1-(1-1/m)^{m^2}->1` with exact bound
+  `0<=(1-1/m)^{m^2}<=2^{-m}->0`, alongside its deterministic `T_N=N` (so L0
+  holds and event-indexed L2 holds trivially via `h_N=N-1`); it is a
+  different model/initial law from the single-seed interval colony, and no
+  event-indexed infinite-system limit is claimed. The new rational
+  `persistence_definition_witnesses` L0-L5 block in `results.json` records
+  these witnesses. Preserved: maximum simultaneous
   occupancy `K` (`P(K>=m)=u_m`, `E[K]=2` at `lambda=1/2`) vs ever-active
   recruited range `L` (`L>=K`, strict possible; tails
   `1,1/2,3/10,41/230,697/6670,...`, first-five sum `302/145>2`, certified
@@ -299,15 +336,19 @@ matches `e3_core` (`aa`/`bb` disabled, `r>=1`), and the Python witness
   tail certificate and independent ordered slack-state checker); general
   initial-occupancy formulas `E_k[tau]=(k+1)/(2(1-lambda))`,
   `E_k[events]=[k(1+lambda)+2lambda]/(1-lambda)` for `lambda<1` (at
-  `lambda=1/2`, `k=2` gives `E_tau=3`, `E_events=8`); strict single-seed
-  `(L2)->1` refuted at `lambda=2` (first-event death `1/5` for every `N>1`,
-  `P_N(T>h)<=4/5`; coupling `N-1` recruitments, Poisson rate `<=2*lambda`,
+  `lambda=1/2`, `k=2` gives `E_tau=3`, `E_events=8`); strict single-seed L2
+  refuted in both event-indexed and continuous-time forms at `lambda=2`
+  (first-event death `1/5` for every `N>1`, `P_N(T>h)<=4/5`; coupling `N-1`
+  recruitments, Poisson rate `<=2*lambda`,
   `P(Poisson(2*lambda*t)>=N-1)->0`, `limsup_N P_N(tau_N>t_N)<=2/3<1`);
-  positive-probability diagonal survival, fixed-horizon positive limits,
+  positive-probability diagonal survival (limit `2/3`; explicitly NOT L2),
+  fixed-horizon positive limits,
   conditioning and noncommuting iterated limits (`2/3` vs `0`); two-state
   jump-chain returns exactly `2` events vs continuous
-  `1/(pi_i q_i)=(1+epsilon)/epsilon`. F6 verified 13 tests, `check_f6` 543/0,
-  13 tamper probes; results sha `bd14e152…`; note sha `0059f266…`. F7 gives
+  `1/(pi_i q_i)=(1+epsilon)/epsilon`. F6 verified 17 tests, `check_f6` 788/0,
+  18 tamper probes; results sha `83db94bd…`; note sha `bdc88254…`; f6_core sha
+  `308fe992…`; f6_study sha `1765f236…`; check_f6 sha `f8778b9e…`; test_f6 sha
+  `5e5f4e52…`. F7 gives
   the finite topology/quenched-disorder robustness map.
 - **Foundations (H3, H4).** Reservoir–closure rewriting (trap/siphon/invariant,
   609 checks/18 worlds) and transformation-semigroup foundation (648 checks)
@@ -327,7 +368,11 @@ matches `e3_core` (`aa`/`bb` disabled, `r>=1`), and the Python witness
   worktree results sha `325e6fd2…`, committed correction baseline `1ae988a5…`);
   E3 README/core/data/check/test corrected with the four fixed-horizon
   probability conventions (`P^raw_L`/`Z_L`, `P^cond_L=P^raw_L/Z_L`, raw
-  sequential `q_L`/`Q_L`, normalized `q^norm_L=q_L/Q_L`; identities
+  sequential `q_L`/`Q_L`, normalized `q^norm_L=q_L/Q_L`; `Z_L` is the
+  feasible-slice unrestricted mass — reaches horizon within budget at every
+  prefix, not bare horizon completion and not `Q_L`; `Q_L` is the budgeted
+  sequential completion mass; new `horizon_vs_feasible_mass_distinction` JSON
+  block records C10-C14 horizon/Z/Q witnesses; identities
   `q_L=P^raw_L*rho_L`, `q^norm_L=P^cond_L*rho_L*(Z_L/Q_L)`; local clocks only
   raw up to horizon/early stopping, conditioning on `Q_L`/`Z_L` is global
   post-selection), Counterexamples 1/6 vs 1/5, 1/2 vs 1/2, site branching
@@ -344,12 +389,15 @@ matches `e3_core` (`aa`/`bb` disabled, `r>=1`), and the Python witness
   `raw_prefix_product_upper_bound_holds_exact=false`), as are completion-mass
   normalization of fixed-horizon `P_UE`/`P_US` goal/hit/TV with raw masses and
   `Q` separate, and baseline-only static-footprint soundness (`0` failures;
-  priority growth-L6 `32` path6/`40` cycle6 failures). E3 verified 16 tests,
-  `check_e3` 803/0, data sha `ceb0ae4b…`, E3_README sha `9402aa76…`, canonical
-  run_study no-runtime JSON sha `821ce652…`; `E3_MANIFEST.json` matches 6/6
-  current artifact hashes (manifest sha `2c601a4a…`). The Round-2 E3 note
-  remains the earlier historical short summary (sha `4e0b184d…`; no
-  C10-C14/four-convention wording). E6 corrected scheduler ordering and
+  priority growth-L6 `32` path6/`40` cycle6 failures). E3 verified 17 tests,
+  `check_e3` 818/0, data sha `22f3ddf4…` (770,226 bytes), E3_README sha
+  `e2b27436…` (80,319 bytes), e3_core sha `2979148b…`, run_study sha
+  `6f21fbb8…`, check_e3 sha `ffc0eea7…`, test_e3 sha `e6433835…`;
+  `E3_MANIFEST.json` refreshed and matches 6/6 current artifact hashes plus
+  historical Round2 note hash `4e0b184d…` (manifest sha `f46dbb94…`). The
+  Round-2 E3 note remains the earlier historical short summary (sha
+  `4e0b184d…`, 245 words; no C10-C14/four-convention wording). E6 corrected
+  scheduler ordering and
   `W_flag` five-state memory accounting are recorded above (12 tests,
   `check_e6` 397/0, 6/6 manifest hashes). G2 code verified without note
   (13 tests, verify 343/0).

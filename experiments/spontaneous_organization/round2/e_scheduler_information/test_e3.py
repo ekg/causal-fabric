@@ -626,6 +626,122 @@ def test_selection_sandwich_exact_and_hit_warning():
     assert hm["path_LB1_full_L6"] == 0 and hm["cycle_LB1_full_L6"] == 0
 
 
+def test_horizon_probability_vs_feasible_slice_mass_and_budgeted_completion():
+    # C10: the unrestricted base reaches horizon L=2 on every branch (raw
+    # horizon mass 1), yet feasible-slice Z=5/6 and budgeted completion Q=1.
+    base10 = make_four_event_budget_world()
+    base10_recs = legal_words_with_data(base10, FOUR_EVENT_HORIZON)
+    base10_h_ue = sum(
+        (pu for _w, _s, pu, _ps, _pr in base10_recs), Fraction(0)
+    )
+    base10_h_us = sum(
+        (ps for _w, _s, _pu, ps, _pr in base10_recs), Fraction(0)
+    )
+    budget10 = GlobalBudgetWorld(
+        base10, FOUR_EVENT_BUDGET, FOUR_EVENT_BUDGET_COSTS
+    )
+    budget10_recs = legal_words_with_data(budget10, FOUR_EVENT_HORIZON)
+    q10_ue = sum(
+        (pu for _w, _s, pu, _ps, _pr in budget10_recs), Fraction(0)
+    )
+    q10_us = sum(
+        (ps for _w, _s, _pu, ps, _pr in budget10_recs), Fraction(0)
+    )
+    feasible10 = [
+        r
+        for r in base10_recs
+        if sum(FOUR_EVENT_BUDGET_COSTS[a] for a in r[0]) <= FOUR_EVENT_BUDGET
+    ]
+    z10_ue = sum((r[2] for r in feasible10), Fraction(0))
+    z10_us = sum((r[3] for r in feasible10), Fraction(0))
+    assert base10_h_ue == base10_h_us == Fraction(1)
+    assert z10_ue == z10_us == Fraction(5, 6)
+    assert q10_ue == q10_us == Fraction(1)
+    assert base10_h_ue != z10_ue and q10_ue != z10_ue
+    assert len(base10_recs) == 12 and len(feasible10) == 10
+
+    # C13: base horizon mass 1, feasible-slice Z=1/3, budgeted completion Q=2/3.
+    base13 = make_early_termination_budget_world()
+    base13_recs = legal_words_with_data(base13, EARLY_TERMINATION_HORIZON)
+    base13_h_ue = sum(
+        (pu for _w, _s, pu, _ps, _pr in base13_recs), Fraction(0)
+    )
+    base13_h_us = sum(
+        (ps for _w, _s, _pu, ps, _pr in base13_recs), Fraction(0)
+    )
+    budget13 = GlobalBudgetWorld(
+        base13, EARLY_TERMINATION_BUDGET, EARLY_TERMINATION_BUDGET_COSTS
+    )
+    budget13_recs = legal_words_with_data(
+        budget13, EARLY_TERMINATION_HORIZON
+    )
+    q13_ue = sum(
+        (pu for _w, _s, pu, _ps, _pr in budget13_recs), Fraction(0)
+    )
+    q13_us = sum(
+        (ps for _w, _s, _pu, ps, _pr in budget13_recs), Fraction(0)
+    )
+    feasible13 = [
+        r
+        for r in base13_recs
+        if sum(EARLY_TERMINATION_BUDGET_COSTS[a] for a in r[0])
+        <= EARLY_TERMINATION_BUDGET
+    ]
+    z13_ue = sum((r[2] for r in feasible13), Fraction(0))
+    z13_us = sum((r[3] for r in feasible13), Fraction(0))
+    assert base13_h_ue == base13_h_us == Fraction(1)
+    assert z13_ue == z13_us == Fraction(1, 3)
+    assert q13_ue == q13_us == Fraction(2, 3)
+    assert q13_ue != z13_ue and base13_h_ue != z13_ue
+    assert len(base13_recs) == 6 and len(feasible13) == 2
+
+    # C14 boundary control: dead ends reduce the unrestricted horizon mass to
+    # 1/2 and budget 5 never binds, so horizon mass = Z = Q = 1/2.
+    base14 = make_restricted_path6_world()
+    base14_recs = legal_words_with_data(base14, RESTRICTED_PATH6_HORIZON)
+    budget14 = GlobalBudgetWorld(base14, RESTRICTED_PATH6_BUDGET)
+    budget14_recs = legal_words_with_data(
+        budget14, RESTRICTED_PATH6_HORIZON
+    )
+    base14_h_ue = sum(
+        (pu for _w, _s, pu, _ps, _pr in base14_recs), Fraction(0)
+    )
+    q14_ue = sum(
+        (pu for _w, _s, pu, _ps, _pr in budget14_recs), Fraction(0)
+    )
+    assert base14_h_ue == q14_ue == Fraction(1, 2)
+
+    # Recorded compact witness block agrees with executable recomputation.
+    hv = RESULTS["horizon_vs_feasible_mass_distinction"]["witnesses"]
+    assert hv["C10"]["unrestricted_horizon_mass_UE"] == str(base10_h_ue)
+    assert hv["C10"]["unrestricted_horizon_mass_US"] == str(base10_h_us)
+    assert hv["C10"]["feasible_slice_mass_Z_UE"] == str(z10_ue)
+    assert hv["C10"]["feasible_slice_mass_Z_US"] == str(z10_us)
+    assert hv["C10"]["budgeted_completion_mass_Q_UE"] == str(q10_ue)
+    assert hv["C10"]["budgeted_completion_mass_Q_US"] == str(q10_us)
+    assert hv["C10"]["horizon_mass_differs_from_Z_UE"] is True
+    assert hv["C10"]["Q_differs_from_Z_UE"] is True
+    assert hv["C13"]["unrestricted_horizon_mass_UE"] == str(base13_h_ue)
+    assert hv["C13"]["feasible_slice_mass_Z_UE"] == str(z13_ue)
+    assert hv["C13"]["budgeted_completion_mass_Q_UE"] == str(q13_ue)
+    assert hv["C13"]["horizon_mass_differs_from_Z_UE"] is True
+    assert hv["C13"]["Q_differs_from_Z_UE"] is True
+    assert hv["C14"]["unrestricted_horizon_mass_UE"] == "1/2"
+    assert hv["C14"]["horizon_mass_differs_from_Z_UE"] is False
+    assert hv["C14"]["Q_differs_from_Z_UE"] is False
+
+    # The law-conventions artifact states the within-budget horizon meaning and
+    # distinguishes conditioning on Q from conditioning on Z.
+    z_law = RESULTS["law_conventions"]["feasible_slice_mass_Z"]
+    assert "reaches horizon L AND stays within budget" in z_law
+    assert "not the bare horizon-reaching probability" in z_law
+    assert "need not be equal" in z_law
+    local_clock = RESULTS["law_conventions"]["local_clock_scope"]
+    assert "conditioning on completion/horizon Q or on Z" not in local_clock
+    assert "conditioning budgeted sequential completion" in local_clock
+    assert "conditioning unrestricted feasible-slice" in local_clock
+
+
 def test_no_undocumented_float_in_results():
     def walk(obj, path="$"):
         if isinstance(obj, dict):

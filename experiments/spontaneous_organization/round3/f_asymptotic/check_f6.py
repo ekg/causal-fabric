@@ -9,7 +9,7 @@ import json
 import sys
 from fractions import Fraction
 from pathlib import Path
-from typing import Dict, List, Sequence, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -523,6 +523,414 @@ def harmonic_number(N: int) -> Fraction:
     return sum((Fraction(1, k) for k in range(1, N + 1)), Fraction(0))
 
 
+# --------------------------- persistence-definition witnesses ----------------
+
+def interval_event_survival_independent(lam: Fraction, cap: Optional[int],
+                                        horizon: int) -> List[Fraction]:
+    """Independent exact DP for P(T>h), h=0..horizon, from k=1.
+
+    Does not call f6_core; uses the declared rates directly.
+    """
+    dist: Dict[int, Fraction] = {1: Fraction(1)}
+    alive = [Fraction(1)]
+    for _ in range(horizon):
+        nxt: Dict[int, Fraction] = {}
+        for k, prob in dist.items():
+            if k <= 0 or prob == 0:
+                continue
+            b = Fraction(0) if (cap is not None and k == cap) else 2 * lam
+            d = Fraction(1) if k == 1 else Fraction(2)
+            tot = b + d
+            if b > 0:
+                nxt[k + 1] = nxt.get(k + 1, Fraction(0)) + prob * b / tot
+            if k - 1 >= 1:
+                nxt[k - 1] = nxt.get(k - 1, Fraction(0)) + prob * d / tot
+        dist = nxt
+        alive.append(sum(dist.values(), Fraction(0)))
+    return alive
+
+
+def interval_survival_p1_independent(lam: Fraction, K: int = 20) -> Fraction:
+    """Independent scale-sum computation of P_1(survive forever), lam>1."""
+    if lam <= 1:
+        return Fraction(0)
+    rho = [Fraction(1)]
+    for i in range(1, K + 1):
+        d = Fraction(1) if i == 1 else Fraction(2)
+        b = 2 * lam
+        rho.append(rho[-1] * d / b)
+    ratio = Fraction(1) / lam
+    partial = sum(rho[1:], Fraction(0))
+    tail = rho[K] * ratio / (1 - ratio)
+    S = partial + tail
+    return Fraction(1) / (1 + S)
+
+
+def validate_persistence_definitions(defs: Dict[str, object]) -> List[str]:
+    """Validate canonical L0-L5 definition content and horizon restrictions."""
+    errs: List[str] = []
+    keys = ["L0", "L1", "L2", "L3", "L4", "L5"]
+    for key in keys:
+        if not isinstance(defs.get(key), str) or not defs.get(key):
+            errs.append(f"missing persistence definition {key}")
+    l1 = str(defs.get("L1", ""))
+    l2 = str(defs.get("L2", ""))
+    l3 = str(defs.get("L3", ""))
+    l4 = str(defs.get("L4", ""))
+    l5 = str(defs.get("L5", ""))
+    l0 = str(defs.get("L0", ""))
+    checks = {
+        "L0_finite_N_absorption": "finite-N absorption" in l0 and "for every finite N" in l0,
+        "L1_fixed_horizon": "fixed-horizon persistence" in l1,
+        "L1_h_ge_1": "h>=1" in l1,
+        "L1_t_gt_0": "t>0" in l1,
+        "L1_positive": "positive" in l1,
+        "L2_growing_horizon": "growing-horizon persistence" in l2,
+        "L2_initial_law_may_depend_on_N": "may depend on N" in l2,
+        "L2_limit_must_be_1": "The limit must be 1" in l2,
+        "L2_diagonal_p_lt_1_not_L2": "NOT L2" in l2,
+        "L3_infinite_volume_survival": "infinite-volume survival" in l3,
+        "L3_no_first_jump": "no first jump" in l3,
+        "L3_event_indexed_undefined": "undefined" in l3,
+        "L4_local_persistence": "local persistence" in l4,
+        "L4_limsup_and_fixed_site": "limsup" in l4 and "fixed site" in l4,
+        "L5_iterated_limit_asymmetry": "iterated-limit asymmetry" in l5 and "p>0" in l5,
+    }
+    for name, ok in checks.items():
+        if not ok:
+            errs.append(f"persistence definition check failed: {name}")
+    return errs
+
+
+def validate_l2_single_seed_refutation(rec: Dict[str, object]) -> List[str]:
+    """Reject any record calling the positive-probability diagonal result L2."""
+    errs: List[str] = []
+    expected_p1 = str(Fraction(2, 3))
+    if rec.get("lam") != "2":
+        errs.append("single-seed L2 refutation lam must be 2")
+    if rec.get("p1") != expected_p1:
+        errs.append("single-seed L2 refutation p1 must equal 2/3")
+    if rec.get("first_event_death_probability_N_gt_1") != "1/5":
+        errs.append("single-seed first-event death must be 1/5 for N>1")
+    if rec.get("first_event_survival_at_h1") != "4/5":
+        errs.append("single-seed first-event survival must be 4/5")
+    if rec.get("P_N_T_gt_h_upper_bound_for_h_ge_1_and_N_gt_1") != "4/5":
+        errs.append("single-seed event-indexed upper bound must be 4/5")
+    if rec.get("coupling_limsup_bound") != expected_p1:
+        errs.append("single-seed coupling limsup bound must be 2/3")
+    if rec.get("limsup_bound_strictly_below_1") is not True:
+        errs.append("single-seed limsup bound must be strictly below 1")
+    if rec.get("diagonal_positive_probability_limit") != expected_p1:
+        errs.append("single-seed diagonal limit must be 2/3")
+    if rec.get("diagonal_limit_equals_1") is not False:
+        errs.append("single-seed diagonal limit must not be stated as 1")
+    if rec.get("diagonal_is_L2") is not False:
+        errs.append("positive-probability diagonal p<1 misstated as L2")
+    if rec.get("L2_satisfied") is not False:
+        errs.append("single-seed L2->1 misstated as satisfied")
+    return errs
+
+
+def validate_l2_death_only_witness(rec: Dict[str, object]) -> List[str]:
+    """Validate the explicit rational death-only full-occupancy L2 sequence."""
+    errs: List[str] = []
+    if rec.get("limit") != "1":
+        errs.append("death-only L2 witness limit must be 1")
+    if rec.get("L2_satisfied") is not True:
+        errs.append("death-only L2 witness must satisfy L2")
+    if rec.get("event_indexed_L2_satisfied") is not True:
+        errs.append("death-only event-indexed L2 witness must be true")
+    if "N-1" not in str(rec.get("event_indexed_witness_horizon", "")):
+        errs.append("death-only event-indexed L2 witness horizon must use N-1")
+    rows = rec.get("rows")
+    if not isinstance(rows, list) or not rows:
+        errs.append("death-only L2 witness rows missing")
+        return errs
+    for row in rows:
+        m = int(row["m"])
+        N = int(row["N_m"])
+        if N != m * m:
+            errs.append(f"death-only L2 N_m mismatch m={m}")
+        residual = Fraction(m - 1, m) ** N
+        if row.get("P_tau_Nm_gt_t_m") != str(Fraction(1) - residual):
+            errs.append(f"death-only L2 probability mismatch m={m}")
+        if row.get("residual_all_dead_by_t_m") != str(residual):
+            errs.append(f"death-only L2 residual mismatch m={m}")
+        if row.get("residual_le_bound") is not True:
+            errs.append(f"death-only L2 residual bound flag false m={m}")
+        if residual > Fraction(1, 2 ** m):
+            errs.append(f"death-only L2 residual bound violated m={m}")
+    return errs
+
+
+def check_persistence_definition_witnesses(errors: List[str],
+                                           r: Optional[Dict[str, object]]) -> int:
+    """Independent checks of L0-L5 witness computations and stored records."""
+    n = 0
+    lam = Fraction(2)
+
+    # L0: independent finite-capacity absorption solves for several lam/N.
+    for lam_x in [Fraction(1, 2), Fraction(1), Fraction(3, 2), Fraction(2)]:
+        for N in range(1, 5):
+            hp = finite_absorption_direct(lam_x, N)
+            if any(h != 1 for h in hp):
+                errors.append(f"L0 finite absorption not 1 lam={lam_x} N={N}")
+            n += 1
+
+    # L1 death-only: P(tau_N>log2)=1-2^{-N} is strictly increasing to 1.
+    prev = Fraction(0)
+    for N in [1, 2, 4, 8, 16]:
+        p = Fraction(1) - Fraction(1, 2 ** N)
+        if not (prev < p < 1):
+            errors.append(f"L1 death-only probability not increasing below 1 N={N}")
+        prev = p
+        n += 1
+
+    # L1 interval: independent DP equality for N>=h+1 and positivity for h>=1.
+    inf_vals = interval_event_survival_independent(lam, None, 12)
+    for h in range(1, 13):
+        for Ncap in (h + 1, h + 2, h + 3):
+            cap_val = interval_event_survival_independent(lam, Ncap, h)[h]
+            if cap_val != inf_vals[h]:
+                errors.append(f"L1 interval cap/infinite equality fail h={h} N={Ncap}")
+            n += 1
+        if not (inf_vals[h] > 0):
+            errors.append(f"L1 interval fixed-horizon positivity fail h={h}")
+        n += 1
+    if inf_vals[1] != Fraction(4, 5):
+        errors.append("L1 interval first-event survival should be 4/5")
+    n += 1
+
+    # L2 death-only explicit rational sequence m=2..8 and bound ->1.
+    probs: List[Fraction] = []
+    for m in range(2, 9):
+        N = m * m
+        residual = Fraction(m - 1, m) ** N
+        prob = Fraction(1) - residual
+        bound = Fraction(1, 2 ** m)
+        if residual > bound:
+            errors.append(f"L2 death-only residual bound violated m={m}")
+        if not (0 < prob < 1):
+            errors.append(f"L2 death-only probability not in (0,1) m={m}")
+        probs.append(prob)
+        n += 2
+    if not all(probs[i] < probs[i + 1] for i in range(len(probs) - 1)):
+        errors.append("L2 death-only probabilities not strictly increasing")
+    if not probs[-1] > Fraction(99, 100):
+        errors.append("L2 death-only m=8 probability should exceed 99/100")
+    n += 2
+    # Exact Bernoulli-bound verification for the general residual bound:
+    # (m/(m-1))^(m-1) >= 2 => (1-1/m)^m <= 1/2 => (1-1/m)^(m^2) <= 2^-m.
+    for m in range(2, 21):
+        if not (Fraction(m, m - 1) ** (m - 1) >= 2):
+            errors.append(f"L2 Bernoulli step failed m={m}")
+        if not (Fraction(m - 1, m) ** m <= Fraction(1, 2)):
+            errors.append(f"L2 (1-1/m)^m <= 1/2 failed m={m}")
+        if not (Fraction(m - 1, m) ** (m * m) <= Fraction(1, 2 ** m)):
+            errors.append(f"L2 (1-1/m)^(m^2) <= 2^-m failed m={m}")
+        n += 1
+
+    # L2 single-seed refutation: p1=2/3, first-event death 1/5, P_N(T>h)<=4/5.
+    p1_ind = interval_survival_p1_independent(lam)
+    if p1_ind != Fraction(2, 3):
+        errors.append(f"independent p1 at lam=2 should be 2/3, got {p1_ind}")
+    n += 1
+    if Fraction(1) / (2 * lam + 1) != Fraction(1, 5):
+        errors.append("single-seed first-event death probability should be 1/5")
+    n += 1
+    for N in range(2, 7):
+        vals = interval_event_survival_independent(lam, N, 4)
+        for h in range(1, 5):
+            if not (vals[h] <= Fraction(4, 5)):
+                errors.append(f"single-seed P_N(T>h) exceeds 4/5 N={N} h={h}")
+            n += 1
+    if not (p1_ind < 1):
+        errors.append("single-seed limsup bound must be <1")
+    n += 1
+
+    # L3: interval infinite survival and death-only continuous-time window decay.
+    if interval_survival_p1_independent(lam) != Fraction(2, 3):
+        errors.append("L3 interval independent p1 mismatch")
+    n += 1
+    prev = Fraction(1)
+    for w in [1, 2, 4, 8, 16, 32]:
+        val = Fraction(1, 2 ** w)
+        if not (0 < val <= prev):
+            errors.append(f"L3 death-only finite-window probability not decaying w={w}")
+        prev = val
+        n += 1
+
+    # L4: death-only fixed-site active probability at t=log m is exactly 1/m -> 0.
+    prev = Fraction(1)
+    for m in range(2, 9):
+        val = Fraction(1, m)
+        if not (0 < val < prev):
+            errors.append(f"L4 site active probability not decaying m={m}")
+        prev = val
+        n += 1
+
+    # L5: noncommutation values p=2/3>0 and reverse limit 0.
+    if not (p1_ind > 0):
+        errors.append("L5 outer limit must be positive")
+    n += 1
+
+    if r is None:
+        errors.append("results missing for persistence_definition_witnesses")
+        return n
+    w = r.get("persistence_definition_witnesses")
+    if not isinstance(w, dict):
+        errors.append("results missing persistence_definition_witnesses")
+        return n
+    defs = w.get("definitions", {})
+    if not isinstance(defs, dict):
+        errors.append("persistence_definition_witnesses definitions missing")
+        defs = {}
+    for msg in validate_persistence_definitions(defs):
+        errors.append(f"stored definitions: {msg}")
+    n += 1
+
+    # Stored L0
+    l0 = w.get("L0", {})
+    l0i = l0.get("interval_finite_capacity", {})
+    if l0i.get("all_absorb_a_s") is not True:
+        errors.append("stored L0 interval all_absorb_a_s not true")
+    for Nstr, vals in l0i.get("absorption_probabilities_by_N", {}).items():
+        if any(Fraction(v) != 1 for v in vals):
+            errors.append(f"stored L0 interval absorption not 1 N={Nstr}")
+        n += 1
+    l0d = l0.get("death_only_finite_capacity", {})
+    if l0d.get("T_N_equals_N_deterministic") is not True:
+        errors.append("stored L0 death-only T_N=N flag not true")
+    for Nstr, tval in l0d.get("event_indexed_T_N", {}).items():
+        if tval != Nstr:
+            errors.append(f"stored L0 death-only T_N mismatch N={Nstr}")
+        n += 1
+
+    # Stored L1
+    l1 = w.get("L1", {})
+    l1d = l1.get("death_only_full_occupancy_fixed_t_log2", {})
+    if l1d.get("limit_N_to_inf") != "1" or l1d.get("strong_form_equals_1") is not True:
+        errors.append("stored L1 death-only strong limit/flag mismatch")
+    for Nstr, val in l1d.get("P_tau_N_gt_log2_by_N", {}).items():
+        N = int(Nstr)
+        if val != str(Fraction(1) - Fraction(1, 2 ** N)):
+            errors.append(f"stored L1 death-only probability mismatch N={Nstr}")
+        n += 1
+    l1i = l1.get("interval_single_seed_event_indexed", {})
+    if l1i.get("P_N_equals_P_inf_for_N_ge_h_plus_1") is not True:
+        errors.append("stored L1 interval equality flag not true")
+    if l1i.get("all_fixed_horizon_limits_positive") is not True:
+        errors.append("stored L1 interval positivity flag not true")
+    if l1i.get("strong_form_limit_equals_1") is not False:
+        errors.append("stored L1 interval strong form must be false")
+    l1rows = l1i.get("rows", [])
+    if len(l1rows) != 12:
+        errors.append("stored L1 interval rows malformed")
+    for row in l1rows:
+        h = int(row["h"])
+        if row.get("P_inf_T_gt_h") != str(inf_vals[h]):
+            errors.append(f"stored L1 interval P_inf mismatch h={h}")
+        if row.get("exact_equal") is not True:
+            errors.append(f"stored L1 interval equality flag h={h}")
+        cap_map = row.get("P_cap_N_ge_h_plus_1_T_gt_h", {})
+        for Ncap in (h + 1, h + 2, h + 3):
+            if cap_map.get(str(Ncap)) != str(inf_vals[h]):
+                errors.append(f"stored L1 interval cap value mismatch h={h} N={Ncap}")
+            n += 1
+        if row.get("verified_N_values") != [h + 1, h + 2, h + 3]:
+            errors.append(f"stored L1 interval verified N list mismatch h={h}")
+        n += 1
+    if l1i.get("h1_limit") != "4/5":
+        errors.append("stored L1 interval h=1 limit should be 4/5")
+    n += 1
+
+    # Stored L2
+    l2 = w.get("L2", {})
+    l2d = l2.get("realizing_sequence_death_only_full_occupancy", {})
+    for msg in validate_l2_death_only_witness(l2d):
+        errors.append(f"stored L2 death-only: {msg}")
+    l2rows = l2d.get("rows", [])
+    if [int(row.get("m", -1)) for row in l2rows] != list(range(2, 9)):
+        errors.append("stored L2 death-only m_values malformed")
+    for row in l2rows:
+        m = int(row["m"])
+        N = m * m
+        residual = Fraction(m - 1, m) ** N
+        if row.get("P_tau_Nm_gt_t_m") != str(Fraction(1) - residual):
+            errors.append(f"stored L2 death-only P mismatch m={m}")
+        if row.get("rigorous_residual_bound_2_to_minus_m") != str(Fraction(1, 2 ** m)):
+            errors.append(f"stored L2 death-only bound mismatch m={m}")
+        n += 2
+    if l2d.get("L2_satisfied") is not True or l2d.get("limit") != "1":
+        errors.append("stored L2 death-only witness must satisfy L2 with limit 1")
+    if l2d.get("event_indexed_L2_satisfied") is not True:
+        errors.append("stored L2 death-only event-indexed L2 flag not true")
+    n += 2
+    l2s = l2.get("single_seed_interval_refutation", {})
+    for msg in validate_l2_single_seed_refutation(l2s):
+        errors.append(f"stored L2 single-seed: {msg}")
+    if l2s.get("p1") != str(p1_ind):
+        errors.append("stored L2 single-seed p1 mismatch")
+    n += 2
+
+    # Stored L3
+    l3 = w.get("L3", {})
+    l3i = l3.get("interval_infinite_line", {})
+    if l3i.get("P_T_inf_eq_inf") != str(p1_ind) or l3i.get("L3_satisfied") is not True:
+        errors.append("stored L3 interval record mismatch")
+    if l3i.get("event_indexed_jump_chain_defined") is not True:
+        errors.append("stored L3 interval jump chain flag mismatch")
+    n += 1
+    l3d = l3.get("death_only_infinite_full_occupancy", {})
+    if l3d.get("event_indexed_jump_chain_defined") is not False:
+        errors.append("stored L3 death-only jump chain must be undefined")
+    if l3d.get("event_indexed_extinction_time_T") != "undefined":
+        errors.append("stored L3 death-only T must be undefined")
+    if l3d.get("P_tau_gt_t_for_every_finite_t") != "1" or l3d.get("P_tau_eq_inf") != "1":
+        errors.append("stored L3 death-only continuous-time survival mismatch")
+    if l3d.get("continuous_time_L3_satisfied") is not True:
+        errors.append("stored L3 death-only continuous flag mismatch")
+    if l3d.get("event_indexed_L3_defined") is not False:
+        errors.append("stored L3 death-only event-indexed flag must be false")
+    for wkey, val in l3d.get("finite_window_all_dead_at_log2", {}).items():
+        if val != str(Fraction(1, 2 ** int(wkey))):
+            errors.append(f"stored L3 death-only window mismatch w={wkey}")
+        n += 1
+    n += 1
+
+    # Stored L4
+    l4 = w.get("L4", {}).get("death_only_fixed_site", {})
+    if l4.get("P_site_active_at_log2") != "1/2":
+        errors.append("stored L4 death-only site active at log2 must be 1/2")
+    for mstr, val in l4.get("P_site_active_at_log_m_by_m", {}).items():
+        if val != str(Fraction(1, int(mstr))):
+            errors.append(f"stored L4 site active probability mismatch m={mstr}")
+        n += 1
+    if l4.get("limit_t_to_inf") != "0":
+        errors.append("stored L4 limit must be 0")
+    if l4.get("local_persistence_holds") is not False:
+        errors.append("stored L4 local persistence flag must be false")
+    n += 1
+
+    # Stored L5 and consistency with noncommutation block
+    l5 = w.get("L5", {}).get("interval_capacity_lambda_2", {})
+    if l5.get("iterated_limit_values") != [str(p1_ind), "0"]:
+        errors.append("stored L5 iterated limit values mismatch")
+    if l5.get("outer_limit_h_or_t_to_inf") != str(p1_ind):
+        errors.append("stored L5 outer limit mismatch")
+    if l5.get("reverse_outer_limit_N_to_inf") != "0":
+        errors.append("stored L5 reverse outer limit mismatch")
+    if l5.get("noncommuting") is not True:
+        errors.append("stored L5 noncommuting flag not true")
+    nc = r.get("noncommutation", {}).get("iterated_limits", {})
+    if nc.get("lim_t_to_inf_lim_N_to_inf_P_N_T_gt_t") != str(p1_ind):
+        errors.append("noncommutation outer limit disagrees with L5 witness")
+    if nc.get("lim_N_to_inf_lim_t_to_inf_P_N_T_gt_t") != "0":
+        errors.append("noncommutation reverse limit disagrees with L5 witness")
+    n += 4
+    return n
+
+
 def validate_death_only_record(record: Dict[str, object]) -> List[str]:
     """Validate the infinite-rate death-only full-occupancy record.
 
@@ -667,6 +1075,39 @@ def run_tamper_probes(errors: List[str]) -> int:
     probes.append(("wrong_infinite_rate_finite_total_exit_rate",
                    len(validate_death_only_record(tampered2)) > 0))
 
+    # 14-16. persistence-definition tamper probes: misstating the positive-
+    # probability diagonal limit p1=2/3 as (L2), or claiming (L2)->1 for the
+    # single-seed interval colony at lambda=2.
+    ss = core.l2_single_seed_interval_refutation()
+    tampered3 = dict(ss)
+    tampered3["diagonal_is_L2"] = True
+    probes.append(("wrong_diagonal_p_lt_1_misstated_as_L2",
+                   len(validate_l2_single_seed_refutation(tampered3)) > 0))
+    tampered4 = dict(ss)
+    tampered4["L2_satisfied"] = True
+    tampered4["limsup_bound_strictly_below_1"] = False
+    probes.append(("wrong_single_seed_L2_to_1",
+                   len(validate_l2_single_seed_refutation(tampered4)) > 0))
+    tampered5 = dict(ss)
+    tampered5["diagonal_positive_probability_limit"] = "1"
+    tampered5["diagonal_limit_equals_1"] = True
+    probes.append(("wrong_diagonal_limit_one",
+                   len(validate_l2_single_seed_refutation(tampered5)) > 0))
+
+    # 17. death-only full-occupancy L2 witness with a non-1 limit.
+    dd = core.l2_death_only_full_occupancy_witness(list(range(2, 9)))
+    tampered6 = dict(dd)
+    tampered6["limit"] = "2/3"
+    probes.append(("wrong_death_only_L2_limit",
+                   len(validate_l2_death_only_witness(tampered6)) > 0))
+
+    # 18. definitions tampered so that L2 only requires a positive limit
+    # rather than limit 1 (the diagonal conflation).
+    defs = dict(core.PERSISTENCE_DEFINITIONS)
+    defs["L2"] = defs["L2"].replace("The limit must be 1.", "A positive limit suffices.")
+    probes.append(("wrong_L2_positive_limit_definition",
+                   len(validate_persistence_definitions(defs)) > 0))
+
     caught = sum(1 for _, detected in probes if detected)
     if caught != len(probes):
         errors.append(f"tamper probes not all caught: {caught}/{len(probes)}")
@@ -685,12 +1126,15 @@ def main() -> int:
     total += check_event_dp(errors)
     total += check_biased_walk(errors)
     total += check_death_only_scope(errors)
+
+    res_path = HERE / "results.json"
+    r_stored = json.loads(res_path.read_text()) if res_path.exists() else None
+    total += check_persistence_definition_witnesses(errors, r_stored)
     tamper = run_tamper_probes(errors)
 
     # Compare stored results.json key identities
-    res_path = HERE / "results.json"
     if res_path.exists():
-        r = json.loads(res_path.read_text())
+        r = r_stored
         # interval infinite p values and separated range/occupancy entries
         for row in r["interval_infinite"]:
             lam = Fraction(row["lam"])

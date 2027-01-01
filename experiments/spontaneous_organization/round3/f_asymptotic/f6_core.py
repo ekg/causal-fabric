@@ -65,6 +65,53 @@ from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 INF = "infinity"
 
+# Canonical persistence-in-limit definitions (L0-L5).  The F6 note section 1,
+# results.json and check_f6.py all use these same quantifier orders and horizon
+# restrictions.
+PERSISTENCE_DEFINITIONS = {
+    "L0": (
+        "finite-N absorption: for every finite N, P(T_N < infinity)=1 "
+        "(event-indexed; equivalently P(tau_N < infinity)=1 when the declared "
+        "continuous-time process exists)"
+    ),
+    "L1": (
+        "fixed-horizon persistence (nontrivial horizons only): event-indexed: "
+        "for every integer h>=1, lim_N P(T_N>h) exists and is positive (strong "
+        "form =1); continuous-time: for every real t>0, lim_N P(tau_N>t) exists "
+        "and is positive (strong form =1); h=0 and t=0 are excluded as vacuous"
+    ),
+    "L2": (
+        "growing-horizon persistence (metastability): the initial law of the "
+        "N-indexed family may depend on N; event-indexed form: there exist "
+        "integer h_N->infinity with P(T_N>h_N)->1; continuous-time form: there "
+        "exist real t_N->infinity with P(tau_N>t_N)->1. The limit must be 1. A "
+        "positive-probability diagonal growing-horizon limit P(...)->p with "
+        "0<p<1 (or limsup<=p<1) is NOT L2."
+    ),
+    "L3": (
+        "infinite-volume survival: for a limit with a well-defined event-indexed "
+        "jump chain (finite total exit rate at every occupied state), "
+        "P(T_inf=infinity)>0 (weak) or =1 (almost sure); for an "
+        "infinite-total-exit-rate limit with no first jump (death-only full "
+        "occupancy on Z), only continuous-time P(tau_inf=infinity)>0 (or =1) is "
+        "defined, and event-indexed T_inf and P(T_inf>h) are undefined."
+    ),
+    "L4": (
+        "local persistence in the limit: for a fixed site i, "
+        "limsup_{t->infinity} P_inf(i active at t)>0 (event-indexed analog when "
+        "an event index exists), or a nontrivial upper invariant law; failure "
+        "is lim_{t->infinity} P_inf(i active at t)=0 for every fixed site i even "
+        "when L3 holds globally."
+    ),
+    "L5": (
+        "iterated-limit asymmetry: lim_{t->infinity} lim_{N->infinity} "
+        "P(tau_N>t)=p>0 while lim_{N->infinity} lim_{t->infinity} "
+        "P(tau_N>t)=0 (continuous-time), and/or event-indexed "
+        "lim_{h->infinity} lim_{N->infinity} P(T_N>h)=p>0 while "
+        "lim_{N->infinity} lim_{h->infinity} P(T_N>h)=0."
+    ),
+}
+
 
 # ---------------------------------------------------------------------------
 # Exact linear algebra (small dense systems over Q)
@@ -970,4 +1017,147 @@ def death_only_finite_capacity_status(N: int, t: object = "log2") -> Dict[str, o
         "P_tau_le_log2": str(Fraction(1, 2 ** N)),
         "E_tau_harmonic": str(harmonic),
         "tau_finite_a_s": True,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Persistence-in-limit definition witnesses (L0-L5)
+# ---------------------------------------------------------------------------
+
+def death_only_full_capacity_log_horizon_probability(N: int, m: int) -> Fraction:
+    """Exact continuous-time P(tau_N > log m) for the N-site death-only family.
+
+    All N sites are active at time 0 with independent rate-1 death clocks.
+    For any real t>0, P(tau_N>t)=1-(1-e^{-t})^N.  At the rational log-time
+    t=log m the factor e^{-t}=1/m is rational, so the probability is the exact
+    rational 1-(1-1/m)^N.  N>=1, m>=1.
+    """
+    N = int(N)
+    m = int(m)
+    if N < 1 or m < 1:
+        raise ValueError("N >= 1 and m >= 1")
+    return Fraction(1) - Fraction(m - 1, m) ** N
+
+
+def death_only_site_active_probability_at_log(m: int) -> Fraction:
+    """Exact continuous-time P(a fixed site is active at t=log m)=e^{-t}=1/m."""
+    m = int(m)
+    if m < 1:
+        raise ValueError("m >= 1")
+    return Fraction(1, m)
+
+
+def l2_death_only_full_occupancy_witness(m_values: Sequence[int]) -> Dict[str, object]:
+    """Explicit rational (L2) realizing sequence for the death-only family.
+
+    Sequence N_m=m^2, t_m=log m (m>=2): the independent rate-1 death clocks
+    give P(tau_{N_m}>t_m)=1-(1-1/m)^{m^2}.  The residual (1-1/m)^{m^2} is at
+    most 2^{-m} by an elementary Bernoulli bound, so the probability tends to
+    1.  The initial law is N-dependent full occupancy.  For each finite m the
+    finite-rate embedded jump chain has event-indexed extinction time
+    T_{N_m}=N_m deterministically; the countably infinite limit has no jump
+    chain (q(x)=infinity, no first jump).
+    """
+    rows: List[Dict[str, object]] = []
+    all_bound = True
+    probs: List[Fraction] = []
+    for m in m_values:
+        m = int(m)
+        if m < 2:
+            raise ValueError("m >= 2 for the nontrivial L2 witness")
+        N = m * m
+        residual = Fraction(m - 1, m) ** N
+        prob = Fraction(1) - residual
+        bound = Fraction(1, 2 ** m)
+        holds = residual <= bound
+        all_bound = all_bound and holds
+        probs.append(prob)
+        rows.append({
+            "m": m,
+            "N_m": N,
+            "t_m": f"log {m}",
+            "P_tau_Nm_gt_t_m": str(prob),
+            "residual_all_dead_by_t_m": str(residual),
+            "rigorous_residual_bound_2_to_minus_m": str(bound),
+            "residual_le_bound": holds,
+        })
+    increasing = all(probs[i] < probs[i + 1] for i in range(len(probs) - 1))
+    return {
+        "definition": PERSISTENCE_DEFINITIONS["L2"],
+        "sequence": "N_m=m^2, t_m=log m",
+        "initial_law": (
+            "N-dependent full occupancy: all N sites active at time 0, "
+            "independent rate-1 death clocks, no repair"
+        ),
+        "m_values": [int(m) for m in m_values],
+        "rows": rows,
+        "all_residual_le_2_to_minus_m": all_bound,
+        "probabilities_strictly_increasing": increasing,
+        "limit": "1",
+        "L2_satisfied": all_bound and increasing,
+        "event_indexed_finite_T_N": (
+            "T_N=N=m^2 deterministically for each finite m "
+            "(finite-rate embedded jump chain)"
+        ),
+        "event_indexed_L2_satisfied": True,
+        "event_indexed_witness_horizon": (
+            "h_N=N-1 (h_N->infinity and P(T_N>h_N)=1 for all N>=2)"
+        ),
+        "event_indexed_infinite_limit": (
+            "undefined: q(x)=infinity and no first jump"
+        ),
+        "bound_proof": (
+            "For m>=2, Bernoulli gives (1+1/(m-1))^{m-1} >= 2, so "
+            "((m-1)/m)^{m-1} <= 1/2 and (1-1/m)^m <= 1/2.  Raising to the m-th "
+            "power gives (1-1/m)^{m^2} <= 2^{-m} -> 0, hence "
+            "P(tau_{N_m}>log m)=1-(1-1/m)^{m^2} -> 1."
+        ),
+    }
+
+
+def l2_single_seed_interval_refutation() -> Dict[str, object]:
+    """Exact refutation of (L2) for the single-seed interval colony at lam=2.
+
+    First-event boundary damage has probability 1/5 for every cap N>1 (and 1
+    for N=1), so event-indexed P_N(T_N>h)<=4/5 for all h>=1.  Coupling the
+    cap-N process to the infinite line gives P_N(tau_N>t)<=P_inf(tau_inf>t)
+    and hence limsup_N P_N(tau_N>t_N)<=p1=2/3<1 for every t_N->infinity.  The
+    positive-probability diagonal limit p1 is NOT (L2).
+    """
+    lam = Fraction(2)
+    p1 = interval_survival_prob(lam)
+    first_death = interval_first_event_death_probability(lam)
+    first_survival = Fraction(1) - first_death
+    by_cap = {
+        str(N): str(interval_first_event_death_probability(lam, N))
+        for N in (1, 2, 3, 4)
+    }
+    return {
+        "definition": PERSISTENCE_DEFINITIONS["L2"],
+        "lam": str(lam),
+        "p1": str(p1),
+        "first_event_death_probability_by_capacity": by_cap,
+        "first_event_death_probability_N_gt_1": str(first_death),
+        "first_event_survival_at_h1": str(first_survival),
+        "P_N_T_gt_h_upper_bound_for_h_ge_1_and_N_gt_1": str(first_survival),
+        "event_indexed_bound_reason": (
+            "survival past h>=1 requires the first event to be a birth; "
+            "P(first event birth)=4/5 for N>1 and N=1 has T_1=1 so P=0"
+        ),
+        "continuous_time_upper_bound": (
+            "P_N(tau_N>t) <= 4/5 + (1/5)e^{-5t} for every t>=0 "
+            "(total exit rate from k=1 is 5)"
+        ),
+        "coupling_limsup_bound": str(p1),
+        "limsup_bound_strictly_below_1": p1 < 1,
+        "diagonal_positive_probability_limit": str(p1),
+        "diagonal_limit_equals_1": p1 == 1,
+        "diagonal_is_L2": p1 == 1,
+        "L2_satisfied": False,
+        "reason": (
+            "L2 requires P(...)->1.  At lambda=2 first-event death is 1/5 for "
+            "every N>1, giving P_N(T_N>h)<=4/5 for every h>=1, and coupling "
+            "gives limsup_N P_N(tau_N>t_N)<=p1=2/3<1 for every t_N->infinity.  "
+            "The positive-probability diagonal limit p1=2/3 is NOT (L2)."
+        ),
     }

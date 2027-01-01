@@ -27,15 +27,25 @@ Contents
       enabled event.
 * Scheduling laws on any finite world from its initial state:
     - ``P^raw_UE`` (uniform enabled events): raw unrestricted per-word weight
-      ``prod_t 1/|E(s_t)|`` with unrestricted completion mass
-      ``Z_UE = sum of P^raw_UE over the feasible horizon-L slice``;
+      ``prod_t 1/|E(s_t)|`` with feasible-slice mass
+      ``Z_UE = sum of P^raw_UE over the feasible horizon-L slice`` = probability
+      an unrestricted local-clock run reaches horizon L AND stays within the
+      declared resource budget at every prefix (reaches horizon within budget),
+      not the bare horizon-reaching probability when the budget excludes
+      unrestricted branches;
     - ``P^raw_US`` (uniform enabled sites): raw unrestricted per-word weight
-      ``prod_t 1/(|S(s_t)|*|E_{e_t}(s_t)|)`` with mass ``Z_US``;
+      ``prod_t 1/(|S(s_t)|*|E_{e_t}(s_t)|)`` with feasible-slice mass ``Z_US``
+      (same within-budget horizon event under the site-uniform raw law);
     - ``P^cond_UE = P^raw_UE/Z_UE`` and ``P^cond_US = P^raw_US/Z_US`` are the
-      normalized conditional unrestricted laws on the feasible slice;
+      normalized conditional unrestricted laws on the feasible slice
+      (conditioning on within-budget horizon membership, not on budgeted
+      sequential completion ``Q``);
     - raw sequential budgeted weights ``q_UE(w)=prod_t 1/|A(s_t,r_t)|`` and
-      ``q_US(w)=prod_t 1/(|S_A(s_t,r_t)|*|A_{e_t}(s_t,r_t)|)`` with completion
-      masses ``Q_UE=sum q_UE``, ``Q_US=sum q_US`` (subprobabilities, ``<=1``);
+      ``q_US(w)=prod_t 1/(|S_A(s_t,r_t)|*|A_{e_t}(s_t,r_t)|)`` with budgeted
+      completion masses ``Q_UE=sum q_UE``, ``Q_US=sum q_US`` (subprobabilities,
+      ``<=1``; probability budgeted local selection takes all L steps without
+      early termination).  ``Z_L`` and ``Q_L`` refer to different laws and
+      different events and need not be equal;
     - normalized sequential fixed-horizon laws ``q^norm_UE=q_UE/Q_UE`` and
       ``q^norm_US=q_US/Q_US`` (reported as ``P_UE``/``P_US`` in tables and
       ``*_goal`` fields when the law is normalized);
@@ -57,9 +67,11 @@ Contents
       weights while normalized weights agree;
     - ``make_restricted_path6_world``: declared restriction of the path6
       growth-only world at horizon 5 with unit additive budget 5; dead-end
-      prefixes give completion mass Q=Z=1/2, raw UE weight 1/6, normalized and
-      conditioned weight 1/3, and rho=1, separating the named raw/normalized
-      identities from the mixed ``q=P^cond*rho`` reading;
+      prefixes reduce the unrestricted base horizon mass to 1/2 and give
+      budgeted completion mass Q=1/2 and feasible-slice unrestricted mass
+      Z=1/2 (Q=Z because budget 5 never binds), raw UE weight 1/6, normalized
+      and conditioned weight 1/3, and rho=1, separating the named
+      raw/normalized identities from the mixed ``q=P^cond*rho`` reading;
     - ``law_ratio_terms``: exact prefix ratio products rho_UE, rho_site,
       rho_within, rho_US, raw/normalized identities ``q_raw=P^raw*rho`` and
       ``q_norm=P^cond*rho*(Z/Q)`` for a resource-feasible word.
@@ -69,6 +81,22 @@ Contents
   defined and end in the same state (sound local diamond).  The unsound global
   "commute wherever co-enabled" relation (vacuously independent when events are
   never co-enabled) is NOT used.
+
+Audit distinction (reaching the horizon vs reaching the horizon within budget):
+  * unrestricted horizon mass: sum over all base-legal length-L words of
+    P^raw_L(w) = probability unrestricted local selection reaches horizon L
+    (early dead ends drop out);
+  * feasible-slice unrestricted mass Z_L = sum_{w in H_L^R} P^raw_L(w) =
+    probability an unrestricted local-clock run reaches horizon L AND stays
+    within budget at every prefix;
+  * budgeted sequential completion mass Q_L = sum_{w in H_L^R} q_L(w) =
+    probability budgeted local selection takes all L steps without early
+    termination.
+  Z_L is not the bare horizon-reaching probability and need not equal Q_L
+  (C10: base horizon mass 1, Z=5/6, Q=1; C11: Z=1/2, Q=1; C12: Z_UE=2/3,
+  Z_US=3/4, Q=1; C13: Z=1/3, Q=2/3; C14: base horizon mass = Z = Q = 1/2
+  because dead ends reduce the unrestricted horizon mass while budget 5 never
+  binds).
 """
 from __future__ import annotations
 
@@ -83,28 +111,59 @@ VAC, RAW, SCAF, ROLE = 0, 1, 2, 3
 
 
 # Shared exact definitions for the scheduling-law conventions (README 1.1,
-# Theorem 1(4), Theorem 3).  Raw objects are subprobability weights on the
-# feasible horizon-L slice; normalized conditional laws divide by their total
-# completion mass.
+# Theorem 1(4), Theorem 3).  Raw unrestricted weights are subprobability
+# weights on the feasible horizon-L slice; normalized conditional laws divide
+# by their feasible-slice unrestricted mass Z_L.  Z_L is the mass of the
+# unrestricted raw law on H_L^R (an unrestricted local-clock run reaches
+# horizon L AND stays within budget at every prefix), not the bare
+# reach-horizon probability and not the budgeted sequential completion mass Q_L
+# (probability budgeted local selection takes all L steps without early
+# termination); Z_L and Q_L refer to different laws and events and need not be
+# equal.
 LAW_CONVENTIONS: Dict[str, str] = {
     "raw_unrestricted_UE": (
         "P^raw_UE(w)=prod_t 1/|E(s_t)| with |E(s_t)| the unrestricted enabled "
-        "events at the base prefix state; Z_UE=sum_{w in H_L^R} P^raw_UE(w)"
+        "events at the base prefix state; Z_UE=sum_{w in H_L^R} P^raw_UE(w) is "
+        "the feasible-slice unrestricted mass: probability an unrestricted "
+        "local-clock run reaches horizon L AND stays within budget at every "
+        "prefix (reaches horizon within budget), not the bare horizon-reaching "
+        "probability and not Q_UE"
     ),
     "raw_unrestricted_US": (
         "P^raw_US(w)=prod_t 1/(|S(s_t)|*|E_{e_t}(s_t)|); "
-        "Z_US=sum_{w in H_L^R} P^raw_US(w)"
+        "Z_US=sum_{w in H_L^R} P^raw_US(w) is the feasible-slice unrestricted "
+        "mass under the site-uniform raw law (same within-budget horizon event "
+        "as Z_UE; not the bare horizon-reaching probability and not Q_US)"
+    ),
+    "feasible_slice_mass_Z": (
+        "Z_L=sum_{w in H_L^R} P^raw_L(w) is the unrestricted raw mass over the "
+        "feasible horizon-L slice H_L^R = probability an unrestricted "
+        "local-clock run reaches horizon L AND stays within budget at every "
+        "prefix. It is not the bare horizon-reaching probability. Z_L=1 iff "
+        "every unrestricted branch reaches horizon L and stays resource-feasible "
+        "through L (no early dead-end and no within-horizon budget violation). "
+        "Z_L is a different law/event from the budgeted sequential completion "
+        "mass Q_L=sum_{w in H_L^R} q_L(w) "
+        "(probability budgeted local selection can take all L steps without "
+        "early termination); Z_L and Q_L need not be equal (C10: base horizon "
+        "mass 1, Z=5/6, Q=1; C11: Z=1/2, Q=1; C12: Z_UE=2/3, Z_US=3/4, Q=1; "
+        "C13: Z=1/3, Q=2/3; C14: Z=Q=1/2)"
     ),
     "normalized_conditional_unrestricted": (
-        "P^cond_UE(w)=P^raw_UE(w)/Z_UE; P^cond_US(w)=P^raw_US(w)/Z_US"
+        "P^cond_UE(w)=P^raw_UE(w)/Z_UE; P^cond_US(w)=P^raw_US(w)/Z_US "
+        "(unrestricted law conditioned on feasible-slice membership: reaches "
+        "horizon L within budget, not conditioning on budgeted completion Q)"
     ),
     "raw_sequential_UE": (
         "q_UE(w)=prod_t 1/|A(s_t,r_t)| with A the affordable enabled events; "
-        "Q_UE=sum_{w in H_L^R} q_UE(w)"
+        "Q_UE=sum_{w in H_L^R} q_UE(w) is the budgeted sequential completion "
+        "mass (probability budgeted local selection takes all L steps without "
+        "early termination; distinct from Z_UE)"
     ),
     "raw_sequential_US": (
         "q_US(w)=prod_t 1/(|S_A(s_t,r_t)|*|A_{e_t}(s_t,r_t)|); "
-        "Q_US=sum_{w in H_L^R} q_US(w)"
+        "Q_US=sum_{w in H_L^R} q_US(w) is the budgeted sequential completion "
+        "mass (distinct from Z_US)"
     ),
     "normalized_sequential": (
         "q^norm_UE(w)=q_UE(w)/Q_UE; q^norm_US(w)=q_US(w)/Q_US"
@@ -128,9 +187,16 @@ LAW_CONVENTIONS: Dict[str, str] = {
     ),
     "local_clock_scope": (
         "Sequential raw selection q_UE/q_US is local-event/site-clock "
-        "implementable up to stopping at the horizon or early termination; "
-        "conditioning on completion/horizon Q or on Z requires global "
-        "post-selection/renormalization, not a local online clock"
+        "implementable up to stopping at the horizon or early termination. "
+        "Two distinct global renormalizations must not be conflated: "
+        "conditioning budgeted sequential completion by Q_UE/Q_US (divide "
+        "q by Q to obtain q/Q; event = budgeted selection takes all L steps "
+        "without early termination) and conditioning unrestricted feasible-slice "
+        "membership (within-budget horizon) by Z_UE/Z_US (divide P^raw by Z to "
+        "obtain P^cond=P^raw/Z; event = unrestricted run reaches horizon L "
+        "within budget at every prefix). Both require a global mass and are "
+        "global post-selection/renormalization steps, not a local online clock; "
+        "Z_L and Q_L need not agree"
     ),
 }
 
@@ -397,8 +463,10 @@ SITE_BRANCHING_HORIZON = 1
 # (cost 2); budget 2, horizon 2.  The event-count ratio rho_UE=2 is constant on
 # the feasible words {ab,ba}, yet raw sequential weights (1/3,1/3) differ from
 # conditioned unrestricted weights (1/2,1/2) because after c first the budget is
-# exhausted and the process terminates at length 1 with mass 1/3.  Completion
-# mass Q=2/3 and Z_R=1/3, so the constant rho is Q/Z_R, not 1/Z_R.
+# exhausted and the process terminates at length 1 with mass 1/3.  Budgeted
+# completion mass Q=2/3 while the feasible-slice unrestricted mass is Z_R=1/3
+# (the base world reaches horizon 2 with raw mass 1 on every branch); the
+# constant rho is Q/Z_R, not 1/Z_R.
 EARLY_TERMINATION_BUDGET_COSTS: Dict[str, int] = {"a": 1, "b": 1, "c": 2}
 EARLY_TERMINATION_BUDGET = 2
 EARLY_TERMINATION_HORIZON = 2
@@ -517,11 +585,13 @@ def make_early_termination_budget_world() -> LocalWorld:
     is 0).  Initial state ``(0,0,0)``; budget 2, horizon 2; goal = sites 0 and
     1 both active (``a`` and ``b`` fired).  Unrestricted length-2 words are all
     six ordered pairs of distinct events (each P_UE=P_US=1/6); the feasible
-    slice (cost <= 2) is ``{ab, ba}`` with unrestricted mass Z_R=1/3 and
-    conditioned weights 1/2 each.  Under sequential budgeted selection ``a``,
-    ``b``, ``c`` are all initially affordable, so ``ab`` and ``ba`` each get raw
-    weight 1/3, while ``c`` first exhausts the budget (remaining 0) and
-    terminates at length 1 with mass 1/3; completion mass Q_R=2/3.  The ratio
+    slice (cost <= 2) is ``{ab, ba}`` with feasible-slice unrestricted mass
+    Z_R=1/3 (the base world reaches horizon L=2 with raw mass 1 on every
+    branch) and conditioned weights 1/2 each.  Under sequential budgeted
+    selection ``a``, ``b``, ``c`` are all initially affordable, so ``ab`` and
+    ``ba`` each get raw weight 1/3, while ``c`` first exhausts the budget
+    (remaining 0) and terminates at length 1 with mass 1/3; budgeted completion
+    mass Q_R=2/3 differs from Z_R=1/3.  The ratio
     ``rho_UE=rho_US=2`` is constant on the feasible words, but raw sequential
     weights (1/3,1/3) differ from conditioned weights (1/2,1/2); normalized
     sequential weights (1/2,1/2) coincide with conditioned.
@@ -551,9 +621,10 @@ def make_early_termination_budget_world() -> LocalWorld:
 # unit-budget-5 counterexample (README C14).  The retained actions are
 # nucleate_1, grow_0, grow_2, role_2, catalyze_3 and role_4.  At horizon 5 the
 # world has four goal words; dead-end prefixes (nucleate_1,grow_0,grow_2) and
-# (nucleate_1,grow_2,grow_0) carry mass 1/2, so the unrestricted completion
-# mass is Z=1/2.  Unit budget 5 never binds before horizon 5 (every length-5
-# word costs 5), so the budgeted sequential weights equal raw unrestricted
+# (nucleate_1,grow_2,grow_0) carry mass 1/2, so the unrestricted base horizon
+# mass is 1/2 and the feasible-slice unrestricted mass is Z=1/2.  Unit budget
+# 5 never binds before horizon 5 (every length-5 word costs 5), so the budgeted
+# sequential weights equal raw unrestricted
 # weights: P^raw_UE = q_UE in {1/6, 1/12}, Q=Z=1/2, rho=1, normalized and
 # conditioned weights in {1/3, 1/6}.  The 1/6 word w gives
 # q_raw(w)=P^raw(w)*rho(w)=1/6 and q_norm(w)=P^cond(w)*rho(w)*(Z/Q)=1/3,
@@ -1017,9 +1088,10 @@ def law_ratio_terms(
     The raw identities ``q_UE_raw = P_UE_raw*rho_UE`` and
     ``q_US_raw = P_US_raw*rho_US`` are asserted exactly.
 
-    If the totals ``Z_UE=sum_feasible P_UE_raw``, ``Z_US``,
-    ``Q_UE=sum_feasible q_UE_raw``, ``Q_US`` are supplied (all positive), the
-    returned record also contains the normalized conditional laws
+    If the feasible-slice unrestricted masses ``Z_UE=sum_feasible P_UE_raw``,
+    ``Z_US`` and the budgeted completion masses ``Q_UE=sum_feasible q_UE_raw``,
+    ``Q_US`` are supplied (all positive), the returned record also contains the
+    normalized conditional laws
     ``P_UE_cond=P_UE_raw/Z_UE``, ``P_US_cond=P_US_raw/Z_US``,
     ``q_UE_norm=q_UE_raw/Q_UE``, ``q_US_norm=q_US_raw/Q_US`` and asserts the
     normalized identities ``q_norm_L = P_cond_L*rho_L*(Z_L/Q_L)``.  The mixed

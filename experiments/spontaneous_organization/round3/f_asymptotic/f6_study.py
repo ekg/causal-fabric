@@ -18,6 +18,193 @@ def s(x: object) -> str:
     return str(x)
 
 
+def build_persistence_definition_witnesses() -> Dict[str, object]:
+    """Executable rational witnesses testing L0-L5 against the stated definitions.
+
+    All probabilities are exact fractions; no floats enter theorem claims.
+    """
+    lam = Fraction(2)
+
+    # --- L0: finite-N absorption -------------------------------------
+    l0_int_N = [1, 2, 3, 4]
+    l0_int_probs = {
+        str(N): [str(x) for x in core.interval_finite_absorption_probabilities_direct(lam, N)]
+        for N in l0_int_N
+    }
+    l0_int_ok = all(
+        all(Fraction(x) == 1 for x in vals)
+        for vals in l0_int_probs.values()
+    )
+    l0_death_N = [1, 2, 4, 8, 16]
+    l0_death_T = {
+        str(N): core.death_only_finite_capacity_status(N, "log2")["event_indexed_extinction_time_T"]
+        for N in l0_death_N
+    }
+    l0_death_ok = all(l0_death_T[str(N)] == str(N) for N in l0_death_N)
+
+    # --- L1: fixed-horizon persistence --------------------------------
+    l1_death_N = [1, 2, 4, 8, 16]
+    l1_death = {
+        "form": "continuous-time (L1 strong form =1)",
+        "fixed_t": "log2",
+        "initial_law": "N-dependent full occupancy on N sites at time 0",
+        "P_tau_N_gt_log2_by_N": {
+            str(N): str(Fraction(1) - Fraction(1, 2 ** N))
+            for N in l1_death_N
+        },
+        "limit_N_to_inf": "1",
+        "strong_form_equals_1": True,
+    }
+    l1_int_rows: List[Dict[str, object]] = []
+    for h in range(1, 13):
+        p_inf_h = core.event_survival_at_h(lam, None, h)
+        cap_vals = {
+            str(N): str(core.event_survival_at_h(lam, N, h))
+            for N in (h + 1, h + 2, h + 3)
+        }
+        l1_int_rows.append({
+            "h": h,
+            "P_inf_T_gt_h": str(p_inf_h),
+            "P_cap_N_ge_h_plus_1_T_gt_h": cap_vals,
+            "verified_N_values": [h + 1, h + 2, h + 3],
+            "exact_equal": all(Fraction(v) == p_inf_h for v in cap_vals.values()),
+            "positive": p_inf_h > 0,
+        })
+    l1_int = {
+        "form": "event-indexed (L1 weak positive, not strong)",
+        "lam": "2",
+        "horizon_kind": "event-indexed h>=1",
+        "rows": l1_int_rows,
+        "P_N_equals_P_inf_for_N_ge_h_plus_1": all(row["exact_equal"] for row in l1_int_rows),
+        "all_fixed_horizon_limits_positive": all(row["positive"] for row in l1_int_rows),
+        "h1_limit": str(core.event_survival_at_h(lam, None, 1)),
+        "strong_form_limit_equals_1": False,
+        "note": (
+            "for each fixed h>=1 the cap-N survival equals P_inf(T>h) once "
+            "N>=h+1, so the fixed-horizon limit exists and equals "
+            "P_inf(T>h) in (0,1); h=0 is excluded as vacuous"
+        ),
+    }
+
+    # --- L2: growing-horizon persistence ------------------------------
+    l2_death = core.l2_death_only_full_occupancy_witness(list(range(2, 9)))
+    l2_single = core.l2_single_seed_interval_refutation()
+
+    # --- L3: infinite-volume survival ---------------------------------
+    p_surv = core.interval_survival_prob(lam)
+    l3_interval = {
+        "model": "infinite interval colony, single seed k=1",
+        "lam": "2",
+        "event_indexed_jump_chain_defined": True,
+        "P_T_inf_eq_inf": str(p_surv),
+        "L3_satisfied": p_surv > 0,
+        "form": "event-indexed infinite-volume survival",
+    }
+    death_status = core.death_only_full_occupancy_status()
+    l3_death = {
+        "model": "death-only full occupancy on Z (continuous time only)",
+        "event_indexed_jump_chain_defined": False,
+        "event_indexed_extinction_time_T": death_status["event_indexed_extinction_time_T"],
+        "event_indexed_FT_ev": death_status["event_indexed_FT_ev"],
+        "P_tau_gt_t_for_every_finite_t": "1",
+        "P_tau_eq_inf": "1",
+        "continuous_time_L3_satisfied": True,
+        "event_indexed_L3_defined": False,
+        "finite_window_all_dead_at_log2": {
+            str(w): str(core.death_only_window_probability(w, "log2"))
+            for w in [1, 2, 4, 8, 16, 32]
+        },
+        "reason": (
+            "for every fixed t>0 and finite window W, "
+            "P(all sites in W dead by t)=(1-e^{-t})^{|W|}->0 as |W|->infinity; "
+            "the active set is decreasing in t, so P(tau>t)=1 for every finite "
+            "t and P(tau=infinity)=1"
+        ),
+    }
+
+    # --- L4: local persistence in the limit ---------------------------
+    l4 = {
+        "model": "death-only full occupancy on Z, each fixed site",
+        "P_site_active_at_t": "e^{-t}",
+        "P_site_active_at_log2": str(core.death_only_site_active_probability_at_log(2)),
+        "P_site_active_at_log_m_by_m": {
+            str(m): str(core.death_only_site_active_probability_at_log(m))
+            for m in range(2, 9)
+        },
+        "limit_t_to_inf": "0",
+        "local_persistence_holds": False,
+        "note": (
+            "each fixed site is active with probability e^{-t}->0 (exact "
+            "value 1/2 at t=log2 and 1/m at t=log m); no fixed site persists "
+            "locally even though L3 holds globally"
+        ),
+    }
+
+    # --- L5: iterated-limit asymmetry ---------------------------------
+    l5 = {
+        "model": "interval colony capacity N vs infinite line, lam=2, single seed",
+        "inner_limit_N_to_inf_at_fixed_h_or_t": "P_inf(T>h) or P_inf(tau>t)",
+        "outer_limit_h_or_t_to_inf": str(p_surv),
+        "reverse_inner_limit_h_or_t_to_inf_at_fixed_N": "0",
+        "reverse_outer_limit_N_to_inf": "0",
+        "iterated_limit_values": [str(p_surv), "0"],
+        "noncommuting": p_surv > 0,
+        "note": (
+            "P_N absorbs a.s. for every finite N (reverse limit 0), while for "
+            "each fixed horizon lim_N P_N=P_inf and P_inf(T=infinity)=2/3 "
+            "(outer limit p=2/3>0)"
+        ),
+    }
+
+    return {
+        "definitions_source": (
+            "f6_core.PERSISTENCE_DEFINITIONS; identical definitions are stated "
+            "in F6 note section 1 and checked independently in check_f6.py"
+        ),
+        "definitions": dict(core.PERSISTENCE_DEFINITIONS),
+        "L0": {
+            "definition": core.PERSISTENCE_DEFINITIONS["L0"],
+            "interval_finite_capacity": {
+                "lam": "2",
+                "N_values": l0_int_N,
+                "absorption_probabilities_by_N": l0_int_probs,
+                "all_absorb_a_s": l0_int_ok,
+                "event_indexed_interpretation": "P(T_N<infinity)=1 for each finite N",
+            },
+            "death_only_finite_capacity": {
+                "N_values": l0_death_N,
+                "event_indexed_T_N": l0_death_T,
+                "T_N_equals_N_deterministic": l0_death_ok,
+                "P_T_N_infinity": "0",
+                "continuous_time_tau_finite_a_s": True,
+            },
+        },
+        "L1": {
+            "definition": core.PERSISTENCE_DEFINITIONS["L1"],
+            "death_only_full_occupancy_fixed_t_log2": l1_death,
+            "interval_single_seed_event_indexed": l1_int,
+        },
+        "L2": {
+            "definition": core.PERSISTENCE_DEFINITIONS["L2"],
+            "realizing_sequence_death_only_full_occupancy": l2_death,
+            "single_seed_interval_refutation": l2_single,
+        },
+        "L3": {
+            "definition": core.PERSISTENCE_DEFINITIONS["L3"],
+            "interval_infinite_line": l3_interval,
+            "death_only_infinite_full_occupancy": l3_death,
+        },
+        "L4": {
+            "definition": core.PERSISTENCE_DEFINITIONS["L4"],
+            "death_only_fixed_site": l4,
+        },
+        "L5": {
+            "definition": core.PERSISTENCE_DEFINITIONS["L5"],
+            "interval_capacity_lambda_2": l5,
+        },
+    }
+
+
 def build() -> Dict[str, object]:
     out: Dict[str, object] = {
         "lane": "spontaneous_organization/round3/f_asymptotic/F6",
@@ -321,14 +508,16 @@ def build() -> Dict[str, object]:
             "p_survival_infinite_limit": str(core.interval_survival_prob(lam_noncomm)),
             "claim": (
                 "From the single seed k=1, (L2) in the strict form "
-                "P(tau_N>t_N)->1 is FALSE for every capacity N>1: first-event "
-                "death has probability 1/5 at lambda=2, giving P_N(T>h)<=4/5 "
-                "for all h>=1.  Coupling to the infinite line gives the sharper "
-                "limsup bound P_N(tau_N>t)->p_1=2/3.  Positive persistence is "
-                "still exact: fixed-horizon limits equal P_inf(tau>t)>0, and "
-                "positive-probability growing horizons along a diagonal have "
-                "limit p_1=2/3; conditioned on infinite-line survival tau=inf. "
-                "The model does NOT realize (L2)->1 from a single seed."
+                "P(T_N>h_N)->1 or P(tau_N>t_N)->1 is FALSE for every capacity "
+                "N>1: first-event death has probability 1/5 at lambda=2, giving "
+                "P_N(T>h)<=4/5 for all h>=1.  Coupling to the infinite line "
+                "gives the sharper limsup bound P_N(tau_N>t)->p_1=2/3.  Positive "
+                "persistence is still exact: fixed-horizon limits equal "
+                "P_inf(tau>t)>0 for t>0, and a positive-probability diagonal "
+                "growing-horizon limit has value p_1=2/3; conditioned on "
+                "infinite-line survival tau=inf.  The diagonal result has limit "
+                "p_1<1 and is NOT (L2); the model does NOT realize (L2)->1 "
+                "from a single seed."
             ),
         },
     }
@@ -370,12 +559,18 @@ def build() -> Dict[str, object]:
             "continuous-time product of independent rate-1 clocks: for every "
             "fixed t, P(all sites in window w dead by t)=(1-e^{-t})^w -> 0; "
             "sup_i D_i=infinity a.s.; each fixed site death time D_i<infinity "
-            "a.s.  The total initial exit rate is infinity, so there is no "
-            "embedded jump chain/first event and no event-indexed survival "
-            "table; finite-capacity N-site statements are listed separately."
+            "a.s. and P(site active at t)=e^{-t}->0 (1/2 at t=log2); the total "
+            "initial exit rate is infinity, so there is no embedded jump "
+            "chain/first event and no event-indexed survival table; "
+            "finite-capacity N-site statements are listed separately."
         ),
         "finite_capacity_family_separately": death_capacity,
     }
+
+    # ------------------------------------------------------------------
+    # Persistence-in-limit definition witnesses (L0-L5)
+    # ------------------------------------------------------------------
+    out["persistence_definition_witnesses"] = build_persistence_definition_witnesses()
 
     return out
 

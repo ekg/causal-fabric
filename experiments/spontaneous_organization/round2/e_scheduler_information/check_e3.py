@@ -5,7 +5,10 @@ Recomputes fixed-horizon laws by state-distribution dynamic programming (not
 word enumeration), recomputes causal-class counts by literal closure (not
 union-find) on the feasible calibration worlds, and verifies exact rational
 identities, refinement claims and counterexample witnesses recorded in
-``data/e3_results.json``.
+``data/e3_results.json``.  It also independently verifies the distinction
+between the bare unrestricted horizon-reaching mass, the feasible-slice
+unrestricted mass Z_L (reaches horizon L within budget at every prefix), and
+the budgeted sequential completion mass Q_L (C10-C14).
 
 Run: python3 check_e3.py [--data path]
 """
@@ -63,7 +66,10 @@ def dp_fixed_horizon(world: Any, length: int) -> Dict[str, Any]:
 
     Mass that terminates before the horizon (no enabled event at some prefix
     of length < L) is dropped from the length-L completion distribution; the
-    surviving mass is the completion mass ``Q_UE`` or ``Q_US``.  The raw
+    surviving mass is the budgeted sequential completion mass ``Q_UE`` or
+    ``Q_US`` (probability budgeted selection takes all L steps without early
+    termination), which is distinct from the feasible-slice unrestricted mass
+    ``Z_UE``/``Z_US``.  The raw
     sequential subprobability masses (``q_UE``/``q_US`` over goal/hit words)
     are returned in ``*_raw`` fields; ``P_UE_*``/``P_US_*`` fields are the
     normalized sequential fixed-horizon laws ``q/Q`` (independent of word
@@ -302,6 +308,31 @@ def main() -> int:
             checks.append(msg)
         else:
             errors.append(msg)
+
+    def check_hv_witness(
+        label: str,
+        base_h_ue: Fraction,
+        base_h_us: Fraction,
+        z_ue: Fraction,
+        z_us: Fraction,
+        q_ue: Fraction,
+        q_us: Fraction,
+    ) -> None:
+        """Verify recorded horizon/Z/Q distinction against recomputation."""
+        rec = R["horizon_vs_feasible_mass_distinction"]["witnesses"][label]
+        check(
+            frac(rec["unrestricted_horizon_mass_UE"]) == base_h_ue
+            and frac(rec["unrestricted_horizon_mass_US"]) == base_h_us
+            and frac(rec["feasible_slice_mass_Z_UE"]) == z_ue
+            and frac(rec["feasible_slice_mass_Z_US"]) == z_us
+            and frac(rec["budgeted_completion_mass_Q_UE"]) == q_ue
+            and frac(rec["budgeted_completion_mass_Q_US"]) == q_us
+            and rec["horizon_mass_differs_from_Z_UE"] == (base_h_ue != z_ue)
+            and rec["horizon_mass_differs_from_Z_US"] == (base_h_us != z_us)
+            and rec["Q_differs_from_Z_UE"] == (q_ue != z_ue)
+            and rec["Q_differs_from_Z_US"] == (q_us != z_us),
+            f"{label}: recorded horizon/Z/Q mass distinction matches recomputation",
+        )
 
     # --- exactness hygiene: only explicitly diagnostic floats ---
     def walk(obj: Any, path: str) -> None:
@@ -571,6 +602,31 @@ def main() -> int:
           "counterexample 1/6 vs 1/5 budgeted P_UE differs from conditioned")
     check(ce_cond_pus != ce_dp["P_US_goal"],
           "counterexample 1/6 vs 1/5 budgeted P_US differs from conditioned")
+    ce_base_horizon_ue = sum(
+        (ce_word_prob(w, False) for w in ce_words), Fraction(0)
+    )
+    ce_base_horizon_us = sum(
+        (ce_word_prob(w, True) for w in ce_words), Fraction(0)
+    )
+    check(ce_base_horizon_ue == Fraction(1)
+          and ce_base_horizon_us == Fraction(1),
+          "C10 unrestricted base reaches horizon L=2 on every branch: raw horizon mass 1")
+    check(ce_base_horizon_ue != ce_feasible_pue_mass
+          and ce_dp["completion_mass_Q_UE"] == Fraction(1)
+          and ce_dp["completion_mass_Q_US"] == Fraction(1)
+          and ce_dp["completion_mass_Q_UE"] != ce_feasible_pue_mass
+          and ce_dp["completion_mass_Q_US"] != ce_feasible_pus_mass,
+          "C10 horizon mass 1 (reaches L on every branch) differs from "
+          "feasible-slice Z=5/6; budgeted Q=1 differs from Z")
+    check_hv_witness(
+        "C10",
+        ce_base_horizon_ue,
+        ce_base_horizon_us,
+        ce_feasible_pue_mass,
+        ce_feasible_pus_mass,
+        ce_dp["completion_mass_Q_UE"],
+        ce_dp["completion_mass_Q_US"],
+    )
 
     # Literal trace-class feasibility split (cost is class invariant).
     ce_base_classes = literal_trace_class_members(ce_base, FOUR_EVENT_HORIZON)
@@ -741,6 +797,33 @@ def main() -> int:
           "counterexample 1/2 vs 1/2 feasible unrestricted mass 1/2")
     check(ce2_cond_weights == {"ac": Fraction(1, 2), "bc": Fraction(1, 2)},
           "counterexample 1/2 vs 1/2 conditioned per-word P_UE ac=bc=1/2")
+    ce2_base_horizon_ue = sum(ce2_base_word_weights.values(), Fraction(0))
+    ce2_base_horizon_us = sum(
+        (ce2_word_prob(ce2_base, w, True) for w in ce2_base_words), Fraction(0)
+    )
+    ce2_z_us = sum(
+        (ce2_word_prob(ce2_base, w, True) for w in ce2_feasible_words),
+        Fraction(0),
+    )
+    check(ce2_base_horizon_ue == Fraction(1)
+          and ce2_base_horizon_us == Fraction(1),
+          "C11 unrestricted base reaches horizon L=2 on every branch: raw horizon mass 1")
+    check(ce2_base_horizon_ue != ce2_mass
+          and ce2_budget_dp["completion_mass_Q_UE"] == Fraction(1)
+          and ce2_budget_dp["completion_mass_Q_US"] == Fraction(1)
+          and ce2_budget_dp["completion_mass_Q_UE"] != ce2_mass
+          and ce2_budget_dp["completion_mass_Q_US"] != ce2_z_us,
+          "C11 horizon mass 1 differs from feasible-slice Z=1/2; "
+          "budgeted Q=1 differs from Z")
+    check_hv_witness(
+        "C11",
+        ce2_base_horizon_ue,
+        ce2_base_horizon_us,
+        ce2_mass,
+        ce2_z_us,
+        ce2_budget_dp["completion_mass_Q_UE"],
+        ce2_budget_dp["completion_mass_Q_US"],
+    )
     ce2_branch_states = {
         root: (
             ce2_base.apply(ce2_base.initial, root),
@@ -907,6 +990,28 @@ def main() -> int:
           "counterexample site branching conditioned P_UE 1/2,1/2")
     check(ce3_cond_pus == {"a": Fraction(1, 3), "c": Fraction(2, 3)},
           "counterexample site branching conditioned P_US 1/3,2/3")
+    ce3_base_horizon_ue = sum(ce3_bpue.values(), Fraction(0))
+    ce3_base_horizon_us = sum(ce3_bpus.values(), Fraction(0))
+    ce3_q_ue = sum(ce3_rpue.values(), Fraction(0))
+    ce3_q_us = sum(ce3_rpus.values(), Fraction(0))
+    check(ce3_base_horizon_ue == Fraction(1)
+          and ce3_base_horizon_us == Fraction(1),
+          "C12 unrestricted base reaches horizon L=1 on every branch: raw horizon mass 1")
+    check(ce3_base_horizon_ue != ce3_z_ue
+          and ce3_base_horizon_us != ce3_z_us
+          and ce3_q_ue == Fraction(1) and ce3_q_us == Fraction(1)
+          and ce3_q_ue != ce3_z_ue and ce3_q_us != ce3_z_us,
+          "C12 horizon mass 1 and budgeted Q=1 differ from feasible-slice "
+          "Z_UE=2/3, Z_US=3/4")
+    check_hv_witness(
+        "C12",
+        ce3_base_horizon_ue,
+        ce3_base_horizon_us,
+        ce3_z_ue,
+        ce3_z_us,
+        ce3_q_ue,
+        ce3_q_us,
+    )
     ce3_ratios = {
         "".join(w): verify_ratio_terms(w, ce3_base, ce3_budgeted)
         for w in ce3_budget_words
@@ -1000,6 +1105,24 @@ def main() -> int:
     ce4_q_us = sum(ce4_rpus.values(), Fraction(0))
     check(ce4_q_ue == Fraction(2, 3) and ce4_q_us == Fraction(2, 3),
           "counterexample early termination completion mass Q=2/3")
+    ce4_base_horizon_ue = sum(ce4_bpue.values(), Fraction(0))
+    ce4_base_horizon_us = sum(ce4_bpus.values(), Fraction(0))
+    check(ce4_base_horizon_ue == Fraction(1)
+          and ce4_base_horizon_us == Fraction(1),
+          "C13 unrestricted base reaches horizon L=2 on every branch: raw horizon mass 1")
+    check(ce4_q_ue != ce4_z_ue and ce4_q_us != ce4_z_us
+          and ce4_z_ue == Fraction(1, 3) and ce4_q_ue == Fraction(2, 3)
+          and ce4_base_horizon_ue != ce4_z_ue,
+          "C13 horizon mass 1 and budgeted Q=2/3 differ from feasible-slice Z=1/3")
+    check_hv_witness(
+        "C13",
+        ce4_base_horizon_ue,
+        ce4_base_horizon_us,
+        ce4_z_ue,
+        ce4_z_us,
+        ce4_q_ue,
+        ce4_q_us,
+    )
     ce4_norm_pue = {k: v / ce4_q_ue for k, v in ce4_rpue.items()}
     check(ce4_norm_pue == {"ab": Fraction(1, 2), "ba": Fraction(1, 2)}
           and ce4_norm_pue == ce4_cond_pue,
@@ -1130,6 +1253,23 @@ def main() -> int:
     check(r6_z_ue == Fraction(1, 2) and r6_z_us == Fraction(1, 2)
           and r6_q_ue == Fraction(1, 2) and r6_q_us == Fraction(1, 2),
           "C14 Z_UE=Z_US=Q_UE=Q_US=1/2")
+    r6_base_horizon_ue = sum(r6_praw_ue.values(), Fraction(0))
+    r6_base_horizon_us = sum(r6_praw_us.values(), Fraction(0))
+    check(r6_base_horizon_ue == Fraction(1, 2)
+          and r6_base_horizon_us == Fraction(1, 2),
+          "C14 unrestricted base reaches horizon L=5 with raw mass 1/2 (dead ends)")
+    check(r6_base_horizon_ue == r6_z_ue == r6_q_ue
+          and r6_base_horizon_us == r6_z_us == r6_q_us,
+          "C14 control: horizon mass = Z = Q = 1/2 (budget never binds)")
+    check_hv_witness(
+        "C14",
+        r6_base_horizon_ue,
+        r6_base_horizon_us,
+        r6_z_ue,
+        r6_z_us,
+        r6_q_ue,
+        r6_q_us,
+    )
     r6_goal_count = 0
     for w in r6_base_words:
         st = r6_base.initial

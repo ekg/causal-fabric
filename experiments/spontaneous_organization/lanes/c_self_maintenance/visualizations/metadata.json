@@ -1,0 +1,34 @@
+{
+  "figures": [
+    {
+      "desc": "Formation, maintenance, failed bridge closure, K4 potential-dependent recovery, extinction.",
+      "path": "visualizations/lane_c_self_maintenance.svg",
+      "role": "trajectory_summary",
+      "sha256": "0f0e00908c07ec86197235d380cf7807122b24e02fd80d8d69d77333d68a7e31",
+      "title": "Lane C self-maintaining causal-fabric representative trajectories"
+    }
+  ],
+  "generator_script_sha256": "3a5750a7f288da7b4fbaed55cdaa55c6ef8a7e1b5615f64871b0763853f226cb",
+  "key_semantics": {
+    "boundary_edge": "dashed orange active edge with exactly one active endpoint",
+    "failure": "two decays exhaust a bridge edge; XOR grow cannot rebuild between two active endpoints",
+    "interior_edge": "solid green active edge with both endpoints active, number is lifetime",
+    "maintenance": "conduct restores decayed node via active edge; renew restores edge lifetime via active endpoints",
+    "node_active": "green circle state 0/1 active-per-name; inactive grey",
+    "orphan_edge": "dotted dark red active edge with zero active endpoints",
+    "recovery_dependence": "identical damaged state repaired in K4 via inactive bridge node 2; unrecoverable in P4 constructively"
+  },
+  "raw_files": {
+    "data/raw.json": "fd3be82da3108b170da06aab167db7c22b80db2cc772b13323bb4decc6ab8c22"
+  },
+  "schema": "lane_c_self_maintenance_viz_metadata_v1",
+  "trajectory_labels_retained": [
+    "formation_cycle_ring_C4",
+    "formation_from_highest_seed_3",
+    "maintenance_node_decay_and_conduct_repair",
+    "maintenance_edge_decay_and_renew",
+    "failure_tree_bridge_unavailable",
+    "recovery_via_inactive_bridge_K4",
+    "extinction_single_seed"
+  ]
+}

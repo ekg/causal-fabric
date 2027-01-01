@@ -1,0 +1,115 @@
+{
+  "artifacts": [
+    {
+      "bytes": 43679,
+      "path": "experiments/spontaneous_organization/lanes/b_scheduling/scheduler_info.py",
+      "sha256": "6e656e5f32d93131a63976147940e8bc86d90adafa82f973e9865ca192047b9c"
+    },
+    {
+      "bytes": 15822,
+      "path": "experiments/spontaneous_organization/lanes/b_scheduling/run_prototype.py",
+      "sha256": "6dc8b0a3a3ed3cb58656ca1b00ce027e0888d9d672d58ead72339498df27e35d"
+    },
+    {
+      "bytes": 17595,
+      "path": "experiments/spontaneous_organization/lanes/b_scheduling/test_scheduler_info.py",
+      "sha256": "74b4ab76210864f4c8c202a6729ea4fae9a542e647b11c2d8716ef9b8d535ce0"
+    },
+    {
+      "bytes": 451237,
+      "path": "experiments/spontaneous_organization/lanes/b_scheduling/data/results.json",
+      "sha256": "d0d01482e1b367ecd380f232d517a9f66ef7ddf7c08551d06031062b7797fdd2"
+    },
+    {
+      "bytes": 183689,
+      "path": "experiments/spontaneous_organization/lanes/b_scheduling/data/fairness_walks.json",
+      "sha256": "5cf579eeb58f64744a38913f6ce7c25d0d73746ae920a79192ca67e661802a10"
+    },
+    {
+      "bytes": 32442,
+      "path": "experiments/spontaneous_organization/lanes/b_scheduling/REPORT.md",
+      "sha256": "ebfbfb6d24e4bc4a2d60c91c9d90a0e203566d6311164831a1d94d64a52ddc02"
+    },
+    {
+      "bytes": 6584,
+      "path": "experiments/spontaneous_organization/lanes/b_scheduling/claims.tsv",
+      "sha256": "50e59884206be5296178b7177fc25dcbe1a65a771194b2bca77872920d6b8878"
+    },
+    {
+      "bytes": 3074,
+      "path": "experiments/spontaneous_organization/lanes/b_scheduling/dispositions.md",
+      "sha256": "70179577d4437251bb3532139e363f44f3ccede8bb03e1d81fa06541a2a2ba9a"
+    },
+    {
+      "bytes": 2548,
+      "path": "experiments/spontaneous_organization/lanes/b_scheduling/prereg.json",
+      "sha256": "c817fafec972f3ebe45fca601fbca0cd205deceea511f11a4a053bbaee9b5f4f"
+    },
+    {
+      "bytes": 2280,
+      "path": "experiments/spontaneous_organization/lanes/b_scheduling/PROTOCOL_DEVIATION.md",
+      "sha256": "062ff8d7cf9d6dde5c0ed1e5e556fe2c4ceba343ab936d40bf39f3fc89ecf705"
+    },
+    {
+      "bytes": 10299,
+      "path": "experiments/spontaneous_organization/lanes/b_scheduling/evidence_record.md",
+      "sha256": "cb515d689d1aeaa0e80aa1e439d0ef3d8687b4a18aaf2c60472bf0f1d166adca"
+    },
+    {
+      "bytes": 1914,
+      "path": "notes/spontaneous_organization/programs/B_scheduling_team1.md",
+      "sha256": "5a4accd8c4686c6897d212cdc5b42757c992af5150a75e444ef339150ee0a0a2"
+    }
+  ],
+  "blinded": false,
+  "claims": "experiments/spontaneous_organization/lanes/b_scheduling/claims.tsv",
+  "commands": [
+    {
+      "command": "cd experiments/spontaneous_organization/lanes/b_scheduling && python3 run_prototype.py",
+      "result": "passed",
+      "summary": "wrote exact data/results.json and data/fairness_walks.json; exit 0"
+    },
+    {
+      "command": "cd experiments/spontaneous_organization/lanes/b_scheduling && python3 -m pytest -q test_scheduler_info.py",
+      "result": "passed",
+      "summary": "16 passed in 3.00s"
+    },
+    {
+      "command": "python3 -m json.tool data/results.json >/dev/null && python3 -m json.tool data/fairness_walks.json >/dev/null",
+      "result": "passed",
+      "summary": "both JSON artifacts valid"
+    },
+    {
+      "command": "wc -w notes/spontaneous_organization/programs/B_scheduling_team1.md",
+      "result": "passed",
+      "summary": "226 words (<=250)"
+    },
+    {
+      "command": "git diff --cached --name-only | wc -l",
+      "result": "passed",
+      "summary": "0 staged files"
+    }
+  ],
+  "discovery_worlds": false,
+  "dispositions": "experiments/spontaneous_organization/lanes/b_scheduling/dispositions.md",
+  "evidence_record": "experiments/spontaneous_organization/lanes/b_scheduling/evidence_record.md",
+  "governing_docs": [
+    "DIRECTION.md",
+    "SPONTANEOUS_ORGANIZATION_PROGRAM.md",
+    "notes/spontaneous_organization/orientation.md",
+    "notes/spontaneous_organization/protocol.md"
+  ],
+  "lane": "B_scheduling_team1",
+  "no_staged_files": true,
+  "note": "notes/spontaneous_organization/programs/B_scheduling_team1.md",
+  "note_word_count": 226,
+  "physical_lifts": false,
+  "prereg": "experiments/spontaneous_organization/lanes/b_scheduling/prereg.json",
+  "protocol_deviation": "experiments/spontaneous_organization/lanes/b_scheduling/PROTOCOL_DEVIATION.md",
+  "schema": "spontaneous_organization_lane_b_team1_manifest_v1",
+  "status": "calibration_only_unblinded_exact_prototype",
+  "tests_added": [
+    "experiments/spontaneous_organization/lanes/b_scheduling/test_scheduler_info.py"
+  ],
+  "tests_passed": 16
+}

@@ -1,0 +1,1628 @@
+{
+  "schema": "lane_c_self_maintenance_raw_v1",
+  "trajectories": [
+    {
+      "all_events_enabled": true,
+      "final_state": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "final_summary": {
+        "active_edges": [
+          "01",
+          "03",
+          "12",
+          "23"
+        ],
+        "active_nodes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "boundary_edges": [],
+        "closed_collective": true,
+        "collective": true,
+        "cycle_core": true,
+        "edge_lifetimes": {
+          "01": 2,
+          "03": 2,
+          "12": 2,
+          "23": 2
+        },
+        "interior_edges": [
+          "01",
+          "03",
+          "12",
+          "23"
+        ],
+        "orphan_edges": []
+      },
+      "label": "formation_cycle_ring_C4",
+      "note": "Boundary growth, conduct conversion of boundaries to interior pathways, renewal to L=2; ends at S_cycle.",
+      "steps": [
+        {
+          "event": null,
+          "state": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "step": 0,
+          "summary": {
+            "active_edges": [],
+            "active_nodes": [
+              0
+            ],
+            "boundary_edges": [],
+            "closed_collective": false,
+            "collective": false,
+            "cycle_core": false,
+            "edge_lifetimes": {
+              "01": 0,
+              "03": 0,
+              "12": 0,
+              "23": 0
+            },
+            "interior_edges": [],
+            "orphan_edges": []
+          }
+        },
+        {
+          "enabled": true,
+          "event": "grow_01",
+          "state": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "step": 1,
+          "summary": {
+            "active_edges": [
+              "01"
+            ],
+            "active_nodes": [
+              0
+            ],
+            "boundary_edges": [
+              "01"
+            ],
+            "closed_collective": false,
+            "collective": false,
+            "cycle_core": false,
+            "edge_lifetimes": {
+              "01": 1,
+              "03": 0,
+              "12": 0,
+              "23": 0
+            },
+            "interior_edges": [],
+            "orphan_edges": []
+          }
+        },
+        {
+          "enabled": true,
+          "event": "conduct_0_to_1",
+          "state": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "step": 2,
+          "summary": {
+            "active_edges": [
+              "01"
+            ],
+            "active_nodes": [
+              0,
+              1
+            ],
+            "boundary_edges": [],
+            "closed_collective": true,
+            "collective": true,
+            "cycle_core": false,
+            "edge_lifetimes": {
+              "01": 1,
+              "03": 0,
+              "12": 0,
+              "23": 0
+            },
+            "interior_edges": [
+              "01"
+            ],
+            "orphan_edges": []
+          }
+        },
+        {
+          "enabled": true,
+          "event": "grow_12",
+          "state": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "step": 3,
+          "summary": {
+            "active_edges": [
+              "01",
+              "12"
+            ],
+            "active_nodes": [
+              0,
+              1
+            ],
+            "boundary_edges": [
+              "12"
+            ],
+            "closed_collective": false,
+            "collective": true,
+            "cycle_core": false,
+            "edge_lifetimes": {
+              "01": 1,
+              "03": 0,
+              "12": 1,
+              "23": 0
+            },
+            "interior_edges": [
+              "01"
+            ],
+            "orphan_edges": []
+          }
+        },
+        {
+          "enabled": true,
+          "event": "conduct_1_to_2",
+          "state": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "step": 4,
+          "summary": {
+            "active_edges": [
+              "01",
+              "12"
+            ],
+            "active_nodes": [
+              0,
+              1,
+              2
+            ],
+            "boundary_edges": [],
+            "closed_collective": true,
+            "collective": true,
+            "cycle_core": false,
+            "edge_lifetimes": {
+              "01": 1,
+              "03": 0,
+              "12": 1,
+              "23": 0
+            },
+            "interior_edges": [
+              "01",
+              "12"
+            ],
+            "orphan_edges": []
+          }
+        },
+        {
+          "enabled": true,
+          "event": "grow_23",
+          "state": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "step": 5,
+          "summary": {
+            "active_edges": [
+              "01",
+              "12",
+              "23"
+            ],
+            "active_nodes": [
+              0,
+              1,
+              2
+            ],
+            "boundary_edges": [
+              "23"
+            ],
+            "closed_collective": false,
+            "collective": true,
+            "cycle_core": false,
+            "edge_lifetimes": {
+              "01": 1,
+              "03": 0,
+              "12": 1,
+              "23": 1
+            },
+            "interior_edges": [
+              "01",
+              "12"
+            ],
+            "orphan_edges": []
+          }
+        },
+        {
+          "enabled": true,
+          "event": "grow_03",
+          "state": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "step": 6,
+          "summary": {
+            "active_edges": [
+              "01",
+              "03",
+              "12",
+              "23"
+            ],
+            "active_nodes": [
+              0,
+              1,
+              2
+            ],
+            "boundary_edges": [
+              "03",
+              "23"
+            ],
+            "closed_collective": false,
+            "collective": true,
+            "cycle_core": false,
+            "edge_lifetimes": {
+              "01": 1,
+              "03": 1,
+              "12": 1,
+              "23": 1
+            },
+            "interior_edges": [
+              "01",
+              "12"
+            ],
+            "orphan_edges": []
+          }
+        },
+        {
+          "enabled": true,
+          "event": "conduct_2_to_3",
+          "state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "step": 7,
+          "summary": {
+            "active_edges": [
+              "01",
+              "03",
+              "12",
+              "23"
+            ],
+            "active_nodes": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "boundary_edges": [],
+            "closed_collective": true,
+            "collective": true,
+            "cycle_core": true,
+            "edge_lifetimes": {
+              "01": 1,
+              "03": 1,
+              "12": 1,
+              "23": 1
+            },
+            "interior_edges": [
+              "01",
+              "03",
+              "12",
+              "23"
+            ],
+            "orphan_edges": []
+          }
+        },
+        {
+          "enabled": true,
+          "event": "renew_01",
+          "state": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            1,
+            1,
+            1
+          ],
+          "step": 8,
+          "summary": {
+            "active_edges": [
+              "01",
+              "03",
+              "12",
+              "23"
+            ],
+            "active_nodes": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "boundary_edges": [],
+            "closed_collective": true,
+            "collective": true,
+            "cycle_core": true,
+            "edge_lifetimes": {
+              "01": 2,
+              "03": 1,
+              "12": 1,
+              "23": 1
+            },
+            "interior_edges": [
+              "01",
+              "03",
+              "12",
+              "23"
+            ],
+            "orphan_edges": []
+          }
+        },
+        {
+          "enabled": true,
+          "event": "renew_12",
+          "state": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            1,
+            2,
+            1
+          ],
+          "step": 9,
+          "summary": {
+            "active_edges": [
+              "01",
+              "03",
+              "12",
+              "23"
+            ],
+            "active_nodes": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "boundary_edges": [],
+            "closed_collective": true,
+            "collective": true,
+            "cycle_core": true,
+            "edge_lifetimes": {
+              "01": 2,
+              "03": 1,
+              "12": 2,
+              "23": 1
+            },
+            "interior_edges": [
+              "01",
+              "03",
+              "12",
+              "23"
+            ],
+            "orphan_edges": []
+          }
+        },
+        {
+          "enabled": true,
+          "event": "renew_23",
+          "state": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            1,
+            2,
+            2
+          ],
+          "step": 10,
+          "summary": {
+            "active_edges": [
+              "01",
+              "03",
+              "12",
+              "23"
+            ],
+            "active_nodes": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "boundary_edges": [],
+            "closed_collective": true,
+            "collective": true,
+            "cycle_core": true,
+            "edge_lifetimes": {
+              "01": 2,
+              "03": 1,
+              "12": 2,
+              "23": 2
+            },
+            "interior_edges": [
+              "01",
+              "03",
+              "12",
+              "23"
+            ],
+            "orphan_edges": []
+          }
+        },
+        {
+          "enabled": true,
+          "event": "renew_03",
+          "state": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "step": 11,
+          "summary": {
+            "active_edges": [
+              "01",
+              "03",
+              "12",
+              "23"
+            ],
+            "active_nodes": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "boundary_edges": [],
+            "closed_collective": true,
+            "collective": true,
+            "cycle_core": true,
+            "edge_lifetimes": {
+              "01": 2,
+              "03": 2,
+              "12": 2,
+              "23": 2
+            },
+            "interior_edges": [
+              "01",
+              "03",
+              "12",
+              "23"
+            ],
+            "orphan_edges": []
+          }
+        }
+      ],
+      "word": [
+        "grow_01",
+        "conduct_0_to_1",
+        "grow_12",
+        "conduct_1_to_2",
+        "grow_23",
+        "grow_03",
+        "conduct_2_to_3",
+        "renew_01",
+        "renew_12",
+        "renew_23",
+        "renew_03"
+      ]
+    },
+    {
+      "all_events_enabled": true,
+      "final_state": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "final_summary": {
+        "active_edges": [
+          "03"
+        ],
+        "active_nodes": [
+          0,
+          3
+        ],
+        "boundary_edges": [],
+        "closed_collective": true,
+        "collective": true,
+        "cycle_core": false,
+        "edge_lifetimes": {
+          "01": 0,
+          "02": 0,
+          "03": 1,
+          "12": 0,
+          "13": 0,
+          "23": 0
+        },
+        "interior_edges": [
+          "03"
+        ],
+        "orphan_edges": []
+      },
+      "label": "formation_from_highest_seed_3",
+      "note": "Seed at highest index 3 organizes in 2 events; no privileged node 0.",
+      "steps": [
+        {
+          "event": null,
+          "state": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "step": 0,
+          "summary": {
+            "active_edges": [],
+            "active_nodes": [
+              3
+            ],
+            "boundary_edges": [],
+            "closed_collective": false,
+            "collective": false,
+            "cycle_core": false,
+            "edge_lifetimes": {
+              "01": 0,
+              "02": 0,
+              "03": 0,
+              "12": 0,
+              "13": 0,
+              "23": 0
+            },
+            "interior_edges": [],
+            "orphan_edges": []
+          }
+        },
+        {
+          "enabled": true,
+          "event": "grow_03",
+          "state": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "step": 1,
+          "summary": {
+            "active_edges": [
+              "03"
+            ],
+            "active_nodes": [
+              3
+            ],
+            "boundary_edges": [
+              "03"
+            ],
+            "closed_collective": false,
+            "collective": false,
+            "cycle_core": false,
+            "edge_lifetimes": {
+              "01": 0,
+              "02": 0,
+              "03": 1,
+              "12": 0,
+              "13": 0,
+              "23": 0
+            },
+            "interior_edges": [],
+            "orphan_edges": []
+          }
+        },
+        {
+          "enabled": true,
+          "event": "conduct_3_to_0",
+          "state": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "step": 2,
+          "summary": {
+            "active_edges": [
+              "03"
+            ],
+            "active_nodes": [
+              0,
+              3
+            ],
+            "boundary_edges": [],
+            "closed_collective": true,
+            "collective": true,
+            "cycle_core": false,
+            "edge_lifetimes": {
+              "01": 0,
+              "02": 0,
+              "03": 1,
+              "12": 0,
+              "13": 0,
+              "23": 0
+            },
+            "interior_edges": [
+              "03"
+            ],
+            "orphan_edges": []
+          }
+        }
+      ],
+      "word": [
+        "grow_03",
+        "conduct_3_to_0"
+      ]
+    },
+    {
+      "all_events_enabled": true,
+      "final_state": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "final_summary": {
+        "active_edges": [
+          "01",
+          "03",
+          "12",
+          "23"
+        ],
+        "active_nodes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "boundary_edges": [],
+        "closed_collective": true,
+        "collective": true,
+        "cycle_core": true,
+        "edge_lifetimes": {
+          "01": 2,
+          "03": 2,
+          "12": 2,
+          "23": 2
+        },
+        "interior_edges": [
+          "01",
+          "03",
+          "12",
+          "23"
+        ],
+        "orphan_edges": []
+      },
+      "label": "maintenance_node_decay_and_conduct_repair",
+      "note": "Node decay then one pathway-enabled conduct restores S_cycle exactly.",
+      "steps": [
+        {
+          "event": null,
+          "state": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "step": 0,
+          "summary": {
+            "active_edges": [
+              "01",
+              "03",
+              "12",
+              "23"
+            ],
+            "active_nodes": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "boundary_edges": [],
+            "closed_collective": true,
+            "collective": true,
+            "cycle_core": true,
+            "edge_lifetimes": {
+              "01": 2,
+              "03": 2,
+              "12": 2,
+              "23": 2
+            },
+            "interior_edges": [
+              "01",
+              "03",
+              "12",
+              "23"
+            ],
+            "orphan_edges": []
+          }
+        },
+        {
+          "enabled": true,
+          "event": "decay_node_0",
+          "state": [
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "step": 1,
+          "summary": {
+            "active_edges": [
+              "01",
+              "03",
+              "12",
+              "23"
+            ],
+            "active_nodes": [
+              1,
+              2,
+              3
+            ],
+            "boundary_edges": [
+              "01",
+              "03"
+            ],
+            "closed_collective": false,
+            "collective": true,
+            "cycle_core": false,
+            "edge_lifetimes": {
+              "01": 2,
+              "03": 2,
+              "12": 2,
+              "23": 2
+            },
+            "interior_edges": [
+              "12",
+              "23"
+            ],
+            "orphan_edges": []
+          }
+        },
+        {
+          "enabled": true,
+          "event": "conduct_1_to_0",
+          "state": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "step": 2,
+          "summary": {
+            "active_edges": [
+              "01",
+              "03",
+              "12",
+              "23"
+            ],
+            "active_nodes": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "boundary_edges": [],
+            "closed_collective": true,
+            "collective": true,
+            "cycle_core": true,
+            "edge_lifetimes": {
+              "01": 2,
+              "03": 2,
+              "12": 2,
+              "23": 2
+            },
+            "interior_edges": [
+              "01",
+              "03",
+              "12",
+              "23"
+            ],
+            "orphan_edges": []
+          }
+        }
+      ],
+      "word": [
+        "decay_node_0",
+        "conduct_1_to_0"
+      ]
+    },
+    {
+      "all_events_enabled": true,
+      "final_state": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "final_summary": {
+        "active_edges": [
+          "01",
+          "03",
+          "12",
+          "23"
+        ],
+        "active_nodes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "boundary_edges": [],
+        "closed_collective": true,
+        "collective": true,
+        "cycle_core": true,
+        "edge_lifetimes": {
+          "01": 2,
+          "03": 2,
+          "12": 2,
+          "23": 2
+        },
+        "interior_edges": [
+          "01",
+          "03",
+          "12",
+          "23"
+        ],
+        "orphan_edges": []
+      },
+      "label": "maintenance_edge_decay_and_renew",
+      "note": "Edge lifetime decay 2->1 then renew restores S_cycle exactly.",
+      "steps": [
+        {
+          "event": null,
+          "state": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "step": 0,
+          "summary": {
+            "active_edges": [
+              "01",
+              "03",
+              "12",
+              "23"
+            ],
+            "active_nodes": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "boundary_edges": [],
+            "closed_collective": true,
+            "collective": true,
+            "cycle_core": true,
+            "edge_lifetimes": {
+              "01": 2,
+              "03": 2,
+              "12": 2,
+              "23": 2
+            },
+            "interior_edges": [
+              "01",
+              "03",
+              "12",
+              "23"
+            ],
+            "orphan_edges": []
+          }
+        },
+        {
+          "enabled": true,
+          "event": "decay_edge_03",
+          "state": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            1,
+            2,
+            2
+          ],
+          "step": 1,
+          "summary": {
+            "active_edges": [
+              "01",
+              "03",
+              "12",
+              "23"
+            ],
+            "active_nodes": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "boundary_edges": [],
+            "closed_collective": true,
+            "collective": true,
+            "cycle_core": true,
+            "edge_lifetimes": {
+              "01": 2,
+              "03": 1,
+              "12": 2,
+              "23": 2
+            },
+            "interior_edges": [
+              "01",
+              "03",
+              "12",
+              "23"
+            ],
+            "orphan_edges": []
+          }
+        },
+        {
+          "enabled": true,
+          "event": "renew_03",
+          "state": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "step": 2,
+          "summary": {
+            "active_edges": [
+              "01",
+              "03",
+              "12",
+              "23"
+            ],
+            "active_nodes": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "boundary_edges": [],
+            "closed_collective": true,
+            "collective": true,
+            "cycle_core": true,
+            "edge_lifetimes": {
+              "01": 2,
+              "03": 2,
+              "12": 2,
+              "23": 2
+            },
+            "interior_edges": [
+              "01",
+              "03",
+              "12",
+              "23"
+            ],
+            "orphan_edges": []
+          }
+        }
+      ],
+      "word": [
+        "decay_edge_03",
+        "renew_03"
+      ]
+    },
+    {
+      "all_events_enabled": true,
+      "final_state": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        2,
+        2
+      ],
+      "final_summary": {
+        "active_edges": [
+          "12",
+          "23"
+        ],
+        "active_nodes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "boundary_edges": [],
+        "closed_collective": false,
+        "collective": false,
+        "cycle_core": false,
+        "edge_lifetimes": {
+          "01": 0,
+          "12": 2,
+          "23": 2
+        },
+        "interior_edges": [
+          "12",
+          "23"
+        ],
+        "orphan_edges": []
+      },
+      "label": "failure_tree_bridge_unavailable",
+      "note": "Two local decays exhaust bridge edge 01 (2->1->0); all four nodes active; constructive closure fails.",
+      "steps": [
+        {
+          "event": null,
+          "state": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "step": 0,
+          "summary": {
+            "active_edges": [
+              "01",
+              "12",
+              "23"
+            ],
+            "active_nodes": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "boundary_edges": [],
+            "closed_collective": true,
+            "collective": true,
+            "cycle_core": false,
+            "edge_lifetimes": {
+              "01": 2,
+              "12": 2,
+              "23": 2
+            },
+            "interior_edges": [
+              "01",
+              "12",
+              "23"
+            ],
+            "orphan_edges": []
+          }
+        },
+        {
+          "enabled": true,
+          "event": "decay_edge_01",
+          "state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2
+          ],
+          "step": 1,
+          "summary": {
+            "active_edges": [
+              "01",
+              "12",
+              "23"
+            ],
+            "active_nodes": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "boundary_edges": [],
+            "closed_collective": true,
+            "collective": true,
+            "cycle_core": false,
+            "edge_lifetimes": {
+              "01": 1,
+              "12": 2,
+              "23": 2
+            },
+            "interior_edges": [
+              "01",
+              "12",
+              "23"
+            ],
+            "orphan_edges": []
+          }
+        },
+        {
+          "enabled": true,
+          "event": "decay_edge_01",
+          "state": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            2,
+            2
+          ],
+          "step": 2,
+          "summary": {
+            "active_edges": [
+              "12",
+              "23"
+            ],
+            "active_nodes": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "boundary_edges": [],
+            "closed_collective": false,
+            "collective": false,
+            "cycle_core": false,
+            "edge_lifetimes": {
+              "01": 0,
+              "12": 2,
+              "23": 2
+            },
+            "interior_edges": [
+              "12",
+              "23"
+            ],
+            "orphan_edges": []
+          }
+        }
+      ],
+      "word": [
+        "decay_edge_01",
+        "decay_edge_01"
+      ]
+    },
+    {
+      "all_events_enabled": true,
+      "final_state": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "final_summary": {
+        "active_edges": [
+          "02",
+          "12"
+        ],
+        "active_nodes": [
+          0,
+          1,
+          2
+        ],
+        "boundary_edges": [],
+        "closed_collective": true,
+        "collective": true,
+        "cycle_core": false,
+        "edge_lifetimes": {
+          "01": 0,
+          "02": 1,
+          "03": 0,
+          "12": 1,
+          "13": 0,
+          "23": 0
+        },
+        "interior_edges": [
+          "02",
+          "12"
+        ],
+        "orphan_edges": []
+      },
+      "label": "recovery_via_inactive_bridge_K4",
+      "note": "Identical damaged state (active {0,1}, no edges) repaired in 3 via inactive bridge node 2 in K4.",
+      "steps": [
+        {
+          "event": null,
+          "state": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "step": 0,
+          "summary": {
+            "active_edges": [],
+            "active_nodes": [
+              0,
+              1
+            ],
+            "boundary_edges": [],
+            "closed_collective": false,
+            "collective": false,
+            "cycle_core": false,
+            "edge_lifetimes": {
+              "01": 0,
+              "02": 0,
+              "03": 0,
+              "12": 0,
+              "13": 0,
+              "23": 0
+            },
+            "interior_edges": [],
+            "orphan_edges": []
+          }
+        },
+        {
+          "enabled": true,
+          "event": "grow_02",
+          "state": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "step": 1,
+          "summary": {
+            "active_edges": [
+              "02"
+            ],
+            "active_nodes": [
+              0,
+              1
+            ],
+            "boundary_edges": [
+              "02"
+            ],
+            "closed_collective": false,
+            "collective": false,
+            "cycle_core": false,
+            "edge_lifetimes": {
+              "01": 0,
+              "02": 1,
+              "03": 0,
+              "12": 0,
+              "13": 0,
+              "23": 0
+            },
+            "interior_edges": [],
+            "orphan_edges": []
+          }
+        },
+        {
+          "enabled": true,
+          "event": "grow_12",
+          "state": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "step": 2,
+          "summary": {
+            "active_edges": [
+              "02",
+              "12"
+            ],
+            "active_nodes": [
+              0,
+              1
+            ],
+            "boundary_edges": [
+              "02",
+              "12"
+            ],
+            "closed_collective": false,
+            "collective": false,
+            "cycle_core": false,
+            "edge_lifetimes": {
+              "01": 0,
+              "02": 1,
+              "03": 0,
+              "12": 1,
+              "13": 0,
+              "23": 0
+            },
+            "interior_edges": [],
+            "orphan_edges": []
+          }
+        },
+        {
+          "enabled": true,
+          "event": "conduct_0_to_2",
+          "state": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "step": 3,
+          "summary": {
+            "active_edges": [
+              "02",
+              "12"
+            ],
+            "active_nodes": [
+              0,
+              1,
+              2
+            ],
+            "boundary_edges": [],
+            "closed_collective": true,
+            "collective": true,
+            "cycle_core": false,
+            "edge_lifetimes": {
+              "01": 0,
+              "02": 1,
+              "03": 0,
+              "12": 1,
+              "13": 0,
+              "23": 0
+            },
+            "interior_edges": [
+              "02",
+              "12"
+            ],
+            "orphan_edges": []
+          }
+        }
+      ],
+      "word": [
+        "grow_02",
+        "grow_12",
+        "conduct_0_to_2"
+      ]
+    },
+    {
+      "all_events_enabled": true,
+      "final_state": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_summary": {
+        "active_edges": [],
+        "active_nodes": [],
+        "boundary_edges": [],
+        "closed_collective": false,
+        "collective": false,
+        "cycle_core": false,
+        "edge_lifetimes": {
+          "01": 0,
+          "02": 0,
+          "03": 0,
+          "12": 0,
+          "13": 0,
+          "23": 0
+        },
+        "interior_edges": [],
+        "orphan_edges": []
+      },
+      "label": "extinction_single_seed",
+      "note": "Decay of sole active node reaches all-inactive absorbing state with zero enabled events.",
+      "steps": [
+        {
+          "event": null,
+          "state": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "step": 0,
+          "summary": {
+            "active_edges": [],
+            "active_nodes": [
+              0
+            ],
+            "boundary_edges": [],
+            "closed_collective": false,
+            "collective": false,
+            "cycle_core": false,
+            "edge_lifetimes": {
+              "01": 0,
+              "02": 0,
+              "03": 0,
+              "12": 0,
+              "13": 0,
+              "23": 0
+            },
+            "interior_edges": [],
+            "orphan_edges": []
+          }
+        },
+        {
+          "enabled": true,
+          "event": "decay_node_0",
+          "state": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "step": 1,
+          "summary": {
+            "active_edges": [],
+            "active_nodes": [],
+            "boundary_edges": [],
+            "closed_collective": false,
+            "collective": false,
+            "cycle_core": false,
+            "edge_lifetimes": {
+              "01": 0,
+              "02": 0,
+              "03": 0,
+              "12": 0,
+              "13": 0,
+              "23": 0
+            },
+            "interior_edges": [],
+            "orphan_edges": []
+          }
+        }
+      ],
+      "word": [
+        "decay_node_0"
+      ]
+    }
+  ],
+  "world_spec": {
+    "disturbance_vs_constructive": "decay_node/decay_edge are local disturbances; grow/conduct/renew are constructive operations. Primary repair analysis restricts repairs to constructive operations.",
+    "events": "grow (XOR boundary, lifetime 1), conduct (both directions, active source/inactive target/pathway>0 -> target active), renew (both endpoints active, 0<lifetime<L -> L), decay_node (1->0), decay_edge (k->k-1)",
+    "no_index_directed_activation": "both conduct directions per pair with identical symmetric rule; grow uses XOR of endpoint activities",
+    "no_privileged_node": "every rule is S_n-equivariant; all single-seed initials have identical exact profiles",
+    "sites": "node sites (binary active/inactive) and edge-register sites (lifetime 0..L) for supplied potential pairs",
+    "supplied_vs_generated": "supplied = potential pair set P; generated = active edge registers E(s) subset P"
+  }
+}

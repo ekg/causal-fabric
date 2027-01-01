@@ -1,7 +1,7 @@
 # Round 3 evidence record
 
-*Snapshot: 2027-01-01, latest verification snapshot 17:41 UTC; HEAD `afc39819`
-plus 17 uncommitted Round-3/Round-2 lane corrections on the current worktree.
+*Snapshot: 2027-01-01, latest verification snapshot 18:03 UTC; HEAD `dd130b23`
+plus 13 uncommitted Round-2/3 lane corrections on the current worktree.
 Governing vision: `DIRECTION.md`; operator acceptance recorded in
 `notes/autonomous_organization/dialectic/stage1/OPERATOR_ACCEPTANCE_20261231.md`.*
 
@@ -88,11 +88,11 @@ Governing vision: `DIRECTION.md`; operator acceptance recorded in
   single-input-guard MGR gives SED=MD 90/90; AND-guard seeding fails 9/64,
   1080/4096.
 - D7: partial; 13 tests passed; study rc0; no verifier/data/README.
-- E3 (Round-2, current corrected): 15 tests passed; `check_e3.py` 471/0;
-  data sha `279afeb1…`; E3_README sha `71105c7c…`; canonical run_study
-  no-runtime JSON sha `238c3d21…`; `E3_MANIFEST.json` is stale (lists
-  pre-normalization hashes for four artifacts) and its hash-match claim is
-  withdrawn. Verified: feasibility, combined-cost diamonds
+- E3 (Round-2, current corrected): 15 tests passed; `check_e3.py` 757/0;
+  data sha `ad22cf8f…`; E3_README sha `6ed22b4d…`; canonical run_study
+  no-runtime JSON sha `759eb147…`; `E3_MANIFEST.json` matches all 6/6 current
+  artifact hashes (manifest sha `9c13e26d…`), so the earlier stale-manifest
+  caveat is withdrawn. Verified: feasibility, combined-cost diamonds
   (`c(a)+c(b)<=r`), endpoints, remaining budget and causal classes preserved
   on feasible slice; only `P_UH`/`P_UC` equal conditioned unrestricted laws.
   For feasible words `w=e_0...e_{L-1}` with base prefixes `s_t` and budgeted
@@ -136,12 +136,20 @@ Governing vision: `DIRECTION.md`; operator acceptance recorded in
   static-footprint soundness is baseline-only: `0` failures in all tested
   baseline scenarios, but priority growth-L6 has `32` path6 and `40` cycle6
   static-footprint independence failures (`16`/`16` at L5).
-  Selection-information proof corrected to
-  `2^{-c} <= p <= N_G 2^{-c}`, equivalently `1 <= p*b_min <= N_G`
-  (`b_min=2^c`); path growth L6 `1/64 <= 7/32 <= 35/64`; cycle growth L6
+  Selection-information theorem normalized: `P_UE(w)=q_UE(w)/Q_UE`,
+  `I_UE(w)=-log2 P_UE(w)=log2(Q_UE*B_UE(w))`,
+  `b_min=min_{w in G}1/P_UE(w)=Q_UE*min_{w in G}B_UE(w)`, with exact
+  certificate `1 <= p*b_min <= N_G` (equivalently `2^{-c} <= p <= N_G 2^{-c}`
+  with `c=log2 b_min`; for `Q_UE=1` this reduces to the raw prefix branch
+  product). Path growth L6 `1/64 <= 7/32 <= 35/64`; cycle growth L6
   `1/512 <= 11/32 <= 53/128`; path full L6
   `1/250880 <= 639417/1254400000 <= 45/50176`; cycle full L6
-  `1/490000 <= 99899/88200000 <= 353/245000`.
+  `1/490000 <= 99899/88200000 <= 353/245000`. C13: `Q_UE=2/3`, raw
+  `B_min=3`, normalized `b_min=2`, `p=1`, `N_G=2`, so `p*b_min=2` holds;
+  raw diagnostic `p*3=3>2` is retained and flagged
+  `raw_prefix_product_upper_bound_holds_exact=false`. Fixed-horizon DP gives
+  normalized `P_UE_goal=P_US_goal=1`, raw `P_UE_goal_raw=P_US_goal_raw=2/3`,
+  `Q_UE=Q_US=2/3`.
 - E6: 11 tests passed; check_e6 302/0. E7: 10 tests; verify_e7 143/0.
 - F5: 13 tests passed; check_f5 70/0; f5_results sha `97066352…`; F5_README sha
   `8c08fcd8…`; f5_study rerun regenerates identical data. Threshold equality
@@ -150,8 +158,15 @@ Governing vision: `DIRECTION.md`; operator acceptance recorded in
   `[[-4,4],[3,-3]]`, trace `-7`, det `0`, eigenvalues `0,-7`, eigenpairs
   `0*(1,1)`, `-7*(4,-3)`); strictly negative `lambda*` is a linear saddle at
   `lam=0`; all finite chains absorb a.s.; uniqueness numeric; mean-field
-  linear-vs-quadratic caveats preserved. F6: 10 tests passed; check_f6 319/0,
-  9 tamper; results sha `5a1b7f16…`; f6_study rerun identical. K vs L:
+  linear-vs-quadratic caveats preserved. F6: 11 tests passed; check_f6 473/0,
+  11 tamper; results sha `2fee3690…`; f6_study rerun identical. FT_ev vs
+  FT_ct: event-indexed survival `P(T>h)>0` for all finite event horizons is
+  split from holding-time positivity `P(tau>t)>0` for all finite `t`; the
+  two-state chain has `T=1` exactly (FT_ev fails) yet `tau~Exp(q_1)=Exp(1)`
+  gives `P(tau>t)=e^{-t}>0` for every finite `t` (FT_ct holds). General
+  initial occupancy for `lambda<1`: `E_k[tau]=(k+1)/(2(1-lambda))`,
+  `E_k[events]=[k(1+lambda)+2lambda]/(1-lambda)`; at `lambda=1/2`, `k=2`
+  gives `E_tau=3`, `E_events=8` (not infinity). K vs L:
   `E[K]=2` at `lambda=1/2`; `P(L>=m)=1,1/2,3/10,41/230,697/6670,...`, first
   five sum `302/145>2`; certified `E[L] in [3335377056548115173/
   1502638653143181922, 1712972288238636105303/769350990409309144064]`
@@ -159,10 +174,12 @@ Governing vision: `DIRECTION.md`; operator acceptance recorded in
   `s0=min(1/lambda,1+1/(2lambda))`, `P(L>=m)<=m*s0^{-(m-1)}`, tail bound
   `r^M((M+1)-M r)/(1-r)^2`, independent ordered-state checker; single-seed
   strict `(L2)->1` refuted at `lambda=2` (first-event death `1/5` for every
-  `N>1`, `P_N(T>h)<=4/5`, `limsup_N P_N(tau_N>t_N)<=2/3<1`) while
-  positive-probability diagonal survival, fixed-horizon positive limits,
-  conditioning and noncommuting limits (`2/3` vs `0`) remain; two-state jump
-  return exactly `2` events vs continuous `(1+epsilon)/epsilon`.
+  `N>1`, `P_N(T>h)<=4/5`; coupling corrected to `N-1` recruitments with
+  Poisson tail `P(Poisson(2*lambda*t)>=N-1)->0`, so
+  `limsup_N P_N(tau_N>t_N)<=2/3<1`) while positive-probability diagonal
+  survival, fixed-horizon positive limits, conditioning and noncommuting
+  limits (`2/3` vs `0`) remain; two-state jump return exactly `2` events vs
+  continuous `1/(pi_i q_i)=(1+epsilon)/epsilon`.
 - F7: 9 tests; verify 13/13.
 - H3: 19 tests; verify_rcr 609/18 worlds. H4: 13 tests; verify_tsf 648.
 - Round-2 completed repairs: B1 12 tests; b1_verify 693/0 checks, 12/12
@@ -193,15 +210,18 @@ Governing vision: `DIRECTION.md`; operator acceptance recorded in
   `bitStep` matches `TwoSiteBitWorld` in `e3_core.py` (`aa`/`bb` disabled,
   nonadditive `r>=1`), and the Python witness `ab`,`ba` is legal in all
   variants (no-resource, additive, nonadditive).
-- Verification total snapshot: 213 tests passed (2027-01-01 12:12 snapshot);
-  current corrected lane reruns A6 15, B4 15, B6 16, B1 12, F5 13, F6 10
-  passed, with E3's 15 Round-2 tests separate; the latest snapshot (17:41 UTC)
-  re-verified F5/F6/E3: 38 tests (F5 13, F6 10, E3 15), 860 checker checks
-  (F5 70, F6 319, E3 471) plus 9 tamper probes (F6); no unified total across
-  all snapshots is asserted. `VERIFICATION_ROUND3.md` now carries the 17:41 UTC
-  final snapshot superseding earlier in-file counts. Incomplete lanes remain A3
-  (py_compile only), D7 partial, G6 code/results only, G2 note absent, and
-  absent lanes C5/B5/B7/D5/E5/G5/F4/E1.
+- Verification total snapshot: no unified total across all snapshots is
+  asserted. The latest 18:03 UTC snapshot re-verified the targeted corrected
+  F6/E3 lanes: F6 11 tests, `check_f6` 473 checks/0 errors and 11 tamper
+  probes; E3 15 tests, `check_e3` 757 checks/0 errors. `f6_study.py` rerun in
+  `/tmp` reproduced results sha `2fee3690…` identically; E3 `run_study.py`
+  rerun in `/tmp` rc0, stored raw sha `ad22cf8f…`, rerun raw sha `b8fa32db…`
+  equal except `runtime_seconds_approx`, canonical no-runtime JSON sha
+  `759eb147…` identical both. Other lane counts above remain their last
+  recorded snapshots, not re-run here. `VERIFICATION_ROUND3.md`
+  carries the 18:03 UTC final sync snapshot superseding earlier in-file
+  counts. Incomplete lanes remain A3 (py_compile only), D7 partial, G6
+  code/results only, G2 note absent, and absent lanes C5/B5/B7/D5/E5/G5/F4/E1.
 
 ## Read-only/prior context
 
@@ -250,12 +270,17 @@ completion masses `Q_UE,Q_US<=1`; raw equality on every feasible word iff
 `rho_US=rho_site*rho_within` are distinct, and constant event/site ratios do
 not determine `P_US` (site-branching `P_US 1/2,1/2` vs conditioned `1/3,2/3`);
 early termination `Q=2/3<1` separates raw `(1/3,1/3)` from conditioned
-`(1/2,1/2)` while normalized `(1/2,1/2)` agrees; selection-information proof
-inequality is `2^{-c} <= p <= N_G 2^{-c}` equivalently
-`1 <= p*b_min <= N_G`. E3 fixed-horizon `P_UE`/`P_US` goal/hit probabilities
-and TV are normalized by completion mass `Q`, with raw masses and `Q` reported
-separately (C13 normalized goal `1`, normalized TV `0`; raw goal `2/3`, raw TV
-`1/6`); static-footprint soundness is baseline-only (`0` baseline failures,
+`(1/2,1/2)` while normalized `(1/2,1/2)` agrees; selection-information theorem
+uses normalized `P_UE(w)=q_UE(w)/Q_UE`, `I_UE(w)=-log2 P_UE(w)` and
+`b_min=min_{w in G}1/P_UE(w)=Q_UE*min_{w in G}B_UE(w)`, with certificate
+`2^{-c} <= p <= N_G 2^{-c}` equivalently `1 <= p*b_min <= N_G` (C13
+`Q_UE=2/3`, raw `B_min=3`, normalized `b_min=2`, `p=1`, `N_G=2`, so
+`p*b_min=2` holds; raw diagnostic `p*3=3>2` retained and flagged
+`raw_prefix_product_upper_bound_holds_exact=false`). E3 fixed-horizon
+`P_UE`/`P_US` goal/hit probabilities and TV are normalized by completion mass
+`Q`, with raw masses and `Q` reported separately (C13 normalized
+`P_UE_goal=P_US_goal=1`, normalized TV `0`; raw goal `2/3`, raw TV `1/6`);
+static-footprint soundness is baseline-only (`0` baseline failures,
 priority growth-L6 `32` path6/`40` cycle6 failures). F5 threshold equality
 `lambda*=0` is neutral (`0,-7`, trace `-7`, det `0`), not linearly unstable;
 all finite chains absorb a.s.; ODE thresholds are candidate mean-field

@@ -166,16 +166,25 @@
   fields. Static-footprint soundness is baseline-only: `0` failures in all
   tested baseline scenarios, but priority growth-L6 has `32` path6 and `40`
   cycle6 static-footprint independence failures (`16`/`16` at L5).
-  The E3 selection-information proof is corrected to
-  `2^{-c} <= p <= N_G 2^{-c}`, equivalently `1 <= p*b_min <= N_G`
-  (`b_min=2^c`); path growth L6 reads `1/64 <= 7/32 <= 35/64` and cycle
-  growth L6 reads `1/512 <= 11/32 <= 53/128`. Round3Lean's one-shot
+  The E3 selection-information theorem uses the normalized fixed-horizon law
+  `P_UE(w)=q_UE(w)/Q_UE`, with `I_UE(w)=-log2 P_UE(w)=log2(Q_UE*B_UE(w))` and
+  `b_min=min_{w in G}1/P_UE(w)=Q_UE*min_{w in G}B_UE(w)`; the exact certificate
+  is `1 <= p*b_min <= N_G` (equivalently `2^{-c} <= p <= N_G 2^{-c}` with
+  `c=log2 b_min`; for `Q_UE=1` this reduces to the raw prefix branch
+  product). Path growth L6 reads `1/64 <= 7/32 <= 35/64` and cycle growth L6
+  reads `1/512 <= 11/32 <= 53/128`. For C13, `Q_UE=2/3`, raw `B_min=3`,
+  normalized `b_min=2`, `p=1`, `N_G=2`, so `p*b_min=2` satisfies the
+  certificate; the raw-product diagnostic `p*3=3>2` is retained and flagged
+  `raw_prefix_product_upper_bound_holds_exact=false`. Fixed-horizon DP gives
+  normalized `P_UE_goal=P_US_goal=1`, raw `P_UE_goal_raw=P_US_goal_raw=2/3`,
+  and `Q_UE=Q_US=2/3`. Round3Lean's one-shot
   bit-setting model matches `e3_core` (`aa`/`bb` disabled, `r>=1`), compiles
   rc0 with standard axioms only, and the Python witness `ab`,`ba` is legal in
   all variants (no-resource, additive, nonadditive). E3 verified: 15 tests,
-  check_e3 471/0, data sha `279afeb1…`, E3_README sha `71105c7c…`, canonical
-  run_study no-runtime JSON sha `238c3d21…`; E3_MANIFEST.json is stale (4/6
-  listed hashes mismatch; hash-match claim withdrawn). E6 separates UE/US/UH laws and shows unbounded credit from reuse of accumulated
+  check_e3 757/0, data sha `ad22cf8f…`, E3_README sha `6ed22b4d…`, canonical
+  run_study no-runtime JSON sha `759eb147…`; E3_MANIFEST.json matches 6/6
+  current artifact hashes (manifest sha `9c13e26d…`), so the earlier
+  stale-manifest caveat is withdrawn. E6 separates UE/US/UH laws and shows unbounded credit from reuse of accumulated
   state; E7 gives exact finite counterexamples separating GF, event/site and
   WF fairness across linearizations (W_GF2: 6 linearizations, 2 GF-fair, 4
   not), resolving Round-2 T7.
@@ -188,7 +197,11 @@
   linear instability (witness `beta=3,gamma=2,omega=0,delta_A=delta_B=1`,
   `[[-4,4],[3,-3]]`, trace `-7`, det `0`, eigenvalues `0,-7`), while strictly
   negative `lambda*` has one positive eigenvalue; all finite chains absorb
-  a.s. and ODE thresholds are candidate mean-field asymptotics. F6 gives
+  a.s. and ODE thresholds are candidate mean-field asymptotics. F6 splits
+  event-indexed survival `FT_ev` (`P(T>h)>0` for every finite event horizon)
+  from holding-time positivity `FT_ct` (`P(tau>t)>0` for every finite `t`):
+  the two-state chain has `T=1` exactly (FT_ev fails) yet `tau~Exp(q_1)=Exp(1)`
+  gives `P(tau>t)=e^{-t}>0` for every finite `t` (FT_ct holds). F6 gives
   L0-L5 distinctions and noncommuting finite/infinite limits
   (`2/3` vs `0` at `lambda=2`) with a repair-closed self-generated-neighbourhood
   example: maximum simultaneous occupancy `K` (`P(K>=m)=u_m`, `E[K]=2` at
@@ -196,11 +209,17 @@
   (`P(L>=m)=1,1/2,3/10,41/230,697/6670,...`, first-five sum `302/145>2`,
   certified `E[L] in [2.21968,2.22652]` via exact enumeration through `m=12`
   plus a proved supermartingale tail certificate and independent ordered-state
-  checker). Strict single-seed `(L2)->1` is refuted at `lambda=2` (first-event
-  death `1/5` for every `N>1`, `P_N(T>h)<=4/5`, `limsup_N P_N(tau_N>t_N)<=2/3<1`),
-  while positive-probability diagonal survival, fixed-horizon positive limits,
-  conditioning and noncommuting limits remain; two-state jump returns are
-  exactly `2` events vs continuous `(1+epsilon)/epsilon`. F7 maps finite
+  checker), with general initial-occupancy formulas for `lambda<1`:
+  `E_k[tau]=(k+1)/(2(1-lambda))`,
+  `E_k[events]=[k(1+lambda)+2lambda]/(1-lambda)`; at `lambda=1/2`, initial
+  occupancy `k=2` gives `E_tau=3` and `E_events=8` (not infinity). Strict
+  single-seed `(L2)->1` is refuted at `lambda=2` (first-event
+  death `1/5` for every `N>1`, `P_N(T>h)<=4/5`); coupling uses the corrected
+  `N-1` recruitment count with Poisson tail `P(Poisson(2*lambda*t)>=N-1)->0`,
+  giving `limsup_N P_N(tau_N>t_N)<=2/3<1`, while positive-probability diagonal
+  survival, fixed-horizon positive limits, conditioning and noncommuting
+  limits remain; two-state jump returns are exactly `2` events vs continuous
+  `1/(pi_i q_i)=(1+epsilon)/epsilon`. F7 maps finite
   topology/quenched-disorder boundaries.
 - **Independent foundations exist but remain exploratory.** H3 (RCR) and H4
   (TSF) give exact finite formulations (609 and 648 checks) with no priority
@@ -248,11 +267,21 @@
   `(1/2,1/2)` while normalized `(1/2,1/2)` agrees. Fixed-horizon `P_UE`/`P_US`
   goal/hit probabilities and TV are normalized by completion mass `Q`
   (`C13` normalized goal `1`, normalized TV `0`; raw goal `2/3`, raw TV `1/6`
-  retained), and static-footprint soundness is baseline-only (priority
-  growth-L6 `32` path6/`40` cycle6 failures).
+  retained). The normalized selection certificate `1 <= p*b_min <= N_G` with
+  `b_min=Q_UE*min B_UE` gives C13 `p=1`, `b_min=2`, `N_G=2`; the raw prefix
+  diagnostic `p*3=3>2` is retained and flagged
+  `raw_prefix_product_upper_bound_holds_exact=false`, showing raw prefix
+  products cannot replace normalized `I_UE(w)` when `Q_UE<1`. Static-footprint
+  soundness is baseline-only (priority growth-L6 `32` path6/`40` cycle6
+  failures).
 - Same maximum simultaneous occupancy `E[K]=2` at `lambda=1/2` does not bound
   the ever-active recruited range: the interval can shift and recruit new
   sites, giving `P(L>=3)=3/10` (not `1/4`) and `E[L] in [2.21968,2.22652]`.
+- Event-indexed survival and holding-time survival are distinct: a two-state
+  chain killed after one jump has `P(T>h)=0` for every `h>=1` (FT_ev fails)
+  yet `P(tau>t)=e^{-t}>0` for every finite `t` (FT_ct holds); general
+  initial occupancy at `lambda<1` gives `E_2[tau]=3`, `E_2[events]=8` at
+  `lambda=1/2` (not infinity).
 - A zero threshold `lambda*=0` is not automatically linear instability: at
   threshold equality the empty-state Jacobian has eigenvalues `0` and `-7`
   (trace `-7`, det `0`), so linearization is neutral and nonlinear analysis is

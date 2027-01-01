@@ -55,13 +55,22 @@ def restrict_world(base: LocalWorld, actions: Sequence[str]) -> LocalWorld:
 
 
 def dp_fixed_horizon(world: Any, length: int) -> Dict[str, Any]:
-    """Exact state-distribution DP for P_UE, P_US, P_UH (independent of words)."""
+    """Exact state-distribution DP for normalized fixed-horizon P_UE/P_US/P_UH.
+
+    Mass that terminates before the horizon (no enabled event at some prefix
+    of length < L) is dropped from the length-L completion distribution; the
+    surviving mass is the completion mass Q_UE or Q_US.  Raw sub-probability
+    masses and Q are reported, and P_UE/P_US are normalized by Q exactly as
+    in ``fixed_length_summary`` (independent of word enumeration).
+    """
     start = world.initial
     g0 = bool(world.goal(start))
     # counts of legal words per (state, ever-hit)
     counts: Dict[Tuple[Any, bool], int] = {(start, g0): 1}
     dist_ue: Dict[Tuple[Any, bool], Fraction] = {(start, g0): Fraction(1)}
     dist_us: Dict[Tuple[Any, bool], Fraction] = {(start, g0): Fraction(1)}
+    terminated_ue = Fraction(0)
+    terminated_us = Fraction(0)
     for _ in range(length):
         ncounts: Dict[Tuple[Any, bool], int] = defaultdict(int)
         nue: Dict[Tuple[Any, bool], Fraction] = defaultdict(Fraction)
@@ -75,7 +84,7 @@ def dp_fixed_horizon(world: Any, length: int) -> Dict[str, Any]:
         for (state, hit), mass in dist_ue.items():
             en = world.enabled(state)
             if not en:
-                nue[(state, hit)] += mass
+                terminated_ue += mass
                 continue
             share = mass / len(en)
             for a in en:
@@ -85,7 +94,7 @@ def dp_fixed_horizon(world: Any, length: int) -> Dict[str, Any]:
         for (state, hit), mass in dist_us.items():
             en = world.enabled(state)
             if not en:
-                nus[(state, hit)] += mass
+                terminated_us += mass
                 continue
             by_site: Dict[int, List[str]] = defaultdict(list)
             for a in en:
@@ -101,21 +110,39 @@ def dp_fixed_horizon(world: Any, length: int) -> Dict[str, Any]:
     total_words = sum(counts.values())
     goal_words = sum(c for (st, _h), c in counts.items() if world.goal(st))
     hit_words = sum(c for (_st, h), c in counts.items() if h)
+    q_ue = sum(dist_ue.values(), Fraction(0))
+    q_us = sum(dist_us.values(), Fraction(0))
+    raw_ue_goal = sum(
+        (m for (st, _h), m in dist_ue.items() if world.goal(st)), Fraction(0)
+    )
+    raw_ue_hit = sum((m for (_st, h), m in dist_ue.items() if h), Fraction(0))
+    raw_us_goal = sum(
+        (m for (st, _h), m in dist_us.items() if world.goal(st)), Fraction(0)
+    )
+    raw_us_hit = sum((m for (_st, h), m in dist_us.items() if h), Fraction(0))
     return {
         "length": length,
         "legal_word_count": total_words,
         "goal_word_count": goal_words,
         "goal_hit_word_count": hit_words,
-        "P_UH_goal": Fraction(goal_words, total_words),
-        "P_UH_hit": Fraction(hit_words, total_words),
-        "P_UE_goal": sum(
-            (m for (st, _h), m in dist_ue.items() if world.goal(st)), Fraction(0)
+        "P_UH_goal": (
+            Fraction(goal_words, total_words) if total_words else Fraction(0)
         ),
-        "P_UE_hit": sum((m for (_st, h), m in dist_ue.items() if h), Fraction(0)),
-        "P_US_goal": sum(
-            (m for (st, _h), m in dist_us.items() if world.goal(st)), Fraction(0)
+        "P_UH_hit": (
+            Fraction(hit_words, total_words) if total_words else Fraction(0)
         ),
-        "P_US_hit": sum((m for (_st, h), m in dist_us.items() if h), Fraction(0)),
+        "completion_mass_Q_UE": q_ue,
+        "completion_mass_Q_US": q_us,
+        "terminated_mass_UE": terminated_ue,
+        "terminated_mass_US": terminated_us,
+        "P_UE_goal_raw": raw_ue_goal,
+        "P_UE_hit_raw": raw_ue_hit,
+        "P_US_goal_raw": raw_us_goal,
+        "P_US_hit_raw": raw_us_hit,
+        "P_UE_goal": raw_ue_goal / q_ue if q_ue else Fraction(0),
+        "P_UE_hit": raw_ue_hit / q_ue if q_ue else Fraction(0),
+        "P_US_goal": raw_us_goal / q_us if q_us else Fraction(0),
+        "P_US_hit": raw_us_hit / q_us if q_us else Fraction(0),
     }
 
 
@@ -305,6 +332,12 @@ def main() -> int:
             "P_UE_hit",
             "P_US_goal",
             "P_US_hit",
+            "P_UE_goal_raw",
+            "P_US_goal_raw",
+            "P_UE_hit_raw",
+            "P_US_hit_raw",
+            "completion_mass_Q_UE",
+            "completion_mass_Q_US",
         ):
             if key in recorded:
                 rec = recorded[key]
@@ -399,20 +432,35 @@ def main() -> int:
         "cycle_priority_growth_L6": (Fraction(1, 32), Fraction(7, 16)),
     }
     for label, row in R["selection_accounting"].items():
+        check(
+            row["selection_law"] == "normalized_fixed_horizon_P_UE",
+            f"{label}: selection law is normalized fixed-horizon P_UE",
+        )
         if row.get("goal_reachable"):
             p = frac(row["P_UE_goal"])
             b = Fraction(row["min_goal_branch_product"])
+            raw_b = Fraction(row["raw_min_prefix_branch_product"])
+            q = frac(row["completion_mass_Q_UE"])
             neff = frac(row["N_eff_exact"])
+            raw_times_p = frac(row["raw_prefix_product_times_p"])
+            n_g = int(row["goal_word_count"])
             lo = Fraction(1, 1) / b
-            hi = Fraction(row["goal_word_count"], 1) / b
+            hi = Fraction(n_g, 1) / b
             expected_ok = True
             if label in expected_intervals:
                 expected_ok = (lo, hi) == expected_intervals[label]
+            check(b == q * raw_b, f"{label}: normalized b_min == Q_UE * raw B_min")
+            check(frac(row["b_min"]) == b and frac(row["max_goal_word_probability_P_UE"]) == Fraction(1, 1) / b,
+                  f"{label}: b_min and max normalized goal probability reciprocals")
             check(neff == p * b, f"{label}: N_eff == p*b_min exact")
             check(
-                lo <= p <= hi and 1 <= neff <= row["goal_word_count"] and expected_ok,
+                lo <= p <= hi and 1 <= neff <= n_g and expected_ok,
                 f"{label}: 1/b_min <= P_UE <= N_G/b_min and 1 <= N_eff <= N_G",
             )
+            check(raw_times_p == p * raw_b
+                  and bool(row["raw_prefix_product_upper_bound_holds_exact"])
+                  == (raw_times_p <= n_g),
+                  f"{label}: raw prefix product diagnostic exact")
             check(bool(row["sandwich_holds_exact"]), f"{label}: sandwich flag true")
         else:
             check(frac(row["P_UE_goal"]) == 0, f"{label}: unreachable goal has p=0")
@@ -947,6 +995,42 @@ def main() -> int:
     check(ce4_norm_pue == {"ab": Fraction(1, 2), "ba": Fraction(1, 2)}
           and ce4_norm_pue == ce4_cond_pue,
           "counterexample early termination normalized P_UE equals conditioned")
+    ce4_goal_norm = [ce4_norm_pue[k] for k in ("ab", "ba")]
+    ce4_p_norm = sum(ce4_goal_norm, Fraction(0))
+    ce4_bmin_norm = min(Fraction(1, 1) / x for x in ce4_goal_norm)
+    ce4_raw_bmin = 3
+    ce4_raw_prod_p = ce4_p_norm * ce4_raw_bmin
+    check(ce4_p_norm == Fraction(1) and ce4_bmin_norm == Fraction(2),
+          "C13 normalized selection p=1 and b_min=min 1/P_UE(w)=2")
+    check(ce4_raw_prod_p == Fraction(3) and ce4_raw_prod_p > 2,
+          "C13 raw prefix branch product p*B_min=3>N_G=2 (raw certificate fails)")
+    ce4_dp = dp_fixed_horizon(ce4_budgeted, EARLY_TERMINATION_HORIZON)
+    check(ce4_dp["completion_mass_Q_UE"] == Fraction(2, 3)
+          and ce4_dp["completion_mass_Q_US"] == Fraction(2, 3),
+          "C13 DP completion mass Q_UE=Q_US=2/3")
+    check(ce4_dp["P_UE_goal_raw"] == Fraction(2, 3)
+          and ce4_dp["P_US_goal_raw"] == Fraction(2, 3),
+          "C13 DP raw goal mass 2/3")
+    check(ce4_dp["P_UE_goal"] == Fraction(1)
+          and ce4_dp["P_US_goal"] == Fraction(1),
+          "C13 DP normalized fixed-horizon P_UE=P_US goal probability 1")
+    verify_summary(
+        "ce_early_termination_budgeted",
+        ce4_budgeted,
+        EARLY_TERMINATION_HORIZON,
+        ce4["summary"],
+    )
+    ce4_row = R["selection_accounting"]["counterexample_early_termination_budgeted"]
+    check(ce4_row["P_UE_goal"] == "1"
+          and frac(ce4_row["min_goal_branch_product"]) == Fraction(2)
+          and ce4_row["raw_min_prefix_branch_product"] == 3
+          and ce4_row["raw_prefix_product_times_p"] == "3"
+          and ce4_row["raw_prefix_product_upper_bound_holds_exact"] is False
+          and ce4_row["N_eff_exact"] == "2"
+          and ce4_row["sandwich_holds_exact"] is True,
+          "C13 selection accounting uses normalized b_min=2 and holds; raw product=3 flagged")
+    check(ce4["selection_accounting"] == ce4_row,
+          "C13 embedded selection accounting matches selection table row")
     ce4_ratios = {
         "".join(w): verify_ratio_terms(w, ce4_base, ce4_budgeted)
         for w in ce4_budget_words

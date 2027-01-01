@@ -380,18 +380,21 @@ def interval_extinction_prob(lam: Fraction) -> Fraction:
 
 
 def interval_expected_time_infinite(lam: Fraction, k: int = 1) -> Optional[Fraction]:
-    """E_k[tau] on the infinite line; None means +infinity.
+    """E_k[tau] on the infinite line from initial occupancy k>=1; None = +infinity.
 
-    For lam < 1 and k=1: E_1[tau] = 1/(1-lam).  For lam >= 1: infinity
-    (critical and supercritical both have infinite expected extinction time;
-    supercritical because P(tau=infinity)>0).
+    For lam < 1 and any k >= 1:
+        E_k[tau] = (k+1) / (2*(1-lam)).
+    At k=1 this is 1/(1-lam); e.g. lam=1/2, k=2 gives 3.  For lam >= 1:
+    infinity for every k>=1 (critical: a.s. extinction with infinite mean;
+    supercritical: positive survival probability).
     """
     lam = Fraction(lam)
+    k = int(k)
+    if k < 1:
+        raise ValueError("k >= 1")
     if lam >= 1:
         return None
-    if k != 1:
-        return None  # only the k=1 closed form is used in this study
-    return Fraction(1) / (1 - lam)
+    return Fraction(k + 1) / (2 * (1 - lam))
 
 
 def interval_expected_time_finite(lam: Fraction, N: int) -> Fraction:
@@ -409,16 +412,20 @@ def interval_expected_time_finite(lam: Fraction, N: int) -> Fraction:
 
 
 def interval_expected_events_infinite(lam: Fraction, k: int = 1) -> Optional[Fraction]:
-    """E_k[number of events before absorption] on the infinite line.
+    """E_k[number of events before absorption] on the infinite line, k>=1.
 
-    For lam < 1 and k=1: (1+3 lam)/(1-lam); otherwise None (+infinity).
+    For lam < 1 and any k >= 1:
+        E_k[events] = (k*(1+lam) + 2*lam) / (1-lam).
+    At k=1 this is (1+3*lam)/(1-lam); e.g. lam=1/2, k=2 gives 8.  For
+    lam >= 1 this is infinity for every k>=1.
     """
     lam = Fraction(lam)
+    k = int(k)
+    if k < 1:
+        raise ValueError("k >= 1")
     if lam >= 1:
         return None
-    if k != 1:
-        return None
-    return (1 + 3 * lam) / (1 - lam)
+    return (k * (1 + lam) + 2 * lam) / (1 - lam)
 
 
 def interval_expected_events_finite(lam: Fraction, N: int) -> Fraction:

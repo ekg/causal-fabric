@@ -1070,9 +1070,13 @@ def trace_class_analysis(
     conservative refinement of the operational relation on these worlds.
 
     Returns class records, law-wise goal probabilities and distributional
-    distances.  P_UE/P_US are per-word probabilities; P_UH uniform over legal
-    words; P_UC uniform over classes.  Endpoint and goal invariance within every
-    class are checked.
+    distances.  P_UE/P_US are normalized fixed-horizon per-word probabilities
+    (raw sequential weights divided by completion mass Q); P_UH uniform over
+    legal words; P_UC uniform over classes.  Endpoint and goal invariance within
+    every class are checked.  Selection-information fields are computed from
+    the normalized goal-word probabilities: normalized_goal_b_min = min_{w in G}
+    1/P_UE(w) = Q_UE * min_{w in G} B_UE(w), where B_UE is the raw prefix branch
+    product.
     """
     if independence not in ("operational", "footprint"):
         raise ValueError("independence must be 'operational' or 'footprint'")
@@ -1159,6 +1163,19 @@ def trace_class_analysis(
     tv_raw_ue_us = sum(abs(a - b) for a, b in zip(pue_raw_words, pus_raw_words)) / 2
     pue_goal_raw = sum((pue_raw_words[i] for i in range(len(words)) if world.goal(states[i])), Fraction(0))
     pus_goal_raw = sum((pus_raw_words[i] for i in range(len(words)) if world.goal(states[i])), Fraction(0))
+    normalized_goal_probs = [
+        pue_words[i] for i in range(len(words)) if world.goal(states[i])
+    ]
+    normalized_b_min = (
+        min((Fraction(1, 1) / x for x in normalized_goal_probs), default=None)
+        if normalized_goal_probs and q_ue_total > 0
+        else None
+    )
+    if normalized_b_min is not None:
+        if normalized_b_min != q_ue_total * min(goal_products):
+            raise AssertionError(
+                "normalized selection b_min must equal Q_UE * raw min branch product"
+            )
 
     endpoint_counts = Counter(rec["endpoint"] for rec in class_records)
     endpoints_all = {states[i] for i in range(len(words))}
@@ -1210,9 +1227,23 @@ def trace_class_analysis(
         "P_UE_mass_equals_P_US_mass_per_word": tv_ue_us == 0,
         "P_UE_equals_uniform_word_per_word": tv_ue_uh == 0,
         "min_goal_branch_product": min(goal_products) if goal_products else None,
+        "min_goal_branch_product_raw": min(goal_products) if goal_products else None,
         "goal_branch_product_histogram": {
             str(k): v for k, v in sorted(Counter(goal_products).items())
         },
+        "normalized_goal_b_min": (
+            fstr(normalized_b_min) if normalized_b_min is not None else None
+        ),
+        "max_goal_word_probability_P_UE": (
+            fstr(Fraction(1, 1) / normalized_b_min)
+            if normalized_b_min is not None
+            else None
+        ),
+        "min_goal_self_information_bits_approx": (
+            log2_approx(normalized_b_min)
+            if normalized_b_min is not None
+            else None
+        ),
         "class_records": class_records,
     }
 
@@ -1245,7 +1276,7 @@ def terminal_histories(
 
 
 def fixed_length_summary(world: ScheduledWorld, length: int) -> Dict[str, Any]:
-    """Lightweight fixed-length exact law summary without trace classes."""
+    """Lightweight normalized fixed-length exact law summary without trace classes."""
     recs = legal_words_with_data(world, length)
     words = [w for w, _st, _pu, _ps, _pr in recs]
     states = [st[-1] for _w, st, _pu, _ps, _pr in recs]
@@ -1274,6 +1305,19 @@ def fixed_length_summary(world: ScheduledWorld, length: int) -> Dict[str, Any]:
     goal_products = [
         pr for _w, st, _pu, _ps, pr in recs if world.goal(st[-1])
     ]
+    normalized_goal_probs = [
+        pu / q_ue for _w, st, pu, _ps, _pr in recs if world.goal(st[-1])
+    ] if q_ue > 0 else []
+    normalized_b_min = (
+        min((Fraction(1, 1) / p for p in normalized_goal_probs), default=None)
+        if normalized_goal_probs
+        else None
+    )
+    if normalized_b_min is not None:
+        if normalized_b_min != q_ue * min(goal_products):
+            raise AssertionError(
+                "normalized selection b_min must equal Q_UE * raw min branch product"
+            )
     return {
         "length": length,
         "legal_word_count": len(words),
@@ -1292,7 +1336,21 @@ def fixed_length_summary(world: ScheduledWorld, length: int) -> Dict[str, Any]:
         "completion_mass_Q_UE": fstr(q_ue),
         "completion_mass_Q_US": fstr(q_us),
         "min_goal_branch_product": min(goal_products) if goal_products else None,
+        "min_goal_branch_product_raw": min(goal_products) if goal_products else None,
         "goal_branch_product_histogram": {
             str(k): v for k, v in sorted(Counter(goal_products).items())
         },
+        "normalized_goal_b_min": (
+            fstr(normalized_b_min) if normalized_b_min is not None else None
+        ),
+        "max_goal_word_probability_P_UE": (
+            fstr(Fraction(1, 1) / normalized_b_min)
+            if normalized_b_min is not None
+            else None
+        ),
+        "min_goal_self_information_bits_approx": (
+            log2_approx(normalized_b_min)
+            if normalized_b_min is not None
+            else None
+        ),
     }

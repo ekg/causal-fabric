@@ -80,6 +80,28 @@ def test_interval_infinite_survival_threshold_and_harmonic():
     assert core.interval_expected_time_infinite(Fraction(1)) is None
 
 
+def test_interval_infinite_lifetimes_general_initial_occupancy():
+    lam = Fraction(1, 2)
+    # Initial occupancy two is finite at lambda=1/2: first-step equations
+    # give E_2[tau]=3 and E_2[events]=8 (not infinity).
+    assert core.interval_expected_time_infinite(lam, 2) == 3
+    assert core.interval_expected_events_infinite(lam, 2) == 8
+    E1, E2, E3 = [core.interval_expected_time_infinite(lam, k) for k in (1, 2, 3)]
+    N1, N2, N3 = [core.interval_expected_events_infinite(lam, k) for k in (1, 2, 3)]
+    # first-step equations at k=2 for lambda=1/2 (b=1, d=2)
+    assert (2 + 1) * E2 == 1 + 1 * E3 + 2 * E1
+    assert N2 == 1 + Fraction(1, 3) * N3 + Fraction(2, 3) * N1
+    # general formulas for lambda<1 and k>=1
+    for lam_lo in [Fraction(1, 4), Fraction(3, 4)]:
+        for k in range(1, 6):
+            assert core.interval_expected_time_infinite(lam_lo, k) == Fraction(k + 1) / (2 * (1 - lam_lo))
+            assert core.interval_expected_events_infinite(lam_lo, k) == (k * (1 + lam_lo) + 2 * lam_lo) / (1 - lam_lo)
+    # critical/supercritical remain infinite for k=2
+    for lam_hi in [Fraction(1), Fraction(2)]:
+        assert core.interval_expected_time_infinite(lam_hi, 2) is None
+        assert core.interval_expected_events_infinite(lam_hi, 2) is None
+
+
 def test_max_occupancy_hitting_exact_distinct_from_ever_active_range():
     # hitting probabilities of max occupancy K solve harmonic equation
     for lam in [Fraction(1, 2), Fraction(1), Fraction(2)]:

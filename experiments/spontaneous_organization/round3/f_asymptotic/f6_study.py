@@ -93,6 +93,13 @@ def build() -> Dict[str, object]:
         p_surv = core.interval_survival_prob(lam)
         et = core.interval_expected_time_infinite(lam)
         ej = core.interval_expected_events_infinite(lam)
+        lifetime_by_occupancy = {
+            str(k): {
+                "E_tau": s(core.interval_expected_time_infinite(lam, k)),
+                "E_events": s(core.interval_expected_events_infinite(lam, k)),
+            }
+            for k in (1, 2, 3)
+        }
         max_occ_tails = {
             str(m): str(core.interval_max_occupancy_tail(lam, m))
             for m in [1, 2, 3, 5, 10]
@@ -192,6 +199,7 @@ def build() -> Dict[str, object]:
             "p_extinction": str(1 - p_surv),
             "expected_time_infinite": s(et),
             "expected_events_infinite": s(ej),
+            "expected_lifetime_by_initial_occupancy": lifetime_by_occupancy,
             "max_occupancy": max_occ_info,
             "ever_active_range": ever_info,
             "p_k_from_k1_k2_k3": [
@@ -283,7 +291,7 @@ def build() -> Dict[str, object]:
             "finite_N_survive_forever": "0",
             "comment": (
                 "event-index and continuous-time limits agree; P_N(T>t)->P_inf(T>t) "
-                "for each t (coupling: cap can matter only after N recruitments), "
+                "for each t (coupling: cap can matter only after N-1 recruitments), "
                 "and each finite-N chain absorbs a.s."
             ),
         },

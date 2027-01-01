@@ -393,6 +393,63 @@ def check_interval_infinite(errors: List[str]) -> int:
     return n
 
 
+def check_interval_occupancy_lifetimes(errors: List[str]) -> int:
+    """Independently verify E_k[tau], E_k[events] for initial occupancy k>=1.
+
+    For lambda<1 the formulas are checked against the first-step equations for
+    every k=1..8; the corrected witness k=2, lambda=1/2 must give E_tau=3 and
+    E_events=8.  For lambda>=1 the expectations remain infinite for all k.
+    """
+    n = 0
+
+    def et_formula(lam: Fraction, k: int) -> Fraction:
+        if k == 0:
+            return Fraction(0)
+        return Fraction(k + 1) / (2 * (1 - lam))
+
+    def ev_formula(lam: Fraction, k: int) -> Fraction:
+        if k == 0:
+            return Fraction(0)
+        return (k * (1 + lam) + 2 * lam) / (1 - lam)
+
+    for lam in [Fraction(1, 4), Fraction(1, 2), Fraction(3, 4)]:
+        for k in range(1, 9):
+            b = 2 * lam
+            d = Fraction(1) if k == 1 else Fraction(2)
+            # continuous-time first-step equation
+            lhs_e = (b + d) * et_formula(lam, k)
+            rhs_e = (Fraction(1) + b * et_formula(lam, k + 1)
+                     + d * et_formula(lam, k - 1))
+            if lhs_e != rhs_e:
+                errors.append(f"occupancy first-step E_tau fail lam={lam} k={k}")
+            # event-indexed first-step equation
+            lhs_n = ev_formula(lam, k)
+            rhs_n = (Fraction(1) + (b / (b + d)) * ev_formula(lam, k + 1)
+                     + (d / (b + d)) * ev_formula(lam, k - 1))
+            if lhs_n != rhs_n:
+                errors.append(f"occupancy first-step events fail lam={lam} k={k}")
+            if core.interval_expected_time_infinite(lam, k) != et_formula(lam, k):
+                errors.append(f"core occupancy E_tau mismatch lam={lam} k={k}")
+            if core.interval_expected_events_infinite(lam, k) != ev_formula(lam, k):
+                errors.append(f"core occupancy events mismatch lam={lam} k={k}")
+            n += 4
+    # corrected witness: initial occupancy two at lambda=1/2
+    if core.interval_expected_time_infinite(Fraction(1, 2), 2) != Fraction(3):
+        errors.append("occupancy-2 lambda=1/2 expected time should be 3")
+    if core.interval_expected_events_infinite(Fraction(1, 2), 2) != Fraction(8):
+        errors.append("occupancy-2 lambda=1/2 expected events should be 8")
+    n += 2
+    # lambda>=1 remains infinite (None) for general initial occupancy
+    for lam in [Fraction(1), Fraction(3, 2), Fraction(2)]:
+        for k in (1, 2, 3):
+            if core.interval_expected_time_infinite(lam, k) is not None:
+                errors.append(f"occupancy E_tau should be infinite lam={lam} k={k}")
+            if core.interval_expected_events_infinite(lam, k) is not None:
+                errors.append(f"occupancy events should be infinite lam={lam} k={k}")
+            n += 2
+    return n
+
+
 def check_event_dp(errors: List[str]) -> int:
     n = 0
     lam = Fraction(2)
@@ -516,6 +573,13 @@ def run_tamper_probes(errors: List[str]) -> int:
     probes.append(("wrong_single_seed_survival_one",
                    core.event_survival_at_h(Fraction(2), None, 1) != Fraction(1)))
 
+    # 10-11. reporting infinity (or k=1 values) for initial occupancy two at
+    # lambda=1/2 instead of the first-step values E_tau=3, E_events=8
+    probes.append(("wrong_occupancy_two_lifetime",
+                   Fraction(2) != core.interval_expected_time_infinite(Fraction(1, 2), 2)))
+    probes.append(("wrong_occupancy_two_events",
+                   Fraction(5) != core.interval_expected_events_infinite(Fraction(1, 2), 2)))
+
     caught = sum(1 for _, detected in probes if detected)
     if caught != len(probes):
         errors.append(f"tamper probes not all caught: {caught}/{len(probes)}")
@@ -530,6 +594,7 @@ def main() -> int:
     total += check_gw(errors)
     total += check_interval_finite(errors)
     total += check_interval_infinite(errors)
+    total += check_interval_occupancy_lifetimes(errors)
     total += check_event_dp(errors)
     total += check_biased_walk(errors)
     tamper = run_tamper_probes(errors)
@@ -543,6 +608,26 @@ def main() -> int:
             lam = Fraction(row["lam"])
             if row["p_survival_infinite"] != str(core.interval_survival_prob(lam)):
                 errors.append(f"results p mismatch lam={lam}")
+            # general initial-occupancy lifetime/event table
+            by_occ = row.get("expected_lifetime_by_initial_occupancy")
+            if not isinstance(by_occ, dict):
+                errors.append(f"results missing occupancy lifetimes lam={lam}")
+            else:
+                for k in (1, 2, 3):
+                    entry = by_occ.get(str(k))
+                    if entry is None:
+                        errors.append(f"results missing occupancy lifetime lam={lam} k={k}")
+                        continue
+                    if lam < 1:
+                        exp_et = str(Fraction(k + 1) / (2 * (1 - lam)))
+                        exp_ev = str((k * (1 + lam) + 2 * lam) / (1 - lam))
+                    else:
+                        exp_et = exp_ev = "infinity"
+                    if entry.get("E_tau") != exp_et:
+                        errors.append(f"results occupancy E_tau mismatch lam={lam} k={k}")
+                    if entry.get("E_events") != exp_ev:
+                        errors.append(f"results occupancy events mismatch lam={lam} k={k}")
+                    total += 2
             # max occupancy entries
             mo = row["max_occupancy"]
             if mo["tails_hit_m_before_0"]["3"] != str(core.interval_max_occupancy_tail(lam, 3)):
@@ -575,6 +660,18 @@ def main() -> int:
                 errors.append(f"stored first-event death mismatch cap={cap}")
         if ss["first_event_survival_at_event_1"] != "4/5":
             errors.append("stored first-event survival mismatch")
+        # corrected occupancy-two witness stored explicitly
+        half_row = next((row for row in r["interval_infinite"]
+                         if Fraction(row["lam"]) == Fraction(1, 2)), None)
+        if (half_row is None or
+                half_row.get("expected_lifetime_by_initial_occupancy", {}).get("2") !=
+                {"E_tau": "3", "E_events": "8"}):
+            errors.append("stored occupancy-2 lambda=1/2 lifetime/events should be 3/8")
+        total += 1
+        # coupling count uses N-1 recruitments from a single seed
+        if "N-1 recruitments" not in r["noncommutation"]["iterated_limits"]["comment"]:
+            errors.append("stored coupling comment does not use N-1 recruitments")
+        total += 1
         # finite rows
         for tbl in r["interval_finite_capacity"]:
             lam = Fraction(tbl["lam"])

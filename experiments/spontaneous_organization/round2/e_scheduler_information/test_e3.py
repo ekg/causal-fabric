@@ -359,6 +359,21 @@ def test_counterexample_early_termination_separates_raw_and_normalized():
     # raw sub-probability mass remains available separately.
     assert summary["P_UE_goal"] == "1"
     assert summary["P_UE_goal_raw"] == "2/3"
+    assert summary["completion_mass_Q_UE"] == "2/3"
+    assert summary["min_goal_branch_product"] == 3
+    assert summary["normalized_goal_b_min"] == "2"
+    assert summary["max_goal_word_probability_P_UE"] == "1/2"
+    assert abs(summary["min_goal_self_information_bits_approx"] - 1.0) < 1e-12
+    # Normalized selection sandwich uses b_min=min 1/P_UE(w)=2, not raw B=3.
+    sel = RESULTS["selection_accounting"]["counterexample_early_termination_budgeted"]
+    assert sel["P_UE_goal"] == "1"
+    assert sel["min_goal_branch_product"] == "2" and sel["b_min"] == "2"
+    assert sel["raw_min_prefix_branch_product"] == 3
+    assert sel["raw_prefix_product_times_p"] == "3"
+    assert sel["raw_prefix_product_upper_bound_holds_exact"] is False
+    assert sel["N_eff_exact"] == "2" and sel["goal_word_count"] == 2
+    assert sel["sandwich_holds_exact"] is True
+    assert sel == ce["selection_accounting"]
 
 
 def test_nonadditive_resource_splits_class():
@@ -431,19 +446,38 @@ def test_selection_sandwich_exact_and_hit_warning():
         "cycle_priority_growth_L6": (Fraction(1, 32), Fraction(7, 16)),
     }
     for label, row in RESULTS["selection_accounting"].items():
+        assert row["selection_law"] == "normalized_fixed_horizon_P_UE"
         if row.get("goal_reachable"):
             p = Fraction(row["P_UE_goal"])
             b = Fraction(row["min_goal_branch_product"])
+            raw_b = Fraction(row["raw_min_prefix_branch_product"])
+            q = Fraction(row["completion_mass_Q_UE"])
             neff = Fraction(row["N_eff_exact"])
+            assert b == q * raw_b
+            assert Fraction(row["b_min"]) == b
             assert neff == p * b
             lo = Fraction(1, 1) / b
             hi = Fraction(row["goal_word_count"], 1) / b
             assert lo <= p <= hi
             assert Fraction(1) <= neff <= row["goal_word_count"]
+            raw_times_p = Fraction(row["raw_prefix_product_times_p"])
+            assert raw_times_p == p * raw_b
+            assert row["raw_prefix_product_upper_bound_holds_exact"] == (
+                raw_times_p <= row["goal_word_count"]
+            )
             if label in expected_intervals:
                 assert (lo, hi) == expected_intervals[label]
                 assert expected_intervals[label][0] <= p <= expected_intervals[label][1]
             assert row["sandwich_holds_exact"] is True
+    # C13: raw prefix branch product fails the upper bound; normalized b_min holds.
+    c13 = RESULTS["selection_accounting"]["counterexample_early_termination_budgeted"]
+    assert c13["P_UE_goal"] == "1"
+    assert c13["min_goal_branch_product"] == "2"
+    assert c13["raw_min_prefix_branch_product"] == 3
+    assert c13["raw_prefix_product_times_p"] == "3"
+    assert c13["raw_prefix_product_upper_bound_holds_exact"] is False
+    assert c13["N_eff_exact"] == "2" and c13["goal_word_count"] == 2
+    assert c13["sandwich_holds_exact"] is True
     assert Fraction(1, 64) <= Fraction(7, 32) <= Fraction(35, 64)
     hm = RESULTS["cross_checks"]["hit_mixed_ever_hit_class_counts"]
     assert hm["path_full_L6"] == 16 and hm["cycle_full_L6"] == 37

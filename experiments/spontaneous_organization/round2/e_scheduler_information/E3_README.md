@@ -45,7 +45,8 @@ negative cases; no audit loop, no physical/quantum/gravity lift, no novelty clai
    sequential weights (`1/3,1/3`) from conditioned (`1/2,1/2`) even though
    normalized sequential weights agree; plus the two boundary counterexamples
    (non-additive updates split classes; serialization collapses classes and can
-   trap); and an exact resource-restricted selection-information sandwich. Boundary results: local budget 1
+   trap); and an exact normalized fixed-horizon resource-restricted
+   selection-information sandwich (with the explicit C13 raw-product boundary). Boundary results: local budget 1
    is vacuous for disruption-free growth; resource caps can *raise* goal
    probability; equal total budgets have unequal viability; causal class counts
    are independence-relation relative; ever-hit organization is not class
@@ -76,8 +77,13 @@ are supplied calibration structure, not emergent organization.
 
 For legal fixed-length words `w` over a declared action set:
 
-- **P_UE** (uniform enabled events): `P_UE(w)=1/b(w)` where
-  `b(w)=prod_t |En(x_{t-1})|`; self-information `I(w)=log2 b(w)`.
+- **P_UE** (uniform enabled events): for a fixed horizon `L` and legal
+  length-`L` words `H_L`, the raw sequential weight is `q_UE(w)=1/B(w)` with
+  `B(w)=prod_t |En(x_{t-1})|`, the completion mass is
+  `Q_UE=sum_{w in H_L} q_UE(w)`, and the normalized fixed-horizon law is
+  `P_UE(w)=q_UE(w)/Q_UE` (`Q_UE>0`); self-information is
+  `I_UE(w)=-log2 P_UE(w)=log2(Q_UE*B(w))`. On unrestricted/no-early-termination
+  worlds `Q_UE=1`, so `P_UE(w)=1/B(w)` and `I_UE(w)=log2 B(w)`.
 - **P_US** (uniform enabled sites): choose a site uniformly among sites with at
   least one enabled event, then an event uniformly at that site.
 - **P_UH** (uniform legal histories): each legal word of the declared length has
@@ -94,8 +100,11 @@ over length-`L` legal words is the completion mass `Q_UE` or `Q_US <= 1`, which
 can be `<1` when the sequential process terminates early (empty `A` before the
 horizon). When `Q<1`, the fixed-horizon sequential law is the normalized
 `q(w)/Q`, not the raw sub-probability; the raw weights cannot equal a
-normalized conditioned law. See Theorem 1(4) and Counterexample early
-termination below.
+normalized conditioned law. In particular the selection information of a
+normalized word is `I_UE(w)=-log2 P_UE(w)=log2(Q_UE*B_UE(w))`, not the raw
+`log2 B_UE(w)`; the two differ by `log2 Q_UE<0` when the process terminates
+early. See Theorem 1(4), Theorem 3 and Counterexample early termination
+below.
 
 `P_UE` and `P_US` are implementable by local event or site clocks; `P_UH` and
 `P_UC` require global counting (word/class enumeration). None is treated as
@@ -116,7 +125,7 @@ used in Round-1 Lane B: `write(a)!=write(b)`, `write(a) not in reads(b)`,
 `write(b) not in reads(a)`. On the unconstrained path6/cycle6 baseline
 scenarios every adjacent statically independent pair occurring in a legal word
 was checked to be an operational diamond (`0` failures in the baseline
-cross-check suite, `471`-check suite). This soundness is **not** preserved by
+cross-check suite; `check_e3.py` currently runs `757` checks). This soundness is **not** preserved by
 the serialised priority scheduler: its growth-L6 worlds have `32` (path6) and
 `40` (cycle6) static-footprint independence failures because priority can
 disable an event that static footprints mark independent. The static relation
@@ -285,11 +294,17 @@ prevent organization altogether.
 
 ### 2.7 Selection-information sandwich under resource constraints
 
-For every goal-bearing scenario, with `p=P_UE(G)`, `N_G` goal words and
-`b_min=min_{w in G} b(w)`, the exact identity `N_eff = p*b_min` satisfies
-`1 <= N_eff <= N_G`, equivalently `1/b_min <= p <= N_G/b_min` or
+For every goal-bearing scenario, work with the normalized fixed-horizon law
+`P_UE` on `H_L^R` (`P_UE(w)=q_UE(w)/Q_UE`) and its selection information
+`I_UE(w)=-log2 P_UE(w)=log2(Q_UE*B_UE(w))`. With `p=P_UE(G)`, `N_G=|G|` goal
+words and
+`b_min=min_{w in G} 2^{I_UE(w)}=min_{w in G} 1/P_UE(w)=Q_UE*min_{w in G} B_UE(w)`,
+the exact identity `N_eff = p*b_min` satisfies `1 <= N_eff <= N_G`,
+equivalently `1/b_min <= p <= N_G/b_min` or
 `log2(1/p) <= log2 b_min <= log2(1/p)+log2 N_G`; a finite corollary of
-Round-1 Theorem 1, no novelty claimed:
+Round-1 Theorem 1, no novelty claimed. When `Q_UE=1` (all rows below except
+C13), `b_min` is the raw prefix branch product; when `Q_UE<1` the normalization
+factor is essential:
 
 | scenario | p = P_UE | b_min | N_G | exact interval `1/b_min <= p <= N_G/b_min` | c=log2 b_min (bits approx) | I_sel=log2(1/p) (bits approx) | N_eff exact |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -301,8 +316,17 @@ Round-1 Theorem 1, no novelty claimed:
 | cycle LB1 full L6 | 37/6048 | 20160 | 364 | `1/20160 <= 37/6048 <= 13/720` | 14.299208 | 7.352789 | 370/3 |
 | path priority growth L6 | 7/32 | 32 | 7 | `1/32 <= 7/32 <= 7/32` | 5.000000 | 2.192645 | 7 |
 | cycle priority growth L6 | 11/32 | 32 | 14 | `1/32 <= 11/32 <= 7/16` | 5.000000 | 1.540568 | 11 |
+| C13 early termination (normalized) | 1 | 2 | 2 | `1/2 <= 1 <= 1` | 1.000000 | 0.000000 | 2 |
 
-All exact sandwich inequalities hold (`471`-check verifier; `1/b_min <= p <= N_G/b_min`, equivalently `1<=N_eff<=N_G`).
+All exact sandwich inequalities hold under the normalized definition. The
+generated `selection_accounting` table includes the 20 baseline/local/priority
+scenarios plus all four counterexample budgeted worlds (C10-C13); only C13 has
+`Q_UE<1`. For C13 the normalized data give `p=1`, `b_min=2`, `N_G=2` and
+`N_eff=2`; the raw prefix branch product is `3`, so the raw-product diagnostic
+is `p*B_min=3>N_G=2` (`raw_prefix_product_upper_bound_holds_exact=false`).
+Thus the sandwich is a statement about the normalized law's word probabilities
+(equivalently `b_min=Q_UE*min B_UE`), not about raw prefix products when
+`Q_UE<1`.
 If a resource budget excludes all goal histories (e.g. total budget `<5`), then
 `p=0` and selection information is infinite: no endogenous scheduler can reach
 the goal without changing the resource model. Local budget 1 raises `p`, hence
@@ -498,28 +522,46 @@ forever. QED.
 Exact witness: all priority growth classes are singletons; priority full-action
 L5/L6 has the unique word `disrupt_0^L` and zero goal probability.
 
-### Theorem 3 (Resource-restricted selection-information sandwich)
+### Theorem 3 (Normalized fixed-horizon selection-information sandwich)
 
-For any finite resource-constrained world with feasible history set `H_R` and
-goal subset `G_R`, under `P_UE` with full support on `H_R` and `p=P_UE(G_R)`:
-if `p>0`, any scheduler distribution `Q` on `H_R` with `Q(G_R)=1` has
-`D_KL(Q||P_UE) >= log2(1/p)`, and `log2(1/p) <= c <= log2(1/p)+log2 N_G`,
-where `c=min_{w in G_R} I(w)` and `N_G=|G_R|`; exact certificate
+For any finite resource-constrained world at fixed horizon `L`, let `H_L^R` be
+the set of legal length-`L` words, `q_UE(w)=prod_t 1/|A(s_t,r_t)|` the raw
+sequential UE weights, `Q_UE=sum_{w in H_L^R} q_UE(w)>0` the completion mass,
+and `P_UE(w)=q_UE(w)/Q_UE` the normalized fixed-horizon law on `H_L^R`. For
+`w in H_L^R` define
+`I_UE(w)=-log2 P_UE(w)=log2(Q_UE*B_UE(w))`, where
+`B_UE(w)=prod_t |A(s_t,r_t)|` is the raw prefix branch product. Let `G_R` be
+the goal subset of `H_L^R`, `N_G=|G_R|`, and `p=P_UE(G_R)`. If `p>0`, define
+`b_min=min_{w in G_R} 2^{I_UE(w)}=min_{w in G_R} 1/P_UE(w)
+=Q_UE*min_{w in G_R} B_UE(w)`. Then any scheduler distribution `Q` on `H_L^R`
+with `Q(G_R)=1` has `D_KL(Q||P_UE) >= log2(1/p)`, and
+`log2(1/p) <= c <= log2(1/p)+log2 N_G`, where
+`c=min_{w in G_R} I_UE(w)=log2 b_min`; exact certificate
 `1 <= p*b_min <= N_G` with `N_eff=p*b_min`. If `G_R` is empty, `p=0`, the
 lower bound is infinite, and no admissible scheduler succeeds without changing
 the resource model.
 
+*Raw-product scope boundary.* When `Q_UE=1`, `b_min=min_{w in G_R} B_UE(w)`
+and the theorem reduces to the Round-1 raw branch-product certificate. When
+`Q_UE<1`, `I_UE(w)=log2 Q_UE + log2 B_UE(w)` differs from the raw prefix
+`log2 B_UE(w)` by `log2 Q_UE<0`; substituting raw `B_min` for `b_min` can
+violate the upper bound. C13 is the exact witness: `Q_UE=2/3`,
+`B_UE(ab)=B_UE(ba)=3`, normalized `P_UE(ab)=P_UE(ba)=1/2`, so `p=1`,
+`b_min=2`, `N_G=2` and `1<=p*b_min=2<=2`; raw `B_min=3` instead gives
+`p*3=3>2`. The implementation reports both quantities and flags the raw-product
+bound (`raw_prefix_product_upper_bound_holds_exact`).
+
 *Proof.* Conditioning on `G_R` gives the KL lower bound. Since
-`p = sum_{w in G_R} P_UE(w) = sum_{w in G_R} 2^{-I(w)}` and
-`c = min_{w in G_R} I(w)`, every goal word has `2^{-I(w)} <= 2^{-c}` while
-the minimising word contributes `2^{-c}`; hence
+`p = sum_{w in G_R} P_UE(w) = sum_{w in G_R} 2^{-I_UE(w)}` and
+`c = min_{w in G_R} I_UE(w)`, every goal word has `2^{-I_UE(w)} <= 2^{-c}`
+while the minimising word contributes `2^{-c}`; hence
 `2^{-c} <= p <= N_G 2^{-c}`, equivalently `1 <= p*b_min <= N_G` with
-`b_min = 2^c`. Taking `log2` gives
-`log2(1/p) <= c <= log2(1/p)+log2 N_G`. For the reproduced path growth L6
-values (`p=7/32`, `b_min=64`, `N_G=35`) this reads
+`b_min = 2^c = min_{w in G_R} 1/P_UE(w)=Q_UE*min_{w in G_R} B_UE(w)`.
+Taking `log2` gives `log2(1/p) <= c <= log2(1/p)+log2 N_G`. For the reproduced
+path growth L6 values (`p=7/32`, `Q_UE=1`, `b_min=64`, `N_G=35`) this reads
 `1/64 <= 7/32 <= 35/64`. This is the finite Round-1 selection bound applied
-to the resource-restricted history set; no novelty is claimed for the KL
-identity.
+to the normalized resource-restricted history law; no novelty is claimed for
+the KL identity.
 
 ### Counterexamples (ordinary language, exact witnesses)
 
@@ -654,7 +696,11 @@ identity.
   `(1/3,1/3)` differ from conditioned `(1/2,1/2)`; normalizing `q/Q` gives
   `(1/2,1/2)`, which equals conditioned. Thus constant `rho` does not give raw
   equality unless `Q=1`, and the constant is `Q/Z`, not `1/Z`; a fixed-horizon
-  sequential law must state whether it is normalized by `Q`. Exact data:
+  sequential law must state whether it is normalized by `Q`. For the normalized
+  selection sandwich, `p=1`, `b_min=min 1/P_UE(w)=2` and `N_G=2`, so
+  `1<=p*b_min=2<=2` holds; the raw prefix branch-product min is `3` and
+  `p*3=3>2`, showing exactly why Theorem 3 uses normalized `I_UE(w)` and
+  `b_min=Q_UE*B_min`. Exact data:
   `data/e3_results.json` `early_termination_mass_counterexample`;
   independently checked by `check_e3.py` (literal words, ratio recomputation and
   terminal-prefix check) and `test_e3.py`.
@@ -746,8 +792,8 @@ identity.
 Run from this directory:
 
 ```bash
-python3 run_study.py        # ~94 s; writes data/e3_results.json (~675 KB)
-python3 check_e3.py         # independent DP + literal swap-closure checks: 471 passed, 0 errors
+python3 run_study.py        # ~110 s; writes data/e3_results.json (~743 KB)
+python3 check_e3.py         # independent DP + literal swap-closure checks: 757 passed, 0 errors
 python3 -m pytest -q test_e3.py   # 15 passed
 ```
 
@@ -763,8 +809,13 @@ word enumeration, checking the affordable-set branch removal and the exact
 direct `rho_UE/rho_site/rho_within/rho_US` recomputation, checking `P_UE`
 agreement and `P_US` `1/2,1/2` vs conditioned `1/3,2/3`), and **Counterexample
 early termination** (literal words, ratio recomputation, terminal-prefix check,
-checking `Q=2/3`, raw weights `1/3` vs conditioned `1/2`, normalized `1/2`),
-and scans for undocumented floats.
+checking `Q=2/3`, raw weights `1/3` vs conditioned `1/2`, normalized `1/2`;
+normalized DP `P_UE_goal=P_US_goal=1`, `P_UE_goal_raw=P_US_goal_raw=2/3`,
+`Q_UE=Q_US=2/3`; and selection accounting normalized `p=1`, `b_min=2`,
+`N_eff=2<=N_G=2` while raw prefix product `p*3=3>N_G` is flagged false), and
+scans for undocumented floats. The DP drops early-terminating mass and divides
+by completion mass `Q` exactly as the word enumeration does, so normalized
+fixed-horizon comparisons agree in all cases including C13.
 `data/e3_results.json` is the single generated data artifact; all leaves are
 exact integers/strings except `*_bits_approx` and `runtime_seconds_approx`.
 
@@ -786,8 +837,11 @@ exact integers/strings except `*_bits_approx` and `runtime_seconds_approx`.
   failures) on the tested scenarios but is not complete for state-indexed
   commutation, and its soundness is model-relative; class counts are therefore
   reported under both relations.
-- The selection-information sandwich is a finite corollary of Round-1 Theorem 1;
-  no novelty is claimed for the KL identity, trace theory, diamond semantics,
+- The selection-information sandwich is a finite corollary of Round-1 Theorem 1
+  stated for the normalized fixed-horizon law `P_UE(w)=q_UE(w)/Q_UE` with
+  `I_UE(w)=-log2 P_UE(w)` and `b_min=Q_UE*min B_UE(w)`; using raw prefix
+  branch products when `Q_UE<1` fails (C13: `p*B_min=3>2`) and is reported as a
+  separate false diagnostic. No novelty is claimed for the KL identity, trace theory, diamond semantics,
   abelian networks or energy games. No Round-2 Lean formalization was produced
   (the task requested an ordinary-language theorem/counterexample and no audit
   loop). Round-3 `experiments/spontaneous_organization/round3/lean/Round3Lean.lean`

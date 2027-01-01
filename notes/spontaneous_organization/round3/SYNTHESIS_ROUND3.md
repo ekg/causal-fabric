@@ -10,7 +10,8 @@ Under what conditions can an organization maintain and develop the causal
 fabric necessary for its own continued existence? Round 3 completed several
 interrupted Round-2 lanes and opened parallel alternative approaches.
 Verification snapshot: `VERIFICATION_ROUND3.md` (2027-01-01 preserved report;
-latest in-file snapshot 17:41 UTC supersedes earlier in-file counts). Latest
+latest in-file snapshot 18:03 UTC supersedes earlier in-file counts; HEAD
+`dd130b23` plus 13 uncommitted Round-2/3 lane corrections). Latest
 corrected lane reruns: B4 15 tests passed (`b4_verify` 1715 checks/0 errors;
 current explicit-history-phase worktree results sha `325e6fd2…`; committed
 correction baseline `1ae988a5…`), A6 15 tests passed (`verify.py` PASS 24
@@ -19,11 +20,11 @@ check groups; data sha `8bfafeca…`; note sha `d14c7dc6…`; README sha
 probes; results sha `bf0cd873…`; verification sha `1f47d768…`; note sha
 `b2f2ee0b…`; README sha `24deaf73…`), B1 12 tests passed (`b1_verify` 693/0
 checks, 12/12 probes; results sha `0031c65d…`), E3 (Round-2) 15 tests passed
-(`check_e3` 471/0; data sha `279afeb1…`; E3_README sha `71105c7c…`; canonical
-run_study no-runtime JSON sha `238c3d21…`; E3_MANIFEST.json is stale and its
-hash-match claim is withdrawn), F5 13 tests passed (`check_f5` 70/0; f5_results
-sha `97066352…`; F5_README sha `8c08fcd8…`), F6 10 tests passed (`check_f6`
-319/0, 9 tamper probes; results sha `5a1b7f16…`).
+(`check_e3` 757/0; data sha `ad22cf8f…`; E3_README sha `6ed22b4d…`; canonical
+run_study no-runtime JSON sha `759eb147…`; E3_MANIFEST.json matches 6/6
+current artifact hashes, manifest sha `9c13e26d…`), F5 13 tests passed
+(`check_f5` 70/0; f5_results sha `97066352…`; F5_README sha `8c08fcd8…`), F6
+11 tests passed (`check_f6` 473/0, 11 tamper probes; results sha `2fee3690…`).
 `Round2Central`, `LaneCExtinction`, `Round3Lean` compile rc0 with standard
 axioms only (Round3Lean sha `e038e79a…`); its one-shot bit-setting model
 matches `e3_core` (`aa`/`bb` disabled, `r>=1`), and the Python witness
@@ -226,11 +227,20 @@ matches `e3_core` (`aa`/`bb` disabled, `r>=1`), and the Python witness
   (cycle6) static-footprint independence failures at growth-L6 (`16`/`16` at
   L5), because priority can disable events that static footprints mark
   independent; only the operational relation captures actual local
-  commutation across scheduler restrictions. E3's selection-information proof is corrected to
-  `2^{-c} <= p <= N_G 2^{-c}`, equivalently `1 <= p*b_min <= N_G`
-  (`b_min=2^c`); path growth L6 (`p=7/32`, `b_min=64`, `N_G=35`) gives
+  commutation across scheduler restrictions. E3's selection-information theorem
+  uses the normalized fixed-horizon law `P_UE(w)=q_UE(w)/Q_UE`, with
+  `I_UE(w)=-log2 P_UE(w)=log2(Q_UE*B_UE(w))` and
+  `b_min=min_{w in G}1/P_UE(w)=Q_UE*min_{w in G}B_UE(w)`; exact certificate
+  `1 <= p*b_min <= N_G` (equivalently `2^{-c} <= p <= N_G 2^{-c}` with
+  `c=log2 b_min`; for `Q_UE=1` this reduces to the raw prefix branch product).
+  Path growth L6 (`p=7/32`, `b_min=64`, `N_G=35`) gives
   `1/64 <= 7/32 <= 35/64`, and cycle growth L6 (`p=11/32`, `b_min=512`,
-  `N_G=212`) gives `1/512 <= 11/32 <= 53/128`. Round3Lean's one-shot bit-setting
+  `N_G=212`) gives `1/512 <= 11/32 <= 53/128`. For C13, `Q_UE=2/3`, raw
+  `B_min=3`, normalized `b_min=2`, `p=1`, `N_G=2`, so `p*b_min=2` holds; the
+  raw-product diagnostic `p*3=3>2` is retained and flagged
+  `raw_prefix_product_upper_bound_holds_exact=false`. Fixed-horizon DP gives
+  normalized `P_UE_goal=P_US_goal=1` with raw `P_UE_goal_raw=P_US_goal_raw=2/3`
+  and `Q_UE=Q_US=2/3`. Round3Lean's one-shot bit-setting
   model matches `e3_core` (`aa`/`bb` disabled, `r>=1`), compiles rc0 with
   standard axioms only, and the Python witness `ab`,`ba` is legal in all
   variants (no-resource, additive, nonadditive).
@@ -251,19 +261,30 @@ matches `e3_core` (`aa`/`bb` disabled, `r>=1`), and the Python witness
   trace `-7`, det `0`, eigenvalues `0,-7`), whereas strictly negative
   `lambda*` has one positive eigenvalue; all finite chains absorb a.s.,
   uniqueness is numeric, and no infinite-volume theorem is claimed. F6
-  separates maximum simultaneous occupancy `K` (`P(K>=m)=u_m`, `E[K]=2` at
-  `lambda=1/2`) from ever-active recruited range `L` (`L>=K`, strict possible;
-  at `lambda=1/2`, `P(L>=m)=1,1/2,3/10,41/230,697/6670,...`, first-five sum
-  `302/145>2`, certified `E[L] in [2.21968,2.22652]` via exact enumeration
-  through `m=12` plus a proved supermartingale tail certificate, independently
-  checked on ordered slack states). Strict `(L2)->1` from a single seed is
-  refuted at `lambda=2` (first-event death `1/5` for every `N>1`,
-  `P_N(T>h)<=4/5`, `limsup_N P_N(tau_N>t_N)<=2/3<1`), while positive-probability
-  diagonal survival, fixed-horizon positive limits, conditioning, and
-  noncommuting iterated limits (`2/3` vs `0`) remain; two-state jump-chain
-  returns are exactly `2` events versus continuous
-  `1/(pi_i q_i)=(1+epsilon)/epsilon`. F7 gives the finite
-  topology/quenched-disorder robustness map.
+  separates event-indexed survival `FT_ev` (`P(T>h)>0` for every finite event
+  horizon) from holding-time positivity `FT_ct` (`P(tau>t)>0` for every finite
+  `t`): the two-state chain has `T=1` exactly (FT_ev fails) yet
+  `tau~Exp(q_1)=Exp(1)` gives `P(tau>t)=e^{-t}>0` for every finite `t` (FT_ct
+  holds). F6 separates maximum simultaneous occupancy `K` (`P(K>=m)=u_m`,
+  `E[K]=2` at `lambda=1/2`) from ever-active recruited range `L` (`L>=K`,
+  strict possible; at `lambda=1/2`, `P(L>=m)=1,1/2,3/10,41/230,697/6670,...`,
+  first-five sum `302/145>2`, certified `E[L] in [2.21968,2.22652]` via exact
+  enumeration through `m=12` plus a proved supermartingale tail certificate,
+  independently checked on ordered slack states), and gives general
+  initial-occupancy formulas for `lambda<1`:
+  `E_k[tau]=(k+1)/(2(1-lambda))`,
+  `E_k[events]=[k(1+lambda)+2lambda]/(1-lambda)`; at `lambda=1/2`, initial
+  occupancy `k=2` gives `E_tau=3` and `E_events=8` (not infinity). Strict
+  `(L2)->1` from a single seed is refuted at `lambda=2` (first-event death
+  `1/5` for every `N>1`, `P_N(T>h)<=4/5`); the coupling uses the corrected
+  count that reaching `N` requires at least `N-1` recruitments, with
+  recruitments bounded by a Poisson process of rate at most `2*lambda`,
+  giving `P(Poisson(2*lambda*t)>=N-1)->0` and
+  `limsup_N P_N(tau_N>t_N)<=2/3<1`. Positive-probability diagonal survival,
+  fixed-horizon positive limits, conditioning, and noncommuting iterated
+  limits (`2/3` vs `0`) remain; two-state jump-chain returns are exactly `2`
+  events versus continuous `1/(pi_i q_i)=(1+epsilon)/epsilon`. F7 gives the
+  finite topology/quenched-disorder robustness map.
 - **Foundations (H3, H4).** Reservoir–closure rewriting (trap/siphon/invariant,
   609 checks/18 worlds) and transformation-semigroup foundation (648 checks)
   as independent alternative formulations.
@@ -284,17 +305,19 @@ matches `e3_core` (`aa`/`bb` disabled, `r>=1`), and the Python witness
   1/2 vs 1/2, site branching (`P_US 1/2,1/2` vs conditioned `1/3,2/3`,
   `P_UE` agrees), and early termination (`rho=2`, `Q=2/3`, raw `1/3,1/3` vs
   conditioned `1/2,1/2`, normalized agrees), the separate
-  `rho_UE/rho_site/rho_within/rho_US` and `Q_L` condition, the corrected
-  `2^{-c} <= p <= N_G 2^{-c}` sandwich proof, and the completion-mass
-  normalization of fixed-horizon `P_UE`/`P_US` goal/hit probabilities and TV
-  with raw masses+`Q` retained separately; static-footprint soundness is
-  qualified to baseline scenarios (`0` failures) with priority growth-L6
-  failures (`32` path6, `40` cycle6). E3 verified 15 tests, `check_e3` 471/0,
-  data sha `279afeb1…`, E3_README sha `71105c7c…`, canonical run_study
-  no-runtime JSON sha `238c3d21…`; `E3_MANIFEST.json` remains stale (lists
-  pre-normalization hashes for four artifacts) and its hash-match claim is
-  withdrawn; Round-2 E3 note remains the earlier short summary. G2 code
-  verified without note (13 tests, verify 343/0).
+  `rho_UE/rho_site/rho_within/rho_US` and `Q_L` condition, the normalized
+  fixed-horizon selection-information sandwich `1 <= p*b_min <= N_G` with
+  `b_min=Q_UE*min B_UE` and `I_UE(w)=log2(Q_UE*B_UE(w))` (C13 raw diagnostic
+  `p*3=3>2` flagged `raw_prefix_product_upper_bound_holds_exact=false`), and
+  the completion-mass normalization of fixed-horizon `P_UE`/`P_US` goal/hit
+  probabilities and TV with raw masses+`Q` retained separately; static-footprint
+  soundness is qualified to baseline scenarios (`0` failures) with priority
+  growth-L6 failures (`32` path6, `40` cycle6). E3 verified 15 tests,
+  `check_e3` 757/0, data sha `ad22cf8f…`, E3_README sha `6ed22b4d…`, canonical
+  run_study no-runtime JSON sha `759eb147…`; `E3_MANIFEST.json` now matches
+  6/6 current artifact hashes (manifest sha `9c13e26d…`) and the earlier
+  stale-manifest/no-match caveat is withdrawn; Round-2 E3 note remains the
+  earlier short summary. G2 code verified without note (13 tests, verify 343/0).
 
 ## Adversarial boundary and next obligations
 

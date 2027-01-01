@@ -24,7 +24,10 @@ Generates ``data/e3_results.json`` with exact rational/integer results for:
     disrupts, non-additive resource updates splitting classes, single-site
     budget deficits with equal total budget but unequal viability;
   * selection-information (UE sandwich) accounting for every goal-bearing
-    scenario.
+    scenario, including all four counterexamples, computed from the normalized
+    fixed-horizon P_UE word probabilities (I(w)=-log2 P_UE(w), b_min=min
+    1/P_UE(w)=Q_UE*B_min); C13 records why the raw prefix branch product alone
+    (3) gives p*B_min=3>N_G=2 while normalized b_min=2 satisfies the bound.
 
 All numeric values are exact strings/integers; floats appear only in fields
 whose name ends with ``_bits_approx``.
@@ -147,18 +150,96 @@ def bfs_goal_and_reach(
     }
 
 
-def selection_accounting(summary: Dict[str, Any], trace: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-    """Exact UE selection-information sandwich for one finite scenario."""
+def selection_accounting(
+    summary: Dict[str, Any],
+    trace: Optional[Dict[str, Any]] = None,
+    world: Optional[ScheduledWorld] = None,
+    length: Optional[int] = None,
+) -> Dict[str, Any]:
+    """Exact normalized fixed-horizon UE selection-information sandwich.
+
+    On the legal length-L words H_L^R let q_UE(w)=1/B_UE(w) be the raw
+    sequential weight, Q_UE=sum_w q_UE(w) the completion mass, and
+    P_UE(w)=q_UE(w)/Q_UE the normalized fixed-horizon law (requires Q_UE>0).
+    With I_UE(w)=-log2 P_UE(w)=log2(Q_UE*B_UE(w)), G_R the goal words,
+    N_G=|G_R|, p=P_UE(G_R)>0, and
+        b_min = min_{w in G_R} 2^{I_UE(w)} = 1/max_{w in G_R} P_UE(w)
+              = Q_UE * min_{w in G_R} B_UE(w),
+    the exact certificate is 1 <= p*b_min <= N_G.  If Q_UE=1 this reduces to
+    the raw prefix branch-product certificate; when Q_UE<1 (e.g. C13) the raw
+    product alone can violate the upper bound and is reported separately.
+    """
     p_ue = Fraction(summary["P_UE_goal"])
     p_uh = Fraction(summary["P_UH_goal"])
     p_us = Fraction(summary["P_US_goal"])
     n_goal = int(summary["goal_word_count"])
-    b_min = summary.get("min_goal_branch_product")
+    q_ue = Fraction(summary["completion_mass_Q_UE"])
+    raw_b_min = summary.get("min_goal_branch_product")
+    raw_b_min_frac = (
+        Fraction(raw_b_min) if raw_b_min is not None else None
+    )
+    # Recompute from the normalized goal-word probabilities whenever the world
+    # and horizon are supplied; this is the load-bearing consistency check.
+    b_min: Optional[Fraction]
+    if world is not None and length is not None:
+        recs = legal_words_with_data(world, length)
+        q_re = sum((pu for _w, _st, pu, _ps, _pr in recs), Fraction(0))
+        if q_re != q_ue:
+            raise AssertionError("selection_accounting: completion mass mismatch")
+        goal_recs = [
+            (w, st, pu, pr)
+            for w, st, pu, _ps, pr in recs
+            if world.goal(st[-1])
+        ]
+        if len(goal_recs) != n_goal:
+            raise AssertionError("selection_accounting: goal word count mismatch")
+        normalized_probs = (
+            [pu / q_re for _w, _st, pu, _pr in goal_recs] if q_re > 0 else []
+        )
+        p_re = sum(normalized_probs, Fraction(0))
+        if p_re != p_ue:
+            raise AssertionError(
+                "selection_accounting: normalized goal probability mismatch"
+            )
+        computed_raw_b_min = (
+            min((pr for _w, _st, _pu, pr in goal_recs), default=None)
+            if goal_recs
+            else None
+        )
+        if computed_raw_b_min != raw_b_min:
+            raise AssertionError(
+                "selection_accounting: raw branch product mismatch"
+            )
+        b_min = (
+            min((Fraction(1, 1) / x for x in normalized_probs), default=None)
+            if normalized_probs
+            else None
+        )
+    else:
+        b_min = (
+            q_ue * raw_b_min_frac
+            if raw_b_min_frac is not None and q_ue > 0
+            else None
+        )
+    summary_norm_b = summary.get("normalized_goal_b_min")
+    if summary_norm_b is not None and b_min is not None:
+        if Fraction(summary_norm_b) != b_min:
+            raise AssertionError(
+                "selection_accounting: normalized b_min disagrees with summary"
+            )
     out: Dict[str, Any] = {
+        "selection_law": "normalized_fixed_horizon_P_UE",
         "P_UH_goal": fstr(p_uh),
         "P_UE_goal": fstr(p_ue),
         "P_US_goal": fstr(p_us),
         "goal_word_count": n_goal,
+        "N_G": n_goal,
+        "completion_mass_Q_UE": fstr(q_ue),
+        "normalized_b_min_equals_Q_times_raw": (
+            b_min == q_ue * raw_b_min_frac
+            if b_min is not None and raw_b_min_frac is not None
+            else False
+        ),
     }
     if trace is not None:
         out["P_UC_goal"] = trace["P_UC_goal"]
@@ -167,6 +248,12 @@ def selection_accounting(summary: Dict[str, Any], trace: Optional[Dict[str, Any]
             {
                 "goal_reachable": False,
                 "min_goal_branch_product": None,
+                "b_min": None,
+                "raw_min_prefix_branch_product": (
+                    int(raw_b_min_frac) if raw_b_min_frac is not None else None
+                ),
+                "raw_prefix_product_times_p": "0",
+                "raw_prefix_product_upper_bound_holds_exact": True,
                 "N_eff_exact": "0",
                 "selection_information_bits_approx": None,
                 "min_plan_information_bits_approx": None,
@@ -174,19 +261,34 @@ def selection_accounting(summary: Dict[str, Any], trace: Optional[Dict[str, Any]
             }
         )
         return out
-    n_eff = p_ue * Fraction(b_min)
+    assert raw_b_min_frac is not None
+    n_eff = p_ue * b_min
+    raw_times_p = p_ue * raw_b_min_frac
     out.update(
         {
             "goal_reachable": True,
-            "min_goal_branch_product": int(b_min),
+            "min_goal_branch_product": fstr(b_min),
+            "b_min": fstr(b_min),
+            "b_min_definition": (
+                "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)"
+            ),
+            "max_goal_word_probability_P_UE": fstr(Fraction(1, 1) / b_min),
+            "raw_min_prefix_branch_product": int(raw_b_min_frac),
+            "raw_prefix_product_times_p": fstr(raw_times_p),
+            "raw_prefix_product_upper_bound_holds_exact": (
+                raw_times_p <= n_goal
+            ),
             "exact_lower_product_times_p": fstr(n_eff),
             "N_eff_exact": fstr(n_eff),
             "lower_bound_holds_exact": n_eff >= 1,
             "upper_bound_holds_exact": n_eff <= n_goal,
             "sandwich_holds_exact": (n_eff >= 1 and n_eff <= n_goal),
             "selection_information_bits_approx": log2_approx(Fraction(1, p_ue)),
-            "min_plan_information_bits_approx": log2_approx(Fraction(b_min)),
-            "gap_to_upper_bound_bits_approx": log2_approx(Fraction(n_goal, p_ue) / Fraction(b_min)),
+            "min_plan_information_bits_approx": log2_approx(b_min),
+            "min_goal_self_information_bits_approx": log2_approx(b_min),
+            "gap_to_upper_bound_bits_approx": log2_approx(
+                Fraction(n_goal, p_ue) / b_min
+            ),
         }
     )
     for law, p in (("UH", p_uh), ("US", p_us)):
@@ -285,7 +387,7 @@ def main() -> None:
                 "traces": trs,
                 "refinement": refinement,
                 "selection_accounting": selection_accounting(
-                    summary, trs["operational"]
+                    summary, trs["operational"], w, L
                 ),
             }
             selection_rows[label] = baseline_growth[graph][f"L{L}"][
@@ -313,7 +415,7 @@ def main() -> None:
                 "traces": trs,
                 "refinement": refinement,
                 "selection_accounting": selection_accounting(
-                    summary, trs["operational"]
+                    summary, trs["operational"], w, L
                 ),
             }
             selection_rows[label] = baseline_full[graph][f"L{L}"][
@@ -357,7 +459,7 @@ def main() -> None:
                 "identical_to_unconstrained_summary": same_summary,
                 "identical_to_unconstrained_operational_class_count": same_classes,
                 "selection_accounting": selection_accounting(
-                    summary_g, trs_g["operational"]
+                    summary_g, trs_g["operational"], lb_g, L
                 ),
             }
             label = f"{graph}_LB1_growth_L{L}"
@@ -391,7 +493,7 @@ def main() -> None:
                 "traces": trs_f,
                 "refinement": refinement,
                 "selection_accounting": selection_accounting(
-                    summary_f, trs_f["operational"]
+                    summary_f, trs_f["operational"], lb_f, L
                 ),
             }
             selection_rows[label] = local_budget[graph][f"full_L{L}"][
@@ -622,6 +724,12 @@ def main() -> None:
         ce_budgeted_world, ce_horizon, "operational"
     )
     ce_base_trace = trace_class_analysis(ce_base, ce_horizon, "operational")
+    ce_selection = selection_accounting(
+        ce_budget_summary, ce_budget_trace, ce_budgeted_world, ce_horizon
+    )
+    if not ce_selection["sandwich_holds_exact"]:
+        raise AssertionError("counterexample 1/6 vs 1/5 selection sandwich failed")
+    selection_rows["counterexample_1_6_vs_1_5_budgeted"] = ce_selection
     ce_budget_word_set = {r[0] for r in ce_budget_recs}
     if ce_budget_word_set != set(ce_feasible_words):
         raise AssertionError("resource-legal words differ from feasible slice")
@@ -689,6 +797,7 @@ def main() -> None:
         "budget": ce_budget,
         "horizon": ce_horizon,
         "target": "both cheap sites 0 and 1 active (events a and b)",
+        "selection_accounting": ce_selection,
         "unrestricted": {
             "legal_word_count": len(ce_base_recs),
             "target_word_count": sum(
@@ -910,6 +1019,12 @@ def main() -> None:
         raise AssertionError("counterexample 1/2 vs 1/2 rho_UE should be constant 2")
     if {t["rho_US"] for t in ce2_ratio_by_word.values()} != {Fraction(2)}:
         raise AssertionError("counterexample 1/2 vs 1/2 rho_US should be constant 2")
+    ce2_selection = selection_accounting(
+        ce2_budget_summary, None, ce2_budgeted, ce2_horizon
+    )
+    if not ce2_selection["sandwich_holds_exact"]:
+        raise AssertionError("counterexample 1/2 vs 1/2 selection sandwich failed")
+    selection_rows["counterexample_1_2_vs_1_2_budgeted"] = ce2_selection
     results["affordable_set_change_law_equality_counterexample"] = {
         "id": "counterexample_1_2_vs_1_2_affordable_set_change_not_sufficient",
         "name": "Counterexample 1/2 vs 1/2",
@@ -923,6 +1038,7 @@ def main() -> None:
         "budget": ce2_budget,
         "horizon": ce2_horizon,
         "goal": "site 1 active (continuation c fired); per-word law is load-bearing",
+        "selection_accounting": ce2_selection,
         "unrestricted": {
             "legal_word_count": ce2_base_summary["legal_word_count"],
             "word_weights_P_UE": ce2_unrestricted_word_weights,
@@ -1078,6 +1194,13 @@ def main() -> None:
     }
     ce3_q_ue = sum((r[2] for r in ce3_budget_recs), Fraction(0))
     ce3_q_us = sum((r[3] for r in ce3_budget_recs), Fraction(0))
+    ce3_budget_summary = fixed_length_summary(ce3_budgeted, ce3_horizon)
+    ce3_selection = selection_accounting(
+        ce3_budget_summary, None, ce3_budgeted, ce3_horizon
+    )
+    if not ce3_selection["sandwich_holds_exact"]:
+        raise AssertionError("counterexample site branching selection sandwich failed")
+    selection_rows["counterexample_site_branching_budgeted"] = ce3_selection
     ce3_norm_pue_by_word = {
         k: ce3_budget_pue_by_word[k] / ce3_q_ue for k in ce3_feasible_keys
     }
@@ -1225,6 +1348,7 @@ def main() -> None:
         "budget": ce3_budget,
         "horizon": ce3_horizon,
         "goal": "site 0 active via a (site 0 value 1)",
+        "selection_accounting": ce3_selection,
         "unrestricted": {
             "legal_word_count": len(ce3_base_recs),
             "goal_word_count": ce3_unrestricted_goal_word_count,
@@ -1384,6 +1508,23 @@ def main() -> None:
     }
     ce4_q_ue = sum((r[2] for r in ce4_budget_recs), Fraction(0))
     ce4_q_us = sum((r[3] for r in ce4_budget_recs), Fraction(0))
+    ce4_budget_summary = fixed_length_summary(ce4_budgeted, ce4_horizon)
+    ce4_selection = selection_accounting(
+        ce4_budget_summary, None, ce4_budgeted, ce4_horizon
+    )
+    if ce4_selection["P_UE_goal"] != "1":
+        raise AssertionError("C13 normalized selection p should be 1")
+    if ce4_selection["min_goal_branch_product"] != "2":
+        raise AssertionError("C13 normalized selection b_min should be 2")
+    if ce4_selection["raw_min_prefix_branch_product"] != 3:
+        raise AssertionError("C13 raw min prefix branch product should be 3")
+    if ce4_selection["raw_prefix_product_times_p"] != "3":
+        raise AssertionError("C13 raw product times p should be 3")
+    if ce4_selection["raw_prefix_product_upper_bound_holds_exact"] is not False:
+        raise AssertionError("C13 raw branch-product upper bound should fail")
+    if not ce4_selection["sandwich_holds_exact"]:
+        raise AssertionError("C13 normalized selection sandwich failed")
+    selection_rows["counterexample_early_termination_budgeted"] = ce4_selection
     ce4_norm_pue_by_word = {
         k: ce4_budget_pue_by_word[k] / ce4_q_ue for k in ce4_feasible_keys
     }
@@ -1556,6 +1697,8 @@ def main() -> None:
         "budget": ce4_budget,
         "horizon": ce4_horizon,
         "goal": "both cheap events a and b fired (sites 0 and 1 active)",
+        "summary": ce4_budget_summary,
+        "selection_accounting": ce4_selection,
         "unrestricted": {
             "legal_word_count": len(ce4_base_recs),
             "goal_word_count": ce4_unrestricted_goal_word_count,
@@ -1687,7 +1830,7 @@ def main() -> None:
                 "summary": summary,
                 "traces": trs,
                 "selection_accounting": selection_accounting(
-                    summary, trs["operational"]
+                    summary, trs["operational"], ps_g, L
                 ),
             }
             selection_rows[label] = priority[graph][f"growth_L{L}"][

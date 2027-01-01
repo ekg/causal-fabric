@@ -58,12 +58,16 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": 32,
+          "min_goal_branch_product_raw": 32,
           "goal_branch_product_histogram": {
             "32": 2,
             "64": 2,
             "128": 2,
             "256": 4
-          }
+          },
+          "normalized_goal_b_min": "32",
+          "max_goal_word_probability_P_UE": "1/32",
+          "min_goal_self_information_bits_approx": 5.0
         },
         "traces": {
           "operational": {
@@ -112,12 +116,16 @@
             "P_UE_mass_equals_P_US_mass_per_word": true,
             "P_UE_equals_uniform_word_per_word": false,
             "min_goal_branch_product": 32,
+            "min_goal_branch_product_raw": 32,
             "goal_branch_product_histogram": {
               "32": 2,
               "64": 2,
               "128": 2,
               "256": 4
             },
+            "normalized_goal_b_min": "32",
+            "max_goal_word_probability_P_UE": "1/32",
+            "min_goal_self_information_bits_approx": 5.0,
             "class_records_sample": [
               {
                 "size": 4,
@@ -323,12 +331,16 @@
             "P_UE_mass_equals_P_US_mass_per_word": true,
             "P_UE_equals_uniform_word_per_word": false,
             "min_goal_branch_product": 32,
+            "min_goal_branch_product_raw": 32,
             "goal_branch_product_histogram": {
               "32": 2,
               "64": 2,
               "128": 2,
               "256": 4
             },
+            "normalized_goal_b_min": "32",
+            "max_goal_word_probability_P_UE": "1/32",
+            "min_goal_self_information_bits_approx": 5.0,
             "class_records_sample": [
               {
                 "size": 4,
@@ -497,13 +509,23 @@
           "operational_classes": 32
         },
         "selection_accounting": {
+          "selection_law": "normalized_fixed_horizon_P_UE",
           "P_UH_goal": "1/8",
           "P_UE_goal": "1/8",
           "P_US_goal": "1/8",
           "goal_word_count": 10,
+          "N_G": 10,
+          "completion_mass_Q_UE": "1",
+          "normalized_b_min_equals_Q_times_raw": true,
           "P_UC_goal": "1/8",
           "goal_reachable": true,
-          "min_goal_branch_product": 32,
+          "min_goal_branch_product": "32",
+          "b_min": "32",
+          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "max_goal_word_probability_P_UE": "1/32",
+          "raw_min_prefix_branch_product": 32,
+          "raw_prefix_product_times_p": "4",
+          "raw_prefix_product_upper_bound_holds_exact": true,
           "exact_lower_product_times_p": "4",
           "N_eff_exact": "4",
           "lower_bound_holds_exact": true,
@@ -511,6 +533,7 @@
           "sandwich_holds_exact": true,
           "selection_information_bits_approx": 3.0,
           "min_plan_information_bits_approx": 5.0,
+          "min_goal_self_information_bits_approx": 5.0,
           "gap_to_upper_bound_bits_approx": 1.3219280948873622,
           "I_sel_UH_bits_approx": 3.0,
           "I_sel_US_bits_approx": 3.0,
@@ -537,12 +560,16 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": 64,
+          "min_goal_branch_product_raw": 64,
           "goal_branch_product_histogram": {
             "64": 7,
             "128": 7,
             "256": 7,
             "512": 14
-          }
+          },
+          "normalized_goal_b_min": "64",
+          "max_goal_word_probability_P_UE": "1/64",
+          "min_goal_self_information_bits_approx": 6.0
         },
         "traces": {
           "operational": {
@@ -590,12 +617,16 @@
             "P_UE_mass_equals_P_US_mass_per_word": true,
             "P_UE_equals_uniform_word_per_word": false,
             "min_goal_branch_product": 64,
+            "min_goal_branch_product_raw": 64,
             "goal_branch_product_histogram": {
               "64": 7,
               "128": 7,
               "256": 7,
               "512": 14
             },
+            "normalized_goal_b_min": "64",
+            "max_goal_word_probability_P_UE": "1/64",
+            "min_goal_self_information_bits_approx": 6.0,
             "class_records_sample": [
               {
                 "size": 5,
@@ -818,12 +849,16 @@
             "P_UE_mass_equals_P_US_mass_per_word": true,
             "P_UE_equals_uniform_word_per_word": false,
             "min_goal_branch_product": 64,
+            "min_goal_branch_product_raw": 64,
             "goal_branch_product_histogram": {
               "64": 7,
               "128": 7,
               "256": 7,
               "512": 14
             },
+            "normalized_goal_b_min": "64",
+            "max_goal_word_probability_P_UE": "1/64",
+            "min_goal_self_information_bits_approx": 6.0,
             "class_records_sample": [
               {
                 "size": 5,
@@ -1010,13 +1045,23 @@
           "operational_classes": 32
         },
         "selection_accounting": {
+          "selection_law": "normalized_fixed_horizon_P_UE",
           "P_UH_goal": "7/32",
           "P_UE_goal": "7/32",
           "P_US_goal": "7/32",
           "goal_word_count": 35,
+          "N_G": 35,
+          "completion_mass_Q_UE": "1",
+          "normalized_b_min_equals_Q_times_raw": true,
           "P_UC_goal": "7/32",
           "goal_reachable": true,
-          "min_goal_branch_product": 64,
+          "min_goal_branch_product": "64",
+          "b_min": "64",
+          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "max_goal_word_probability_P_UE": "1/64",
+          "raw_min_prefix_branch_product": 64,
+          "raw_prefix_product_times_p": "14",
+          "raw_prefix_product_upper_bound_holds_exact": true,
           "exact_lower_product_times_p": "14",
           "N_eff_exact": "14",
           "lower_bound_holds_exact": true,
@@ -1024,6 +1069,7 @@
           "sandwich_holds_exact": true,
           "selection_information_bits_approx": 2.192645077942396,
           "min_plan_information_bits_approx": 6.0,
+          "min_goal_self_information_bits_approx": 6.0,
           "gap_to_upper_bound_bits_approx": 1.3219280948873622,
           "I_sel_UH_bits_approx": 2.192645077942396,
           "I_sel_US_bits_approx": 2.192645077942396,
@@ -1052,9 +1098,13 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": 256,
+          "min_goal_branch_product_raw": 256,
           "goal_branch_product_histogram": {
             "256": 26
-          }
+          },
+          "normalized_goal_b_min": "256",
+          "max_goal_word_probability_P_UE": "1/256",
+          "min_goal_self_information_bits_approx": 8.0
         },
         "traces": {
           "operational": {
@@ -1101,9 +1151,13 @@
             "P_UE_mass_equals_P_US_mass_per_word": true,
             "P_UE_equals_uniform_word_per_word": true,
             "min_goal_branch_product": 256,
+            "min_goal_branch_product_raw": 256,
             "goal_branch_product_histogram": {
               "256": 26
             },
+            "normalized_goal_b_min": "256",
+            "max_goal_word_probability_P_UE": "1/256",
+            "min_goal_self_information_bits_approx": 8.0,
             "class_records_sample": [
               {
                 "size": 4,
@@ -1311,9 +1365,13 @@
             "P_UE_mass_equals_P_US_mass_per_word": true,
             "P_UE_equals_uniform_word_per_word": true,
             "min_goal_branch_product": 256,
+            "min_goal_branch_product_raw": 256,
             "goal_branch_product_histogram": {
               "256": 26
             },
+            "normalized_goal_b_min": "256",
+            "max_goal_word_probability_P_UE": "1/256",
+            "min_goal_self_information_bits_approx": 8.0,
             "class_records_sample": [
               {
                 "size": 4,
@@ -1486,13 +1544,23 @@
           "operational_classes": 80
         },
         "selection_accounting": {
+          "selection_law": "normalized_fixed_horizon_P_UE",
           "P_UH_goal": "13/128",
           "P_UE_goal": "13/128",
           "P_US_goal": "13/128",
           "goal_word_count": 26,
+          "N_G": 26,
+          "completion_mass_Q_UE": "1",
+          "normalized_b_min_equals_Q_times_raw": true,
           "P_UC_goal": "9/80",
           "goal_reachable": true,
-          "min_goal_branch_product": 256,
+          "min_goal_branch_product": "256",
+          "b_min": "256",
+          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "max_goal_word_probability_P_UE": "1/256",
+          "raw_min_prefix_branch_product": 256,
+          "raw_prefix_product_times_p": "26",
+          "raw_prefix_product_upper_bound_holds_exact": true,
           "exact_lower_product_times_p": "26",
           "N_eff_exact": "26",
           "lower_bound_holds_exact": true,
@@ -1500,6 +1568,7 @@
           "sandwich_holds_exact": true,
           "selection_information_bits_approx": 3.299560281858908,
           "min_plan_information_bits_approx": 8.0,
+          "min_goal_self_information_bits_approx": 8.0,
           "gap_to_upper_bound_bits_approx": 0.0,
           "I_sel_UH_bits_approx": 3.299560281858908,
           "I_sel_US_bits_approx": 3.299560281858908,
@@ -1526,10 +1595,14 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": 512,
+          "min_goal_branch_product_raw": 512,
           "goal_branch_product_histogram": {
             "512": 104,
             "768": 108
-          }
+          },
+          "normalized_goal_b_min": "512",
+          "max_goal_word_probability_P_UE": "1/512",
+          "min_goal_self_information_bits_approx": 9.0
         },
         "traces": {
           "operational": {
@@ -1580,10 +1653,14 @@
             "P_UE_mass_equals_P_US_mass_per_word": true,
             "P_UE_equals_uniform_word_per_word": false,
             "min_goal_branch_product": 512,
+            "min_goal_branch_product_raw": 512,
             "goal_branch_product_histogram": {
               "512": 104,
               "768": 108
             },
+            "normalized_goal_b_min": "512",
+            "max_goal_word_probability_P_UE": "1/512",
+            "min_goal_self_information_bits_approx": 9.0,
             "class_records_sample": [
               {
                 "size": 16,
@@ -1858,10 +1935,14 @@
             "P_UE_mass_equals_P_US_mass_per_word": true,
             "P_UE_equals_uniform_word_per_word": false,
             "min_goal_branch_product": 512,
+            "min_goal_branch_product_raw": 512,
             "goal_branch_product_histogram": {
               "512": 104,
               "768": 108
             },
+            "normalized_goal_b_min": "512",
+            "max_goal_word_probability_P_UE": "1/512",
+            "min_goal_self_information_bits_approx": 9.0,
             "class_records_sample": [
               {
                 "size": 4,
@@ -2046,13 +2127,23 @@
           "operational_classes": 56
         },
         "selection_accounting": {
+          "selection_law": "normalized_fixed_horizon_P_UE",
           "P_UH_goal": "53/156",
           "P_UE_goal": "11/32",
           "P_US_goal": "11/32",
           "goal_word_count": 212,
+          "N_G": 212,
+          "completion_mass_Q_UE": "1",
+          "normalized_b_min_equals_Q_times_raw": true,
           "P_UC_goal": "19/56",
           "goal_reachable": true,
-          "min_goal_branch_product": 512,
+          "min_goal_branch_product": "512",
+          "b_min": "512",
+          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "max_goal_word_probability_P_UE": "1/512",
+          "raw_min_prefix_branch_product": 512,
+          "raw_prefix_product_times_p": "176",
+          "raw_prefix_product_upper_bound_holds_exact": true,
           "exact_lower_product_times_p": "176",
           "N_eff_exact": "176",
           "lower_bound_holds_exact": true,
@@ -2060,6 +2151,7 @@
           "sandwich_holds_exact": true,
           "selection_information_bits_approx": 1.5405683813627027,
           "min_plan_information_bits_approx": 9.0,
+          "min_goal_self_information_bits_approx": 9.0,
           "gap_to_upper_bound_bits_approx": 0.26848883592590145,
           "I_sel_UH_bits_approx": 1.55748176429905,
           "I_sel_US_bits_approx": 1.5405683813627027,
@@ -2090,12 +2182,16 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": 35840,
+          "min_goal_branch_product_raw": 35840,
           "goal_branch_product_histogram": {
             "35840": 2,
             "44800": 2,
             "56000": 2,
             "70000": 4
-          }
+          },
+          "normalized_goal_b_min": "35840",
+          "max_goal_word_probability_P_UE": "1/35840",
+          "min_goal_self_information_bits_approx": 15.129283016944967
         },
         "traces": {
           "operational": {
@@ -2182,12 +2278,16 @@
             "P_UE_mass_equals_P_US_mass_per_word": false,
             "P_UE_equals_uniform_word_per_word": false,
             "min_goal_branch_product": 35840,
+            "min_goal_branch_product_raw": 35840,
             "goal_branch_product_histogram": {
               "35840": 2,
               "44800": 2,
               "56000": 2,
               "70000": 4
             },
+            "normalized_goal_b_min": "35840",
+            "max_goal_word_probability_P_UE": "1/35840",
+            "min_goal_self_information_bits_approx": 15.129283016944967,
             "class_records_sample": [
               {
                 "size": 1,
@@ -2410,12 +2510,16 @@
             "P_UE_mass_equals_P_US_mass_per_word": false,
             "P_UE_equals_uniform_word_per_word": false,
             "min_goal_branch_product": 35840,
+            "min_goal_branch_product_raw": 35840,
             "goal_branch_product_histogram": {
               "35840": 2,
               "44800": 2,
               "56000": 2,
               "70000": 4
             },
+            "normalized_goal_b_min": "35840",
+            "max_goal_word_probability_P_UE": "1/35840",
+            "min_goal_self_information_bits_approx": 15.129283016944967,
             "class_records_sample": [
               {
                 "size": 1,
@@ -2561,13 +2665,23 @@
           "operational_classes": 1791
         },
         "selection_accounting": {
+          "selection_law": "normalized_fixed_horizon_P_UE",
           "P_UH_goal": "5/10471",
           "P_UE_goal": "433/2240000",
           "P_US_goal": "5/629856",
           "goal_word_count": 10,
+          "N_G": 10,
+          "completion_mass_Q_UE": "1",
+          "normalized_b_min_equals_Q_times_raw": true,
           "P_UC_goal": "4/1791",
           "goal_reachable": true,
-          "min_goal_branch_product": 35840,
+          "min_goal_branch_product": "35840",
+          "b_min": "35840",
+          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "max_goal_word_probability_P_UE": "1/35840",
+          "raw_min_prefix_branch_product": 35840,
+          "raw_prefix_product_times_p": "866/125",
+          "raw_prefix_product_upper_bound_holds_exact": true,
           "exact_lower_product_times_p": "866/125",
           "N_eff_exact": "866/125",
           "lower_bound_holds_exact": true,
@@ -2575,6 +2689,7 @@
           "sandwich_holds_exact": true,
           "selection_information_bits_approx": 12.336844086880328,
           "min_plan_information_bits_approx": 15.129283016944967,
+          "min_goal_self_information_bits_approx": 15.129283016944967,
           "gap_to_upper_bound_bits_approx": 0.5294891648227242,
           "I_sel_UH_bits_approx": 11.03218351357347,
           "I_sel_US_bits_approx": 16.942734411603045,
@@ -2601,6 +2716,7 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": 250880,
+          "min_goal_branch_product_raw": 250880,
           "goal_branch_product_histogram": {
             "250880": 8,
             "286720": 27,
@@ -2611,7 +2727,10 @@
             "490000": 16,
             "560000": 42,
             "700000": 56
-          }
+          },
+          "normalized_goal_b_min": "250880",
+          "max_goal_word_probability_P_UE": "1/250880",
+          "min_goal_self_information_bits_approx": 17.93663793900257
         },
         "traces": {
           "operational": {
@@ -2746,6 +2865,7 @@
             "P_UE_mass_equals_P_US_mass_per_word": false,
             "P_UE_equals_uniform_word_per_word": false,
             "min_goal_branch_product": 250880,
+            "min_goal_branch_product_raw": 250880,
             "goal_branch_product_histogram": {
               "250880": 8,
               "286720": 27,
@@ -2757,6 +2877,9 @@
               "560000": 42,
               "700000": 56
             },
+            "normalized_goal_b_min": "250880",
+            "max_goal_word_probability_P_UE": "1/250880",
+            "min_goal_self_information_bits_approx": 17.93663793900257,
             "class_records_sample": [
               {
                 "size": 1,
@@ -2909,13 +3032,23 @@
         },
         "refinement": null,
         "selection_accounting": {
+          "selection_law": "normalized_fixed_horizon_P_UE",
           "P_UH_goal": "225/165233",
           "P_UE_goal": "639417/1254400000",
           "P_US_goal": "217/11337408",
           "goal_word_count": 225,
+          "N_G": 225,
+          "completion_mass_Q_UE": "1",
+          "normalized_b_min_equals_Q_times_raw": true,
           "P_UC_goal": "31/6977",
           "goal_reachable": true,
-          "min_goal_branch_product": 250880,
+          "min_goal_branch_product": "250880",
+          "b_min": "250880",
+          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "max_goal_word_probability_P_UE": "1/250880",
+          "raw_min_prefix_branch_product": 250880,
+          "raw_prefix_product_times_p": "639417/5000",
+          "raw_prefix_product_upper_bound_holds_exact": true,
           "exact_lower_product_times_p": "639417/5000",
           "N_eff_exact": "639417/5000",
           "lower_bound_holds_exact": true,
@@ -2923,6 +3056,7 @@
           "sandwich_holds_exact": true,
           "selection_information_bits_approx": 10.937952742959457,
           "min_plan_information_bits_approx": 17.93663793900257,
+          "min_goal_self_information_bits_approx": 17.93663793900257,
           "gap_to_upper_bound_bits_approx": 0.8150959951739232,
           "I_sel_UH_bits_approx": 9.52036113088423,
           "I_sel_US_bits_approx": 15.67303627548824,
@@ -2951,9 +3085,13 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": 70000,
+          "min_goal_branch_product_raw": 70000,
           "goal_branch_product_histogram": {
             "70000": 26
-          }
+          },
+          "normalized_goal_b_min": "70000",
+          "max_goal_word_probability_P_UE": "1/70000",
+          "min_goal_self_information_bits_approx": 16.095067301607052
         },
         "traces": {
           "operational": {
@@ -3030,9 +3168,13 @@
             "P_UE_mass_equals_P_US_mass_per_word": false,
             "P_UE_equals_uniform_word_per_word": false,
             "min_goal_branch_product": 70000,
+            "min_goal_branch_product_raw": 70000,
             "goal_branch_product_histogram": {
               "70000": 26
             },
+            "normalized_goal_b_min": "70000",
+            "max_goal_word_probability_P_UE": "1/70000",
+            "min_goal_self_information_bits_approx": 16.095067301607052,
             "class_records_sample": [
               {
                 "size": 1,
@@ -3246,9 +3388,13 @@
             "P_UE_mass_equals_P_US_mass_per_word": false,
             "P_UE_equals_uniform_word_per_word": false,
             "min_goal_branch_product": 70000,
+            "min_goal_branch_product_raw": 70000,
             "goal_branch_product_histogram": {
               "70000": 26
             },
+            "normalized_goal_b_min": "70000",
+            "max_goal_word_probability_P_UE": "1/70000",
+            "min_goal_self_information_bits_approx": 16.095067301607052,
             "class_records_sample": [
               {
                 "size": 1,
@@ -3394,13 +3540,23 @@
           "operational_classes": 2217
         },
         "selection_accounting": {
+          "selection_law": "normalized_fixed_horizon_P_UE",
           "P_UH_goal": "13/11480",
           "P_UE_goal": "13/35000",
           "P_US_goal": "13/629856",
           "goal_word_count": 26,
+          "N_G": 26,
+          "completion_mass_Q_UE": "1",
+          "normalized_b_min_equals_Q_times_raw": true,
           "P_UC_goal": "3/739",
           "goal_reachable": true,
-          "min_goal_branch_product": 70000,
+          "min_goal_branch_product": "70000",
+          "b_min": "70000",
+          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "max_goal_word_probability_P_UE": "1/70000",
+          "raw_min_prefix_branch_product": 70000,
+          "raw_prefix_product_times_p": "26",
+          "raw_prefix_product_upper_bound_holds_exact": true,
           "exact_lower_product_times_p": "26",
           "N_eff_exact": "26",
           "lower_bound_holds_exact": true,
@@ -3408,6 +3564,7 @@
           "sandwich_holds_exact": true,
           "selection_information_bits_approx": 11.394627583465962,
           "min_plan_information_bits_approx": 16.095067301607052,
+          "min_goal_self_information_bits_approx": 16.095067301607052,
           "gap_to_upper_bound_bits_approx": 0.0,
           "I_sel_UH_bits_approx": 9.786395303421958,
           "I_sel_US_bits_approx": 15.564222788349314,
@@ -3434,12 +3591,16 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": 490000,
+          "min_goal_branch_product_raw": 490000,
           "goal_branch_product_histogram": {
             "490000": 104,
             "560000": 114,
             "630000": 124,
             "700000": 364
-          }
+          },
+          "normalized_goal_b_min": "490000",
+          "max_goal_word_probability_P_UE": "1/490000",
+          "min_goal_self_information_bits_approx": 18.902422223664658
         },
         "traces": {
           "operational": {
@@ -3549,12 +3710,16 @@
             "P_UE_mass_equals_P_US_mass_per_word": false,
             "P_UE_equals_uniform_word_per_word": false,
             "min_goal_branch_product": 490000,
+            "min_goal_branch_product_raw": 490000,
             "goal_branch_product_histogram": {
               "490000": 104,
               "560000": 114,
               "630000": 124,
               "700000": 364
             },
+            "normalized_goal_b_min": "490000",
+            "max_goal_word_probability_P_UE": "1/490000",
+            "min_goal_self_information_bits_approx": 18.902422223664658,
             "class_records_sample": [
               {
                 "size": 1,
@@ -3707,13 +3872,23 @@
         },
         "refinement": null,
         "selection_accounting": {
+          "selection_law": "normalized_fixed_horizon_P_UE",
           "P_UH_goal": "706/194861",
           "P_UE_goal": "99899/88200000",
           "P_US_goal": "289/5668704",
           "goal_word_count": 706,
+          "N_G": 706,
+          "completion_mass_Q_UE": "1",
+          "normalized_b_min_equals_Q_times_raw": true,
           "P_UC_goal": "73/9681",
           "goal_reachable": true,
-          "min_goal_branch_product": 490000,
+          "min_goal_branch_product": "490000",
+          "b_min": "490000",
+          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "max_goal_word_probability_P_UE": "1/490000",
+          "raw_min_prefix_branch_product": 490000,
+          "raw_prefix_product_times_p": "99899/180",
+          "raw_prefix_product_upper_bound_holds_exact": true,
           "exact_lower_product_times_p": "99899/180",
           "N_eff_exact": "99899/180",
           "lower_bound_holds_exact": true,
@@ -3721,6 +3896,7 @@
           "sandwich_holds_exact": true,
           "selection_information_bits_approx": 9.78609270389127,
           "min_plan_information_bits_approx": 18.902422223664658,
+          "min_goal_self_information_bits_approx": 18.902422223664658,
           "gap_to_upper_bound_bits_approx": 0.34719485349779156,
           "I_sel_UH_bits_approx": 8.108561475821244,
           "I_sel_US_bits_approx": 14.25966182543204,
@@ -3759,12 +3935,16 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": 32,
+          "min_goal_branch_product_raw": 32,
           "goal_branch_product_histogram": {
             "32": 2,
             "64": 2,
             "128": 2,
             "256": 4
-          }
+          },
+          "normalized_goal_b_min": "32",
+          "max_goal_word_probability_P_UE": "1/32",
+          "min_goal_self_information_bits_approx": 5.0
         },
         "traces": {
           "operational": {
@@ -3813,12 +3993,16 @@
             "P_UE_mass_equals_P_US_mass_per_word": true,
             "P_UE_equals_uniform_word_per_word": false,
             "min_goal_branch_product": 32,
+            "min_goal_branch_product_raw": 32,
             "goal_branch_product_histogram": {
               "32": 2,
               "64": 2,
               "128": 2,
               "256": 4
             },
+            "normalized_goal_b_min": "32",
+            "max_goal_word_probability_P_UE": "1/32",
+            "min_goal_self_information_bits_approx": 5.0,
             "class_records_sample": [
               {
                 "size": 4,
@@ -4024,12 +4208,16 @@
             "P_UE_mass_equals_P_US_mass_per_word": true,
             "P_UE_equals_uniform_word_per_word": false,
             "min_goal_branch_product": 32,
+            "min_goal_branch_product_raw": 32,
             "goal_branch_product_histogram": {
               "32": 2,
               "64": 2,
               "128": 2,
               "256": 4
             },
+            "normalized_goal_b_min": "32",
+            "max_goal_word_probability_P_UE": "1/32",
+            "min_goal_self_information_bits_approx": 5.0,
             "class_records_sample": [
               {
                 "size": 4,
@@ -4193,13 +4381,23 @@
         "identical_to_unconstrained_summary": true,
         "identical_to_unconstrained_operational_class_count": true,
         "selection_accounting": {
+          "selection_law": "normalized_fixed_horizon_P_UE",
           "P_UH_goal": "1/8",
           "P_UE_goal": "1/8",
           "P_US_goal": "1/8",
           "goal_word_count": 10,
+          "N_G": 10,
+          "completion_mass_Q_UE": "1",
+          "normalized_b_min_equals_Q_times_raw": true,
           "P_UC_goal": "1/8",
           "goal_reachable": true,
-          "min_goal_branch_product": 32,
+          "min_goal_branch_product": "32",
+          "b_min": "32",
+          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "max_goal_word_probability_P_UE": "1/32",
+          "raw_min_prefix_branch_product": 32,
+          "raw_prefix_product_times_p": "4",
+          "raw_prefix_product_upper_bound_holds_exact": true,
           "exact_lower_product_times_p": "4",
           "N_eff_exact": "4",
           "lower_bound_holds_exact": true,
@@ -4207,6 +4405,7 @@
           "sandwich_holds_exact": true,
           "selection_information_bits_approx": 3.0,
           "min_plan_information_bits_approx": 5.0,
+          "min_goal_self_information_bits_approx": 5.0,
           "gap_to_upper_bound_bits_approx": 1.3219280948873622,
           "I_sel_UH_bits_approx": 3.0,
           "I_sel_US_bits_approx": 3.0,
@@ -4241,12 +4440,16 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": 64,
+          "min_goal_branch_product_raw": 64,
           "goal_branch_product_histogram": {
             "64": 7,
             "128": 7,
             "256": 7,
             "512": 14
-          }
+          },
+          "normalized_goal_b_min": "64",
+          "max_goal_word_probability_P_UE": "1/64",
+          "min_goal_self_information_bits_approx": 6.0
         },
         "traces": {
           "operational": {
@@ -4294,12 +4497,16 @@
             "P_UE_mass_equals_P_US_mass_per_word": true,
             "P_UE_equals_uniform_word_per_word": false,
             "min_goal_branch_product": 64,
+            "min_goal_branch_product_raw": 64,
             "goal_branch_product_histogram": {
               "64": 7,
               "128": 7,
               "256": 7,
               "512": 14
             },
+            "normalized_goal_b_min": "64",
+            "max_goal_word_probability_P_UE": "1/64",
+            "min_goal_self_information_bits_approx": 6.0,
             "class_records_sample": [
               {
                 "size": 5,
@@ -4522,12 +4729,16 @@
             "P_UE_mass_equals_P_US_mass_per_word": true,
             "P_UE_equals_uniform_word_per_word": false,
             "min_goal_branch_product": 64,
+            "min_goal_branch_product_raw": 64,
             "goal_branch_product_histogram": {
               "64": 7,
               "128": 7,
               "256": 7,
               "512": 14
             },
+            "normalized_goal_b_min": "64",
+            "max_goal_word_probability_P_UE": "1/64",
+            "min_goal_self_information_bits_approx": 6.0,
             "class_records_sample": [
               {
                 "size": 5,
@@ -4709,13 +4920,23 @@
         "identical_to_unconstrained_summary": true,
         "identical_to_unconstrained_operational_class_count": true,
         "selection_accounting": {
+          "selection_law": "normalized_fixed_horizon_P_UE",
           "P_UH_goal": "7/32",
           "P_UE_goal": "7/32",
           "P_US_goal": "7/32",
           "goal_word_count": 35,
+          "N_G": 35,
+          "completion_mass_Q_UE": "1",
+          "normalized_b_min_equals_Q_times_raw": true,
           "P_UC_goal": "7/32",
           "goal_reachable": true,
-          "min_goal_branch_product": 64,
+          "min_goal_branch_product": "64",
+          "b_min": "64",
+          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "max_goal_word_probability_P_UE": "1/64",
+          "raw_min_prefix_branch_product": 64,
+          "raw_prefix_product_times_p": "14",
+          "raw_prefix_product_upper_bound_holds_exact": true,
           "exact_lower_product_times_p": "14",
           "N_eff_exact": "14",
           "lower_bound_holds_exact": true,
@@ -4723,6 +4944,7 @@
           "sandwich_holds_exact": true,
           "selection_information_bits_approx": 2.192645077942396,
           "min_plan_information_bits_approx": 6.0,
+          "min_goal_self_information_bits_approx": 6.0,
           "gap_to_upper_bound_bits_approx": 1.3219280948873622,
           "I_sel_UH_bits_approx": 2.192645077942396,
           "I_sel_US_bits_approx": 2.192645077942396,
@@ -4757,12 +4979,16 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": 7560,
+          "min_goal_branch_product_raw": 7560,
           "goal_branch_product_histogram": {
             "7560": 2,
             "10080": 2,
             "14112": 2,
             "21168": 4
-          }
+          },
+          "normalized_goal_b_min": "7560",
+          "max_goal_word_probability_P_UE": "1/7560",
+          "min_goal_self_information_bits_approx": 12.884170519108435
         },
         "traces": {
           "operational": {
@@ -4829,12 +5055,16 @@
             "P_UE_mass_equals_P_US_mass_per_word": false,
             "P_UE_equals_uniform_word_per_word": false,
             "min_goal_branch_product": 7560,
+            "min_goal_branch_product_raw": 7560,
             "goal_branch_product_histogram": {
               "7560": 2,
               "10080": 2,
               "14112": 2,
               "21168": 4
             },
+            "normalized_goal_b_min": "7560",
+            "max_goal_word_probability_P_UE": "1/7560",
+            "min_goal_self_information_bits_approx": 12.884170519108435,
             "class_records_sample": [
               {
                 "size": 120,
@@ -5756,12 +5986,16 @@
             "P_UE_mass_equals_P_US_mass_per_word": false,
             "P_UE_equals_uniform_word_per_word": false,
             "min_goal_branch_product": 7560,
+            "min_goal_branch_product_raw": 7560,
             "goal_branch_product_histogram": {
               "7560": 2,
               "10080": 2,
               "14112": 2,
               "21168": 4
             },
+            "normalized_goal_b_min": "7560",
+            "max_goal_word_probability_P_UE": "1/7560",
+            "min_goal_self_information_bits_approx": 12.884170519108435,
             "class_records_sample": [
               {
                 "size": 120,
@@ -6626,13 +6860,23 @@
           "operational_classes": 115
         },
         "selection_accounting": {
+          "selection_law": "normalized_fixed_horizon_P_UE",
           "P_UH_goal": "5/1376",
           "P_UE_goal": "1/1260",
           "P_US_goal": "1/11664",
           "goal_word_count": 10,
+          "N_G": 10,
+          "completion_mass_Q_UE": "1",
+          "normalized_b_min_equals_Q_times_raw": true,
           "P_UC_goal": "4/115",
           "goal_reachable": true,
-          "min_goal_branch_product": 7560,
+          "min_goal_branch_product": "7560",
+          "b_min": "7560",
+          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "max_goal_word_probability_P_UE": "1/7560",
+          "raw_min_prefix_branch_product": 7560,
+          "raw_prefix_product_times_p": "6",
+          "raw_prefix_product_upper_bound_holds_exact": true,
           "exact_lower_product_times_p": "6",
           "N_eff_exact": "6",
           "lower_bound_holds_exact": true,
@@ -6640,6 +6884,7 @@
           "sandwich_holds_exact": true,
           "selection_information_bits_approx": 10.29920801838728,
           "min_plan_information_bits_approx": 12.884170519108435,
+          "min_goal_self_information_bits_approx": 12.884170519108435,
           "gap_to_upper_bound_bits_approx": 0.7369655941662061,
           "I_sel_UH_bits_approx": 8.104336659814736,
           "I_sel_US_bits_approx": 13.509775004326936,
@@ -6680,6 +6925,7 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": 20160,
+          "min_goal_branch_product_raw": 20160,
           "goal_branch_product_histogram": {
             "20160": 2,
             "22680": 17,
@@ -6687,7 +6933,10 @@
             "30240": 17,
             "42336": 21,
             "63504": 34
-          }
+          },
+          "normalized_goal_b_min": "20160",
+          "max_goal_word_probability_P_UE": "1/20160",
+          "min_goal_self_information_bits_approx": 14.29920801838728
         },
         "traces": {
           "operational": {
@@ -6758,6 +7007,7 @@
             "P_UE_mass_equals_P_US_mass_per_word": false,
             "P_UE_equals_uniform_word_per_word": false,
             "min_goal_branch_product": 20160,
+            "min_goal_branch_product_raw": 20160,
             "goal_branch_product_histogram": {
               "20160": 2,
               "22680": 17,
@@ -6766,6 +7016,9 @@
               "42336": 21,
               "63504": 34
             },
+            "normalized_goal_b_min": "20160",
+            "max_goal_word_probability_P_UE": "1/20160",
+            "min_goal_self_information_bits_approx": 14.29920801838728,
             "class_records_sample": [
               {
                 "size": 720,
@@ -9384,6 +9637,7 @@
             "P_UE_mass_equals_P_US_mass_per_word": false,
             "P_UE_equals_uniform_word_per_word": false,
             "min_goal_branch_product": 20160,
+            "min_goal_branch_product_raw": 20160,
             "goal_branch_product_histogram": {
               "20160": 2,
               "22680": 17,
@@ -9392,6 +9646,9 @@
               "42336": 21,
               "63504": 34
             },
+            "normalized_goal_b_min": "20160",
+            "max_goal_word_probability_P_UE": "1/20160",
+            "min_goal_self_information_bits_approx": 14.29920801838728,
             "class_records_sample": [
               {
                 "size": 720,
@@ -11768,13 +12025,23 @@
           "operational_classes": 94
         },
         "selection_accounting": {
+          "selection_law": "normalized_fixed_horizon_P_UE",
           "P_UH_goal": "31/1592",
           "P_UE_goal": "19/7560",
           "P_US_goal": "169/349920",
           "goal_word_count": 93,
+          "N_G": 93,
+          "completion_mass_Q_UE": "1",
+          "normalized_b_min_equals_Q_times_raw": true,
           "P_UC_goal": "11/94",
           "goal_reachable": true,
-          "min_goal_branch_product": 20160,
+          "min_goal_branch_product": "20160",
+          "b_min": "20160",
+          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "max_goal_word_probability_P_UE": "1/20160",
+          "raw_min_prefix_branch_product": 20160,
+          "raw_prefix_product_times_p": "152/3",
+          "raw_prefix_product_upper_bound_holds_exact": true,
           "exact_lower_product_times_p": "152/3",
           "N_eff_exact": "152/3",
           "lower_bound_holds_exact": true,
@@ -11782,6 +12049,7 @@
           "sandwich_holds_exact": true,
           "selection_information_bits_approx": 8.63624300566485,
           "min_plan_information_bits_approx": 14.29920801838728,
+          "min_goal_self_information_bits_approx": 14.29920801838728,
           "gap_to_upper_bound_bits_approx": 0.8761937983856019,
           "I_sel_UH_bits_approx": 5.682428310156775,
           "I_sel_US_bits_approx": 11.01578616365327,
@@ -11947,9 +12215,13 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": 256,
+          "min_goal_branch_product_raw": 256,
           "goal_branch_product_histogram": {
             "256": 26
-          }
+          },
+          "normalized_goal_b_min": "256",
+          "max_goal_word_probability_P_UE": "1/256",
+          "min_goal_self_information_bits_approx": 8.0
         },
         "traces": {
           "operational": {
@@ -11996,9 +12268,13 @@
             "P_UE_mass_equals_P_US_mass_per_word": true,
             "P_UE_equals_uniform_word_per_word": true,
             "min_goal_branch_product": 256,
+            "min_goal_branch_product_raw": 256,
             "goal_branch_product_histogram": {
               "256": 26
             },
+            "normalized_goal_b_min": "256",
+            "max_goal_word_probability_P_UE": "1/256",
+            "min_goal_self_information_bits_approx": 8.0,
             "class_records_sample": [
               {
                 "size": 4,
@@ -12206,9 +12482,13 @@
             "P_UE_mass_equals_P_US_mass_per_word": true,
             "P_UE_equals_uniform_word_per_word": true,
             "min_goal_branch_product": 256,
+            "min_goal_branch_product_raw": 256,
             "goal_branch_product_histogram": {
               "256": 26
             },
+            "normalized_goal_b_min": "256",
+            "max_goal_word_probability_P_UE": "1/256",
+            "min_goal_self_information_bits_approx": 8.0,
             "class_records_sample": [
               {
                 "size": 4,
@@ -12376,13 +12656,23 @@
         "identical_to_unconstrained_summary": true,
         "identical_to_unconstrained_operational_class_count": true,
         "selection_accounting": {
+          "selection_law": "normalized_fixed_horizon_P_UE",
           "P_UH_goal": "13/128",
           "P_UE_goal": "13/128",
           "P_US_goal": "13/128",
           "goal_word_count": 26,
+          "N_G": 26,
+          "completion_mass_Q_UE": "1",
+          "normalized_b_min_equals_Q_times_raw": true,
           "P_UC_goal": "9/80",
           "goal_reachable": true,
-          "min_goal_branch_product": 256,
+          "min_goal_branch_product": "256",
+          "b_min": "256",
+          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "max_goal_word_probability_P_UE": "1/256",
+          "raw_min_prefix_branch_product": 256,
+          "raw_prefix_product_times_p": "26",
+          "raw_prefix_product_upper_bound_holds_exact": true,
           "exact_lower_product_times_p": "26",
           "N_eff_exact": "26",
           "lower_bound_holds_exact": true,
@@ -12390,6 +12680,7 @@
           "sandwich_holds_exact": true,
           "selection_information_bits_approx": 3.299560281858908,
           "min_plan_information_bits_approx": 8.0,
+          "min_goal_self_information_bits_approx": 8.0,
           "gap_to_upper_bound_bits_approx": 0.0,
           "I_sel_UH_bits_approx": 3.299560281858908,
           "I_sel_US_bits_approx": 3.299560281858908,
@@ -12424,10 +12715,14 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": 512,
+          "min_goal_branch_product_raw": 512,
           "goal_branch_product_histogram": {
             "512": 104,
             "768": 108
-          }
+          },
+          "normalized_goal_b_min": "512",
+          "max_goal_word_probability_P_UE": "1/512",
+          "min_goal_self_information_bits_approx": 9.0
         },
         "traces": {
           "operational": {
@@ -12478,10 +12773,14 @@
             "P_UE_mass_equals_P_US_mass_per_word": true,
             "P_UE_equals_uniform_word_per_word": false,
             "min_goal_branch_product": 512,
+            "min_goal_branch_product_raw": 512,
             "goal_branch_product_histogram": {
               "512": 104,
               "768": 108
             },
+            "normalized_goal_b_min": "512",
+            "max_goal_word_probability_P_UE": "1/512",
+            "min_goal_self_information_bits_approx": 9.0,
             "class_records_sample": [
               {
                 "size": 16,
@@ -12756,10 +13055,14 @@
             "P_UE_mass_equals_P_US_mass_per_word": true,
             "P_UE_equals_uniform_word_per_word": false,
             "min_goal_branch_product": 512,
+            "min_goal_branch_product_raw": 512,
             "goal_branch_product_histogram": {
               "512": 104,
               "768": 108
             },
+            "normalized_goal_b_min": "512",
+            "max_goal_word_probability_P_UE": "1/512",
+            "min_goal_self_information_bits_approx": 9.0,
             "class_records_sample": [
               {
                 "size": 4,
@@ -12939,13 +13242,23 @@
         "identical_to_unconstrained_summary": true,
         "identical_to_unconstrained_operational_class_count": true,
         "selection_accounting": {
+          "selection_law": "normalized_fixed_horizon_P_UE",
           "P_UH_goal": "53/156",
           "P_UE_goal": "11/32",
           "P_US_goal": "11/32",
           "goal_word_count": 212,
+          "N_G": 212,
+          "completion_mass_Q_UE": "1",
+          "normalized_b_min_equals_Q_times_raw": true,
           "P_UC_goal": "19/56",
           "goal_reachable": true,
-          "min_goal_branch_product": 512,
+          "min_goal_branch_product": "512",
+          "b_min": "512",
+          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "max_goal_word_probability_P_UE": "1/512",
+          "raw_min_prefix_branch_product": 512,
+          "raw_prefix_product_times_p": "176",
+          "raw_prefix_product_upper_bound_holds_exact": true,
           "exact_lower_product_times_p": "176",
           "N_eff_exact": "176",
           "lower_bound_holds_exact": true,
@@ -12953,6 +13266,7 @@
           "sandwich_holds_exact": true,
           "selection_information_bits_approx": 1.5405683813627027,
           "min_plan_information_bits_approx": 9.0,
+          "min_goal_self_information_bits_approx": 9.0,
           "gap_to_upper_bound_bits_approx": 0.26848883592590145,
           "I_sel_UH_bits_approx": 1.55748176429905,
           "I_sel_US_bits_approx": 1.5405683813627027,
@@ -12987,9 +13301,13 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": 21168,
+          "min_goal_branch_product_raw": 21168,
           "goal_branch_product_histogram": {
             "21168": 26
-          }
+          },
+          "normalized_goal_b_min": "21168",
+          "max_goal_word_probability_P_UE": "1/21168",
+          "min_goal_self_information_bits_approx": 14.369597346278677
         },
         "traces": {
           "operational": {
@@ -13057,9 +13375,13 @@
             "P_UE_mass_equals_P_US_mass_per_word": false,
             "P_UE_equals_uniform_word_per_word": false,
             "min_goal_branch_product": 21168,
+            "min_goal_branch_product_raw": 21168,
             "goal_branch_product_histogram": {
               "21168": 26
             },
+            "normalized_goal_b_min": "21168",
+            "max_goal_word_probability_P_UE": "1/21168",
+            "min_goal_self_information_bits_approx": 14.369597346278677,
             "class_records_sample": [
               {
                 "size": 120,
@@ -13984,9 +14306,13 @@
             "P_UE_mass_equals_P_US_mass_per_word": false,
             "P_UE_equals_uniform_word_per_word": false,
             "min_goal_branch_product": 21168,
+            "min_goal_branch_product_raw": 21168,
             "goal_branch_product_histogram": {
               "21168": 26
             },
+            "normalized_goal_b_min": "21168",
+            "max_goal_word_probability_P_UE": "1/21168",
+            "min_goal_self_information_bits_approx": 14.369597346278677,
             "class_records_sample": [
               {
                 "size": 120,
@@ -14851,13 +15177,23 @@
           "operational_classes": 207
         },
         "selection_accounting": {
+          "selection_law": "normalized_fixed_horizon_P_UE",
           "P_UH_goal": "13/1720",
           "P_UE_goal": "13/10584",
           "P_US_goal": "13/58320",
           "goal_word_count": 26,
+          "N_G": 26,
+          "completion_mass_Q_UE": "1",
+          "normalized_b_min_equals_Q_times_raw": true,
           "P_UC_goal": "1/23",
           "goal_reachable": true,
-          "min_goal_branch_product": 21168,
+          "min_goal_branch_product": "21168",
+          "b_min": "21168",
+          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "max_goal_word_probability_P_UE": "1/21168",
+          "raw_min_prefix_branch_product": 21168,
+          "raw_prefix_product_times_p": "26",
+          "raw_prefix_product_upper_bound_holds_exact": true,
           "exact_lower_product_times_p": "26",
           "N_eff_exact": "26",
           "lower_bound_holds_exact": true,
@@ -14865,6 +15201,7 @@
           "sandwich_holds_exact": true,
           "selection_information_bits_approx": 9.669157628137585,
           "min_plan_information_bits_approx": 14.369597346278677,
+          "min_goal_self_information_bits_approx": 14.369597346278677,
           "gap_to_upper_bound_bits_approx": 0.0,
           "I_sel_UH_bits_approx": 7.047753131448367,
           "I_sel_US_bits_approx": 12.131263381073207,
@@ -14905,6 +15242,7 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": 20160,
+          "min_goal_branch_product_raw": 20160,
           "goal_branch_product_histogram": {
             "20160": 4,
             "22680": 4,
@@ -14913,7 +15251,10 @@
             "42336": 38,
             "63504": 176,
             "84672": 124
-          }
+          },
+          "normalized_goal_b_min": "20160",
+          "max_goal_word_probability_P_UE": "1/20160",
+          "min_goal_self_information_bits_approx": 14.29920801838728
         },
         "traces": {
           "operational": {
@@ -14991,6 +15332,7 @@
             "P_UE_mass_equals_P_US_mass_per_word": false,
             "P_UE_equals_uniform_word_per_word": false,
             "min_goal_branch_product": 20160,
+            "min_goal_branch_product_raw": 20160,
             "goal_branch_product_histogram": {
               "20160": 4,
               "22680": 4,
@@ -15000,6 +15342,9 @@
               "63504": 176,
               "84672": 124
             },
+            "normalized_goal_b_min": "20160",
+            "max_goal_word_probability_P_UE": "1/20160",
+            "min_goal_self_information_bits_approx": 14.29920801838728,
             "class_records_sample": [
               {
                 "size": 720,
@@ -17631,6 +17976,7 @@
             "P_UE_mass_equals_P_US_mass_per_word": false,
             "P_UE_equals_uniform_word_per_word": false,
             "min_goal_branch_product": 20160,
+            "min_goal_branch_product_raw": 20160,
             "goal_branch_product_histogram": {
               "20160": 4,
               "22680": 4,
@@ -17640,6 +17986,9 @@
               "63504": 176,
               "84672": 124
             },
+            "normalized_goal_b_min": "20160",
+            "max_goal_word_probability_P_UE": "1/20160",
+            "min_goal_self_information_bits_approx": 14.29920801838728,
             "class_records_sample": [
               {
                 "size": 720,
@@ -20016,13 +20365,23 @@
           "operational_classes": 186
         },
         "selection_accounting": {
+          "selection_law": "normalized_fixed_horizon_P_UE",
           "P_UH_goal": "91/1888",
           "P_UE_goal": "37/6048",
           "P_US_goal": "481/349920",
           "goal_word_count": 364,
+          "N_G": 364,
+          "completion_mass_Q_UE": "1",
+          "normalized_b_min_equals_Q_times_raw": true,
           "P_UC_goal": "14/93",
           "goal_reachable": true,
-          "min_goal_branch_product": 20160,
+          "min_goal_branch_product": "20160",
+          "b_min": "20160",
+          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "max_goal_word_probability_P_UE": "1/20160",
+          "raw_min_prefix_branch_product": 20160,
+          "raw_prefix_product_times_p": "370/3",
+          "raw_prefix_product_upper_bound_holds_exact": true,
           "exact_lower_product_times_p": "370/3",
           "N_eff_exact": "370/3",
           "lower_bound_holds_exact": true,
@@ -20030,6 +20389,7 @@
           "sandwich_holds_exact": true,
           "selection_information_bits_approx": 7.352789058592122,
           "min_plan_information_bits_approx": 14.29920801838728,
+          "min_goal_self_information_bits_approx": 14.29920801838728,
           "gap_to_upper_bound_bits_approx": 1.5613756804035406,
           "I_sel_UH_bits_approx": 4.374848409163144,
           "I_sel_US_bits_approx": 9.506772516165414,
@@ -20189,12 +20549,16 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": 64,
+          "min_goal_branch_product_raw": 64,
           "goal_branch_product_histogram": {
             "64": 7,
             "128": 7,
             "256": 7,
             "512": 14
-          }
+          },
+          "normalized_goal_b_min": "64",
+          "max_goal_word_probability_P_UE": "1/64",
+          "min_goal_self_information_bits_approx": 6.0
         },
         "trace_operational": {
           "length": 6,
@@ -20241,12 +20605,16 @@
           "P_UE_mass_equals_P_US_mass_per_word": true,
           "P_UE_equals_uniform_word_per_word": false,
           "min_goal_branch_product": 64,
+          "min_goal_branch_product_raw": 64,
           "goal_branch_product_histogram": {
             "64": 7,
             "128": 7,
             "256": 7,
             "512": 14
           },
+          "normalized_goal_b_min": "64",
+          "max_goal_word_probability_P_UE": "1/64",
+          "min_goal_self_information_bits_approx": 6.0,
           "class_records_sample": [
             {
               "size": 5,
@@ -20453,12 +20821,16 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": 35840,
+          "min_goal_branch_product_raw": 35840,
           "goal_branch_product_histogram": {
             "35840": 2,
             "44800": 2,
             "56000": 2,
             "70000": 4
-          }
+          },
+          "normalized_goal_b_min": "35840",
+          "max_goal_word_probability_P_UE": "1/35840",
+          "min_goal_self_information_bits_approx": 15.129283016944967
         },
         "trace_operational": {
           "length": 5,
@@ -20544,12 +20916,16 @@
           "P_UE_mass_equals_P_US_mass_per_word": false,
           "P_UE_equals_uniform_word_per_word": false,
           "min_goal_branch_product": 35840,
+          "min_goal_branch_product_raw": 35840,
           "goal_branch_product_histogram": {
             "35840": 2,
             "44800": 2,
             "56000": 2,
             "70000": 4
           },
+          "normalized_goal_b_min": "35840",
+          "max_goal_word_probability_P_UE": "1/35840",
+          "min_goal_self_information_bits_approx": 15.129283016944967,
           "class_records_sample": [
             {
               "size": 1,
@@ -20715,6 +21091,7 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": 250880,
+          "min_goal_branch_product_raw": 250880,
           "goal_branch_product_histogram": {
             "250880": 8,
             "286720": 27,
@@ -20725,7 +21102,10 @@
             "490000": 16,
             "560000": 42,
             "700000": 56
-          }
+          },
+          "normalized_goal_b_min": "250880",
+          "max_goal_word_probability_P_UE": "1/250880",
+          "min_goal_self_information_bits_approx": 17.93663793900257
         },
         "summary_equals_unconstrained": true
       }
@@ -20750,10 +21130,14 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": 512,
+          "min_goal_branch_product_raw": 512,
           "goal_branch_product_histogram": {
             "512": 104,
             "768": 108
-          }
+          },
+          "normalized_goal_b_min": "512",
+          "max_goal_word_probability_P_UE": "1/512",
+          "min_goal_self_information_bits_approx": 9.0
         },
         "trace_operational": {
           "length": 6,
@@ -20803,10 +21187,14 @@
           "P_UE_mass_equals_P_US_mass_per_word": true,
           "P_UE_equals_uniform_word_per_word": false,
           "min_goal_branch_product": 512,
+          "min_goal_branch_product_raw": 512,
           "goal_branch_product_histogram": {
             "512": 104,
             "768": 108
           },
+          "normalized_goal_b_min": "512",
+          "max_goal_word_probability_P_UE": "1/512",
+          "min_goal_self_information_bits_approx": 9.0,
           "class_records_sample": [
             {
               "size": 16,
@@ -21065,9 +21453,13 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": 70000,
+          "min_goal_branch_product_raw": 70000,
           "goal_branch_product_histogram": {
             "70000": 26
-          }
+          },
+          "normalized_goal_b_min": "70000",
+          "max_goal_word_probability_P_UE": "1/70000",
+          "min_goal_self_information_bits_approx": 16.095067301607052
         },
         "trace_operational": {
           "length": 5,
@@ -21143,9 +21535,13 @@
           "P_UE_mass_equals_P_US_mass_per_word": false,
           "P_UE_equals_uniform_word_per_word": false,
           "min_goal_branch_product": 70000,
+          "min_goal_branch_product_raw": 70000,
           "goal_branch_product_histogram": {
             "70000": 26
           },
+          "normalized_goal_b_min": "70000",
+          "max_goal_word_probability_P_UE": "1/70000",
+          "min_goal_self_information_bits_approx": 16.095067301607052,
           "class_records_sample": [
             {
               "size": 1,
@@ -21311,12 +21707,16 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": 490000,
+          "min_goal_branch_product_raw": 490000,
           "goal_branch_product_histogram": {
             "490000": 104,
             "560000": 114,
             "630000": 124,
             "700000": 364
-          }
+          },
+          "normalized_goal_b_min": "490000",
+          "max_goal_word_probability_P_UE": "1/490000",
+          "min_goal_self_information_bits_approx": 18.902422223664658
         },
         "summary_equals_unconstrained": true
       }
@@ -21335,6 +21735,38 @@
     "budget": 3,
     "horizon": 2,
     "target": "both cheap sites 0 and 1 active (events a and b)",
+    "selection_accounting": {
+      "selection_law": "normalized_fixed_horizon_P_UE",
+      "P_UH_goal": "1/5",
+      "P_UE_goal": "1/6",
+      "P_US_goal": "1/6",
+      "goal_word_count": 2,
+      "N_G": 2,
+      "completion_mass_Q_UE": "1",
+      "normalized_b_min_equals_Q_times_raw": true,
+      "P_UC_goal": "1/5",
+      "goal_reachable": true,
+      "min_goal_branch_product": "12",
+      "b_min": "12",
+      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "max_goal_word_probability_P_UE": "1/12",
+      "raw_min_prefix_branch_product": 12,
+      "raw_prefix_product_times_p": "2",
+      "raw_prefix_product_upper_bound_holds_exact": true,
+      "exact_lower_product_times_p": "2",
+      "N_eff_exact": "2",
+      "lower_bound_holds_exact": true,
+      "upper_bound_holds_exact": true,
+      "sandwich_holds_exact": true,
+      "selection_information_bits_approx": 2.584962500721156,
+      "min_plan_information_bits_approx": 3.584962500721156,
+      "min_goal_self_information_bits_approx": 3.584962500721156,
+      "gap_to_upper_bound_bits_approx": 0.0,
+      "I_sel_UH_bits_approx": 2.321928094887362,
+      "I_sel_US_bits_approx": 2.584962500721156,
+      "I_sel_UC_bits_approx": 2.321928094887362,
+      "I_sel_UE_bits_approx": 2.584962500721156
+    },
     "unrestricted": {
       "legal_word_count": 12,
       "target_word_count": 2,
@@ -21384,9 +21816,13 @@
         "completion_mass_Q_UE": "1",
         "completion_mass_Q_US": "1",
         "min_goal_branch_product": 12,
+        "min_goal_branch_product_raw": 12,
         "goal_branch_product_histogram": {
           "12": 2
-        }
+        },
+        "normalized_goal_b_min": "12",
+        "max_goal_word_probability_P_UE": "1/12",
+        "min_goal_self_information_bits_approx": 3.584962500721156
       },
       "trace_operational": {
         "length": 2,
@@ -21431,9 +21867,13 @@
         "P_UE_mass_equals_P_US_mass_per_word": true,
         "P_UE_equals_uniform_word_per_word": false,
         "min_goal_branch_product": 12,
+        "min_goal_branch_product_raw": 12,
         "goal_branch_product_histogram": {
           "12": 2
         },
+        "normalized_goal_b_min": "12",
+        "max_goal_word_probability_P_UE": "1/12",
+        "min_goal_self_information_bits_approx": 3.584962500721156,
         "class_records_sample": [
           {
             "size": 2,
@@ -21651,6 +22091,36 @@
     "budget": 2,
     "horizon": 2,
     "goal": "site 1 active (continuation c fired); per-word law is load-bearing",
+    "selection_accounting": {
+      "selection_law": "normalized_fixed_horizon_P_UE",
+      "P_UH_goal": "1",
+      "P_UE_goal": "1",
+      "P_US_goal": "1",
+      "goal_word_count": 2,
+      "N_G": 2,
+      "completion_mass_Q_UE": "1",
+      "normalized_b_min_equals_Q_times_raw": true,
+      "goal_reachable": true,
+      "min_goal_branch_product": "2",
+      "b_min": "2",
+      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "max_goal_word_probability_P_UE": "1/2",
+      "raw_min_prefix_branch_product": 2,
+      "raw_prefix_product_times_p": "2",
+      "raw_prefix_product_upper_bound_holds_exact": true,
+      "exact_lower_product_times_p": "2",
+      "N_eff_exact": "2",
+      "lower_bound_holds_exact": true,
+      "upper_bound_holds_exact": true,
+      "sandwich_holds_exact": true,
+      "selection_information_bits_approx": 0.0,
+      "min_plan_information_bits_approx": 1.0,
+      "min_goal_self_information_bits_approx": 1.0,
+      "gap_to_upper_bound_bits_approx": 0.0,
+      "I_sel_UH_bits_approx": 0.0,
+      "I_sel_US_bits_approx": 0.0,
+      "I_sel_UE_bits_approx": 0.0
+    },
     "unrestricted": {
       "legal_word_count": 4,
       "word_weights_P_UE": {
@@ -21781,6 +22251,36 @@
     "budget": 1,
     "horizon": 1,
     "goal": "site 0 active via a (site 0 value 1)",
+    "selection_accounting": {
+      "selection_law": "normalized_fixed_horizon_P_UE",
+      "P_UH_goal": "1/2",
+      "P_UE_goal": "1/2",
+      "P_US_goal": "1/2",
+      "goal_word_count": 1,
+      "N_G": 1,
+      "completion_mass_Q_UE": "1",
+      "normalized_b_min_equals_Q_times_raw": true,
+      "goal_reachable": true,
+      "min_goal_branch_product": "2",
+      "b_min": "2",
+      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "max_goal_word_probability_P_UE": "1/2",
+      "raw_min_prefix_branch_product": 2,
+      "raw_prefix_product_times_p": "1",
+      "raw_prefix_product_upper_bound_holds_exact": true,
+      "exact_lower_product_times_p": "1",
+      "N_eff_exact": "1",
+      "lower_bound_holds_exact": true,
+      "upper_bound_holds_exact": true,
+      "sandwich_holds_exact": true,
+      "selection_information_bits_approx": 1.0,
+      "min_plan_information_bits_approx": 1.0,
+      "min_goal_self_information_bits_approx": 1.0,
+      "gap_to_upper_bound_bits_approx": 0.0,
+      "I_sel_UH_bits_approx": 1.0,
+      "I_sel_US_bits_approx": 1.0,
+      "I_sel_UE_bits_approx": 1.0
+    },
     "unrestricted": {
       "legal_word_count": 3,
       "goal_word_count": 1,
@@ -21894,6 +22394,62 @@
     "budget": 2,
     "horizon": 2,
     "goal": "both cheap events a and b fired (sites 0 and 1 active)",
+    "summary": {
+      "length": 2,
+      "legal_word_count": 2,
+      "goal_word_count": 2,
+      "goal_hit_word_count": 2,
+      "P_UH_goal": "1",
+      "P_UH_hit": "1",
+      "P_UE_goal": "1",
+      "P_UE_hit": "1",
+      "P_US_goal": "1",
+      "P_US_hit": "1",
+      "P_UE_goal_raw": "2/3",
+      "P_US_goal_raw": "2/3",
+      "P_UE_hit_raw": "2/3",
+      "P_US_hit_raw": "2/3",
+      "completion_mass_Q_UE": "2/3",
+      "completion_mass_Q_US": "2/3",
+      "min_goal_branch_product": 3,
+      "min_goal_branch_product_raw": 3,
+      "goal_branch_product_histogram": {
+        "3": 2
+      },
+      "normalized_goal_b_min": "2",
+      "max_goal_word_probability_P_UE": "1/2",
+      "min_goal_self_information_bits_approx": 1.0
+    },
+    "selection_accounting": {
+      "selection_law": "normalized_fixed_horizon_P_UE",
+      "P_UH_goal": "1",
+      "P_UE_goal": "1",
+      "P_US_goal": "1",
+      "goal_word_count": 2,
+      "N_G": 2,
+      "completion_mass_Q_UE": "2/3",
+      "normalized_b_min_equals_Q_times_raw": true,
+      "goal_reachable": true,
+      "min_goal_branch_product": "2",
+      "b_min": "2",
+      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "max_goal_word_probability_P_UE": "1/2",
+      "raw_min_prefix_branch_product": 3,
+      "raw_prefix_product_times_p": "3",
+      "raw_prefix_product_upper_bound_holds_exact": false,
+      "exact_lower_product_times_p": "2",
+      "N_eff_exact": "2",
+      "lower_bound_holds_exact": true,
+      "upper_bound_holds_exact": true,
+      "sandwich_holds_exact": true,
+      "selection_information_bits_approx": 0.0,
+      "min_plan_information_bits_approx": 1.0,
+      "min_goal_self_information_bits_approx": 1.0,
+      "gap_to_upper_bound_bits_approx": 0.0,
+      "I_sel_UH_bits_approx": 0.0,
+      "I_sel_US_bits_approx": 0.0,
+      "I_sel_UE_bits_approx": 0.0
+    },
     "unrestricted": {
       "legal_word_count": 6,
       "goal_word_count": 2,
@@ -22035,9 +22591,13 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": 16,
+          "min_goal_branch_product_raw": 16,
           "goal_branch_product_histogram": {
             "16": 2
-          }
+          },
+          "normalized_goal_b_min": "16",
+          "max_goal_word_probability_P_UE": "1/16",
+          "min_goal_self_information_bits_approx": 4.0
         },
         "traces": {
           "operational": {
@@ -22082,9 +22642,13 @@
             "P_UE_mass_equals_P_US_mass_per_word": true,
             "P_UE_equals_uniform_word_per_word": true,
             "min_goal_branch_product": 16,
+            "min_goal_branch_product_raw": 16,
             "goal_branch_product_histogram": {
               "16": 2
             },
+            "normalized_goal_b_min": "16",
+            "max_goal_word_probability_P_UE": "1/16",
+            "min_goal_self_information_bits_approx": 4.0,
             "class_records_sample": [
               {
                 "size": 1,
@@ -22205,9 +22769,13 @@
             "P_UE_mass_equals_P_US_mass_per_word": true,
             "P_UE_equals_uniform_word_per_word": true,
             "min_goal_branch_product": 16,
+            "min_goal_branch_product_raw": 16,
             "goal_branch_product_histogram": {
               "16": 2
             },
+            "normalized_goal_b_min": "16",
+            "max_goal_word_probability_P_UE": "1/16",
+            "min_goal_self_information_bits_approx": 4.0,
             "class_records_sample": [
               {
                 "size": 1,
@@ -22288,13 +22856,23 @@
           }
         },
         "selection_accounting": {
+          "selection_law": "normalized_fixed_horizon_P_UE",
           "P_UH_goal": "1/8",
           "P_UE_goal": "1/8",
           "P_US_goal": "1/8",
           "goal_word_count": 2,
+          "N_G": 2,
+          "completion_mass_Q_UE": "1",
+          "normalized_b_min_equals_Q_times_raw": true,
           "P_UC_goal": "1/8",
           "goal_reachable": true,
-          "min_goal_branch_product": 16,
+          "min_goal_branch_product": "16",
+          "b_min": "16",
+          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "max_goal_word_probability_P_UE": "1/16",
+          "raw_min_prefix_branch_product": 16,
+          "raw_prefix_product_times_p": "2",
+          "raw_prefix_product_upper_bound_holds_exact": true,
           "exact_lower_product_times_p": "2",
           "N_eff_exact": "2",
           "lower_bound_holds_exact": true,
@@ -22302,6 +22880,7 @@
           "sandwich_holds_exact": true,
           "selection_information_bits_approx": 3.0,
           "min_plan_information_bits_approx": 4.0,
+          "min_goal_self_information_bits_approx": 4.0,
           "gap_to_upper_bound_bits_approx": 0.0,
           "I_sel_UH_bits_approx": 3.0,
           "I_sel_US_bits_approx": 3.0,
@@ -22328,9 +22907,13 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": 32,
+          "min_goal_branch_product_raw": 32,
           "goal_branch_product_histogram": {
             "32": 7
-          }
+          },
+          "normalized_goal_b_min": "32",
+          "max_goal_word_probability_P_UE": "1/32",
+          "min_goal_self_information_bits_approx": 5.0
         },
         "traces": {
           "operational": {
@@ -22375,9 +22958,13 @@
             "P_UE_mass_equals_P_US_mass_per_word": true,
             "P_UE_equals_uniform_word_per_word": true,
             "min_goal_branch_product": 32,
+            "min_goal_branch_product_raw": 32,
             "goal_branch_product_histogram": {
               "32": 7
             },
+            "normalized_goal_b_min": "32",
+            "max_goal_word_probability_P_UE": "1/32",
+            "min_goal_self_information_bits_approx": 5.0,
             "class_records_sample": [
               {
                 "size": 1,
@@ -22501,9 +23088,13 @@
             "P_UE_mass_equals_P_US_mass_per_word": true,
             "P_UE_equals_uniform_word_per_word": true,
             "min_goal_branch_product": 32,
+            "min_goal_branch_product_raw": 32,
             "goal_branch_product_histogram": {
               "32": 7
             },
+            "normalized_goal_b_min": "32",
+            "max_goal_word_probability_P_UE": "1/32",
+            "min_goal_self_information_bits_approx": 5.0,
             "class_records_sample": [
               {
                 "size": 1,
@@ -22587,13 +23178,23 @@
           }
         },
         "selection_accounting": {
+          "selection_law": "normalized_fixed_horizon_P_UE",
           "P_UH_goal": "7/32",
           "P_UE_goal": "7/32",
           "P_US_goal": "7/32",
           "goal_word_count": 7,
+          "N_G": 7,
+          "completion_mass_Q_UE": "1",
+          "normalized_b_min_equals_Q_times_raw": true,
           "P_UC_goal": "7/32",
           "goal_reachable": true,
-          "min_goal_branch_product": 32,
+          "min_goal_branch_product": "32",
+          "b_min": "32",
+          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "max_goal_word_probability_P_UE": "1/32",
+          "raw_min_prefix_branch_product": 32,
+          "raw_prefix_product_times_p": "7",
+          "raw_prefix_product_upper_bound_holds_exact": true,
           "exact_lower_product_times_p": "7",
           "N_eff_exact": "7",
           "lower_bound_holds_exact": true,
@@ -22601,6 +23202,7 @@
           "sandwich_holds_exact": true,
           "selection_information_bits_approx": 2.192645077942396,
           "min_plan_information_bits_approx": 5.0,
+          "min_goal_self_information_bits_approx": 5.0,
           "gap_to_upper_bound_bits_approx": 0.0,
           "I_sel_UH_bits_approx": 2.192645077942396,
           "I_sel_US_bits_approx": 2.192645077942396,
@@ -22696,7 +23298,11 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": null,
-          "goal_branch_product_histogram": {}
+          "min_goal_branch_product_raw": null,
+          "goal_branch_product_histogram": {},
+          "normalized_goal_b_min": null,
+          "max_goal_word_probability_P_UE": null,
+          "min_goal_self_information_bits_approx": null
         },
         "full_L6_summary": {
           "length": 6,
@@ -22716,7 +23322,11 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": null,
-          "goal_branch_product_histogram": {}
+          "min_goal_branch_product_raw": null,
+          "goal_branch_product_histogram": {},
+          "normalized_goal_b_min": null,
+          "max_goal_word_probability_P_UE": null,
+          "min_goal_self_information_bits_approx": null
         },
         "full_L6_trace_operational": {
           "length": 6,
@@ -22760,7 +23370,11 @@
           "P_UE_mass_equals_P_US_mass_per_word": true,
           "P_UE_equals_uniform_word_per_word": true,
           "min_goal_branch_product": null,
+          "min_goal_branch_product_raw": null,
           "goal_branch_product_histogram": {},
+          "normalized_goal_b_min": null,
+          "max_goal_word_probability_P_UE": null,
+          "min_goal_self_information_bits_approx": null,
           "class_records_sample": [
             {
               "size": 1,
@@ -22812,9 +23426,13 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": 16,
+          "min_goal_branch_product_raw": 16,
           "goal_branch_product_histogram": {
             "16": 2
-          }
+          },
+          "normalized_goal_b_min": "16",
+          "max_goal_word_probability_P_UE": "1/16",
+          "min_goal_self_information_bits_approx": 4.0
         },
         "traces": {
           "operational": {
@@ -22859,9 +23477,13 @@
             "P_UE_mass_equals_P_US_mass_per_word": true,
             "P_UE_equals_uniform_word_per_word": true,
             "min_goal_branch_product": 16,
+            "min_goal_branch_product_raw": 16,
             "goal_branch_product_histogram": {
               "16": 2
             },
+            "normalized_goal_b_min": "16",
+            "max_goal_word_probability_P_UE": "1/16",
+            "min_goal_self_information_bits_approx": 4.0,
             "class_records_sample": [
               {
                 "size": 1,
@@ -22982,9 +23604,13 @@
             "P_UE_mass_equals_P_US_mass_per_word": true,
             "P_UE_equals_uniform_word_per_word": true,
             "min_goal_branch_product": 16,
+            "min_goal_branch_product_raw": 16,
             "goal_branch_product_histogram": {
               "16": 2
             },
+            "normalized_goal_b_min": "16",
+            "max_goal_word_probability_P_UE": "1/16",
+            "min_goal_self_information_bits_approx": 4.0,
             "class_records_sample": [
               {
                 "size": 1,
@@ -23065,13 +23691,23 @@
           }
         },
         "selection_accounting": {
+          "selection_law": "normalized_fixed_horizon_P_UE",
           "P_UH_goal": "1/8",
           "P_UE_goal": "1/8",
           "P_US_goal": "1/8",
           "goal_word_count": 2,
+          "N_G": 2,
+          "completion_mass_Q_UE": "1",
+          "normalized_b_min_equals_Q_times_raw": true,
           "P_UC_goal": "1/8",
           "goal_reachable": true,
-          "min_goal_branch_product": 16,
+          "min_goal_branch_product": "16",
+          "b_min": "16",
+          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "max_goal_word_probability_P_UE": "1/16",
+          "raw_min_prefix_branch_product": 16,
+          "raw_prefix_product_times_p": "2",
+          "raw_prefix_product_upper_bound_holds_exact": true,
           "exact_lower_product_times_p": "2",
           "N_eff_exact": "2",
           "lower_bound_holds_exact": true,
@@ -23079,6 +23715,7 @@
           "sandwich_holds_exact": true,
           "selection_information_bits_approx": 3.0,
           "min_plan_information_bits_approx": 4.0,
+          "min_goal_self_information_bits_approx": 4.0,
           "gap_to_upper_bound_bits_approx": 0.0,
           "I_sel_UH_bits_approx": 3.0,
           "I_sel_US_bits_approx": 3.0,
@@ -23105,10 +23742,14 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": 32,
+          "min_goal_branch_product_raw": 32,
           "goal_branch_product_histogram": {
             "32": 5,
             "48": 9
-          }
+          },
+          "normalized_goal_b_min": "32",
+          "max_goal_word_probability_P_UE": "1/32",
+          "min_goal_self_information_bits_approx": 5.0
         },
         "traces": {
           "operational": {
@@ -23154,10 +23795,14 @@
             "P_UE_mass_equals_P_US_mass_per_word": true,
             "P_UE_equals_uniform_word_per_word": false,
             "min_goal_branch_product": 32,
+            "min_goal_branch_product_raw": 32,
             "goal_branch_product_histogram": {
               "32": 5,
               "48": 9
             },
+            "normalized_goal_b_min": "32",
+            "max_goal_word_probability_P_UE": "1/32",
+            "min_goal_self_information_bits_approx": 5.0,
             "class_records_sample": [
               {
                 "size": 1,
@@ -23282,10 +23927,14 @@
             "P_UE_mass_equals_P_US_mass_per_word": true,
             "P_UE_equals_uniform_word_per_word": false,
             "min_goal_branch_product": 32,
+            "min_goal_branch_product_raw": 32,
             "goal_branch_product_histogram": {
               "32": 5,
               "48": 9
             },
+            "normalized_goal_b_min": "32",
+            "max_goal_word_probability_P_UE": "1/32",
+            "min_goal_self_information_bits_approx": 5.0,
             "class_records_sample": [
               {
                 "size": 1,
@@ -23369,13 +24018,23 @@
           }
         },
         "selection_accounting": {
+          "selection_law": "normalized_fixed_horizon_P_UE",
           "P_UH_goal": "7/20",
           "P_UE_goal": "11/32",
           "P_US_goal": "11/32",
           "goal_word_count": 14,
+          "N_G": 14,
+          "completion_mass_Q_UE": "1",
+          "normalized_b_min_equals_Q_times_raw": true,
           "P_UC_goal": "7/20",
           "goal_reachable": true,
-          "min_goal_branch_product": 32,
+          "min_goal_branch_product": "32",
+          "b_min": "32",
+          "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+          "max_goal_word_probability_P_UE": "1/32",
+          "raw_min_prefix_branch_product": 32,
+          "raw_prefix_product_times_p": "11",
+          "raw_prefix_product_upper_bound_holds_exact": true,
           "exact_lower_product_times_p": "11",
           "N_eff_exact": "11",
           "lower_bound_holds_exact": true,
@@ -23383,6 +24042,7 @@
           "sandwich_holds_exact": true,
           "selection_information_bits_approx": 1.5405683813627027,
           "min_plan_information_bits_approx": 5.0,
+          "min_goal_self_information_bits_approx": 5.0,
           "gap_to_upper_bound_bits_approx": 0.34792330342030686,
           "I_sel_UH_bits_approx": 1.5145731728297585,
           "I_sel_US_bits_approx": 1.5405683813627027,
@@ -23478,7 +24138,11 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": null,
-          "goal_branch_product_histogram": {}
+          "min_goal_branch_product_raw": null,
+          "goal_branch_product_histogram": {},
+          "normalized_goal_b_min": null,
+          "max_goal_word_probability_P_UE": null,
+          "min_goal_self_information_bits_approx": null
         },
         "full_L6_summary": {
           "length": 6,
@@ -23498,7 +24162,11 @@
           "completion_mass_Q_UE": "1",
           "completion_mass_Q_US": "1",
           "min_goal_branch_product": null,
-          "goal_branch_product_histogram": {}
+          "min_goal_branch_product_raw": null,
+          "goal_branch_product_histogram": {},
+          "normalized_goal_b_min": null,
+          "max_goal_word_probability_P_UE": null,
+          "min_goal_self_information_bits_approx": null
         },
         "full_L6_trace_operational": {
           "length": 6,
@@ -23542,7 +24210,11 @@
           "P_UE_mass_equals_P_US_mass_per_word": true,
           "P_UE_equals_uniform_word_per_word": true,
           "min_goal_branch_product": null,
+          "min_goal_branch_product_raw": null,
           "goal_branch_product_histogram": {},
+          "normalized_goal_b_min": null,
+          "max_goal_word_probability_P_UE": null,
+          "min_goal_self_information_bits_approx": null,
           "class_records_sample": [
             {
               "size": 1,
@@ -23872,6 +24544,7 @@
             "completion_mass_Q_UE": "1",
             "completion_mass_Q_US": "1",
             "min_goal_branch_product": 250880,
+            "min_goal_branch_product_raw": 250880,
             "goal_branch_product_histogram": {
               "250880": 8,
               "286720": 27,
@@ -23882,7 +24555,10 @@
               "490000": 16,
               "560000": 42,
               "700000": 56
-            }
+            },
+            "normalized_goal_b_min": "250880",
+            "max_goal_word_probability_P_UE": "1/250880",
+            "min_goal_self_information_bits_approx": 17.93663793900257
           },
           "summary_equals_unconstrained": true
         }
@@ -23917,12 +24593,16 @@
             "completion_mass_Q_UE": "1",
             "completion_mass_Q_US": "1",
             "min_goal_branch_product": 490000,
+            "min_goal_branch_product_raw": 490000,
             "goal_branch_product_histogram": {
               "490000": 104,
               "560000": 114,
               "630000": 124,
               "700000": 364
-            }
+            },
+            "normalized_goal_b_min": "490000",
+            "max_goal_word_probability_P_UE": "1/490000",
+            "min_goal_self_information_bits_approx": 18.902422223664658
           },
           "summary_equals_unconstrained": true
         }
@@ -24003,13 +24683,23 @@
   },
   "selection_accounting": {
     "path_growth_L5": {
+      "selection_law": "normalized_fixed_horizon_P_UE",
       "P_UH_goal": "1/8",
       "P_UE_goal": "1/8",
       "P_US_goal": "1/8",
       "goal_word_count": 10,
+      "N_G": 10,
+      "completion_mass_Q_UE": "1",
+      "normalized_b_min_equals_Q_times_raw": true,
       "P_UC_goal": "1/8",
       "goal_reachable": true,
-      "min_goal_branch_product": 32,
+      "min_goal_branch_product": "32",
+      "b_min": "32",
+      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "max_goal_word_probability_P_UE": "1/32",
+      "raw_min_prefix_branch_product": 32,
+      "raw_prefix_product_times_p": "4",
+      "raw_prefix_product_upper_bound_holds_exact": true,
       "exact_lower_product_times_p": "4",
       "N_eff_exact": "4",
       "lower_bound_holds_exact": true,
@@ -24017,6 +24707,7 @@
       "sandwich_holds_exact": true,
       "selection_information_bits_approx": 3.0,
       "min_plan_information_bits_approx": 5.0,
+      "min_goal_self_information_bits_approx": 5.0,
       "gap_to_upper_bound_bits_approx": 1.3219280948873622,
       "I_sel_UH_bits_approx": 3.0,
       "I_sel_US_bits_approx": 3.0,
@@ -24024,13 +24715,23 @@
       "I_sel_UE_bits_approx": 3.0
     },
     "path_growth_L6": {
+      "selection_law": "normalized_fixed_horizon_P_UE",
       "P_UH_goal": "7/32",
       "P_UE_goal": "7/32",
       "P_US_goal": "7/32",
       "goal_word_count": 35,
+      "N_G": 35,
+      "completion_mass_Q_UE": "1",
+      "normalized_b_min_equals_Q_times_raw": true,
       "P_UC_goal": "7/32",
       "goal_reachable": true,
-      "min_goal_branch_product": 64,
+      "min_goal_branch_product": "64",
+      "b_min": "64",
+      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "max_goal_word_probability_P_UE": "1/64",
+      "raw_min_prefix_branch_product": 64,
+      "raw_prefix_product_times_p": "14",
+      "raw_prefix_product_upper_bound_holds_exact": true,
       "exact_lower_product_times_p": "14",
       "N_eff_exact": "14",
       "lower_bound_holds_exact": true,
@@ -24038,6 +24739,7 @@
       "sandwich_holds_exact": true,
       "selection_information_bits_approx": 2.192645077942396,
       "min_plan_information_bits_approx": 6.0,
+      "min_goal_self_information_bits_approx": 6.0,
       "gap_to_upper_bound_bits_approx": 1.3219280948873622,
       "I_sel_UH_bits_approx": 2.192645077942396,
       "I_sel_US_bits_approx": 2.192645077942396,
@@ -24045,13 +24747,23 @@
       "I_sel_UE_bits_approx": 2.192645077942396
     },
     "cycle_growth_L5": {
+      "selection_law": "normalized_fixed_horizon_P_UE",
       "P_UH_goal": "13/128",
       "P_UE_goal": "13/128",
       "P_US_goal": "13/128",
       "goal_word_count": 26,
+      "N_G": 26,
+      "completion_mass_Q_UE": "1",
+      "normalized_b_min_equals_Q_times_raw": true,
       "P_UC_goal": "9/80",
       "goal_reachable": true,
-      "min_goal_branch_product": 256,
+      "min_goal_branch_product": "256",
+      "b_min": "256",
+      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "max_goal_word_probability_P_UE": "1/256",
+      "raw_min_prefix_branch_product": 256,
+      "raw_prefix_product_times_p": "26",
+      "raw_prefix_product_upper_bound_holds_exact": true,
       "exact_lower_product_times_p": "26",
       "N_eff_exact": "26",
       "lower_bound_holds_exact": true,
@@ -24059,6 +24771,7 @@
       "sandwich_holds_exact": true,
       "selection_information_bits_approx": 3.299560281858908,
       "min_plan_information_bits_approx": 8.0,
+      "min_goal_self_information_bits_approx": 8.0,
       "gap_to_upper_bound_bits_approx": 0.0,
       "I_sel_UH_bits_approx": 3.299560281858908,
       "I_sel_US_bits_approx": 3.299560281858908,
@@ -24066,13 +24779,23 @@
       "I_sel_UE_bits_approx": 3.299560281858908
     },
     "cycle_growth_L6": {
+      "selection_law": "normalized_fixed_horizon_P_UE",
       "P_UH_goal": "53/156",
       "P_UE_goal": "11/32",
       "P_US_goal": "11/32",
       "goal_word_count": 212,
+      "N_G": 212,
+      "completion_mass_Q_UE": "1",
+      "normalized_b_min_equals_Q_times_raw": true,
       "P_UC_goal": "19/56",
       "goal_reachable": true,
-      "min_goal_branch_product": 512,
+      "min_goal_branch_product": "512",
+      "b_min": "512",
+      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "max_goal_word_probability_P_UE": "1/512",
+      "raw_min_prefix_branch_product": 512,
+      "raw_prefix_product_times_p": "176",
+      "raw_prefix_product_upper_bound_holds_exact": true,
       "exact_lower_product_times_p": "176",
       "N_eff_exact": "176",
       "lower_bound_holds_exact": true,
@@ -24080,6 +24803,7 @@
       "sandwich_holds_exact": true,
       "selection_information_bits_approx": 1.5405683813627027,
       "min_plan_information_bits_approx": 9.0,
+      "min_goal_self_information_bits_approx": 9.0,
       "gap_to_upper_bound_bits_approx": 0.26848883592590145,
       "I_sel_UH_bits_approx": 1.55748176429905,
       "I_sel_US_bits_approx": 1.5405683813627027,
@@ -24087,13 +24811,23 @@
       "I_sel_UE_bits_approx": 1.5405683813627027
     },
     "path_full_L5": {
+      "selection_law": "normalized_fixed_horizon_P_UE",
       "P_UH_goal": "5/10471",
       "P_UE_goal": "433/2240000",
       "P_US_goal": "5/629856",
       "goal_word_count": 10,
+      "N_G": 10,
+      "completion_mass_Q_UE": "1",
+      "normalized_b_min_equals_Q_times_raw": true,
       "P_UC_goal": "4/1791",
       "goal_reachable": true,
-      "min_goal_branch_product": 35840,
+      "min_goal_branch_product": "35840",
+      "b_min": "35840",
+      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "max_goal_word_probability_P_UE": "1/35840",
+      "raw_min_prefix_branch_product": 35840,
+      "raw_prefix_product_times_p": "866/125",
+      "raw_prefix_product_upper_bound_holds_exact": true,
       "exact_lower_product_times_p": "866/125",
       "N_eff_exact": "866/125",
       "lower_bound_holds_exact": true,
@@ -24101,6 +24835,7 @@
       "sandwich_holds_exact": true,
       "selection_information_bits_approx": 12.336844086880328,
       "min_plan_information_bits_approx": 15.129283016944967,
+      "min_goal_self_information_bits_approx": 15.129283016944967,
       "gap_to_upper_bound_bits_approx": 0.5294891648227242,
       "I_sel_UH_bits_approx": 11.03218351357347,
       "I_sel_US_bits_approx": 16.942734411603045,
@@ -24108,13 +24843,23 @@
       "I_sel_UE_bits_approx": 12.336844086880328
     },
     "path_full_L6": {
+      "selection_law": "normalized_fixed_horizon_P_UE",
       "P_UH_goal": "225/165233",
       "P_UE_goal": "639417/1254400000",
       "P_US_goal": "217/11337408",
       "goal_word_count": 225,
+      "N_G": 225,
+      "completion_mass_Q_UE": "1",
+      "normalized_b_min_equals_Q_times_raw": true,
       "P_UC_goal": "31/6977",
       "goal_reachable": true,
-      "min_goal_branch_product": 250880,
+      "min_goal_branch_product": "250880",
+      "b_min": "250880",
+      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "max_goal_word_probability_P_UE": "1/250880",
+      "raw_min_prefix_branch_product": 250880,
+      "raw_prefix_product_times_p": "639417/5000",
+      "raw_prefix_product_upper_bound_holds_exact": true,
       "exact_lower_product_times_p": "639417/5000",
       "N_eff_exact": "639417/5000",
       "lower_bound_holds_exact": true,
@@ -24122,6 +24867,7 @@
       "sandwich_holds_exact": true,
       "selection_information_bits_approx": 10.937952742959457,
       "min_plan_information_bits_approx": 17.93663793900257,
+      "min_goal_self_information_bits_approx": 17.93663793900257,
       "gap_to_upper_bound_bits_approx": 0.8150959951739232,
       "I_sel_UH_bits_approx": 9.52036113088423,
       "I_sel_US_bits_approx": 15.67303627548824,
@@ -24129,13 +24875,23 @@
       "I_sel_UE_bits_approx": 10.937952742959457
     },
     "cycle_full_L5": {
+      "selection_law": "normalized_fixed_horizon_P_UE",
       "P_UH_goal": "13/11480",
       "P_UE_goal": "13/35000",
       "P_US_goal": "13/629856",
       "goal_word_count": 26,
+      "N_G": 26,
+      "completion_mass_Q_UE": "1",
+      "normalized_b_min_equals_Q_times_raw": true,
       "P_UC_goal": "3/739",
       "goal_reachable": true,
-      "min_goal_branch_product": 70000,
+      "min_goal_branch_product": "70000",
+      "b_min": "70000",
+      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "max_goal_word_probability_P_UE": "1/70000",
+      "raw_min_prefix_branch_product": 70000,
+      "raw_prefix_product_times_p": "26",
+      "raw_prefix_product_upper_bound_holds_exact": true,
       "exact_lower_product_times_p": "26",
       "N_eff_exact": "26",
       "lower_bound_holds_exact": true,
@@ -24143,6 +24899,7 @@
       "sandwich_holds_exact": true,
       "selection_information_bits_approx": 11.394627583465962,
       "min_plan_information_bits_approx": 16.095067301607052,
+      "min_goal_self_information_bits_approx": 16.095067301607052,
       "gap_to_upper_bound_bits_approx": 0.0,
       "I_sel_UH_bits_approx": 9.786395303421958,
       "I_sel_US_bits_approx": 15.564222788349314,
@@ -24150,13 +24907,23 @@
       "I_sel_UE_bits_approx": 11.394627583465962
     },
     "cycle_full_L6": {
+      "selection_law": "normalized_fixed_horizon_P_UE",
       "P_UH_goal": "706/194861",
       "P_UE_goal": "99899/88200000",
       "P_US_goal": "289/5668704",
       "goal_word_count": 706,
+      "N_G": 706,
+      "completion_mass_Q_UE": "1",
+      "normalized_b_min_equals_Q_times_raw": true,
       "P_UC_goal": "73/9681",
       "goal_reachable": true,
-      "min_goal_branch_product": 490000,
+      "min_goal_branch_product": "490000",
+      "b_min": "490000",
+      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "max_goal_word_probability_P_UE": "1/490000",
+      "raw_min_prefix_branch_product": 490000,
+      "raw_prefix_product_times_p": "99899/180",
+      "raw_prefix_product_upper_bound_holds_exact": true,
       "exact_lower_product_times_p": "99899/180",
       "N_eff_exact": "99899/180",
       "lower_bound_holds_exact": true,
@@ -24164,6 +24931,7 @@
       "sandwich_holds_exact": true,
       "selection_information_bits_approx": 9.78609270389127,
       "min_plan_information_bits_approx": 18.902422223664658,
+      "min_goal_self_information_bits_approx": 18.902422223664658,
       "gap_to_upper_bound_bits_approx": 0.34719485349779156,
       "I_sel_UH_bits_approx": 8.108561475821244,
       "I_sel_US_bits_approx": 14.25966182543204,
@@ -24171,13 +24939,23 @@
       "I_sel_UE_bits_approx": 9.78609270389127
     },
     "path_LB1_growth_L5": {
+      "selection_law": "normalized_fixed_horizon_P_UE",
       "P_UH_goal": "1/8",
       "P_UE_goal": "1/8",
       "P_US_goal": "1/8",
       "goal_word_count": 10,
+      "N_G": 10,
+      "completion_mass_Q_UE": "1",
+      "normalized_b_min_equals_Q_times_raw": true,
       "P_UC_goal": "1/8",
       "goal_reachable": true,
-      "min_goal_branch_product": 32,
+      "min_goal_branch_product": "32",
+      "b_min": "32",
+      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "max_goal_word_probability_P_UE": "1/32",
+      "raw_min_prefix_branch_product": 32,
+      "raw_prefix_product_times_p": "4",
+      "raw_prefix_product_upper_bound_holds_exact": true,
       "exact_lower_product_times_p": "4",
       "N_eff_exact": "4",
       "lower_bound_holds_exact": true,
@@ -24185,6 +24963,7 @@
       "sandwich_holds_exact": true,
       "selection_information_bits_approx": 3.0,
       "min_plan_information_bits_approx": 5.0,
+      "min_goal_self_information_bits_approx": 5.0,
       "gap_to_upper_bound_bits_approx": 1.3219280948873622,
       "I_sel_UH_bits_approx": 3.0,
       "I_sel_US_bits_approx": 3.0,
@@ -24192,13 +24971,23 @@
       "I_sel_UE_bits_approx": 3.0
     },
     "path_LB1_growth_L6": {
+      "selection_law": "normalized_fixed_horizon_P_UE",
       "P_UH_goal": "7/32",
       "P_UE_goal": "7/32",
       "P_US_goal": "7/32",
       "goal_word_count": 35,
+      "N_G": 35,
+      "completion_mass_Q_UE": "1",
+      "normalized_b_min_equals_Q_times_raw": true,
       "P_UC_goal": "7/32",
       "goal_reachable": true,
-      "min_goal_branch_product": 64,
+      "min_goal_branch_product": "64",
+      "b_min": "64",
+      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "max_goal_word_probability_P_UE": "1/64",
+      "raw_min_prefix_branch_product": 64,
+      "raw_prefix_product_times_p": "14",
+      "raw_prefix_product_upper_bound_holds_exact": true,
       "exact_lower_product_times_p": "14",
       "N_eff_exact": "14",
       "lower_bound_holds_exact": true,
@@ -24206,6 +24995,7 @@
       "sandwich_holds_exact": true,
       "selection_information_bits_approx": 2.192645077942396,
       "min_plan_information_bits_approx": 6.0,
+      "min_goal_self_information_bits_approx": 6.0,
       "gap_to_upper_bound_bits_approx": 1.3219280948873622,
       "I_sel_UH_bits_approx": 2.192645077942396,
       "I_sel_US_bits_approx": 2.192645077942396,
@@ -24213,13 +25003,23 @@
       "I_sel_UE_bits_approx": 2.192645077942396
     },
     "path_LB1_full_L5": {
+      "selection_law": "normalized_fixed_horizon_P_UE",
       "P_UH_goal": "5/1376",
       "P_UE_goal": "1/1260",
       "P_US_goal": "1/11664",
       "goal_word_count": 10,
+      "N_G": 10,
+      "completion_mass_Q_UE": "1",
+      "normalized_b_min_equals_Q_times_raw": true,
       "P_UC_goal": "4/115",
       "goal_reachable": true,
-      "min_goal_branch_product": 7560,
+      "min_goal_branch_product": "7560",
+      "b_min": "7560",
+      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "max_goal_word_probability_P_UE": "1/7560",
+      "raw_min_prefix_branch_product": 7560,
+      "raw_prefix_product_times_p": "6",
+      "raw_prefix_product_upper_bound_holds_exact": true,
       "exact_lower_product_times_p": "6",
       "N_eff_exact": "6",
       "lower_bound_holds_exact": true,
@@ -24227,6 +25027,7 @@
       "sandwich_holds_exact": true,
       "selection_information_bits_approx": 10.29920801838728,
       "min_plan_information_bits_approx": 12.884170519108435,
+      "min_goal_self_information_bits_approx": 12.884170519108435,
       "gap_to_upper_bound_bits_approx": 0.7369655941662061,
       "I_sel_UH_bits_approx": 8.104336659814736,
       "I_sel_US_bits_approx": 13.509775004326936,
@@ -24234,13 +25035,23 @@
       "I_sel_UE_bits_approx": 10.29920801838728
     },
     "path_LB1_full_L6": {
+      "selection_law": "normalized_fixed_horizon_P_UE",
       "P_UH_goal": "31/1592",
       "P_UE_goal": "19/7560",
       "P_US_goal": "169/349920",
       "goal_word_count": 93,
+      "N_G": 93,
+      "completion_mass_Q_UE": "1",
+      "normalized_b_min_equals_Q_times_raw": true,
       "P_UC_goal": "11/94",
       "goal_reachable": true,
-      "min_goal_branch_product": 20160,
+      "min_goal_branch_product": "20160",
+      "b_min": "20160",
+      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "max_goal_word_probability_P_UE": "1/20160",
+      "raw_min_prefix_branch_product": 20160,
+      "raw_prefix_product_times_p": "152/3",
+      "raw_prefix_product_upper_bound_holds_exact": true,
       "exact_lower_product_times_p": "152/3",
       "N_eff_exact": "152/3",
       "lower_bound_holds_exact": true,
@@ -24248,6 +25059,7 @@
       "sandwich_holds_exact": true,
       "selection_information_bits_approx": 8.63624300566485,
       "min_plan_information_bits_approx": 14.29920801838728,
+      "min_goal_self_information_bits_approx": 14.29920801838728,
       "gap_to_upper_bound_bits_approx": 0.8761937983856019,
       "I_sel_UH_bits_approx": 5.682428310156775,
       "I_sel_US_bits_approx": 11.01578616365327,
@@ -24255,13 +25067,23 @@
       "I_sel_UE_bits_approx": 8.63624300566485
     },
     "cycle_LB1_growth_L5": {
+      "selection_law": "normalized_fixed_horizon_P_UE",
       "P_UH_goal": "13/128",
       "P_UE_goal": "13/128",
       "P_US_goal": "13/128",
       "goal_word_count": 26,
+      "N_G": 26,
+      "completion_mass_Q_UE": "1",
+      "normalized_b_min_equals_Q_times_raw": true,
       "P_UC_goal": "9/80",
       "goal_reachable": true,
-      "min_goal_branch_product": 256,
+      "min_goal_branch_product": "256",
+      "b_min": "256",
+      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "max_goal_word_probability_P_UE": "1/256",
+      "raw_min_prefix_branch_product": 256,
+      "raw_prefix_product_times_p": "26",
+      "raw_prefix_product_upper_bound_holds_exact": true,
       "exact_lower_product_times_p": "26",
       "N_eff_exact": "26",
       "lower_bound_holds_exact": true,
@@ -24269,6 +25091,7 @@
       "sandwich_holds_exact": true,
       "selection_information_bits_approx": 3.299560281858908,
       "min_plan_information_bits_approx": 8.0,
+      "min_goal_self_information_bits_approx": 8.0,
       "gap_to_upper_bound_bits_approx": 0.0,
       "I_sel_UH_bits_approx": 3.299560281858908,
       "I_sel_US_bits_approx": 3.299560281858908,
@@ -24276,13 +25099,23 @@
       "I_sel_UE_bits_approx": 3.299560281858908
     },
     "cycle_LB1_growth_L6": {
+      "selection_law": "normalized_fixed_horizon_P_UE",
       "P_UH_goal": "53/156",
       "P_UE_goal": "11/32",
       "P_US_goal": "11/32",
       "goal_word_count": 212,
+      "N_G": 212,
+      "completion_mass_Q_UE": "1",
+      "normalized_b_min_equals_Q_times_raw": true,
       "P_UC_goal": "19/56",
       "goal_reachable": true,
-      "min_goal_branch_product": 512,
+      "min_goal_branch_product": "512",
+      "b_min": "512",
+      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "max_goal_word_probability_P_UE": "1/512",
+      "raw_min_prefix_branch_product": 512,
+      "raw_prefix_product_times_p": "176",
+      "raw_prefix_product_upper_bound_holds_exact": true,
       "exact_lower_product_times_p": "176",
       "N_eff_exact": "176",
       "lower_bound_holds_exact": true,
@@ -24290,6 +25123,7 @@
       "sandwich_holds_exact": true,
       "selection_information_bits_approx": 1.5405683813627027,
       "min_plan_information_bits_approx": 9.0,
+      "min_goal_self_information_bits_approx": 9.0,
       "gap_to_upper_bound_bits_approx": 0.26848883592590145,
       "I_sel_UH_bits_approx": 1.55748176429905,
       "I_sel_US_bits_approx": 1.5405683813627027,
@@ -24297,13 +25131,23 @@
       "I_sel_UE_bits_approx": 1.5405683813627027
     },
     "cycle_LB1_full_L5": {
+      "selection_law": "normalized_fixed_horizon_P_UE",
       "P_UH_goal": "13/1720",
       "P_UE_goal": "13/10584",
       "P_US_goal": "13/58320",
       "goal_word_count": 26,
+      "N_G": 26,
+      "completion_mass_Q_UE": "1",
+      "normalized_b_min_equals_Q_times_raw": true,
       "P_UC_goal": "1/23",
       "goal_reachable": true,
-      "min_goal_branch_product": 21168,
+      "min_goal_branch_product": "21168",
+      "b_min": "21168",
+      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "max_goal_word_probability_P_UE": "1/21168",
+      "raw_min_prefix_branch_product": 21168,
+      "raw_prefix_product_times_p": "26",
+      "raw_prefix_product_upper_bound_holds_exact": true,
       "exact_lower_product_times_p": "26",
       "N_eff_exact": "26",
       "lower_bound_holds_exact": true,
@@ -24311,6 +25155,7 @@
       "sandwich_holds_exact": true,
       "selection_information_bits_approx": 9.669157628137585,
       "min_plan_information_bits_approx": 14.369597346278677,
+      "min_goal_self_information_bits_approx": 14.369597346278677,
       "gap_to_upper_bound_bits_approx": 0.0,
       "I_sel_UH_bits_approx": 7.047753131448367,
       "I_sel_US_bits_approx": 12.131263381073207,
@@ -24318,13 +25163,23 @@
       "I_sel_UE_bits_approx": 9.669157628137585
     },
     "cycle_LB1_full_L6": {
+      "selection_law": "normalized_fixed_horizon_P_UE",
       "P_UH_goal": "91/1888",
       "P_UE_goal": "37/6048",
       "P_US_goal": "481/349920",
       "goal_word_count": 364,
+      "N_G": 364,
+      "completion_mass_Q_UE": "1",
+      "normalized_b_min_equals_Q_times_raw": true,
       "P_UC_goal": "14/93",
       "goal_reachable": true,
-      "min_goal_branch_product": 20160,
+      "min_goal_branch_product": "20160",
+      "b_min": "20160",
+      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "max_goal_word_probability_P_UE": "1/20160",
+      "raw_min_prefix_branch_product": 20160,
+      "raw_prefix_product_times_p": "370/3",
+      "raw_prefix_product_upper_bound_holds_exact": true,
       "exact_lower_product_times_p": "370/3",
       "N_eff_exact": "370/3",
       "lower_bound_holds_exact": true,
@@ -24332,20 +25187,153 @@
       "sandwich_holds_exact": true,
       "selection_information_bits_approx": 7.352789058592122,
       "min_plan_information_bits_approx": 14.29920801838728,
+      "min_goal_self_information_bits_approx": 14.29920801838728,
       "gap_to_upper_bound_bits_approx": 1.5613756804035406,
       "I_sel_UH_bits_approx": 4.374848409163144,
       "I_sel_US_bits_approx": 9.506772516165414,
       "I_sel_UC_bits_approx": 2.731803889050427,
       "I_sel_UE_bits_approx": 7.352789058592122
     },
+    "counterexample_1_6_vs_1_5_budgeted": {
+      "selection_law": "normalized_fixed_horizon_P_UE",
+      "P_UH_goal": "1/5",
+      "P_UE_goal": "1/6",
+      "P_US_goal": "1/6",
+      "goal_word_count": 2,
+      "N_G": 2,
+      "completion_mass_Q_UE": "1",
+      "normalized_b_min_equals_Q_times_raw": true,
+      "P_UC_goal": "1/5",
+      "goal_reachable": true,
+      "min_goal_branch_product": "12",
+      "b_min": "12",
+      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "max_goal_word_probability_P_UE": "1/12",
+      "raw_min_prefix_branch_product": 12,
+      "raw_prefix_product_times_p": "2",
+      "raw_prefix_product_upper_bound_holds_exact": true,
+      "exact_lower_product_times_p": "2",
+      "N_eff_exact": "2",
+      "lower_bound_holds_exact": true,
+      "upper_bound_holds_exact": true,
+      "sandwich_holds_exact": true,
+      "selection_information_bits_approx": 2.584962500721156,
+      "min_plan_information_bits_approx": 3.584962500721156,
+      "min_goal_self_information_bits_approx": 3.584962500721156,
+      "gap_to_upper_bound_bits_approx": 0.0,
+      "I_sel_UH_bits_approx": 2.321928094887362,
+      "I_sel_US_bits_approx": 2.584962500721156,
+      "I_sel_UC_bits_approx": 2.321928094887362,
+      "I_sel_UE_bits_approx": 2.584962500721156
+    },
+    "counterexample_1_2_vs_1_2_budgeted": {
+      "selection_law": "normalized_fixed_horizon_P_UE",
+      "P_UH_goal": "1",
+      "P_UE_goal": "1",
+      "P_US_goal": "1",
+      "goal_word_count": 2,
+      "N_G": 2,
+      "completion_mass_Q_UE": "1",
+      "normalized_b_min_equals_Q_times_raw": true,
+      "goal_reachable": true,
+      "min_goal_branch_product": "2",
+      "b_min": "2",
+      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "max_goal_word_probability_P_UE": "1/2",
+      "raw_min_prefix_branch_product": 2,
+      "raw_prefix_product_times_p": "2",
+      "raw_prefix_product_upper_bound_holds_exact": true,
+      "exact_lower_product_times_p": "2",
+      "N_eff_exact": "2",
+      "lower_bound_holds_exact": true,
+      "upper_bound_holds_exact": true,
+      "sandwich_holds_exact": true,
+      "selection_information_bits_approx": 0.0,
+      "min_plan_information_bits_approx": 1.0,
+      "min_goal_self_information_bits_approx": 1.0,
+      "gap_to_upper_bound_bits_approx": 0.0,
+      "I_sel_UH_bits_approx": 0.0,
+      "I_sel_US_bits_approx": 0.0,
+      "I_sel_UE_bits_approx": 0.0
+    },
+    "counterexample_site_branching_budgeted": {
+      "selection_law": "normalized_fixed_horizon_P_UE",
+      "P_UH_goal": "1/2",
+      "P_UE_goal": "1/2",
+      "P_US_goal": "1/2",
+      "goal_word_count": 1,
+      "N_G": 1,
+      "completion_mass_Q_UE": "1",
+      "normalized_b_min_equals_Q_times_raw": true,
+      "goal_reachable": true,
+      "min_goal_branch_product": "2",
+      "b_min": "2",
+      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "max_goal_word_probability_P_UE": "1/2",
+      "raw_min_prefix_branch_product": 2,
+      "raw_prefix_product_times_p": "1",
+      "raw_prefix_product_upper_bound_holds_exact": true,
+      "exact_lower_product_times_p": "1",
+      "N_eff_exact": "1",
+      "lower_bound_holds_exact": true,
+      "upper_bound_holds_exact": true,
+      "sandwich_holds_exact": true,
+      "selection_information_bits_approx": 1.0,
+      "min_plan_information_bits_approx": 1.0,
+      "min_goal_self_information_bits_approx": 1.0,
+      "gap_to_upper_bound_bits_approx": 0.0,
+      "I_sel_UH_bits_approx": 1.0,
+      "I_sel_US_bits_approx": 1.0,
+      "I_sel_UE_bits_approx": 1.0
+    },
+    "counterexample_early_termination_budgeted": {
+      "selection_law": "normalized_fixed_horizon_P_UE",
+      "P_UH_goal": "1",
+      "P_UE_goal": "1",
+      "P_US_goal": "1",
+      "goal_word_count": 2,
+      "N_G": 2,
+      "completion_mass_Q_UE": "2/3",
+      "normalized_b_min_equals_Q_times_raw": true,
+      "goal_reachable": true,
+      "min_goal_branch_product": "2",
+      "b_min": "2",
+      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "max_goal_word_probability_P_UE": "1/2",
+      "raw_min_prefix_branch_product": 3,
+      "raw_prefix_product_times_p": "3",
+      "raw_prefix_product_upper_bound_holds_exact": false,
+      "exact_lower_product_times_p": "2",
+      "N_eff_exact": "2",
+      "lower_bound_holds_exact": true,
+      "upper_bound_holds_exact": true,
+      "sandwich_holds_exact": true,
+      "selection_information_bits_approx": 0.0,
+      "min_plan_information_bits_approx": 1.0,
+      "min_goal_self_information_bits_approx": 1.0,
+      "gap_to_upper_bound_bits_approx": 0.0,
+      "I_sel_UH_bits_approx": 0.0,
+      "I_sel_US_bits_approx": 0.0,
+      "I_sel_UE_bits_approx": 0.0
+    },
     "path_priority_growth_L5": {
+      "selection_law": "normalized_fixed_horizon_P_UE",
       "P_UH_goal": "1/8",
       "P_UE_goal": "1/8",
       "P_US_goal": "1/8",
       "goal_word_count": 2,
+      "N_G": 2,
+      "completion_mass_Q_UE": "1",
+      "normalized_b_min_equals_Q_times_raw": true,
       "P_UC_goal": "1/8",
       "goal_reachable": true,
-      "min_goal_branch_product": 16,
+      "min_goal_branch_product": "16",
+      "b_min": "16",
+      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "max_goal_word_probability_P_UE": "1/16",
+      "raw_min_prefix_branch_product": 16,
+      "raw_prefix_product_times_p": "2",
+      "raw_prefix_product_upper_bound_holds_exact": true,
       "exact_lower_product_times_p": "2",
       "N_eff_exact": "2",
       "lower_bound_holds_exact": true,
@@ -24353,6 +25341,7 @@
       "sandwich_holds_exact": true,
       "selection_information_bits_approx": 3.0,
       "min_plan_information_bits_approx": 4.0,
+      "min_goal_self_information_bits_approx": 4.0,
       "gap_to_upper_bound_bits_approx": 0.0,
       "I_sel_UH_bits_approx": 3.0,
       "I_sel_US_bits_approx": 3.0,
@@ -24360,13 +25349,23 @@
       "I_sel_UE_bits_approx": 3.0
     },
     "path_priority_growth_L6": {
+      "selection_law": "normalized_fixed_horizon_P_UE",
       "P_UH_goal": "7/32",
       "P_UE_goal": "7/32",
       "P_US_goal": "7/32",
       "goal_word_count": 7,
+      "N_G": 7,
+      "completion_mass_Q_UE": "1",
+      "normalized_b_min_equals_Q_times_raw": true,
       "P_UC_goal": "7/32",
       "goal_reachable": true,
-      "min_goal_branch_product": 32,
+      "min_goal_branch_product": "32",
+      "b_min": "32",
+      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "max_goal_word_probability_P_UE": "1/32",
+      "raw_min_prefix_branch_product": 32,
+      "raw_prefix_product_times_p": "7",
+      "raw_prefix_product_upper_bound_holds_exact": true,
       "exact_lower_product_times_p": "7",
       "N_eff_exact": "7",
       "lower_bound_holds_exact": true,
@@ -24374,6 +25373,7 @@
       "sandwich_holds_exact": true,
       "selection_information_bits_approx": 2.192645077942396,
       "min_plan_information_bits_approx": 5.0,
+      "min_goal_self_information_bits_approx": 5.0,
       "gap_to_upper_bound_bits_approx": 0.0,
       "I_sel_UH_bits_approx": 2.192645077942396,
       "I_sel_US_bits_approx": 2.192645077942396,
@@ -24381,13 +25381,23 @@
       "I_sel_UE_bits_approx": 2.192645077942396
     },
     "cycle_priority_growth_L5": {
+      "selection_law": "normalized_fixed_horizon_P_UE",
       "P_UH_goal": "1/8",
       "P_UE_goal": "1/8",
       "P_US_goal": "1/8",
       "goal_word_count": 2,
+      "N_G": 2,
+      "completion_mass_Q_UE": "1",
+      "normalized_b_min_equals_Q_times_raw": true,
       "P_UC_goal": "1/8",
       "goal_reachable": true,
-      "min_goal_branch_product": 16,
+      "min_goal_branch_product": "16",
+      "b_min": "16",
+      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "max_goal_word_probability_P_UE": "1/16",
+      "raw_min_prefix_branch_product": 16,
+      "raw_prefix_product_times_p": "2",
+      "raw_prefix_product_upper_bound_holds_exact": true,
       "exact_lower_product_times_p": "2",
       "N_eff_exact": "2",
       "lower_bound_holds_exact": true,
@@ -24395,6 +25405,7 @@
       "sandwich_holds_exact": true,
       "selection_information_bits_approx": 3.0,
       "min_plan_information_bits_approx": 4.0,
+      "min_goal_self_information_bits_approx": 4.0,
       "gap_to_upper_bound_bits_approx": 0.0,
       "I_sel_UH_bits_approx": 3.0,
       "I_sel_US_bits_approx": 3.0,
@@ -24402,13 +25413,23 @@
       "I_sel_UE_bits_approx": 3.0
     },
     "cycle_priority_growth_L6": {
+      "selection_law": "normalized_fixed_horizon_P_UE",
       "P_UH_goal": "7/20",
       "P_UE_goal": "11/32",
       "P_US_goal": "11/32",
       "goal_word_count": 14,
+      "N_G": 14,
+      "completion_mass_Q_UE": "1",
+      "normalized_b_min_equals_Q_times_raw": true,
       "P_UC_goal": "7/20",
       "goal_reachable": true,
-      "min_goal_branch_product": 32,
+      "min_goal_branch_product": "32",
+      "b_min": "32",
+      "b_min_definition": "min_{w in G} 1/P_UE(w) = Q_UE * min_{w in G} B_UE(w)",
+      "max_goal_word_probability_P_UE": "1/32",
+      "raw_min_prefix_branch_product": 32,
+      "raw_prefix_product_times_p": "11",
+      "raw_prefix_product_upper_bound_holds_exact": true,
       "exact_lower_product_times_p": "11",
       "N_eff_exact": "11",
       "lower_bound_holds_exact": true,
@@ -24416,6 +25437,7 @@
       "sandwich_holds_exact": true,
       "selection_information_bits_approx": 1.5405683813627027,
       "min_plan_information_bits_approx": 5.0,
+      "min_goal_self_information_bits_approx": 5.0,
       "gap_to_upper_bound_bits_approx": 0.34792330342030686,
       "I_sel_UH_bits_approx": 1.5145731728297585,
       "I_sel_US_bits_approx": 1.5405683813627027,
@@ -24725,10 +25747,14 @@
           "P_UE_mass_equals_P_US_mass_per_word": true,
           "P_UE_equals_uniform_word_per_word": false,
           "min_goal_branch_product": 512,
+          "min_goal_branch_product_raw": 512,
           "goal_branch_product_histogram": {
             "512": 104,
             "768": 108
           },
+          "normalized_goal_b_min": "512",
+          "max_goal_word_probability_P_UE": "1/512",
+          "min_goal_self_information_bits_approx": 9.0,
           "class_records_sample": [
             {
               "size": 16,
@@ -25003,10 +26029,14 @@
           "P_UE_mass_equals_P_US_mass_per_word": true,
           "P_UE_equals_uniform_word_per_word": false,
           "min_goal_branch_product": 512,
+          "min_goal_branch_product_raw": 512,
           "goal_branch_product_histogram": {
             "512": 104,
             "768": 108
           },
+          "normalized_goal_b_min": "512",
+          "max_goal_word_probability_P_UE": "1/512",
+          "min_goal_self_information_bits_approx": 9.0,
           "class_records_sample": [
             {
               "size": 4,
@@ -25198,5 +26228,5 @@
       }
     }
   },
-  "runtime_seconds_approx": 100.06
+  "runtime_seconds_approx": 109.3
 }

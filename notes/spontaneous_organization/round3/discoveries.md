@@ -103,13 +103,18 @@
   applies to non-full states `1<=k<=M-1`: interior `D(k)=1-pk-p^k` for
   `1<=k<M`; all non-full states have positive drift iff
   `(M-1)p+p^{M-1}<1` (~`p<1/(M-1)`); full occupancy always has
-  `D(M)=1-pM-p^M-(1-p)^M<=-p^M<0`. Additional registers (larger `M`) lower the
+  `D(M)=1-pM-p^M-(1-p)^M<=-p^M<0`. Correction record item 9 fixes the
+  complete8 diameter-1 `M=36` capacity formula to `35p+p^{35}<1` (theorem
+  `(M-1)p+p^{M-1}<1`); the `M=15/16/20/36` formulas
+  `14p+p^{14}`, `15p+p^{15}`, `19p+p^{19}`, `35p+p^{35}` are verified and
+  `results.json` is unchanged. Additional registers (larger `M`) lower the
   tolerable decay probability `p` (threshold root of `(M-1)p+p^{M-1}=1`
   decreases with `M`; at `p=1/16`, penultimate `k=14` at `M=15` has `D(14)>0`
   while `k=19` at `M=20` has `D(19)<0`). The current "self-built" models still
   activate registers on supplied potential edges. B6 verification: 327/327
   checks, 33/33 tamper probes, 16 tests; results sha `bf0cd873…`, verification
-  sha `1f47d768…`, note sha `b2f2ee0b…`, README sha `24deaf73…`.
+  sha `1f47d768…`, note sha `61ca2e87…`, README sha `24deaf73…`, test_b6 sha
+  `de9784ff…`, verify_b6 sha `c2fcdbd5…`.
 - **Blinded discovery produced honest negatives and measurement boundaries.**
   C6 out-of-sample n=7/8 finds the Round-2 DYN target rare (`320/5760`;
   `P_DYNAMIC_CORE=0/5936`) and definition-dependent; C7 finds an 18-feature
@@ -197,7 +202,19 @@
   refreshed and matches 6/6 current artifact hashes plus historical Round2
   note hash `4e0b184d…` (manifest sha `f46dbb94…`), and the Round-2 E3 note
   remains intentionally historical (245 words; no C10-C14/four-convention
-  wording). E6 corrects scheduler
+  wording). E6's README framework defines `P^raw_UE`/`P^raw_US` as raw
+  branch-product weights: probability laws only on maximal terminal histories
+  or fixed-length sets with no early termination; fixed-horizon early-termination
+  sets are subprobability weights with completion masses `Z_UE,Z_US<=1`;
+  `P_UH` normalized; `P^cond=P^raw/Z` when normalized; executable
+  `raw_weight_dicts`, `law_dicts(records, normalize=False)` accepts
+  subprobabilities `(0,1]` (`normalize=True` gives conditional laws),
+  `normalized_law_dicts`, `fixed_horizon_law_summary`; `W_ladder(4,2)` horizon 4
+  has two length-4 words (all-good goal plus last-stage poison), raw `UE=US`
+  total `1/8`, `P_UH` total 1, `P^cond` `1/2` each, goal-conditional mass 1 on
+  all-good, while terminal-history `q=1/16` and KL `log2 16` remain valid; new
+  JSON block `fixed_horizon_early_termination_ladder4` with 7 tamper probes.
+  E6 corrects scheduler
   ordering to `q_UH<q_US<q_UE` everywhere (`W_tri` 3/5<5/8<2/3; forcing costs
   `log2(3/2)<log2(8/5)<log2(5/3)`; `W_site` reverses 1/2>1/3=1/3) and records
   `W_flag` as five executable states (three decision states 0,1,2; terminal
@@ -206,9 +223,9 @@
   `1/3`, total `log2(4/3)`; W_flag_build six states same KL. Other E6 results
   (W_raw 2 bits, W_depth P_UH non-consistency, token bound W_ladder, rule-
   relative W_charge 4 inc vs 1 set, W_reuse credit r, net r-1) are preserved.
-  E6 verified 12 tests, check_e6 397/0 (21 floats), data sha `4d3328dd…`,
-  README sha `e2072940…`, manifest 6/6 (sha `7dcff592…`), note sha
-  `c655591b…`. E7 gives exact finite counterexamples separating GF, event/site
+  E6 verified 15 tests, check_e6 466/0 (21 floats, 7 tamper probes), data sha
+  `75cc1065…`, README sha `006891c8…`, manifest 6/6 (sha `a5c67a56…`), note
+  sha `c655591b…`. E7 gives exact finite counterexamples separating GF, event/site
   and WF fairness across linearizations (`W_GF2`: 6 linearizations, 2 GF-fair,
   4 not), resolving Round-2 T7.
 - **Infinite limits must be quantified explicitly.** F5 separates linear vs
@@ -226,8 +243,11 @@
   L1 fixed-horizon limit exists and is positive (strong form 1); L2
   growing-horizon metastability requires limit 1 and may use N-dependent
   initial laws (positive-probability diagonal `p` with `0<p<1`, or
-  `limsup<=p<1`, explicitly NOT L2); L3 infinite-volume survival; L4 local
-  persistence in the limit; L5 iterated-limit asymmetry. F6 splits
+  `limsup<=p<1`, explicitly NOT L2); L3 infinite-volume survival; L4a positive
+  asymptotic marginal (`limsup_{t} P_inf(site active at t)>0` or nontrivial
+  upper invariant law) and L4b pathwise local survival (`P_inf(site active
+  infinitely many times/events)=1`), inequivalent with neither implying the
+  other in general and no unqualified L4 label; L5 iterated-limit asymmetry. F6 splits
   event-indexed survival `FT_ev` (`P(T>h)>0` for every finite event horizon)
   from holding-time positivity `FT_ct` (`P(tau>t)>0` for every finite `t`), but
   the event-indexed jump chain/T/FT_ev/E[T]/recurrence are defined only for
@@ -237,7 +257,10 @@
   full-occupancy system on Z has `q(x_0)=sum_{i in Z}1=∞`, undefined `p`, no
   first event, and `T`/FT_ev/E[T] undefined (not `=1`); only continuous-time
   survival is recorded (`P(tau>t)=1` for every finite `t`, `P(tau=∞)=1`, every
-  fixed site dies a.s., finite-window `P(all W inactive at ln2)=2^{-|W|}`).
+  fixed site dies a.s., finite-window `P(all W inactive at ln2)=2^{-|W|}`);
+  both L4a and L4b fail for this death-only witness: marginal `e^{-t}->0`
+  (`1/2` at ln2) and each fixed site active only until finite `D_i<∞`, never
+  reactivates, finitely often, `P(infinitely often)=0`.
   The finite-capacity N-site full-occupancy family is separate: finite total
   rate N, jump chain exists, `T_N=N` deterministically (`P(T_N>h)=1` for h<N,
   0 for h>=N, `P(T_N=∞)=0`), `P(tau_N>ln2)=1-2^{-N}`, `E[tau_N]=H_N`; it
@@ -247,7 +270,8 @@
   and event-indexed L2 holds trivially via `h_N=N-1`); different
   model/initial law from the single-seed colony, with no event-indexed
   infinite-system limit claimed. The new rational
-  `persistence_definition_witnesses` L0-L5 block in `results.json` records
+  `persistence_definition_witnesses` L0-L5/L4a-L4b block and
+  `markov_t_N_4_pow_N_witness` in `results.json` records
   these witnesses. F6 gives L0-L5 distinctions and noncommuting
   finite/infinite limits (`2/3` vs `0` at `lambda=2`) with a repair-closed
   self-generated-neighbourhood example: maximum simultaneous occupancy `K`
@@ -262,14 +286,17 @@
   single-seed L2 refutation in both forms at `lambda=2` (first-event death `1/5` for
   every `N>1`, `P_N(T>h)<=4/5`); coupling uses `N-1` recruitments with Poisson
   tail `P(Poisson(2*lambda*t)>=N-1)->0`, giving
-  `limsup_N P_N(tau_N>t_N)<=2/3<1`, while positive-probability diagonal
-  survival (limit 2/3; explicitly NOT L2), fixed-horizon positive limits,
-  conditioning and noncommuting
+  `limsup_N P_N(tau_N>t_N)<=2/3<1` (upper bound only, NOT convergence to 2/3;
+  `t_N=4^N` gives exact Markov `P_N(tau_N>4^N)<=(2^N-1)/4^N->0`, rational
+  witness `N=1..8`, strictly decreasing `<=2^{-N}`), while positive-probability
+  diagonal survival (limit 2/3; existence-only for a specially chosen diagonal
+  sequence, not universal convergence and explicitly NOT L2), fixed-horizon
+  positive limits, conditioning and noncommuting
   limits remain; two-state jump returns are exactly `2` events vs continuous
-  `1/(pi_i q_i)=(1+epsilon)/epsilon`. F6 verified 17 tests, check_f6 788/0,
-  18 tamper probes; results sha `83db94bd…`; note sha `bdc88254…`; f6_core sha
-  `308fe992…`; f6_study sha `1765f236…`; check_f6 sha `f8778b9e…`; test_f6 sha
-  `5e5f4e52…`. F7 maps finite
+  `1/(pi_i q_i)=(1+epsilon)/epsilon`. F6 verified 19 tests, check_f6 821/0,
+  24 tamper probes; results sha `9459e54e…`; note sha `770a5568…`; f6_core sha
+  `6d5087cd…`; f6_study sha `ce871d64…`; check_f6 sha `a857c12d…`; test_f6 sha
+  `46b35b85…`. F7 maps finite
   topology/quenched-disorder boundaries.
 - **Independent foundations exist but remain exploratory.** H3 (RCR) and H4
   (TSF) give exact finite formulations (609 and 648 checks) with no priority
@@ -354,7 +381,19 @@
   `P=1-(1-1/m)^{m^2}->1` with exact bound `<=2^{-m}`). L2 requires limit 1
   and may use N-dependent initial laws; a positive-probability diagonal
   limit `p<1` is explicitly NOT L2 (single-seed interval colony at
-  `lambda=2` fails L2: first-event death `1/5`, `limsup<=2/3`).
+  `lambda=2` fails L2: first-event death `1/5`, `limsup<=2/3` is an upper
+  bound only, not convergence, with `t_N=4^N` giving `(2^N-1)/4^N->0`; the
+  diagonal 2/3 is existence-only for a specially chosen sequence). L4a positive
+  asymptotic marginal and L4b pathwise local survival are inequivalent and both
+  fail for death-only full occupancy (marginal `e^{-t}->0`, `1/2` at ln2; site
+  active only until finite `D_i<∞`, never reactivates, `P(infinitely often)=0`;
+  no unqualified L4 label).
+- Raw E6 branch-product weights are not automatically probability laws: on a
+  fixed-horizon early-termination set `P^raw_UE`/`P^raw_US` are subprobabilities
+  with completion masses `Z_UE,Z_US<=1`, while `P_UH` is normalized and
+  `P^cond=P^raw/Z`; `W_ladder(4,2)` horizon 4 has raw `UE=US` total `1/8`,
+  `P_UH` total 1, `P^cond` `1/2` each, goal-conditional mass 1 on all-good, and
+  terminal-history `q=1/16`, KL `log2 16` remain valid.
 - A zero threshold `lambda*=0` is not automatically linear instability: at
   threshold equality the empty-state Jacobian has eigenvalues `0` and `-7`
   (trace `-7`, det `0`), so linearization is neutral and nonlinear analysis is
@@ -363,7 +402,8 @@
 - The Moore bound is a degree/diameter constraint `n<=M_{Delta,D}`, not a
   blanket exclusion of diameter 2 for bounded degree: `wagner_M8` (max degree
   3) realizes diameter 2 at all 12 registers (M=20), since `M_{3,2}=10>=8`
-  permits it.
+  permits it; the complete8 `M=36` capacity formula uses `35p+p^{35}<1`
+  (`(M-1)p+p^{M-1}` with `M=36`).
 
 ## Open questions / Round-4 priorities
 

@@ -90,7 +90,19 @@ def enum_world(world: Any, length: Optional[int]) -> List[Tuple[Tuple[str, ...],
     return enum_terminal(world) if length is None else enum_fixed(world, length)
 
 
-def weights(world: Any, recs: Sequence[Tuple[Tuple[str, ...], Tuple[Any, ...]]]) -> Dict[Tuple[str, ...], Dict[str, Any]]:
+def weights(
+    world: Any,
+    recs: Sequence[Tuple[Tuple[str, ...], Tuple[Any, ...]]],
+    require_probability_law: bool = True,
+) -> Dict[Tuple[str, ...], Dict[str, Any]]:
+    """Raw UE/US/UH weights for ``recs``.
+
+    ``require_probability_law=True`` (default) keeps the original check that
+    the raw UE and US totals are probability laws (total mass 1).  With
+    ``require_probability_law=False`` the raw totals may be subprobability
+    completion masses in ``(0, 1]`` (fixed-horizon truncation with early
+    termination); mass outside ``(0, 1]`` is rejected.
+    """
     out: Dict[Tuple[str, ...], Dict[str, Any]] = {}
     n = len(recs)
     for word, states in recs:
@@ -114,10 +126,20 @@ def weights(world: Any, recs: Sequence[Tuple[Tuple[str, ...], Tuple[Any, ...]]])
             "goal": world.is_goal(word, states),
             "states": states,
         }
-    if sum(v["P_UE"] for v in out.values()) != 1:
-        raise AssertionError("UE weights do not sum to 1")
-    if sum(v["P_US"] for v in out.values()) != 1:
-        raise AssertionError("US weights do not sum to 1")
+    z_ue = sum(v["P_UE"] for v in out.values())
+    z_us = sum(v["P_US"] for v in out.values())
+    z_uh = sum(v["P_UH"] for v in out.values())
+    if require_probability_law:
+        if z_ue != 1:
+            raise AssertionError("UE weights do not sum to 1")
+        if z_us != 1:
+            raise AssertionError("US weights do not sum to 1")
+    else:
+        for label, z in (("UE", z_ue), ("US", z_us)):
+            if not (0 < z <= 1):
+                raise AssertionError(f"{label} raw completion mass outside (0, 1]")
+    if z_uh != 1:
+        raise AssertionError("UH weights do not sum to 1")
     return out
 
 
@@ -311,6 +333,172 @@ def check_dict_words(reported: Mapping[str, Any], weights_map: Mapping[Tuple[str
         check_eq(r["P_US"], fstr(v["P_US"]), f"{label} {key} US")
         check_eq(r["P_UH"], fstr(v["P_UH"]), f"{label} {key} UH")
         check_eq(bool(r["goal"]), bool(v["goal"]), f"{label} {key} goal")
+
+
+# --- fixed-horizon early-termination block validation / tamper probes ------
+
+FIXED_HORIZON_REQUIRED_KEYS = (
+    "word_weights",
+    "completion_mass",
+    "early_termination_mass_defect",
+    "is_probability_law",
+    "raw_goal_mass",
+    "raw_goal_conditional_law",
+    "normalized_law",
+    "normalized_goal_probability",
+    "normalized_goal_conditional_law",
+    "normalized_forcing_KL_is_log2",
+    "terminal_history_comparison",
+)
+
+
+def validate_fixed_horizon_block(block: Mapping[str, Any]) -> List[str]:
+    """Return invariant violations for the fixed-horizon ladder4 data block.
+
+    Enforces: raw completion masses 1/8 (UE/US) and 1 (UH); is_probability_law
+    flags match mass == 1; normalized_law is a probability law equal to
+    P^raw/Z; goal-conditional laws put mass 1 on the unique goal word;
+    normalized forcing KL is log2 2; the terminal-history comparison is a
+    probability law with q_UE = q_US = 1/16 and forcing KL log2 16.
+    """
+    errs: List[str] = []
+    if not isinstance(block, Mapping):
+        return ["block is not a mapping"]
+    for key in FIXED_HORIZON_REQUIRED_KEYS:
+        if key not in block:
+            errs.append(f"missing key: {key}")
+    if errs:
+        return errs
+    try:
+        cm = {k: Fraction(block["completion_mass"][k]) for k in ("P_UE", "P_US", "P_UH")}
+        is_law = block["is_probability_law"]
+        ww = block["word_weights"]
+        goal_word = " ".join(block.get("goal_word", []))
+        z = {
+            k: sum((Fraction(v[k]) for v in ww.values()), Fraction(0))
+            for k in ("P_UE", "P_US", "P_UH")
+        }
+        for k in ("P_UE", "P_US", "P_UH"):
+            if z[k] != cm[k]:
+                errs.append(f"raw {k} word sum {z[k]} != completion_mass {cm[k]}")
+            if bool(is_law.get(k)) != (cm[k] == 1):
+                errs.append(f"is_probability_law {k} inconsistent with mass {cm[k]}")
+        if cm["P_UE"] != Fraction(1, 8) or cm["P_US"] != Fraction(1, 8):
+            errs.append("raw UE/US completion mass must be 1/8")
+        if cm["P_UH"] != 1:
+            errs.append("P_UH completion mass must be 1")
+        if not errs:
+            for k in ("P_UE", "P_US", "P_UH"):
+                norm = {w: Fraction(p) for w, p in block["normalized_law"][k].items()}
+                if sum(norm.values(), Fraction(0)) != 1:
+                    errs.append(f"normalized_law {k} does not sum to 1")
+                if set(norm) != set(ww):
+                    errs.append(f"normalized_law {k} support mismatch")
+                for w in set(norm) & set(ww):
+                    if norm[w] != Fraction(ww[w][k]) / cm[k]:
+                        errs.append(f"normalized_law {k} {w} != raw/Z")
+                cond = {
+                    w: Fraction(p)
+                    for w, p in block["normalized_goal_conditional_law"][k].items()
+                }
+                if goal_word not in cond:
+                    errs.append(f"normalized goal conditional {k} missing goal word")
+                elif cond[goal_word] != 1:
+                    errs.append(f"normalized goal conditional {k} goal mass {cond[goal_word]} != 1")
+                if sum(cond.values(), Fraction(0)) != 1:
+                    errs.append(f"normalized goal conditional {k} not normalized")
+                raw_cond = {
+                    w: Fraction(p)
+                    for w, p in block["raw_goal_conditional_law"][k].items()
+                }
+                if raw_cond != {goal_word: Fraction(1)}:
+                    errs.append(f"raw goal conditional {k} is not delta on unique goal word")
+                raw_gm = Fraction(block["raw_goal_mass"][k])
+                if goal_word in ww and raw_gm != Fraction(ww[goal_word][k]):
+                    errs.append(f"raw_goal_mass {k} != goal word raw weight")
+                norm_gm = Fraction(block["normalized_goal_probability"][k])
+                if norm_gm != raw_gm / cm[k]:
+                    errs.append(f"normalized_goal_probability {k} != raw/Z")
+                if not (0 < norm_gm <= 1):
+                    errs.append(f"normalized_goal_probability {k} outside (0, 1]")
+        if Fraction(block["normalized_forcing_KL_is_log2"]) != 2:
+            errs.append("normalized forcing KL must be log2 2")
+        term = block["terminal_history_comparison"]
+        if int(term.get("terminal_history_count", -1)) != 5:
+            errs.append("terminal history count must be 5")
+        if (
+            Fraction(term["completion_mass"]["P_UE"]) != 1
+            or Fraction(term["completion_mass"]["P_US"]) != 1
+        ):
+            errs.append("terminal completion masses must be 1")
+        if (
+            Fraction(term["q"]["P_UE"]) != Fraction(1, 16)
+            or Fraction(term["q"]["P_US"]) != Fraction(1, 16)
+        ):
+            errs.append("terminal q_UE/q_US must be 1/16")
+        if Fraction(term["forcing_KL_is_log2"]) != 16:
+            errs.append("terminal forcing KL must be log2 16")
+        if term.get("goal_conditional_law") != {goal_word: "1"}:
+            errs.append("terminal goal conditional law must put mass 1 on goal word")
+    except (KeyError, ValueError, TypeError, ZeroDivisionError, AttributeError) as exc:
+        errs.append(f"malformed fixed-horizon block: {exc}")
+    return errs
+
+
+def run_fixed_horizon_tamper_probes(block: Mapping[str, Any]) -> Tuple[int, int, List[str]]:
+    """Tamper with copies of the fixed-horizon block; return probe summary.
+
+    Returns ``(n_probes, n_rejected, labels_not_rejected)``.  Probes cover a
+    wrong raw completion mass, treating subprobability raw weights as a
+    normalized law, claiming the raw UE weights are a probability law, a wrong
+    normalized goal probability, and wrong terminal-history comparison values.
+    """
+
+    def copy_block() -> Dict[str, Any]:
+        return json.loads(json.dumps(block))
+
+    probes: List[Tuple[str, Dict[str, Any]]] = []
+
+    # 1. wrong raw completion mass (claims raw UE mass 1 instead of 1/8)
+    t1 = copy_block()
+    t1["completion_mass"]["P_UE"] = "1"
+    probes.append(("wrong_raw_mass_ue_one", t1))
+
+    # 2. wrong raw completion mass (US 1/16 instead of 1/8)
+    t2 = copy_block()
+    t2["completion_mass"]["P_US"] = "1/16"
+    probes.append(("wrong_raw_mass_us", t2))
+
+    # 3. treating subprobability raw weights as a normalized law
+    t3 = copy_block()
+    t3["normalized_law"]["P_UE"] = {w: v["P_UE"] for w, v in t3["word_weights"].items()}
+    probes.append(("raw_subprob_as_normalized_law", t3))
+
+    # 4. claiming the raw UE weights are a probability law
+    t4 = copy_block()
+    t4["is_probability_law"]["P_UE"] = True
+    probes.append(("raw_ue_claimed_probability_law", t4))
+
+    # 5. wrong normalized goal probability (uses raw 1/16 instead of 1/2)
+    t5 = copy_block()
+    t5["normalized_goal_probability"]["P_UE"] = "1/16"
+    probes.append(("wrong_normalized_goal_mass", t5))
+
+    # 6. wrong terminal q (uses fixed-horizon raw 1/8 instead of 1/16)
+    t6 = copy_block()
+    t6["terminal_history_comparison"]["q"]["P_UE"] = "1/8"
+    probes.append(("wrong_terminal_q", t6))
+
+    # 7. wrong terminal forcing KL (uses normalized 2 instead of 16)
+    t7 = copy_block()
+    t7["terminal_history_comparison"]["forcing_KL_is_log2"] = "2"
+    probes.append(("wrong_terminal_kl", t7))
+
+    not_rejected: List[str] = []
+    for label, tampered in probes:
+        if not validate_fixed_horizon_block(tampered):
+            not_rejected.append(label)
+    return len(probes), len(probes) - len(not_rejected), not_rejected
 
 
 def main() -> int:
@@ -644,6 +832,105 @@ def main() -> int:
         check(kl_eq(law_b, law_rsue, Fraction(2)), f"reuse {r} build KL")
         check_eq(rep["deterministic_build_KL_is_log2"], "2", f"reuse {r} build KL data")
 
+    # --- fixed-horizon early-termination ladder L=4 k=2 (horizon 4) ---
+    wl4 = make_w_ladder(4, 2)
+    recs_fh = enum_world(wl4, 4)
+    wm_fh = weights(wl4, recs_fh, require_probability_law=False)
+    fh = data["fixed_horizon_early_termination_ladder4"]
+    check_eq(len(recs_fh), 2, "fixed horizon legal word count")
+    check_eq(sum(1 for v in wm_fh.values() if v["goal"]), 1, "fixed horizon goal count")
+    check_dict_words(fh["word_weights"], wm_fh, "fixed horizon")
+    z_fh = {
+        key: sum((v[key] for v in wm_fh.values()), Fraction(0))
+        for key in ("P_UE", "P_US", "P_UH")
+    }
+    check_eq(z_fh["P_UE"], Fraction(1, 8), "fixed horizon Z_UE exact")
+    check_eq(z_fh["P_US"], Fraction(1, 8), "fixed horizon Z_US exact")
+    check_eq(z_fh["P_UH"], Fraction(1), "fixed horizon Z_UH exact")
+    for key in ("P_UE", "P_US", "P_UH"):
+        check_eq(fh["completion_mass"][key], fstr(z_fh[key]), f"fixed horizon completion_mass {key} data")
+        check_eq(
+            fh["early_termination_mass_defect"][key],
+            fstr(Fraction(1) - z_fh[key]),
+            f"fixed horizon defect {key} data",
+        )
+        check_eq(
+            bool(fh["is_probability_law"][key]),
+            z_fh[key] == 1,
+            f"fixed horizon is_probability_law {key}",
+        )
+    check_eq(bool(fh["is_probability_law"]["P_UE"]), False, "fixed horizon raw UE subprobability")
+    check_eq(bool(fh["is_probability_law"]["P_US"]), False, "fixed horizon raw US subprobability")
+    check_eq(bool(fh["is_probability_law"]["P_UH"]), True, "fixed horizon UH normalized law")
+    goal_word_fh = [w for w, v in wm_fh.items() if v["goal"]][0]
+    check_eq(fh["goal_word"], list(goal_word_fh), "fixed horizon goal word data")
+    for key in ("P_UE", "P_US", "P_UH"):
+        raw_law = lump(wm_fh, key)
+        raw_gm = goal_mass(raw_law, wm_fh)
+        check_eq(fh["raw_goal_mass"][key], fstr(raw_gm), f"fixed horizon raw goal mass {key} data")
+        check_eq(
+            fh["raw_goal_conditional_law"][key],
+            {" ".join(goal_word_fh): "1"},
+            f"fixed horizon raw goal conditional {key} data",
+        )
+        norm = {wd: p / z_fh[key] for wd, p in raw_law.items()}
+        check_eq(sum(norm.values(), Fraction(0)), 1, f"fixed horizon normalized sum {key}")
+        reported_norm = {
+            wd: Fraction(p) for wd, p in fh["normalized_law"][key].items()
+        }
+        check_eq(
+            reported_norm,
+            {" ".join(wd): p for wd, p in norm.items()},
+            f"fixed horizon normalized law {key} data",
+        )
+        norm_gm = raw_gm / z_fh[key]
+        check_eq(
+            fh["normalized_goal_probability"][key],
+            fstr(norm_gm),
+            f"fixed horizon normalized goal probability {key} data",
+        )
+        cond_norm = {wd: p / norm_gm for wd, p in norm.items() if wm_fh[wd]["goal"]}
+        check_eq(
+            fh["normalized_goal_conditional_law"][key],
+            {" ".join(goal_word_fh): "1"},
+            f"fixed horizon normalized goal conditional {key} data",
+        )
+        check(kl_eq(cond_norm, norm, Fraction(2)), f"fixed horizon normalized forcing KL {key}")
+    check_eq(fh["normalized_forcing_KL_is_log2"], "2", "fixed horizon normalized forcing KL data")
+    check_eq(
+        fh["early_terminated_branch_words"],
+        [["bad_0_1"], ["good_0", "bad_1_1"], ["good_0", "good_1", "bad_2_1"]],
+        "fixed horizon early branches data",
+    )
+    # terminal-history model remains a probability law with q=1/16, KL log2 16
+    recs_term = enum_terminal(wl4)
+    wm_term = weights(wl4, recs_term)
+    check_eq(len(recs_term), 5, "terminal comparison history count")
+    term = fh["terminal_history_comparison"]
+    check_eq(term["terminal_history_count"], 5, "terminal comparison count data")
+    check_eq(term["goal_word"], list(goal_word_fh), "terminal comparison goal word data")
+    for key in ("P_UE", "P_US", "P_UH"):
+        law_t = lump(wm_term, key)
+        mass_t = sum(law_t.values(), Fraction(0))
+        check_eq(mass_t, 1, f"terminal comparison mass {key}")
+        check_eq(term["completion_mass"][key], fstr(mass_t), f"terminal comparison mass data {key}")
+        q_t = goal_mass(law_t, wm_term)
+        check_eq(term["q"][key], fstr(q_t), f"terminal comparison q data {key}")
+    law_t_ue = lump(wm_term, "P_UE")
+    cond_t = cond_law(law_t_ue, wm_term)
+    check_eq(
+        term["goal_conditional_law"],
+        {" ".join(goal_word_fh): "1"},
+        "terminal comparison goal conditional data",
+    )
+    check(kl_eq(cond_t, law_t_ue, Fraction(16)), "terminal comparison forcing KL log2 16")
+    check_eq(term["forcing_KL_is_log2"], "16", "terminal comparison KL data")
+    check_eq(bool(term["identical_goal_word_to_fixed_horizon"]), True, "terminal comparison goal word identical")
+    check_eq(validate_fixed_horizon_block(fh), [], "fixed horizon block invariants")
+    n_probes, n_rejected, not_rejected = run_fixed_horizon_tamper_probes(fh)
+    if not_rejected:
+        FAILURES.append(f"fixed horizon tamper probes not rejected: {not_rejected}")
+
     # --- float discipline scan ---
     floats = []
 
@@ -663,7 +950,10 @@ def main() -> int:
     check_eq(len(floats), 21, "display *_bits_approx float count")
 
     # --- summary ---
-    print(f"SUMMARY checks={CHECKS} failures={len(FAILURES)} floats={len(floats)}")
+    print(
+        f"SUMMARY checks={CHECKS} failures={len(FAILURES)} floats={len(floats)} "
+        f"tamper_probes={n_probes} tamper_rejected={n_rejected}"
+    )
     if FAILURES:
         for f in FAILURES[:50]:
             print("FAIL:", f)

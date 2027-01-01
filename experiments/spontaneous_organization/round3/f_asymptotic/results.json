@@ -1265,7 +1265,9 @@
     "lam": "2",
     "p_survival_infinite": "2/3",
     "single_seed_growing_horizon": {
-      "claim": "From the single seed k=1, (L2) in the strict form P(T_N>h_N)->1 or P(tau_N>t_N)->1 is FALSE for every capacity N>1: first-event death has probability 1/5 at lambda=2, giving P_N(T>h)<=4/5 for all h>=1.  Coupling to the infinite line gives the sharper limsup bound P_N(tau_N>t)->p_1=2/3.  Positive persistence is still exact: fixed-horizon limits equal P_inf(tau>t)>0 for t>0, and a positive-probability diagonal growing-horizon limit has value p_1=2/3; conditioned on infinite-line survival tau=inf.  The diagonal result has limit p_1<1 and is NOT (L2); the model does NOT realize (L2)->1 from a single seed.",
+      "claim": "From the single seed k=1, (L2) in either form (P(T_N>h_N)->1 or P(tau_N>t_N)->1) is FALSE and strict (L2)->1 fails: first-event death has probability 1/5 at lambda=2, giving P_N(T>h)<=4/5 for all h>=1.  For any sequence t_N->infinity, P_N(tau_N>t_N) <= P_inf(tau_inf>t_N) -> p_1=2/3, so limsup_N P_N(tau_N>t_N) <= 2/3 (upper bound, NOT convergence to 2/3).  Depending on scaling the limit can tend to 0: t_N=4^N gives by Markov P_N(tau_N>4^N) <= (2^N-1)/4^N -> 0.  The positive-probability diagonal limit 2/3 is an existence statement for a specially chosen diagonal sequence (T_j large then N_j large), not universal convergence.  Positive persistence is still exact: fixed-horizon limits equal P_inf(tau>t)>0 for t>0, and the infinite-line survival probability is P_inf(tau=inf)=2/3.  The diagonal result has limit p_1<1 and is NOT (L2); the model does NOT realize (L2)->1 from a single seed.",
+      "diagonal_limit_existence_only": true,
+      "diagonal_limit_statement": "the positive-probability diagonal limit 2/3 is an existence statement for a specially chosen diagonal sequence (T_j large then N_j large), not universal convergence",
       "first_event_death_probability_by_capacity": {
         "1": "1",
         "2": "1/5",
@@ -1274,8 +1276,84 @@
       },
       "first_event_death_probability_unbounded": "1/5",
       "first_event_survival_at_event_1": "4/5",
+      "limsup_bound_convergence_claimed": false,
+      "limsup_bound_is_upper_bound_only": true,
+      "limsup_bound_statement": "for any sequence t_N->infinity, P_N(tau_N>t_N) <= P_inf(tau_inf>t_N) -> p_1=2/3, so limsup_N P_N(tau_N>t_N) <= 2/3 (upper bound, NOT convergence to 2/3)",
+      "markov_t_N_4_pow_N_witness": {
+        "E_tau_N_formula": "2^N - 1",
+        "bound_le_2_to_minus_N_all": true,
+        "lam": "2",
+        "last_N": 8,
+        "last_markov_bound": "255/65536",
+        "limit": "0",
+        "markov_inequality": "P_N(tau_N>4^N) <= E_1^N[tau_N]/4^N = (2^N-1)/4^N",
+        "rows": [
+          {
+            "E_tau_N": "1",
+            "N": 1,
+            "bound_le_2_to_minus_N": true,
+            "markov_bound": "1/4",
+            "t_N": "4"
+          },
+          {
+            "E_tau_N": "3",
+            "N": 2,
+            "bound_le_2_to_minus_N": true,
+            "markov_bound": "3/16",
+            "t_N": "16"
+          },
+          {
+            "E_tau_N": "7",
+            "N": 3,
+            "bound_le_2_to_minus_N": true,
+            "markov_bound": "7/64",
+            "t_N": "64"
+          },
+          {
+            "E_tau_N": "15",
+            "N": 4,
+            "bound_le_2_to_minus_N": true,
+            "markov_bound": "15/256",
+            "t_N": "256"
+          },
+          {
+            "E_tau_N": "31",
+            "N": 5,
+            "bound_le_2_to_minus_N": true,
+            "markov_bound": "31/1024",
+            "t_N": "1024"
+          },
+          {
+            "E_tau_N": "63",
+            "N": 6,
+            "bound_le_2_to_minus_N": true,
+            "markov_bound": "63/4096",
+            "t_N": "4096"
+          },
+          {
+            "E_tau_N": "127",
+            "N": 7,
+            "bound_le_2_to_minus_N": true,
+            "markov_bound": "127/16384",
+            "t_N": "16384"
+          },
+          {
+            "E_tau_N": "255",
+            "N": 8,
+            "bound_le_2_to_minus_N": true,
+            "markov_bound": "255/65536",
+            "t_N": "65536"
+          }
+        ],
+        "shows_not_universal_convergence_to_2_over_3": true,
+        "strictly_decreasing": true,
+        "t_N_formula": "4^N"
+      },
       "p_survival_infinite_limit": "2/3",
-      "upper_bound_on_P_N_T_gt_h_for_h_ge_1_and_N_gt_1": "4/5"
+      "strict_L2_to_1_fails": true,
+      "universal_convergence_to_2_over_3": false,
+      "upper_bound_on_P_N_T_gt_h_for_h_ge_1_and_N_gt_1": "4/5",
+      "zero_limit_scaling_counterexample": "t_N=4^N gives by Markov P_N(tau_N>4^N) <= (2^N-1)/4^N -> 0"
     }
   },
   "persistence_definition_witnesses": {
@@ -1651,6 +1729,8 @@
         "definition": "growing-horizon persistence (metastability): the initial law of the N-indexed family may depend on N; event-indexed form: there exist integer h_N->infinity with P(T_N>h_N)->1; continuous-time form: there exist real t_N->infinity with P(tau_N>t_N)->1. The limit must be 1. A positive-probability diagonal growing-horizon limit P(...)->p with 0<p<1 (or limsup<=p<1) is NOT L2.",
         "diagonal_is_L2": false,
         "diagonal_limit_equals_1": false,
+        "diagonal_limit_existence_only": true,
+        "diagonal_limit_statement": "the positive-probability diagonal limit 2/3 is an existence statement for a specially chosen diagonal sequence (T_j large then N_j large), not universal convergence",
         "diagonal_positive_probability_limit": "2/3",
         "event_indexed_bound_reason": "survival past h>=1 requires the first event to be a birth; P(first event birth)=4/5 for N>1 and N=1 has T_1=1 so P=0",
         "first_event_death_probability_N_gt_1": "1/5",
@@ -1662,9 +1742,85 @@
         },
         "first_event_survival_at_h1": "4/5",
         "lam": "2",
+        "limsup_bound_convergence_claimed": false,
+        "limsup_bound_is_upper_bound_only": true,
+        "limsup_bound_statement": "for any sequence t_N->infinity, P_N(tau_N>t_N) <= P_inf(tau_inf>t_N) -> p_1=2/3, so limsup_N P_N(tau_N>t_N) <= 2/3 (upper bound, NOT convergence to 2/3)",
         "limsup_bound_strictly_below_1": true,
+        "markov_t_N_4_pow_N_witness": {
+          "E_tau_N_formula": "2^N - 1",
+          "bound_le_2_to_minus_N_all": true,
+          "lam": "2",
+          "last_N": 8,
+          "last_markov_bound": "255/65536",
+          "limit": "0",
+          "markov_inequality": "P_N(tau_N>4^N) <= E_1^N[tau_N]/4^N = (2^N-1)/4^N",
+          "rows": [
+            {
+              "E_tau_N": "1",
+              "N": 1,
+              "bound_le_2_to_minus_N": true,
+              "markov_bound": "1/4",
+              "t_N": "4"
+            },
+            {
+              "E_tau_N": "3",
+              "N": 2,
+              "bound_le_2_to_minus_N": true,
+              "markov_bound": "3/16",
+              "t_N": "16"
+            },
+            {
+              "E_tau_N": "7",
+              "N": 3,
+              "bound_le_2_to_minus_N": true,
+              "markov_bound": "7/64",
+              "t_N": "64"
+            },
+            {
+              "E_tau_N": "15",
+              "N": 4,
+              "bound_le_2_to_minus_N": true,
+              "markov_bound": "15/256",
+              "t_N": "256"
+            },
+            {
+              "E_tau_N": "31",
+              "N": 5,
+              "bound_le_2_to_minus_N": true,
+              "markov_bound": "31/1024",
+              "t_N": "1024"
+            },
+            {
+              "E_tau_N": "63",
+              "N": 6,
+              "bound_le_2_to_minus_N": true,
+              "markov_bound": "63/4096",
+              "t_N": "4096"
+            },
+            {
+              "E_tau_N": "127",
+              "N": 7,
+              "bound_le_2_to_minus_N": true,
+              "markov_bound": "127/16384",
+              "t_N": "16384"
+            },
+            {
+              "E_tau_N": "255",
+              "N": 8,
+              "bound_le_2_to_minus_N": true,
+              "markov_bound": "255/65536",
+              "t_N": "65536"
+            }
+          ],
+          "shows_not_universal_convergence_to_2_over_3": true,
+          "strictly_decreasing": true,
+          "t_N_formula": "4^N"
+        },
         "p1": "2/3",
-        "reason": "L2 requires P(...)->1.  At lambda=2 first-event death is 1/5 for every N>1, giving P_N(T_N>h)<=4/5 for every h>=1, and coupling gives limsup_N P_N(tau_N>t_N)<=p1=2/3<1 for every t_N->infinity.  The positive-probability diagonal limit p1=2/3 is NOT (L2)."
+        "reason": "L2 requires P(...)->1.  At lambda=2 first-event death is 1/5 for every N>1, giving P_N(T_N>h)<=4/5 for every h>=1.  For any sequence t_N->infinity, coupling gives P_N(tau_N>t_N)<=P_inf(tau_inf>t_N)->p_1=2/3, so limsup_N P_N(tau_N>t_N)<=2/3 (upper bound, NOT convergence to 2/3); t_N=4^N gives the zero-limit counterexample P_N(tau_N>4^N)<=(2^N-1)/4^N->0.  The positive-probability diagonal limit p_1=2/3 is an existence statement for a specially chosen diagonal sequence, not universal convergence, and is NOT (L2).",
+        "strict_L2_to_1_fails": true,
+        "universal_convergence_to_2_over_3": false,
+        "zero_limit_scaling_counterexample": "t_N=4^N gives by Markov P_N(tau_N>4^N) <= (2^N-1)/4^N -> 0"
       }
     },
     "L3": {
@@ -1697,8 +1853,9 @@
         "model": "infinite interval colony, single seed k=1"
       }
     },
-    "L4": {
+    "L4a": {
       "death_only_fixed_site": {
+        "L4a_satisfied": false,
         "P_site_active_at_log2": "1/2",
         "P_site_active_at_log_m_by_m": {
           "2": "1/2",
@@ -1710,12 +1867,29 @@
           "8": "1/8"
         },
         "P_site_active_at_t": "e^{-t}",
-        "limit_t_to_inf": "0",
-        "local_persistence_holds": false,
-        "model": "death-only full occupancy on Z, each fixed site",
-        "note": "each fixed site is active with probability e^{-t}->0 (exact value 1/2 at t=log2 and 1/m at t=log m); no fixed site persists locally even though L3 holds globally"
+        "limit_t_to_inf_P_active_marginal": "0",
+        "limsup_t_to_inf_P_active_marginal": "0",
+        "model": "death-only full occupancy on Z, each fixed site (continuous time only; no event index)",
+        "note": "positive asymptotic marginal (L4a) fails: each fixed site has P(active at t)=e^{-t}->0 (exact value 1/2 at t=log2 and 1/m at t=log m), so limsup_t P(active at t)=0 even though L3 holds globally; a finite-time positive marginal such as 1/2 at t=log2 is not an asymptotic positive marginal",
+        "positive_asymptotic_marginal_holds": false
       },
-      "definition": "local persistence in the limit: for a fixed site i, limsup_{t->infinity} P_inf(i active at t)>0 (event-indexed analog when an event index exists), or a nontrivial upper invariant law; failure is lim_{t->infinity} P_inf(i active at t)=0 for every fixed site i even when L3 holds globally."
+      "definition": "positive asymptotic marginal (nontrivial upper invariant law): for a fixed site i, limsup_{t->infinity} P_inf(i is active at t)>0 (event-indexed analog limsup_{n->infinity} P_inf(i active at n)>0 when an event index exists), and/or existence of a nontrivial upper invariant law with positive site marginals; failure is lim_{t->infinity} P_inf(i is active at t)=0 for every fixed site i even when L3 holds globally. L4a and pathwise local survival (L4b) are inequivalent: a positive limiting marginal p<1 need not make activity at infinitely many times almost sure.",
+      "inequivalence_note": "L4a (positive asymptotic marginal / nontrivial upper invariant law) and L4b (pathwise local survival) are inequivalent in general; a positive limiting marginal p<1 need not make activity at infinitely many times almost sure. No unqualified 'local persistence' label is used."
+    },
+    "L4b": {
+      "death_only_fixed_site": {
+        "L4b_satisfied": false,
+        "P_active_at_infinitely_many_times": "0",
+        "P_active_at_infinitely_many_times_eq_1": false,
+        "active_time_set": "[0, D_i) with D_i < infinity a.s.",
+        "model": "death-only full occupancy on Z, each fixed site (continuous time only; no event index)",
+        "note": "pathwise local survival (L4b) fails: each fixed site is active only until its finite death time D_i<infinity and never reactivates, so it is active only finitely often (indeed only on [0,D_i)), not infinitely often; P(active at infinitely many times)=0, not 1. This holds simultaneously with the marginal e^{-t}->0; both L4a and L4b fail in this witness",
+        "pathwise_local_survival_holds": false,
+        "reactivates": false,
+        "site_death_time_D_i": "D_i ~ Exp(1), finite a.s."
+      },
+      "definition": "pathwise local survival: for a fixed site i, P_inf(i is active at infinitely many times (or infinitely many events when an event index exists))=1; strong form: this holds for every site of a declared accessible set. L4b and positive asymptotic marginal (L4a) are inequivalent: activity at infinitely many times almost surely can coexist with marginals tending to 0 under sparse random activity, so neither L4a nor L4b implies the other in general.",
+      "inequivalence_note": "neither L4a nor L4b implies the other in general (a.s. infinitely-often activity can have marginals tending to 0 under sparse random activity); in this witness both fail. No unqualified 'local persistence' label is used."
     },
     "L5": {
       "definition": "iterated-limit asymmetry: lim_{t->infinity} lim_{N->infinity} P(tau_N>t)=p>0 while lim_{N->infinity} lim_{t->infinity} P(tau_N>t)=0 (continuous-time), and/or event-indexed lim_{h->infinity} lim_{N->infinity} P(T_N>h)=p>0 while lim_{N->infinity} lim_{h->infinity} P(T_N>h)=0.",
@@ -1738,7 +1912,8 @@
       "L1": "fixed-horizon persistence (nontrivial horizons only): event-indexed: for every integer h>=1, lim_N P(T_N>h) exists and is positive (strong form =1); continuous-time: for every real t>0, lim_N P(tau_N>t) exists and is positive (strong form =1); h=0 and t=0 are excluded as vacuous",
       "L2": "growing-horizon persistence (metastability): the initial law of the N-indexed family may depend on N; event-indexed form: there exist integer h_N->infinity with P(T_N>h_N)->1; continuous-time form: there exist real t_N->infinity with P(tau_N>t_N)->1. The limit must be 1. A positive-probability diagonal growing-horizon limit P(...)->p with 0<p<1 (or limsup<=p<1) is NOT L2.",
       "L3": "infinite-volume survival: for a limit with a well-defined event-indexed jump chain (finite total exit rate at every occupied state), P(T_inf=infinity)>0 (weak) or =1 (almost sure); for an infinite-total-exit-rate limit with no first jump (death-only full occupancy on Z), only continuous-time P(tau_inf=infinity)>0 (or =1) is defined, and event-indexed T_inf and P(T_inf>h) are undefined.",
-      "L4": "local persistence in the limit: for a fixed site i, limsup_{t->infinity} P_inf(i active at t)>0 (event-indexed analog when an event index exists), or a nontrivial upper invariant law; failure is lim_{t->infinity} P_inf(i active at t)=0 for every fixed site i even when L3 holds globally.",
+      "L4a": "positive asymptotic marginal (nontrivial upper invariant law): for a fixed site i, limsup_{t->infinity} P_inf(i is active at t)>0 (event-indexed analog limsup_{n->infinity} P_inf(i active at n)>0 when an event index exists), and/or existence of a nontrivial upper invariant law with positive site marginals; failure is lim_{t->infinity} P_inf(i is active at t)=0 for every fixed site i even when L3 holds globally. L4a and pathwise local survival (L4b) are inequivalent: a positive limiting marginal p<1 need not make activity at infinitely many times almost sure.",
+      "L4b": "pathwise local survival: for a fixed site i, P_inf(i is active at infinitely many times (or infinitely many events when an event index exists))=1; strong form: this holds for every site of a declared accessible set. L4b and positive asymptotic marginal (L4a) are inequivalent: activity at infinitely many times almost surely can coexist with marginals tending to 0 under sparse random activity, so neither L4a nor L4b implies the other in general.",
       "L5": "iterated-limit asymmetry: lim_{t->infinity} lim_{N->infinity} P(tau_N>t)=p>0 while lim_{N->infinity} lim_{t->infinity} P(tau_N>t)=0 (continuous-time), and/or event-indexed lim_{h->infinity} lim_{N->infinity} P(T_N>h)=p>0 while lim_{N->infinity} lim_{h->infinity} P(T_N>h)=0."
     },
     "definitions_source": "f6_core.PERSISTENCE_DEFINITIONS; identical definitions are stated in F6 note section 1 and checked independently in check_f6.py"

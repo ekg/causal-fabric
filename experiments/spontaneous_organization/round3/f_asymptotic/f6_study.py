@@ -122,23 +122,10 @@ def build_persistence_definition_witnesses() -> Dict[str, object]:
         ),
     }
 
-    # --- L4: local persistence in the limit ---------------------------
-    l4 = {
-        "model": "death-only full occupancy on Z, each fixed site",
-        "P_site_active_at_t": "e^{-t}",
-        "P_site_active_at_log2": str(core.death_only_site_active_probability_at_log(2)),
-        "P_site_active_at_log_m_by_m": {
-            str(m): str(core.death_only_site_active_probability_at_log(m))
-            for m in range(2, 9)
-        },
-        "limit_t_to_inf": "0",
-        "local_persistence_holds": False,
-        "note": (
-            "each fixed site is active with probability e^{-t}->0 (exact "
-            "value 1/2 at t=log2 and 1/m at t=log m); no fixed site persists "
-            "locally even though L3 holds globally"
-        ),
-    }
+    # --- L4a / L4b: two inequivalent local-persistence notions -------
+    l4w = core.persistence_local_definition_witnesses()
+    l4a = l4w["L4a"]
+    l4b = l4w["L4b"]
 
     # --- L5: iterated-limit asymmetry ---------------------------------
     l5 = {
@@ -194,10 +181,8 @@ def build_persistence_definition_witnesses() -> Dict[str, object]:
             "interval_infinite_line": l3_interval,
             "death_only_infinite_full_occupancy": l3_death,
         },
-        "L4": {
-            "definition": core.PERSISTENCE_DEFINITIONS["L4"],
-            "death_only_fixed_site": l4,
-        },
+        "L4a": l4a,
+        "L4b": l4b,
         "L5": {
             "definition": core.PERSISTENCE_DEFINITIONS["L5"],
             "interval_capacity_lambda_2": l5,
@@ -494,6 +479,7 @@ def build() -> Dict[str, object]:
             ),
         },
         "single_seed_growing_horizon": {
+            **core.single_seed_growing_horizon_correction(),
             "first_event_death_probability_by_capacity": {
                 str(N): str(core.interval_first_event_death_probability(lam_noncomm, N))
                 for N in [1, 2, 3, 4]
@@ -506,19 +492,6 @@ def build() -> Dict[str, object]:
             ),
             "upper_bound_on_P_N_T_gt_h_for_h_ge_1_and_N_gt_1": "4/5",
             "p_survival_infinite_limit": str(core.interval_survival_prob(lam_noncomm)),
-            "claim": (
-                "From the single seed k=1, (L2) in the strict form "
-                "P(T_N>h_N)->1 or P(tau_N>t_N)->1 is FALSE for every capacity "
-                "N>1: first-event death has probability 1/5 at lambda=2, giving "
-                "P_N(T>h)<=4/5 for all h>=1.  Coupling to the infinite line "
-                "gives the sharper limsup bound P_N(tau_N>t)->p_1=2/3.  Positive "
-                "persistence is still exact: fixed-horizon limits equal "
-                "P_inf(tau>t)>0 for t>0, and a positive-probability diagonal "
-                "growing-horizon limit has value p_1=2/3; conditioned on "
-                "infinite-line survival tau=inf.  The diagonal result has limit "
-                "p_1<1 and is NOT (L2); the model does NOT realize (L2)->1 "
-                "from a single seed."
-            ),
         },
     }
 

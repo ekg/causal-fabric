@@ -11,9 +11,14 @@ The module contains:
 
 * ``LocalWorld``: finite one-site-write local-event world with explicit
   ``reads``/``write`` footprints and exact enabledness (``None`` = disabled).
-* Fixed-length legal histories and finite terminal histories with exact
-  uniform-enabled-event (UE), uniform-enabled-site (US), and uniform-history
-  (UH) weights.
+* Fixed-length legal histories and finite terminal histories with exact raw
+  uniform-enabled-event (UE) and uniform-enabled-site (US) branch-product
+  weights plus the normalized uniform-history (UH) law.  ``P^raw_UE`` and
+  ``P^raw_US`` are probability laws when the declared history set has total
+  mass 1 (maximal terminal histories of an absorbing/terminating world, or a
+  fixed-length set with no early termination); fixed-horizon truncations with
+  early termination give subprobability completion masses ``Z <= 1`` and
+  completion-conditioned laws ``P^cond = P^raw / Z``.
 * Exact Kullback-Leibler (KL) certificates: for rational laws ``P,Q`` the
   value is represented as ``(1/D) log2 R`` with rational ``R``, so bounds of
   the form ``KL(P||Q) >= log2 c`` are checked by integer/rational arithmetic,
@@ -155,7 +160,12 @@ class LocalWorld:
 # ---------------------------------------------------------------------------
 
 def fixed_histories(world: LocalWorld, length: int, max_histories: int = 2_000_000) -> List[Dict[str, Any]]:
-    """All legal words of exactly ``length`` steps with exact UE/US weights."""
+    """All legal words of exactly ``length`` steps with exact raw UE/US weights.
+
+    The raw weights need not sum to 1: branches that terminate before
+    ``length`` steps are absent, so the totals are the completion masses
+    ``Z_UE, Z_US = Pr(reach length) <= 1``.
+    """
     out: List[Dict[str, Any]] = []
 
     def dfs(
@@ -205,7 +215,11 @@ def fixed_histories(world: LocalWorld, length: int, max_histories: int = 2_000_0
 
 
 def terminal_histories(world: LocalWorld, max_depth: int = 50, max_histories: int = 2_000_000) -> List[Dict[str, Any]]:
-    """All maximal finite histories (stop at terminal states or dead ends)."""
+    """All maximal finite histories (stop at terminal states or dead ends).
+
+    For an absorbing/terminating world these maximal histories carry raw
+    UE/US weights summing to 1, i.e. they are probability laws.
+    """
     out: List[Dict[str, Any]] = []
 
     def dfs(
@@ -281,14 +295,83 @@ def law_from_records(records: Sequence[Dict[str, Any]], key: str) -> Dict[Tuple[
     return {rec["word"]: Fraction(rec[key]) for rec in records}
 
 
-def law_dicts(records: Sequence[Dict[str, Any]]) -> Dict[str, Dict[Tuple[str, ...], Fraction]]:
-    out = {}
-    for key in ("P_UE", "P_US", "P_UH"):
-        law = law_from_records(records, key)
-        if sum(law.values(), Fraction(0)) != 1:
-            raise AssertionError(f"{key} does not sum to 1")
-        out[key] = law
+RAW_WEIGHT_KEYS: Tuple[str, ...] = ("P_UE", "P_US", "P_UH")
+
+
+def raw_weight_dicts(records: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    """Declared raw branch-product weights and completion masses for ``records``.
+
+    ``records`` is a declared finite history set ``H`` (fixed-length or
+    terminal).  Returns a dict with:
+
+    * ``"weights"``: ``{key: {word: Fraction}}`` for ``P_UE``, ``P_US``,
+      ``P_UH``;
+    * ``"completion_mass"``: ``{key: Fraction}`` = total raw mass
+      ``Z = sum_{h in H} weight(h)``;
+    * ``"is_probability_law"``: ``{key: bool}`` = (completion mass == 1);
+    * ``"history_count"``: ``|H|``.
+
+    ``P_UE`` and ``P_US`` are raw products of local state-feedback branch
+    factors and need not sum to 1: on a fixed-length history set that
+    truncates branches which terminated early, ``Z_UE`` and ``Z_US`` are
+    subprobability completion masses in ``(0, 1]``.  They are probability
+    laws exactly when the mass is 1 (maximal terminal histories of an
+    absorbing/terminating world, or a fixed-length set with no early
+    termination).  ``P_UH = 1/|H|`` is normalized on any nonempty finite set.
+    Raw masses outside ``(0, 1]`` are rejected.
+    """
+    n = len(records)
+    if n == 0:
+        raise ValueError("raw_weight_dicts requires a nonempty history set")
+    weights = {key: law_from_records(records, key) for key in RAW_WEIGHT_KEYS}
+    masses = {key: sum(weights[key].values(), Fraction(0)) for key in RAW_WEIGHT_KEYS}
+    if masses["P_UH"] != 1:
+        raise AssertionError(f"P_UH must be normalized (sum={masses['P_UH']})")
+    for key in ("P_UE", "P_US"):
+        if masses[key] <= 0:
+            raise AssertionError(f"{key} raw completion mass must be positive")
+        if masses[key] > 1:
+            raise AssertionError(
+                f"{key} raw completion mass {masses[key]} exceeds 1; "
+                "declared history set is not a finite branch-product population"
+            )
+    return {
+        "weights": weights,
+        "completion_mass": masses,
+        "is_probability_law": {key: masses[key] == 1 for key in RAW_WEIGHT_KEYS},
+        "history_count": n,
+    }
+
+
+def law_dicts(
+    records: Sequence[Dict[str, Any]], normalize: bool = False
+) -> Dict[str, Dict[Tuple[str, ...], Fraction]]:
+    """Word laws from history records.
+
+    With ``normalize=False`` (default) the declared raw weights are returned
+    unchanged: ``P_UE`` and ``P_US`` may be subprobability weights with
+    completion mass ``Z`` in ``(0, 1]`` when the declared finite history set
+    ``H`` is a fixed-length truncation with early termination (mass > 1 is
+    rejected).  With ``normalize=True`` the completion-conditioned laws
+    ``P^cond = P^raw / Z`` are returned; they are normalized probability laws
+    and coincide with the raw weights whenever ``Z = 1`` (maximal terminal
+    histories or fixed-length sets with no early termination).
+    """
+    raw = raw_weight_dicts(records)
+    if not normalize:
+        return raw["weights"]
+    out: Dict[str, Dict[Tuple[str, ...], Fraction]] = {}
+    for key in RAW_WEIGHT_KEYS:
+        z = raw["completion_mass"][key]
+        out[key] = {w: p / z for w, p in raw["weights"][key].items()}
     return out
+
+
+def normalized_law_dicts(
+    records: Sequence[Dict[str, Any]]
+) -> Dict[str, Dict[Tuple[str, ...], Fraction]]:
+    """Completion-conditioned probability laws ``P^cond = P^raw / Z``."""
+    return law_dicts(records, normalize=True)
 
 
 def goal_law(law: Mapping[Tuple[str, ...], Fraction], goal_map: Mapping[Tuple[str, ...], bool]) -> Fraction:
@@ -302,6 +385,36 @@ def conditional_law(
     if mass <= 0:
         raise ValueError("goal has zero mass")
     return {w: p / mass for w, p in law.items() if goal_map[w] and p > 0}
+
+
+def fixed_horizon_law_summary(world: LocalWorld, length: int) -> Dict[str, Any]:
+    """Raw and completion-conditioned law summary on a fixed-length set.
+
+    Enumerates all legal words of exactly ``length`` steps via
+    ``fixed_histories`` and returns the raw weights, completion masses
+    ``Z_UE, Z_US <= 1`` (``Z_UH = 1``), the normalized laws obtained with
+    ``law_dicts(records, normalize=True)``, and the normalized goal
+    probabilities / goal-conditional laws.  Raises ``ValueError`` if a
+    completion mass or a normalized goal mass is zero.
+    """
+    recs = records_with_uniform(fixed_histories(world, length), world)
+    raw = raw_weight_dicts(recs)
+    goal_map = {r["word"]: r["goal"] for r in recs}
+    normalized = law_dicts(recs, normalize=True)
+    normalized_goal = {key: goal_law(normalized[key], goal_map) for key in RAW_WEIGHT_KEYS}
+    normalized_goal_conditional = {
+        key: conditional_law(normalized[key], goal_map)
+        for key in RAW_WEIGHT_KEYS
+        if normalized_goal[key] > 0
+    }
+    return {
+        "records": recs,
+        "goal_map": goal_map,
+        "raw": raw,
+        "normalized_laws": normalized,
+        "normalized_goal_mass": normalized_goal,
+        "normalized_goal_conditional": normalized_goal_conditional,
+    }
 
 
 # ---------------------------------------------------------------------------

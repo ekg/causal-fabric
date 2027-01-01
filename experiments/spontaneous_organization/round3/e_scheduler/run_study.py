@@ -17,12 +17,14 @@ from typing import Any, Dict, Iterable, List, Mapping, Sequence, Tuple
 from e6_core import (
     EventSpec,
     LocalWorld,
+    RAW_WEIGHT_KEYS,
     bernoulli_kl_logarg,
     conditional_law,
     doob_h,
     doob_kernel,
     doob_state_kl_contributions,
     fixed_histories,
+    fixed_horizon_law_summary,
     fstr,
     goal_law,
     histories,
@@ -42,9 +44,11 @@ from e6_core import (
     make_w_reuse,
     make_w_site,
     make_w_tri,
+    normalized_law_dicts,
     policy_goal_law,
     policy_histories,
     policy_law,
+    raw_weight_dicts,
     records_with_uniform,
     state_kernel,
     terminal_histories,
@@ -845,6 +849,176 @@ def structure_reuse_section() -> Dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
+# Section 5: fixed-horizon truncation with early termination (ladder L=4 k=2)
+# ---------------------------------------------------------------------------
+
+def fixed_horizon_early_termination_section() -> Dict[str, Any]:
+    """Fixed-horizon raw branch weights vs completion-conditioned laws.
+
+    ``make_w_ladder(4, 2)`` at fixed horizon 4 truncates poison branches that
+    terminate at lengths 1, 2, 3.  Raw UE/US branch products have completion
+    mass Z_UE = Z_US = 1/8, so they are subprobability weights, not a
+    probability law; P_UH = 1/|H| and P^cond = P^raw / Z are normalized.  The
+    maximal terminal-history model remains a probability law with q = 1/16
+    and forcing KL log2 16.
+    """
+    w = make_w_ladder(4, 2)
+    L = 4
+    recs, laws_raw, goal_map = prepare(w, L)
+    summary = fixed_horizon_law_summary(w, L)
+    raw = raw_weight_dicts(recs)
+    laws_norm = summary["normalized_laws"]
+
+    assert_true(raw == summary["raw"], "fixed horizon raw_weight_dicts == summary raw")
+    assert_true(laws_raw == raw["weights"], "fixed horizon law_dicts raw == raw_weight_dicts")
+    assert_true(laws_norm == law_dicts(recs, normalize=True), "fixed horizon law_dicts normalize=True")
+    assert_true(laws_norm == normalized_law_dicts(recs), "fixed horizon normalized_law_dicts")
+    assert_true(len(recs) == 2, "fixed horizon two legal length-4 words")
+    assert_true(raw["history_count"] == 2, "fixed horizon history count")
+    assert_true(
+        raw["completion_mass"]
+        == {"P_UE": Fraction(1, 8), "P_US": Fraction(1, 8), "P_UH": Fraction(1)},
+        "fixed horizon raw completion masses",
+    )
+    assert_true(
+        raw["is_probability_law"] == {"P_UE": False, "P_US": False, "P_UH": True},
+        "fixed horizon subprobability law flags",
+    )
+
+    goal_words = [r["word"] for r in recs if r["goal"]]
+    assert_true(len(goal_words) == 1, "fixed horizon unique goal word")
+    goal_word = goal_words[0]
+    assert_true(goal_word == ("good_0", "good_1", "good_2", "good_3"), "fixed horizon all-good word")
+    non_goal_words = [r["word"] for r in recs if not r["goal"]]
+    assert_true(
+        non_goal_words == [("good_0", "good_1", "good_2", "bad_3_1")],
+        "fixed horizon last-step poison word",
+    )
+    for r in recs:
+        assert_true(r["P_UE"] == Fraction(1, 16), "fixed horizon raw P_UE per word")
+        assert_true(r["P_US"] == Fraction(1, 16), "fixed horizon raw P_US per word")
+        assert_true(r["P_UH"] == Fraction(1, 2), "fixed horizon P_UH per word")
+
+    # Normalized fixed-horizon laws P^cond = P^raw / Z
+    for key in ("P_UE", "P_US"):
+        assert_true(sum(laws_norm[key].values(), Fraction(0)) == 1, f"normalized {key} sums to 1")
+        assert_true(
+            all(p == Fraction(1, 2) for p in laws_norm[key].values()),
+            f"normalized {key} is 1/2 per length-4 word",
+        )
+    assert_true(laws_norm["P_UH"] == laws_raw["P_UH"], "normalized P_UH unchanged")
+
+    raw_goal_mass = {k: goal_law(raw["weights"][k], goal_map) for k in RAW_WEIGHT_KEYS}
+    assert_true(
+        raw_goal_mass == {"P_UE": Fraction(1, 16), "P_US": Fraction(1, 16), "P_UH": Fraction(1, 2)},
+        "fixed horizon raw goal masses",
+    )
+    norm_goal_mass = summary["normalized_goal_mass"]
+    assert_true(
+        norm_goal_mass == {"P_UE": Fraction(1, 2), "P_US": Fraction(1, 2), "P_UH": Fraction(1, 2)},
+        "fixed horizon normalized goal probabilities",
+    )
+    norm_cond = summary["normalized_goal_conditional"]
+    raw_cond = {k: conditional_law(raw["weights"][k], goal_map) for k in RAW_WEIGHT_KEYS}
+    for key in RAW_WEIGHT_KEYS:
+        assert_true(norm_cond[key] == {goal_word: Fraction(1)}, f"normalized goal-conditional {key}")
+        assert_true(raw_cond[key] == {goal_word: Fraction(1)}, f"raw goal-conditional {key}")
+    assert_true(kl_equal_log2(norm_cond["P_UE"], laws_norm["P_UE"], Fraction(2)), "normalized forcing KL log2 2")
+    assert_true(kl_equal_log2(norm_cond["P_US"], laws_norm["P_US"], Fraction(2)), "normalized forcing KL US log2 2")
+
+    # Early-terminated branches are absent from the fixed-length-4 set.
+    terminal_recs = records_with_uniform(histories(w, None), w)
+    terminal_words = [r["word"] for r in terminal_recs]
+    early_words = sorted(wd for wd in terminal_words if len(wd) < L)
+    assert_true(
+        early_words
+        == [("bad_0_1",), ("good_0", "bad_1_1"), ("good_0", "good_1", "bad_2_1")],
+        "fixed horizon early-terminated branches",
+    )
+    assert_true(len(terminal_recs) == 5, "terminal history count five")
+
+    # Terminal-history model: maximal terminal histories form a probability law.
+    laws_term = law_dicts(terminal_recs)
+    term_masses = {k: sum(laws_term[k].values(), Fraction(0)) for k in RAW_WEIGHT_KEYS}
+    assert_true(
+        term_masses == {"P_UE": Fraction(1), "P_US": Fraction(1), "P_UH": Fraction(1)},
+        "terminal completion masses 1",
+    )
+    goal_map_term = {r["word"]: r["goal"] for r in terminal_recs}
+    q_term = {k: goal_law(laws_term[k], goal_map_term) for k in RAW_WEIGHT_KEYS}
+    assert_true(
+        q_term == {"P_UE": Fraction(1, 16), "P_US": Fraction(1, 16), "P_UH": Fraction(1, 5)},
+        "terminal q values",
+    )
+    term_cond = conditional_law(laws_term["P_UE"], goal_map_term)
+    assert_true(term_cond == {goal_word: Fraction(1)}, "terminal goal-conditional unique word")
+    assert_true(kl_equal_log2(term_cond, laws_term["P_UE"], Fraction(16)), "terminal forcing KL log2 16")
+    term_goal_words = [r["word"] for r in terminal_recs if r["goal"]]
+    assert_true(term_goal_words == [goal_word], "terminal goal word equals fixed-horizon goal word")
+
+    def word_weights_out(records: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+        return {
+            " ".join(r["word"]): {
+                "P_UE": fstr(r["P_UE"]),
+                "P_US": fstr(r["P_US"]),
+                "P_UH": fstr(r["P_UH"]),
+                "goal": r["goal"],
+            }
+            for r in records
+        }
+
+    def law_out(law: Mapping[Tuple[str, ...], Fraction]) -> Dict[str, str]:
+        return {" ".join(wd): fstr(p) for wd, p in law.items()}
+
+    return {
+        "world": "W_ladder_L4_k2",
+        "L": L,
+        "k": 2,
+        "fixed_length": L,
+        "convention": (
+            "Fixed-length-4 history set with early termination: P^raw_UE and "
+            "P^raw_US are raw branch-product weights (subprobability, completion "
+            "mass < 1); P_UH is normalized; P^cond = P^raw/Z is the "
+            "completion-conditioned normalized fixed-horizon law."
+        ),
+        "legal_word_count": len(recs),
+        "goal_word_count": len(goal_words),
+        "goal_word": list(goal_word),
+        "non_goal_length4_words": [list(x) for x in non_goal_words],
+        "early_terminated_branch_words": [list(x) for x in early_words],
+        "word_weights": word_weights_out(recs),
+        "completion_mass": {k: fstr(raw["completion_mass"][k]) for k in RAW_WEIGHT_KEYS},
+        "early_termination_mass_defect": {
+            k: fstr(Fraction(1) - raw["completion_mass"][k]) for k in RAW_WEIGHT_KEYS
+        },
+        "is_probability_law": dict(raw["is_probability_law"]),
+        "raw_goal_mass": {k: fstr(raw_goal_mass[k]) for k in RAW_WEIGHT_KEYS},
+        "raw_goal_conditional_law": {k: law_out(raw_cond[k]) for k in RAW_WEIGHT_KEYS},
+        "normalized_law": {k: law_out(laws_norm[k]) for k in RAW_WEIGHT_KEYS},
+        "normalized_goal_probability": {k: fstr(norm_goal_mass[k]) for k in RAW_WEIGHT_KEYS},
+        "normalized_goal_conditional_law": {k: law_out(norm_cond[k]) for k in RAW_WEIGHT_KEYS},
+        "normalized_forcing_KL_is_log2": "2",
+        "terminal_history_comparison": {
+            "terminal_history_count": len(terminal_recs),
+            "completion_mass": {k: fstr(term_masses[k]) for k in RAW_WEIGHT_KEYS},
+            "q": {k: fstr(q_term[k]) for k in RAW_WEIGHT_KEYS},
+            "goal_word_count": len(term_goal_words),
+            "goal_word": list(goal_word),
+            "goal_conditional_law": law_out(term_cond),
+            "forcing_KL_is_log2": "16",
+            "identical_goal_word_to_fixed_horizon": True,
+        },
+        "statement": (
+            "Fixed-horizon raw branch products are not a probability law here: "
+            "total raw UE=US=1/8 while P_UH is normalized (total 1); P^cond puts "
+            "1/2 on each length-4 word and mass 1 on the unique all-good word "
+            "when conditioned on the goal; the terminal-history model remains "
+            "the valid calculation with q=1/16 and forcing KL log2 16."
+        ),
+    }
+
+
+# ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
 
@@ -861,6 +1035,7 @@ def main() -> int:
         "external_vs_internal": external_internal_section(),
         "control_tokens": control_token_section(),
         "structure_reuse": structure_reuse_section(),
+        "fixed_horizon_early_termination_ladder4": fixed_horizon_early_termination_section(),
     }
 
     here = os.path.dirname(os.path.abspath(__file__))

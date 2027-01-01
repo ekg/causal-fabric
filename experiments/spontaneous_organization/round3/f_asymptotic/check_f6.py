@@ -569,14 +569,20 @@ def interval_survival_p1_independent(lam: Fraction, K: int = 20) -> Fraction:
 def validate_persistence_definitions(defs: Dict[str, object]) -> List[str]:
     """Validate canonical L0-L5 definition content and horizon restrictions."""
     errs: List[str] = []
-    keys = ["L0", "L1", "L2", "L3", "L4", "L5"]
+    keys = ["L0", "L1", "L2", "L3", "L4a", "L4b", "L5"]
     for key in keys:
         if not isinstance(defs.get(key), str) or not defs.get(key):
             errs.append(f"missing persistence definition {key}")
+    if "L4" in defs:
+        errs.append(
+            "unqualified L4 label present; local persistence must be split into "
+            "L4a (positive asymptotic marginal) and L4b (pathwise local survival)"
+        )
     l1 = str(defs.get("L1", ""))
     l2 = str(defs.get("L2", ""))
     l3 = str(defs.get("L3", ""))
-    l4 = str(defs.get("L4", ""))
+    l4a = str(defs.get("L4a", ""))
+    l4b = str(defs.get("L4b", ""))
     l5 = str(defs.get("L5", ""))
     l0 = str(defs.get("L0", ""))
     checks = {
@@ -592,13 +598,69 @@ def validate_persistence_definitions(defs: Dict[str, object]) -> List[str]:
         "L3_infinite_volume_survival": "infinite-volume survival" in l3,
         "L3_no_first_jump": "no first jump" in l3,
         "L3_event_indexed_undefined": "undefined" in l3,
-        "L4_local_persistence": "local persistence" in l4,
-        "L4_limsup_and_fixed_site": "limsup" in l4 and "fixed site" in l4,
+        "L4a_positive_asymptotic_marginal": "positive asymptotic marginal" in l4a,
+        "L4a_limsup_and_fixed_site": "limsup" in l4a and "fixed site" in l4a,
+        "L4a_does_not_imply_L4b": (
+            "need not make activity at infinitely many times almost sure" in l4a
+            and "L4b" in l4a
+        ),
+        "L4b_pathwise_local_survival": "pathwise local survival" in l4b,
+        "L4b_infinitely_many_times": "infinitely many times" in l4b,
+        "L4b_marginals_tend_to_zero": "marginals tending to 0" in l4b,
+        "L4b_names_L4a": "L4a" in l4b,
+        "L4_neither_implies_other": "neither L4a nor L4b implies the other" in l4b,
         "L5_iterated_limit_asymmetry": "iterated-limit asymmetry" in l5 and "p>0" in l5,
     }
     for name, ok in checks.items():
         if not ok:
             errs.append(f"persistence definition check failed: {name}")
+    return errs
+
+
+def validate_markov_scaling_witness(witness: object) -> List[str]:
+    """Validate the exact rational t_N=4^N Markov upper-bound witness (N=1..8)."""
+    errs: List[str] = []
+    if not isinstance(witness, dict):
+        errs.append("markov t_N=4^N witness missing")
+        return errs
+    if witness.get("lam") != "2":
+        errs.append("markov witness lam must be 2")
+    if witness.get("t_N_formula") != "4^N":
+        errs.append("markov witness t_N formula must be 4^N")
+    if witness.get("E_tau_N_formula") != "2^N - 1":
+        errs.append("markov witness E_tau formula must be 2^N - 1")
+    if witness.get("limit") != "0":
+        errs.append("markov 4^N witness limit must be 0 (not 2/3)")
+    rows = witness.get("rows")
+    if not isinstance(rows, list) or len(rows) != 8:
+        errs.append("markov 4^N witness rows must exist for N=1..8")
+        return errs
+    prev: Optional[Fraction] = None
+    for idx, row in enumerate(rows):
+        N = idx + 1
+        if row.get("N") != N:
+            errs.append(f"markov witness row N mismatch at index {idx}")
+            continue
+        if row.get("t_N") != str(4 ** N):
+            errs.append(f"markov witness t_N mismatch N={N}")
+        if row.get("E_tau_N") != str(2 ** N - 1):
+            errs.append(f"markov witness E_tau mismatch N={N}")
+        bound = Fraction(2 ** N - 1, 4 ** N)
+        if row.get("markov_bound") != str(bound):
+            errs.append(f"markov witness bound mismatch N={N}")
+        if bound > Fraction(1, 2 ** N):
+            errs.append(f"markov witness bound exceeds 2^-N at N={N}")
+        if row.get("bound_le_2_to_minus_N") is not True:
+            errs.append(f"markov witness bound flag false N={N}")
+        if prev is not None and not (bound < prev):
+            errs.append(f"markov witness bound not strictly decreasing N={N}")
+        prev = bound
+    if witness.get("strictly_decreasing") is not True:
+        errs.append("markov witness strictly_decreasing flag must be true")
+    if witness.get("bound_le_2_to_minus_N_all") is not True:
+        errs.append("markov witness bound_le_2_to_minus_N_all flag must be true")
+    if witness.get("shows_not_universal_convergence_to_2_over_3") is not True:
+        errs.append("markov witness must show non-universal convergence")
     return errs
 
 
@@ -620,6 +682,33 @@ def validate_l2_single_seed_refutation(rec: Dict[str, object]) -> List[str]:
         errs.append("single-seed coupling limsup bound must be 2/3")
     if rec.get("limsup_bound_strictly_below_1") is not True:
         errs.append("single-seed limsup bound must be strictly below 1")
+    if rec.get("limsup_bound_is_upper_bound_only") is not True:
+        errs.append("single-seed limsup bound must be flagged as upper bound only")
+    if rec.get("limsup_bound_convergence_claimed") is not False:
+        errs.append("single-seed limsup bound must not claim convergence to 2/3")
+    if rec.get("universal_convergence_to_2_over_3") is not False:
+        errs.append("single-seed universal convergence to 2/3 must be false")
+    statement = str(rec.get("limsup_bound_statement", ""))
+    for phrase in [
+        "P_N(tau_N>t_N) <= P_inf(tau_inf>t_N)",
+        "-> p_1=2/3",
+        "limsup_N P_N(tau_N>t_N) <= 2/3",
+        "upper bound, NOT convergence to 2/3",
+    ]:
+        if phrase not in statement:
+            errs.append(f"single-seed limsup statement missing phrase {phrase!r}")
+    zero = str(rec.get("zero_limit_scaling_counterexample", ""))
+    for phrase in ["t_N=4^N", "(2^N-1)/4^N", "-> 0"]:
+        if phrase not in zero:
+            errs.append(f"single-seed zero-limit counterexample missing phrase {phrase!r}")
+    diag = str(rec.get("diagonal_limit_statement", ""))
+    for phrase in ["specially chosen diagonal sequence", "not universal convergence"]:
+        if phrase not in diag:
+            errs.append(f"single-seed diagonal statement missing phrase {phrase!r}")
+    if rec.get("diagonal_limit_existence_only") is not True:
+        errs.append("single-seed diagonal limit must be flagged existence-only")
+    if rec.get("strict_L2_to_1_fails") is not True:
+        errs.append("single-seed strict (L2)->1 failure flag must be true")
     if rec.get("diagonal_positive_probability_limit") != expected_p1:
         errs.append("single-seed diagonal limit must be 2/3")
     if rec.get("diagonal_limit_equals_1") is not False:
@@ -628,6 +717,69 @@ def validate_l2_single_seed_refutation(rec: Dict[str, object]) -> List[str]:
         errs.append("positive-probability diagonal p<1 misstated as L2")
     if rec.get("L2_satisfied") is not False:
         errs.append("single-seed L2->1 misstated as satisfied")
+    reason = str(rec.get("reason", ""))
+    if "upper bound, NOT convergence to 2/3" not in reason or "4^N" not in reason:
+        errs.append(
+            "single-seed reason must state upper bound (not convergence) and "
+            "the t_N=4^N zero-limit counterexample"
+        )
+    for msg in validate_markov_scaling_witness(rec.get("markov_t_N_4_pow_N_witness")):
+        errs.append(f"single-seed {msg}")
+    return errs
+
+
+def validate_single_seed_growing_horizon_record(rec: Dict[str, object]) -> List[str]:
+    """Validate noncommutation.single_seed_growing_horizon prose, flags and witness."""
+    errs: List[str] = []
+    claim = str(rec.get("claim", ""))
+    required = [
+        "P_N(tau_N>t_N) <= P_inf(tau_inf>t_N)",
+        "p_1=2/3",
+        "limsup_N P_N(tau_N>t_N) <= 2/3",
+        "upper bound, NOT convergence to 2/3",
+        "t_N=4^N",
+        "(2^N-1)/4^N",
+        "-> 0",
+        "specially chosen diagonal sequence",
+        "not universal convergence",
+        "strict (L2)->1 fails",
+    ]
+    for phrase in required:
+        if phrase not in claim:
+            errs.append(f"single-seed claim missing required phrase {phrase!r}")
+    forbidden = [
+        "sharper limsup bound P_N(tau_N>t)->p_1=2/3",
+        "limsup bound P_N(tau_N>t)->p_1=2/3",
+    ]
+    for bad in forbidden:
+        if bad in claim:
+            errs.append(f"single-seed claim expresses convergence to 2/3: {bad!r}")
+    if rec.get("limsup_bound_is_upper_bound_only") is not True:
+        errs.append("single-seed growing horizon must flag limsup bound as upper bound only")
+    if rec.get("limsup_bound_convergence_claimed") is not False:
+        errs.append("single-seed growing horizon must not claim convergence")
+    if rec.get("universal_convergence_to_2_over_3") is not False:
+        errs.append("single-seed growing horizon must reject universal convergence to 2/3")
+    if rec.get("strict_L2_to_1_fails") is not True:
+        errs.append("single-seed growing horizon must assert strict (L2)->1 failure")
+    for key, phrases in [
+        ("limsup_bound_statement", [
+            "P_N(tau_N>t_N) <= P_inf(tau_inf>t_N)",
+            "limsup_N P_N(tau_N>t_N) <= 2/3",
+            "upper bound, NOT convergence to 2/3",
+        ]),
+        ("zero_limit_scaling_counterexample", ["t_N=4^N", "(2^N-1)/4^N", "-> 0"]),
+        ("diagonal_limit_statement", [
+            "specially chosen diagonal sequence",
+            "not universal convergence",
+        ]),
+    ]:
+        val = str(rec.get(key, ""))
+        for phrase in phrases:
+            if phrase not in val:
+                errs.append(f"single-seed growing horizon {key} missing phrase {phrase!r}")
+    for msg in validate_markov_scaling_witness(rec.get("markov_t_N_4_pow_N_witness")):
+        errs.append(f"single-seed growing horizon {msg}")
     return errs
 
 
@@ -747,6 +899,21 @@ def check_persistence_definition_witnesses(errors: List[str],
     if not (p1_ind < 1):
         errors.append("single-seed limsup bound must be <1")
     n += 1
+    # Independent exact check of the t_N=4^N Markov witness for N=1..8.
+    prev_bound: Optional[Fraction] = None
+    for N in range(1, 9):
+        E_tau = finite_linear_solve(lam, N, events=False)
+        if E_tau != Fraction(2 ** N - 1):
+            errors.append(f"independent E_tau mismatch for t_N=4^N witness N={N}")
+        bound = E_tau / Fraction(4 ** N)
+        if bound != Fraction(2 ** N - 1, 4 ** N):
+            errors.append(f"independent Markov bound mismatch N={N}")
+        if bound > Fraction(1, 2 ** N):
+            errors.append(f"independent Markov bound exceeds 2^-N N={N}")
+        if prev_bound is not None and not (bound < prev_bound):
+            errors.append(f"independent Markov bound not decreasing N={N}")
+        prev_bound = bound
+        n += 2
 
     # L3: interval infinite survival and death-only continuous-time window decay.
     if interval_survival_p1_independent(lam) != Fraction(2, 3):
@@ -760,14 +927,28 @@ def check_persistence_definition_witnesses(errors: List[str],
         prev = val
         n += 1
 
-    # L4: death-only fixed-site active probability at t=log m is exactly 1/m -> 0.
+    # L4a: death-only fixed-site active probability at t=log m is 1/m -> 0,
+    # so limsup_t P(active at t)=0 and positive asymptotic marginal fails.
     prev = Fraction(1)
     for m in range(2, 9):
         val = Fraction(1, m)
         if not (0 < val < prev):
-            errors.append(f"L4 site active probability not decaying m={m}")
+            errors.append(f"L4a site marginal not decaying m={m}")
         prev = val
         n += 1
+    # L4b: each fixed site has finite death time D_i with
+    # P(D_i>log m)=1/m -> 0, so P(D_i=infinity)=0.  The active-time set is
+    # [0,D_i), hence the site is active only finitely often and
+    # P(active at infinitely many times) <= P(D_i=infinity)=0, not 1.
+    tails = [Fraction(1, m) for m in range(2, 9)]
+    if not all(tails[i + 1] < tails[i] for i in range(len(tails) - 1)):
+        errors.append("L4b finite death-time tails not decreasing")
+    if not (tails[-1] < Fraction(1, 4)):
+        errors.append("L4b finite death-time tail not tending to 0")
+    p_infinitely_often = Fraction(0)  # upper bound from P(D_i=infinity)=0
+    if not (0 <= p_infinitely_often <= 0 < 1):
+        errors.append("L4b infinite-often probability must equal 0, not 1")
+    n += 3
 
     # L5: noncommutation values p=2/3>0 and reverse limit 0.
     if not (p1_ind > 0):
@@ -787,7 +968,11 @@ def check_persistence_definition_witnesses(errors: List[str],
         defs = {}
     for msg in validate_persistence_definitions(defs):
         errors.append(f"stored definitions: {msg}")
-    n += 1
+    if "L4" in defs:
+        errors.append("stored definitions use unqualified L4 label")
+    if "L4a" not in defs or "L4b" not in defs:
+        errors.append("stored definitions missing L4a or L4b")
+    n += 2
 
     # Stored L0
     l0 = w.get("L0", {})
@@ -898,18 +1083,48 @@ def check_persistence_definition_witnesses(errors: List[str],
         n += 1
     n += 1
 
-    # Stored L4
-    l4 = w.get("L4", {}).get("death_only_fixed_site", {})
-    if l4.get("P_site_active_at_log2") != "1/2":
-        errors.append("stored L4 death-only site active at log2 must be 1/2")
-    for mstr, val in l4.get("P_site_active_at_log_m_by_m", {}).items():
+    # Stored L4a (positive asymptotic marginal)
+    l4a_wrap = w.get("L4a", {})
+    l4a = l4a_wrap.get("death_only_fixed_site", {})
+    if l4a.get("P_site_active_at_log2") != "1/2":
+        errors.append("stored L4a death-only site active at log2 must be 1/2")
+    for mstr, val in l4a.get("P_site_active_at_log_m_by_m", {}).items():
         if val != str(Fraction(1, int(mstr))):
-            errors.append(f"stored L4 site active probability mismatch m={mstr}")
+            errors.append(f"stored L4a site active probability mismatch m={mstr}")
         n += 1
-    if l4.get("limit_t_to_inf") != "0":
-        errors.append("stored L4 limit must be 0")
-    if l4.get("local_persistence_holds") is not False:
-        errors.append("stored L4 local persistence flag must be false")
+    if l4a.get("limsup_t_to_inf_P_active_marginal") != "0":
+        errors.append("stored L4a limsup marginal must be 0")
+    if l4a.get("limit_t_to_inf_P_active_marginal") != "0":
+        errors.append("stored L4a limit marginal must be 0")
+    if l4a.get("positive_asymptotic_marginal_holds") is not False:
+        errors.append("stored L4a positive asymptotic marginal flag must be false")
+    if l4a.get("L4a_satisfied") is not False:
+        errors.append("stored L4a satisfied flag must be false")
+    if "inequivalent" not in str(l4a_wrap.get("inequivalence_note", "")):
+        errors.append("stored L4a must state L4a/L4b inequivalence")
+    n += 5
+    # Stored L4b (pathwise local survival)
+    l4b_wrap = w.get("L4b", {})
+    l4b = l4b_wrap.get("death_only_fixed_site", {})
+    if l4b.get("site_death_time_D_i") != "D_i ~ Exp(1), finite a.s.":
+        errors.append("stored L4b death time must be D_i ~ Exp(1) finite a.s.")
+    if l4b.get("reactivates") is not False:
+        errors.append("stored L4b site must not reactivate")
+    if l4b.get("P_active_at_infinitely_many_times") != "0":
+        errors.append("stored L4b infinitely-often probability must be 0")
+    if l4b.get("P_active_at_infinitely_many_times_eq_1") is not False:
+        errors.append("stored L4b infinitely-often-equals-1 flag must be false")
+    if l4b.get("pathwise_local_survival_holds") is not False:
+        errors.append("stored L4b pathwise local survival flag must be false")
+    if l4b.get("L4b_satisfied") is not False:
+        errors.append("stored L4b satisfied flag must be false")
+    if "finitely often" not in str(l4b.get("note", "")):
+        errors.append("stored L4b note must state site is active finitely often")
+    if "neither L4a nor L4b implies the other" not in str(l4b_wrap.get("inequivalence_note", "")):
+        errors.append("stored L4b must state neither notion implies the other")
+    n += 7
+    if "L4" in w:
+        errors.append("stored persistence_definition_witnesses has unqualified L4 key")
     n += 1
 
     # Stored L5 and consistency with noncommutation block
@@ -929,6 +1144,70 @@ def check_persistence_definition_witnesses(errors: List[str],
         errors.append("noncommutation reverse limit disagrees with L5 witness")
     n += 4
     return n
+
+
+def validate_l4_local_persistence_witnesses(w: Dict[str, object]) -> List[str]:
+    """Validate separate L4a (marginal) and L4b (pathwise) witness records.
+
+    Rejects any conflation: an unqualified L4 label, a single record used for
+    both notions, a finite-time positive marginal treated as an asymptotic
+    positive marginal, or global survival/a positive marginal treated as
+    pathwise activity at infinitely many times.
+    """
+    errs: List[str] = []
+    if "L4" in w:
+        errs.append("unqualified L4 label present; L4a and L4b must be separate")
+    l4a_wrap = w.get("L4a")
+    l4b_wrap = w.get("L4b")
+    if not isinstance(l4a_wrap, dict) or not isinstance(l4b_wrap, dict):
+        errs.append("L4a and L4b witness records must both be present")
+        return errs
+    if l4a_wrap is l4b_wrap:
+        errs.append("L4a and L4b conflated into the same record")
+    if "positive asymptotic marginal" not in str(l4a_wrap.get("definition", "")):
+        errs.append("L4a definition must state positive asymptotic marginal")
+    if "pathwise local survival" not in str(l4b_wrap.get("definition", "")):
+        errs.append("L4b definition must state pathwise local survival")
+    l4a = l4a_wrap.get("death_only_fixed_site", {})
+    if not isinstance(l4a, dict):
+        errs.append("L4a death-only witness missing")
+        l4a = {}
+    if l4a.get("P_site_active_at_log2") != "1/2":
+        errs.append("L4a death-only site active at log2 must be 1/2")
+    for mstr, val in l4a.get("P_site_active_at_log_m_by_m", {}).items():
+        if val != str(Fraction(1, int(mstr))):
+            errs.append(f"L4a site active probability mismatch m={mstr}")
+    if l4a.get("limsup_t_to_inf_P_active_marginal") != "0":
+        errs.append("L4a limsup marginal must be 0")
+    if l4a.get("limit_t_to_inf_P_active_marginal") != "0":
+        errs.append("L4a limit marginal must be 0")
+    if l4a.get("positive_asymptotic_marginal_holds") is not False:
+        errs.append("L4a positive asymptotic marginal flag must be false")
+    if l4a.get("L4a_satisfied") is not False:
+        errs.append("L4a satisfied flag must be false")
+    if "inequivalent" not in str(l4a_wrap.get("inequivalence_note", "")):
+        errs.append("L4a must state L4a/L4b inequivalence")
+    l4b = l4b_wrap.get("death_only_fixed_site", {})
+    if not isinstance(l4b, dict):
+        errs.append("L4b death-only witness missing")
+        l4b = {}
+    if l4b.get("site_death_time_D_i") != "D_i ~ Exp(1), finite a.s.":
+        errs.append("L4b death time must be D_i ~ Exp(1) finite a.s.")
+    if l4b.get("reactivates") is not False:
+        errs.append("L4b site must not reactivate")
+    if l4b.get("P_active_at_infinitely_many_times") != "0":
+        errs.append("L4b infinitely-often probability must be 0")
+    if l4b.get("P_active_at_infinitely_many_times_eq_1") is not False:
+        errs.append("L4b infinitely-often-equals-1 flag must be false")
+    if l4b.get("pathwise_local_survival_holds") is not False:
+        errs.append("L4b pathwise local survival flag must be false")
+    if l4b.get("L4b_satisfied") is not False:
+        errs.append("L4b satisfied flag must be false")
+    if "finitely often" not in str(l4b.get("note", "")):
+        errs.append("L4b note must state site is active finitely often")
+    if "neither L4a nor L4b implies the other" not in str(l4b_wrap.get("inequivalence_note", "")):
+        errs.append("L4b must state neither notion implies the other")
+    return errs
 
 
 def validate_death_only_record(record: Dict[str, object]) -> List[str]:
@@ -1108,6 +1387,56 @@ def run_tamper_probes(errors: List[str]) -> int:
     probes.append(("wrong_L2_positive_limit_definition",
                    len(validate_persistence_definitions(defs)) > 0))
 
+    # 19. blocker-1 probe: limsup bound 2/3 stated as convergence to 2/3.
+    tampered7 = dict(ss)
+    tampered7["limsup_bound_is_upper_bound_only"] = False
+    tampered7["limsup_bound_convergence_claimed"] = True
+    tampered7["universal_convergence_to_2_over_3"] = True
+    probes.append(("wrong_limsup_upper_bound_as_convergence",
+                   len(validate_l2_single_seed_refutation(tampered7)) > 0))
+
+    # 20. blocker-1 probe: t_N=4^N Markov witness limit changed from 0 to 2/3.
+    tampered8 = json.loads(json.dumps(ss))
+    tampered8["markov_t_N_4_pow_N_witness"]["limit"] = "2/3"
+    probes.append(("wrong_markov_4_pow_N_zero_limit",
+                   len(validate_l2_single_seed_refutation(tampered8)) > 0))
+
+    # 21. blocker-1 probe: old prose expressing convergence to 2/3.
+    old_claim = (
+        "Coupling to the infinite line gives the sharper limsup bound "
+        "P_N(tau_N>t)->p_1=2/3."
+    )
+    corr = dict(core.single_seed_growing_horizon_correction())
+    corr["claim"] = old_claim
+    probes.append(("wrong_single_seed_convergence_claim_text",
+                   len(validate_single_seed_growing_horizon_record(corr)) > 0))
+
+    # 22. blocker-2 probe: unqualified single L4 label (conflating notions).
+    defs_l4 = dict(core.PERSISTENCE_DEFINITIONS)
+    defs_l4["L4"] = defs_l4.pop("L4a") + " / " + defs_l4.pop("L4b")
+    probes.append(("wrong_unqualified_L4_conflation",
+                   len(validate_persistence_definitions(defs_l4)) > 0))
+
+    # 23. blocker-2 probe: L4b pathwise survival misstated as holding because
+    # the L4a marginal is positive / L3 global survival holds.
+    l4base = core.persistence_local_definition_witnesses()
+    tampered_l4b = json.loads(json.dumps(l4base))
+    tampered_l4b["L4b"]["death_only_fixed_site"]["pathwise_local_survival_holds"] = True
+    tampered_l4b["L4b"]["death_only_fixed_site"]["L4b_satisfied"] = True
+    tampered_l4b["L4b"]["death_only_fixed_site"]["P_active_at_infinitely_many_times"] = "1"
+    tampered_l4b["L4b"]["death_only_fixed_site"]["P_active_at_infinitely_many_times_eq_1"] = True
+    probes.append(("wrong_L4b_marginal_global_as_pathwise",
+                   len(validate_l4_local_persistence_witnesses(tampered_l4b)) > 0))
+
+    # 24. blocker-2 probe: L4a finite-time marginal 1/2 at log2 misstated as a
+    # positive asymptotic marginal.
+    tampered_l4a = json.loads(json.dumps(l4base))
+    tampered_l4a["L4a"]["death_only_fixed_site"]["positive_asymptotic_marginal_holds"] = True
+    tampered_l4a["L4a"]["death_only_fixed_site"]["L4a_satisfied"] = True
+    tampered_l4a["L4a"]["death_only_fixed_site"]["limsup_t_to_inf_P_active_marginal"] = "1/2"
+    probes.append(("wrong_L4a_finite_time_marginal_as_asymptotic",
+                   len(validate_l4_local_persistence_witnesses(tampered_l4a)) > 0))
+
     caught = sum(1 for _, detected in probes if detected)
     if caught != len(probes):
         errors.append(f"tamper probes not all caught: {caught}/{len(probes)}")
@@ -1186,6 +1515,9 @@ def main() -> int:
             if row["ct_mean_return_time_to0"] != str(Fraction(1) / (ct_pi0 * epsr)):
                 errors.append(f"stored two-state CT return mismatch eps={epsr}")
         ss = r["noncommutation"]["single_seed_growing_horizon"]
+        for msg in validate_single_seed_growing_horizon_record(ss):
+            errors.append(f"stored single-seed growing horizon: {msg}")
+        total += 1
         for cap, val in ss["first_event_death_probability_by_capacity"].items():
             expected = "1" if cap == "1" else "1/5"
             if val != expected:

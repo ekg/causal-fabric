@@ -651,6 +651,145 @@
       "interpretation": "log2(4/3) < 1 bit (time-indexed) < 2 bits (consistent state feedback)"
     }
   },
+  "fixed_horizon_early_termination_ladder4": {
+    "L": 4,
+    "completion_mass": {
+      "P_UE": "1/8",
+      "P_UH": "1",
+      "P_US": "1/8"
+    },
+    "convention": "Fixed-length-4 history set with early termination: P^raw_UE and P^raw_US are raw branch-product weights (subprobability, completion mass < 1); P_UH is normalized; P^cond = P^raw/Z is the completion-conditioned normalized fixed-horizon law.",
+    "early_terminated_branch_words": [
+      [
+        "bad_0_1"
+      ],
+      [
+        "good_0",
+        "bad_1_1"
+      ],
+      [
+        "good_0",
+        "good_1",
+        "bad_2_1"
+      ]
+    ],
+    "early_termination_mass_defect": {
+      "P_UE": "7/8",
+      "P_UH": "0",
+      "P_US": "7/8"
+    },
+    "fixed_length": 4,
+    "goal_word": [
+      "good_0",
+      "good_1",
+      "good_2",
+      "good_3"
+    ],
+    "goal_word_count": 1,
+    "is_probability_law": {
+      "P_UE": false,
+      "P_UH": true,
+      "P_US": false
+    },
+    "k": 2,
+    "legal_word_count": 2,
+    "non_goal_length4_words": [
+      [
+        "good_0",
+        "good_1",
+        "good_2",
+        "bad_3_1"
+      ]
+    ],
+    "normalized_forcing_KL_is_log2": "2",
+    "normalized_goal_conditional_law": {
+      "P_UE": {
+        "good_0 good_1 good_2 good_3": "1"
+      },
+      "P_UH": {
+        "good_0 good_1 good_2 good_3": "1"
+      },
+      "P_US": {
+        "good_0 good_1 good_2 good_3": "1"
+      }
+    },
+    "normalized_goal_probability": {
+      "P_UE": "1/2",
+      "P_UH": "1/2",
+      "P_US": "1/2"
+    },
+    "normalized_law": {
+      "P_UE": {
+        "good_0 good_1 good_2 bad_3_1": "1/2",
+        "good_0 good_1 good_2 good_3": "1/2"
+      },
+      "P_UH": {
+        "good_0 good_1 good_2 bad_3_1": "1/2",
+        "good_0 good_1 good_2 good_3": "1/2"
+      },
+      "P_US": {
+        "good_0 good_1 good_2 bad_3_1": "1/2",
+        "good_0 good_1 good_2 good_3": "1/2"
+      }
+    },
+    "raw_goal_conditional_law": {
+      "P_UE": {
+        "good_0 good_1 good_2 good_3": "1"
+      },
+      "P_UH": {
+        "good_0 good_1 good_2 good_3": "1"
+      },
+      "P_US": {
+        "good_0 good_1 good_2 good_3": "1"
+      }
+    },
+    "raw_goal_mass": {
+      "P_UE": "1/16",
+      "P_UH": "1/2",
+      "P_US": "1/16"
+    },
+    "statement": "Fixed-horizon raw branch products are not a probability law here: total raw UE=US=1/8 while P_UH is normalized (total 1); P^cond puts 1/2 on each length-4 word and mass 1 on the unique all-good word when conditioned on the goal; the terminal-history model remains the valid calculation with q=1/16 and forcing KL log2 16.",
+    "terminal_history_comparison": {
+      "completion_mass": {
+        "P_UE": "1",
+        "P_UH": "1",
+        "P_US": "1"
+      },
+      "forcing_KL_is_log2": "16",
+      "goal_conditional_law": {
+        "good_0 good_1 good_2 good_3": "1"
+      },
+      "goal_word": [
+        "good_0",
+        "good_1",
+        "good_2",
+        "good_3"
+      ],
+      "goal_word_count": 1,
+      "identical_goal_word_to_fixed_horizon": true,
+      "q": {
+        "P_UE": "1/16",
+        "P_UH": "1/5",
+        "P_US": "1/16"
+      },
+      "terminal_history_count": 5
+    },
+    "word_weights": {
+      "good_0 good_1 good_2 bad_3_1": {
+        "P_UE": "1/16",
+        "P_UH": "1/2",
+        "P_US": "1/16",
+        "goal": false
+      },
+      "good_0 good_1 good_2 good_3": {
+        "P_UE": "1/16",
+        "P_UH": "1/2",
+        "P_US": "1/16",
+        "goal": true
+      }
+    },
+    "world": "W_ladder_L4_k2"
+  },
   "schema": "spontaneous_organization_round3_E6_v1",
   "scope": {
     "exact_arithmetic": true,

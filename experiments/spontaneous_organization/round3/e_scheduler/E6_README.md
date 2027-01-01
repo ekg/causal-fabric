@@ -8,14 +8,16 @@ evolutionary-selection claim, and no novelty claim.*
 
 Artifacts in this directory:
 
-- `e6_core.py` — finite one-site-write event worlds, exact UE/US/UH laws,
-  exact rational KL certificates, state/history kernels, Doob `h`-transform,
-  and all world constructors.
+- `e6_core.py` — finite one-site-write event worlds, exact raw UE/US
+  branch-product weights, completion masses and UH laws, exact rational KL
+  certificates, state/history kernels, Doob `h`-transform, and all world
+  constructors.
 - `run_study.py` — computes and asserts all exact results; writes
   `data/e6_results.json`.
 - `check_e6.py` — independent recomputation of every reported value
-  (separate enumeration/KL recursion; writes no files).
-- `test_e6.py` — 12 pytest checks.
+  (separate enumeration/KL recursion; writes no files) plus seven tamper
+  probes on the fixed-horizon early-termination block.
+- `test_e6.py` — 15 pytest checks.
 - `data/e6_results.json` — single generated data artifact (exact integer and
   rational-string leaves; only `*_bits_approx` fields are display floats).
 - `E6_MANIFEST.json` — hashes, commands, note word count.
@@ -32,8 +34,11 @@ Artifacts in this directory:
    implementability of history/trace-uniform laws, and attribution of apparent
    organization to external selection versus accumulated internal control.
 2. **Alternatives and assumptions.** An observed goal probability or selection
-   cost can reflect (i) which uniform reference law is used — enabled events
-   (UE), enabled sites (US), or complete legal histories (UH); (ii) an external
+   cost can reflect (i) which uniform reference weighting is used — raw
+   enabled-event (UE) or enabled-site (US) branch products (probability laws
+   on terminal histories, subprobability completion masses on early-terminating
+   fixed-horizon sets, or completion-conditioned `P^cond = P^raw/Z`), or
+   complete legal histories (UH); (ii) an external
    history-dependent selector using distinctions not stored in the world;
    (iii) a state-feedback ("consistent") scheduler reading only current
    internal state, including accumulated structure; (iv) an internal token
@@ -54,15 +59,18 @@ Artifacts in this directory:
    state-feedback bound applies to absorbing endpoint reachability but not to
    the fixed-horizon path goal of `W_raw` without internal memory; `P_UH` is
    not a consistent state-feedback kernel on a state revisited across depths;
-   and one `set t:=L` event supplies the same control capacity as `L` unit
-   charge events with identical selection KL, so build-event counts are
-   rule-relative. Failure would be treating a uniform law, selection KL, or
-   build-event count as an intrinsic scalar attribution, or silently importing
-   an external clock/selector as "internal".
-4. **Avoiding count/checklist progress.** The 397 independent checks, 12 tests
-   and JSON leaves are verification scaffolding, not progress measures. The
-   content is the exact class separation and the boundary/counterexample
-   structure above.
+   on a fixed-horizon truncation with early termination the raw UE/US products
+   are only subprobability weights (`W_ladder(4,2)` horizon 4: completion
+   mass `1/8`, not a probability law) and need completion conditioning or the
+   terminal-history convention; and one `set t:=L` event supplies the same
+   control capacity as `L` unit charge events with identical selection KL, so
+   build-event counts are rule-relative. Failure would be treating a uniform
+   law, selection KL, or build-event count as an intrinsic scalar attribution,
+   or silently importing an external clock/selector as "internal".
+4. **Avoiding count/checklist progress.** The 466 independent checks, 15 tests,
+   7 tamper probes and JSON leaves are verification scaffolding, not progress
+   measures. The content is the exact class separation and the
+   boundary/counterexample structure above.
 5. **Unresolved and redirection.** Infinite-horizon/per-step control cost,
    continuous or nonlinear internal resources, arbitrary memory-minimization
    (Myhill–Nerode style) for path goals, endogenous budgets that are maintained
@@ -80,19 +88,43 @@ states `X` (tuples of site values), actions `A`, and for each state
 word `h = a_1…a_t`. We use either all legal words of fixed length `L`, or all
 maximal terminal histories.
 
-For a finite history set `H` with goal subset `Γ ⊆ H` (endpoint-defined or
-path-defined, always declared):
+For a declared finite history set `H` with goal subset `Γ ⊆ H` (endpoint-defined
+or path-defined, always declared), define the raw branch-product weights
 
 ```
-P_UE(h) = ∏_t 1/|En(x_{t-1})|,                    (uniform enabled events)
-P_US(h) = ∏_t 1/(S(x_{t-1})·|En_{site(a_t)}(x_{t-1})|),  (uniform enabled sites)
+P^raw_UE(h) = ∏_t 1/|En(x_{t-1})|,                    (uniform enabled events)
+P^raw_US(h) = ∏_t 1/(S(x_{t-1})·|En_{site(a_t)}(x_{t-1})|),  (uniform enabled sites)
 P_UH(h) = 1/|H|.                                  (uniform histories)
 ```
 
-`P_UE` and `P_US` are local state-feedback kernels (`S(x)` is the number of
-sites with at least one enabled event at `x`); `P_UH` is a global counting law,
-which may depend on remaining depth or completion counts not present in the
-state.
+`P^raw_UE` and `P^raw_US` are defined as raw branch-product weights on any
+declared finite history set `H`. They are probability laws only when their
+total mass is 1 — in particular when `H` is the maximal terminal history set of
+an absorbing/terminating world (every branch terminates), or a fixed-length
+set with no early termination. For a fixed-length history set `H` that
+truncates branches which terminated earlier, the raw totals are subprobability
+completion masses
+
+```
+Z_UE = Σ_{h∈H} P^raw_UE(h) ≤ 1,    Z_US = Σ_{h∈H} P^raw_US(h) ≤ 1,
+```
+
+while `P_UH = 1/|H|` is normalized on any nonempty finite `H`. When a
+normalized fixed-horizon law is needed, use the completion-conditioned law
+`P^cond = P^raw / Z`; every calculation below declares whether it uses raw
+subprobability weights, the completion-conditioned law `P^cond`, or the
+maximal terminal-history law. In code and `data/e6_results.json` the keys
+`P_UE` and `P_US` hold these raw weights; `raw_weight_dicts` reports the
+completion masses `Z` and `law_dicts(records, normalize=True)` (=
+`normalized_law_dicts`) returns `P^cond`.
+
+`P^raw_UE` and `P^raw_US` are local state-feedback kernels (`S(x)` is the
+number of sites with at least one enabled event at `x`): on the maximal
+terminal histories, and on any fixed-length set without early termination,
+they define probability laws, while fixed-horizon truncations with early
+termination define subprobability laws unless normalized by the completion
+mass `Z`. `P_UH` is a global counting law, which may depend on remaining depth
+or completion counts not present in the state.
 
 **Scheduler classes.**
 
@@ -109,9 +141,12 @@ state.
   whose kernel differs from the UE baseline consumes one token; tokens start at
   `t0` and are created only by declared charge events/rules.
 
-A kernel induces a law `P_π(h) = ∏_t π(a_t | h_{<t})`. The **selection cost**
-relative to a declared baseline `P0` is `D_KL(P_π || P0)` in bits. For rational
-laws this is certified exactly as `(1/D) log2 R` (see §5).
+A kernel on a declared history set induces weights `P_π(h) = ∏_t π(a_t |
+h_{<t})`; these are probability laws on the maximal terminal-history set (or a
+fixed-length set without early termination) and subprobability weights
+otherwise. The **selection cost** relative to a declared normalized baseline
+`P0` is `D_KL(P_π || P0)` in bits. For rational laws this is certified exactly
+as `(1/D) log2 R` (see §5).
 
 ## 2. Exact lower bound used throughout
 
@@ -128,13 +163,21 @@ with equality iff `P = P0(.|Γ)`. For general `p = P(Γ)`:
 
 *Proof.* Substitute `P(h) = P0(h)/q · P(h)/P0_Γ(h)` on `Γ`; group logarithms.
 The general form is the binary chain rule (Polyanskiy–Wu, Theorem 2.13 p. 28,
-Corollary 2.17 p. 31; recorded in E4). `P0` may be `P_UE`, `P_US`, or `P_UH`.
-Every use below is checked by exact rational certificate. QED.
+Corollary 2.17 p. 31; recorded in E4). `P0` may be `P_UE`, `P_US`, or `P_UH`
+on a declared history set where it is a probability law (maximal terminal
+histories, or a fixed-length set without early termination); on an
+early-terminating fixed-horizon set the completion-conditioned law `P^cond` is
+used instead. Every use below is checked by exact rational certificate. QED.
 
 ## 3. Exact models and results
 
 All values below are exact rationals; `log2` values are written as `log2(c)`.
-Full word weights and certificates are in `data/e6_results.json`.
+Full word weights and certificates are in `data/e6_results.json`. Unless stated
+otherwise, the fixed-horizon worlds in §3.1–§3.2 (`W_tri`, `W_site`, `W_raw`,
+`W_flag`, `W_depth`, `W_flag_build`) have no early termination, so their raw
+`P^raw_UE`/`P^raw_US` totals equal 1 and those weights are probability laws;
+§3.3 states the ladder's terminal-history convention and the horizon-4
+early-termination boundary.
 
 ### 3.1 Baseline separation (`W_tri`, `W_site`)
 
@@ -180,9 +223,9 @@ scheduling.
 ### 3.2 External history vs internal accumulated structure
 
 `W_raw`: one site, one state, two self-loop events `a,b`, fixed horizon 2,
-goal = word contains at least one `a`. All three uniform laws coincide:
-each of the four words has probability 1/4; `q = 3/4`; lower bound
-`log2(4/3)`.
+goal = word contains at least one `a`. All three uniform laws coincide (no
+early termination; raw totals 1): each of the four words has probability 1/4;
+`q = 3/4`; lower bound `log2(4/3)`.
 
 | policy class | min selection KL forcing `Γ` | attained by |
 |---|---:|---|
@@ -220,8 +263,9 @@ binary distinction separating states `1` and `2`; a fixed-width label for the
 five states uses `ceil(log2 5) = 3` bits, and labeling the three decision
 states uses `ceil(log2 3) = 2` bits. The one-bit reading counts only the
 first-event memory distinction, not the separate initial decision phase. Fixed
-horizon 2. Legal words and the `P_UE` word law are the same four equiprobable
-words as `W_raw` up to label isomorphism, and `q = 3/4`. The state-feedback
+horizon 2. Legal words and the `P_UE` (= `P^raw_UE`, raw total 1) word law are
+the same four equiprobable words as `W_raw` up to label isomorphism, and
+`q = 3/4`. The state-feedback
 Doob policy (state 0: `a1=2/3,b1=1/3`; state 1 (`a1` seen): `a2=b2=1/2`;
 state 2 (`b1` seen): `rescue=1,fail=0`) forces the goal with KL exactly
 `log2(4/3)` — the unrestricted lower bound. Its exact phase decomposition is:
@@ -238,8 +282,8 @@ words `aa` (fail), `ab` (goal), `bc` (goal). `q_UE = q_US = 3/4`,
 `P_UH` the conditional at state 0 is `(a:2/3,b:1/3)` at depth 0 but
 `(a:1/2,b:1/2)` at depth 1; under `P_UE` it is `(1/2,1/2)` at both. Hence
 `P_UH` is **not** a consistent state-feedback kernel (it needs depth/global
-completion counts), while `P_UE` and `P_US` are; a depth-indexed kernel can
-implement it.
+completion counts), while raw `P_UE` and `P_US` (mass 1 on this fixed-horizon
+set) are; a depth-indexed kernel can implement it.
 
 `W_flag_build`: prepend a forced `mark` event to the `W_flag` structure
 (one event, branch count 1); the executable has six states (state 0 before
@@ -250,8 +294,8 @@ memory costs one event (and one structural write) but zero selection bits; q
 and minimum KL alone do not record that cost.
 
 **Counterexample C2 (external selection is not identified by q or KL).**
-`W_raw` and `W_flag` have the same four-word uniform `P_UE` law and the same
-`q=3/4`; both have an unrestricted policy of cost `log2(4/3)`. In `W_raw` that
+`W_raw` and `W_flag` have the same four-word uniform `P_UE` law (raw mass 1)
+and the same `q=3/4`; both have an unrestricted policy of cost `log2(4/3)`. In `W_raw` that
 cost requires external history memory (or an external clock); in `W_flag` a
 consistent state-feedback kernel attains it. A scalar selection cost cannot
 tell whether control is external or accumulated; policy-class/state-refinement
@@ -267,7 +311,9 @@ and every `W_reuse(r)` verify this attainment.
 ### 3.3 Control-token capacity bound and rule-relative build count
 
 Let `M = max_{reachable x} |En(x)|`. For a policy `P` on finite histories with
-baseline `P_UE`, let `C(P) = E_P[# { t : π_t(·|h_{<t}) ≠ Uniform(En(x_{t-1})) }]`
+normalized baseline `P_UE` on the same declared history set `H` (e.g. the
+maximal terminal-history set, where the raw UE law has mass 1), let
+`C(P) = E_P[# { t : π_t(·|h_{<t}) ≠ Uniform(En(x_{t-1})) }]`
 be the expected number of non-baseline ("controlled") steps.
 
 **Proposition 1 (token capacity bound).** If `D_KL(P||P_UE)` is finite,
@@ -289,11 +335,32 @@ kernel on `k` outcomes has `D_KL(π||U_k) ≤ log2 k ≤ log2 M`, with equality 
 point mass. QED.
 
 **Tightness (`W_ladder(L,k)`).** `L` stages; at stage `j` there are `k` enabled
-events: `good_j` advances, `k-1` poison events go to a fail sink. Unique goal
-word `good_0…good_{L-1}`, `q = k^{-L}`, `M=k`. Forcing requires `C=L` controlled
+events: `good_j` advances, `k-1` poison events go to a fail sink. On the
+maximal terminal-history set of this absorbing world (where `P^raw_UE` and
+`P^raw_US` are probability laws, total mass 1) there is a unique goal word
+`good_0…good_{L-1}`, `q = k^{-L}`, `M=k`. Forcing requires `C=L` controlled
 steps, and `L log2 k = log2(1/q)`, so the bound is exact. Exact instances:
 `L=4,k=2`: `q=1/16`, `M=2`, `C=4`, `D=log2 16=4` bits;
 `L=3,k=3`: `q=1/27`, `M=3`, `C=3`, `D=log2 27`.
+
+**Boundary (fixed-horizon truncation, `W_ladder(4,2)` horizon 4).** On the
+fixed-length-4 history set there are two legal words: the unique all-good word
+`good_0 good_1 good_2 good_3` (goal) and `good_0 good_1 good_2 bad_3_1` (stage-3
+poison terminating at length 4); poison at stages 0, 1, 2 terminates at lengths
+1, 2, 3 and is absent from the length-4 set. The raw weights are
+`P^raw_UE = P^raw_US = 1/16` per length-4 word, so the raw totals are the
+subprobability completion masses `Z_UE = Z_US = 1/8` (early-termination defect
+`7/8` each), not a probability law; `P_UH = 1/2` per word is normalized (total
+mass 1). The completion-conditioned law `P^cond = P^raw/Z` gives `1/2` per
+length-4 word (`q^cond = 1/2`), and conditioned on the goal it puts mass 1 on
+the unique all-good word (`P^raw(.|Γ)` is the same point mass), with forcing KL
+`log2 2 = 1` bit. The terminal-history model remains the valid calculation for
+the token-bound tightness instance: five terminal histories, raw totals 1,
+`q = 1/16`, forcing KL `log2 16 = 4` bits. The
+`fixed_horizon_early_termination_ladder4` data block records the raw masses,
+`P^cond`, `P_UH`, and the terminal-history comparison; treating raw
+fixed-horizon branch products as a probability law is the error this boundary
+excludes.
 
 **Counterexample C3 (build-event count is rule-relative).** `W_charge(L=4,k=2)`
 prepends a forced charge prefix to the same ladder. In `inc` mode `charge`
@@ -358,7 +425,13 @@ projection/ablation `κ`, report at least:
   consistent state-feedback kernel, a depth/global-counting external kernel, or
   needs external history memory;
 - **resource model**: whether control is consumed per step (tokens), supplied
-  initially (external resource), or stored in reusable structure/rule support.
+  initially (external resource), or stored in reusable structure/rule support;
+- **history-set convention**: maximal terminal histories (raw `P^raw_UE`,
+  `P^raw_US` are probability laws), a fixed-length set with no early
+  termination (mass 1), or a fixed-horizon truncation with early termination
+  (raw completion masses `Z_UE, Z_US ≤ 1`, normalized `P^cond = P^raw/Z`, or
+  normalized `P_UH`); the convention must be declared with every quoted `q`
+  or KL value.
 
 The exact models show each component can vary independently:
 
@@ -390,6 +463,19 @@ so `KL(P||Q) = log2(c)` iff `R := Π (p_h/q_h)^{n_h} = c^D` exactly, and
 `KL(P||Q) ≥ log2(c)` iff `R ≥ c^D`. This is integer/rational arithmetic; no
 floating-point comparison is load-bearing. Every JSON float is a key ending in
 `_bits_approx` (21 display fields; checker enforces it).
+
+The independent checker additionally verifies the
+`fixed_horizon_early_termination_ladder4` block: raw completion masses
+`Z_UE = Z_US = 1/8`, `Z_UH = 1`; reported completion masses match raw
+word-weight sums; `P^cond = P^raw/Z` and goal-conditional point mass `1`;
+normalized forcing KL `log2 2`; and the terminal-history comparison (`5`
+histories, `q = 1/16`, forcing KL `log2 16`). It also runs seven tamper probes
+(two wrong raw completion masses, raw subprobability weights substituted for a
+normalized law, raw UE claimed as a probability law, wrong normalized goal
+probability, wrong terminal `q`, wrong terminal KL) that must all be rejected
+by the block validator. Current status: `check_e6.py` = 466 checks, 0
+failures, 21 documented floats, 7/7 tamper probes rejected; `test_e6.py` = 15
+passed.
 
 Commands from this directory:
 
@@ -460,11 +546,19 @@ standard result.
 - All worlds are tiny constructed finite instruments with supplied rule tables
   and topology; no claim of spontaneous formation, universal emergence, or
   natural selection is made.
-- UE/US are local online laws; UH is a global counting law. Fixed-horizon path
-  goals are used for the external-vs-internal memory example; for absorbing
-  endpoint reachability the state-feedback Doob policy attains the bound, so
-  the gap is goal-class relative. General fixed-horizon/path-goal memory
-  minimization is not solved.
+- UE/US are raw local online branch weights: probability laws on maximal
+  terminal-history sets and on fixed-horizon sets without early termination,
+  and subprobability laws with completion mass `Z ≤ 1` on fixed-horizon
+  truncations with early termination (normalize by `Z` to get `P^cond`, or
+  use the normalized `P_UH`); UH is always a normalized global counting law.
+  Fixed-horizon
+  path goals are used for the external-vs-internal memory example; for
+  absorbing endpoint reachability the state-feedback Doob policy attains the
+  bound, so the gap is goal-class relative. The `W_ladder(4,2)` horizon-4
+  truncation has raw UE/US completion mass `1/8` (`7/8` early termination) and
+  is not a probability law; the terminal-history model (`q = 1/16`, KL
+  `log2 16`) remains the load-bearing ladder calculation. General
+  fixed-horizon/path-goal memory minimization is not solved.
 - The token bound is about expected controlled steps; it assumes a declared
   token-consumption model. It does not claim a representation-invariant
   build-event count; `W_charge` is the explicit counterexample.

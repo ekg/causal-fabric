@@ -5,6 +5,7 @@ from __future__ import annotations
 from fractions import Fraction
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -18,6 +19,7 @@ from e6_core import (
     conditional_law,
     doob_kernel,
     doob_state_kl_contributions,
+    fixed_horizon_law_summary,
     fstr,
     goal_law,
     histories,
@@ -32,7 +34,9 @@ from e6_core import (
     make_w_reuse,
     make_w_site,
     make_w_tri,
+    normalized_law_dicts,
     policy_goal_law,
+    raw_weight_dicts,
     records_with_uniform,
     state_kernel,
     uniform_ue_kernel,
@@ -240,6 +244,110 @@ def test_reuse_credit_amortizes_with_r():
         assert Fraction(2 ** r) / Fraction(2) == Fraction(2 ** (r - 1))
 
 
+def test_fixed_horizon_early_termination_ladder4():
+    w = make_w_ladder(4, 2)
+    recs = records_with_uniform(histories(w, 4), w)
+    assert len(recs) == 2
+    goal_words = [r["word"] for r in recs if r["goal"]]
+    assert goal_words == [("good_0", "good_1", "good_2", "good_3")]
+    raw = raw_weight_dicts(recs)
+    assert raw["completion_mass"] == {
+        "P_UE": Fraction(1, 8),
+        "P_US": Fraction(1, 8),
+        "P_UH": Fraction(1),
+    }
+    assert raw["is_probability_law"] == {"P_UE": False, "P_US": False, "P_UH": True}
+    # law_dicts default returns raw subprobability weights without crashing
+    laws_raw = law_dicts(recs)
+    assert laws_raw == raw["weights"]
+    assert sum(laws_raw["P_UE"].values(), Fraction(0)) == Fraction(1, 8)
+    assert sum(laws_raw["P_US"].values(), Fraction(0)) == Fraction(1, 8)
+    # normalize=True returns completion-conditioned probability laws
+    laws_norm = law_dicts(recs, normalize=True)
+    assert laws_norm == normalized_law_dicts(recs)
+    for key in ("P_UE", "P_US", "P_UH"):
+        assert sum(laws_norm[key].values(), Fraction(0)) == 1
+        assert all(p == Fraction(1, 2) for p in laws_norm[key].values())
+    gm = {r["word"]: r["goal"] for r in recs}
+    assert goal_law(laws_norm["P_UE"], gm) == Fraction(1, 2)
+    cond = conditional_law(laws_norm["P_UE"], gm)
+    assert cond == {goal_words[0]: Fraction(1)}
+    assert kl_equal_log2(cond, laws_norm["P_UE"], Fraction(2))
+    summary = fixed_horizon_law_summary(w, 4)
+    assert summary["raw"]["completion_mass"]["P_UE"] == Fraction(1, 8)
+    assert summary["normalized_goal_mass"]["P_UE"] == Fraction(1, 2)
+    assert summary["normalized_goal_conditional"]["P_UE"] == {goal_words[0]: Fraction(1)}
+    # terminal-history model remains a probability law: q=1/16, KL log2 16
+    term = records_with_uniform(histories(w, None), w)
+    assert len(term) == 5
+    laws_t = law_dicts(term)
+    gm_t = {r["word"]: r["goal"] for r in term}
+    assert sum(laws_t["P_UE"].values(), Fraction(0)) == 1
+    assert goal_law(laws_t["P_UE"], gm_t) == Fraction(1, 16)
+    cond_t = conditional_law(laws_t["P_UE"], gm_t)
+    assert cond_t == {goal_words[0]: Fraction(1)}
+    assert kl_equal_log2(cond_t, laws_t["P_UE"], Fraction(16))
+    with open(os.path.join(HERE, "data", "e6_results.json"), encoding="utf-8") as f:
+        data = json.load(f)
+    block = data["fixed_horizon_early_termination_ladder4"]
+    assert block["completion_mass"] == {"P_UE": "1/8", "P_US": "1/8", "P_UH": "1"}
+    assert block["is_probability_law"] == {"P_UE": False, "P_US": False, "P_UH": True}
+    assert block["word_weights"]["good_0 good_1 good_2 good_3"]["P_UE"] == "1/16"
+    assert block["normalized_law"]["P_UE"]["good_0 good_1 good_2 good_3"] == "1/2"
+    assert block["normalized_goal_conditional_law"]["P_UE"] == {"good_0 good_1 good_2 good_3": "1"}
+    assert block["terminal_history_comparison"]["q"]["P_UE"] == "1/16"
+    assert block["terminal_history_comparison"]["forcing_KL_is_log2"] == "16"
+
+
+def test_law_dicts_subprobability_and_normalize():
+    recs = [
+        {"word": ("x",), "P_UE": Fraction(3, 16), "P_US": Fraction(1, 16), "P_UH": Fraction(1, 2)},
+        {"word": ("y",), "P_UE": Fraction(1, 16), "P_US": Fraction(1, 16), "P_UH": Fraction(1, 2)},
+    ]
+    raw = raw_weight_dicts(recs)
+    assert raw["completion_mass"] == {
+        "P_UE": Fraction(1, 4),
+        "P_US": Fraction(1, 8),
+        "P_UH": Fraction(1),
+    }
+    assert raw["is_probability_law"] == {"P_UE": False, "P_US": False, "P_UH": True}
+    assert law_dicts(recs) == raw["weights"]
+    norm = law_dicts(recs, normalize=True)
+    assert norm["P_UE"] == {("x",): Fraction(3, 4), ("y",): Fraction(1, 4)}
+    assert norm["P_US"] == {("x",): Fraction(1, 2), ("y",): Fraction(1, 2)}
+    assert normalized_law_dicts(recs) == norm
+    # mass > 1 is rejected
+    bad = [
+        {"word": ("x",), "P_UE": Fraction(3, 4), "P_US": Fraction(1, 2), "P_UH": Fraction(1, 2)},
+        {"word": ("y",), "P_UE": Fraction(3, 4), "P_US": Fraction(1, 2), "P_UH": Fraction(1, 2)},
+    ]
+    with pytest.raises(AssertionError):
+        raw_weight_dicts(bad)
+    with pytest.raises(AssertionError):
+        law_dicts(bad)
+    with pytest.raises(ValueError):
+        raw_weight_dicts([])
+
+
+def test_fixed_horizon_tamper_probes_rejected():
+    import check_e6
+
+    with open(os.path.join(HERE, "data", "e6_results.json"), encoding="utf-8") as f:
+        data = json.load(f)
+    block = data["fixed_horizon_early_termination_ladder4"]
+    assert check_e6.validate_fixed_horizon_block(block) == []
+    n_probes, n_rejected, not_rejected = check_e6.run_fixed_horizon_tamper_probes(block)
+    assert n_probes >= 5
+    assert n_rejected == n_probes
+    assert not_rejected == []
+    bad_mass = json.loads(json.dumps(block))
+    bad_mass["completion_mass"]["P_UE"] = "1"
+    assert check_e6.validate_fixed_horizon_block(bad_mass) != []
+    bad_law = json.loads(json.dumps(block))
+    bad_law["normalized_law"]["P_UE"] = {w: v["P_UE"] for w, v in bad_law["word_weights"].items()}
+    assert check_e6.validate_fixed_horizon_block(bad_law) != []
+
+
 def test_data_json_and_checker_pass():
     assert os.path.exists(os.path.join(HERE, "data", "e6_results.json"))
     with open(os.path.join(HERE, "data", "e6_results.json"), encoding="utf-8") as f:
@@ -253,6 +361,9 @@ def test_data_json_and_checker_pass():
     assert data["external_vs_internal"]["W_flag"]["state_count"] == 5
     assert data["external_vs_internal"]["W_flag_build"]["state_count"] == 6
     assert data["structure_reuse"]["worlds"]["5"]["net_credit_is_log2"] == "16"
+    fh = data["fixed_horizon_early_termination_ladder4"]
+    assert fh["completion_mass"] == {"P_UE": "1/8", "P_US": "1/8", "P_UH": "1"}
+    assert fh["terminal_history_comparison"]["q"]["P_UE"] == "1/16"
     proc = subprocess.run(
         [sys.executable, "check_e6.py"],
         cwd=HERE,
@@ -263,6 +374,9 @@ def test_data_json_and_checker_pass():
     )
     assert proc.returncode == 0, proc.stdout + proc.stderr
     assert "failures=0" in proc.stdout
+    m = re.search(r"tamper_probes=(\d+) tamper_rejected=(\d+)", proc.stdout)
+    assert m is not None, proc.stdout
+    assert m.group(1) == m.group(2) and int(m.group(1)) >= 5
 
 
 def test_no_undocumented_floats():

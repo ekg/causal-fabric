@@ -96,12 +96,25 @@ PERSISTENCE_DEFINITIONS = {
         "occupancy on Z), only continuous-time P(tau_inf=infinity)>0 (or =1) is "
         "defined, and event-indexed T_inf and P(T_inf>h) are undefined."
     ),
-    "L4": (
-        "local persistence in the limit: for a fixed site i, "
-        "limsup_{t->infinity} P_inf(i active at t)>0 (event-indexed analog when "
-        "an event index exists), or a nontrivial upper invariant law; failure "
-        "is lim_{t->infinity} P_inf(i active at t)=0 for every fixed site i even "
-        "when L3 holds globally."
+    "L4a": (
+        "positive asymptotic marginal (nontrivial upper invariant law): for a "
+        "fixed site i, limsup_{t->infinity} P_inf(i is active at t)>0 "
+        "(event-indexed analog limsup_{n->infinity} P_inf(i active at n)>0 "
+        "when an event index exists), and/or existence of a nontrivial upper "
+        "invariant law with positive site marginals; failure is "
+        "lim_{t->infinity} P_inf(i is active at t)=0 for every fixed site i even "
+        "when L3 holds globally. L4a and pathwise local survival (L4b) are "
+        "inequivalent: a positive limiting marginal p<1 need not make activity "
+        "at infinitely many times almost sure."
+    ),
+    "L4b": (
+        "pathwise local survival: for a fixed site i, P_inf(i is active at "
+        "infinitely many times (or infinitely many events when an event index "
+        "exists))=1; strong form: this holds for every site of a declared "
+        "accessible set. L4b and positive asymptotic marginal (L4a) are "
+        "inequivalent: activity at infinitely many times almost surely can "
+        "coexist with marginals tending to 0 under sparse random activity, so "
+        "neither L4a nor L4b implies the other in general."
     ),
     "L5": (
         "iterated-limit asymmetry: lim_{t->infinity} lim_{N->infinity} "
@@ -1047,6 +1060,123 @@ def death_only_site_active_probability_at_log(m: int) -> Fraction:
     return Fraction(1, m)
 
 
+def death_only_site_local_persistence_status() -> Dict[str, object]:
+    """Status of the two local-persistence notions for a fixed site.
+
+    Continuous-time only (the infinite death-only full-occupancy system has
+    q(x)=infinity and no event index).  For each fixed site i, D_i ~ Exp(1)
+    is finite a.s. and the site never reactivates: its active-time set is
+    exactly [0, D_i).  Therefore:
+
+    * (L4a) positive asymptotic marginal fails: P(i active at t)=e^{-t}->0,
+      so limsup_{t->infinity} P(i active at t)=0 (at t=log2 it is 1/2).
+    * (L4b) pathwise local survival fails: the site is active at only
+      finitely many times (indeed only on the finite interval [0,D_i)), so
+      P(i active at infinitely many times)=0, not 1.
+
+    Both notions fail simultaneously here, while L3 holds globally.  The
+    two notions are inequivalent in general and neither implies the other.
+    """
+    return {
+        "model": "death-only full occupancy on Z, each fixed site",
+        "event_indexed_analog_defined": False,
+        "site_death_time": "D_i ~ Exp(1), finite a.s.",
+        "reactivates": False,
+        "active_time_set": "[0, D_i) with D_i < infinity a.s.",
+        "P_site_active_at_t": "e^{-t}",
+        "P_site_active_at_log2": str(death_only_site_active_probability_at_log(2)),
+        "P_site_active_at_log_m_by_m": {
+            str(m): str(death_only_site_active_probability_at_log(m))
+            for m in range(2, 9)
+        },
+        "limsup_t_to_inf_P_active_marginal": "0",
+        "limit_t_to_inf_P_active_marginal": "0",
+        "L4a_positive_asymptotic_marginal_holds": False,
+        "L4a_satisfied": False,
+        "P_active_at_infinitely_many_times": "0",
+        "P_active_at_infinitely_many_times_eq_1": False,
+        "L4b_pathwise_local_survival_holds": False,
+        "L4b_satisfied": False,
+        "both_L4a_and_L4b_fail": True,
+    }
+
+
+def persistence_local_definition_witnesses() -> Dict[str, Dict[str, object]]:
+    """Executable L4a and L4b witness records for the death-only fixed site.
+
+    The two local-persistence notions are stated separately and neither is
+    used unqualified.  In this witness both fail: the marginal e^{-t}->0 so
+    L4a (positive asymptotic marginal) fails, and each fixed site is active
+    only on [0,D_i) with D_i<infinity a.s. and never reactivates, so it is
+    active only finitely often, P(active at infinitely many times)=0, and
+    L4b (pathwise local survival) fails.
+    """
+    site = death_only_site_local_persistence_status()
+    l4a_record = {
+        "model": (
+            "death-only full occupancy on Z, each fixed site "
+            "(continuous time only; no event index)"
+        ),
+        "P_site_active_at_t": site["P_site_active_at_t"],
+        "P_site_active_at_log2": site["P_site_active_at_log2"],
+        "P_site_active_at_log_m_by_m": site["P_site_active_at_log_m_by_m"],
+        "limsup_t_to_inf_P_active_marginal": site["limsup_t_to_inf_P_active_marginal"],
+        "limit_t_to_inf_P_active_marginal": site["limit_t_to_inf_P_active_marginal"],
+        "positive_asymptotic_marginal_holds": False,
+        "L4a_satisfied": False,
+        "note": (
+            "positive asymptotic marginal (L4a) fails: each fixed site has "
+            "P(active at t)=e^{-t}->0 (exact value 1/2 at t=log2 and 1/m at "
+            "t=log m), so limsup_t P(active at t)=0 even though L3 holds "
+            "globally; a finite-time positive marginal such as 1/2 at t=log2 "
+            "is not an asymptotic positive marginal"
+        ),
+    }
+    l4a = {
+        "definition": PERSISTENCE_DEFINITIONS["L4a"],
+        "death_only_fixed_site": l4a_record,
+        "inequivalence_note": (
+            "L4a (positive asymptotic marginal / nontrivial upper invariant "
+            "law) and L4b (pathwise local survival) are inequivalent in "
+            "general; a positive limiting marginal p<1 need not make "
+            "activity at infinitely many times almost sure. No unqualified "
+            "'local persistence' label is used."
+        ),
+    }
+    l4b_record = {
+        "model": (
+            "death-only full occupancy on Z, each fixed site "
+            "(continuous time only; no event index)"
+        ),
+        "site_death_time_D_i": site["site_death_time"],
+        "reactivates": site["reactivates"],
+        "active_time_set": site["active_time_set"],
+        "P_active_at_infinitely_many_times": site["P_active_at_infinitely_many_times"],
+        "P_active_at_infinitely_many_times_eq_1": site["P_active_at_infinitely_many_times_eq_1"],
+        "pathwise_local_survival_holds": site["L4b_pathwise_local_survival_holds"],
+        "L4b_satisfied": site["L4b_satisfied"],
+        "note": (
+            "pathwise local survival (L4b) fails: each fixed site is active "
+            "only until its finite death time D_i<infinity and never "
+            "reactivates, so it is active only finitely often (indeed only "
+            "on [0,D_i)), not infinitely often; P(active at infinitely many "
+            "times)=0, not 1. This holds simultaneously with the marginal "
+            "e^{-t}->0; both L4a and L4b fail in this witness"
+        ),
+    }
+    l4b = {
+        "definition": PERSISTENCE_DEFINITIONS["L4b"],
+        "death_only_fixed_site": l4b_record,
+        "inequivalence_note": (
+            "neither L4a nor L4b implies the other in general (a.s. "
+            "infinitely-often activity can have marginals tending to 0 under "
+            "sparse random activity); in this witness both fail. No "
+            "unqualified 'local persistence' label is used."
+        ),
+    }
+    return {"L4a": l4a, "L4b": l4b}
+
+
 def l2_death_only_full_occupancy_witness(m_values: Sequence[int]) -> Dict[str, object]:
     """Explicit rational (L2) realizing sequence for the death-only family.
 
@@ -1115,14 +1245,118 @@ def l2_death_only_full_occupancy_witness(m_values: Sequence[int]) -> Dict[str, o
     }
 
 
+def single_seed_markov_scaling_witness(
+    lam: Fraction = Fraction(2),
+    N_values: Sequence[int] = (1, 2, 3, 4, 5, 6, 7, 8),
+) -> Dict[str, object]:
+    """Exact Markov-inequality witness for the growing horizon t_N=4^N at lam=2.
+
+    The finite-capacity lifetime formula gives E_1^N[tau]=(lam^N-1)/(lam-1);
+    at lam=2 this is 2^N-1.  Taking t_N=4^N, Markov's inequality gives
+    P_N(tau_N>4^N) <= (2^N-1)/4^N -> 0 (and the bound is <= 2^{-N}).
+    Hence P_N(tau_N>t_N) does NOT converge to p_1=2/3 for every sequence
+    t_N->infinity: the limsup bound 2/3 is an upper bound only, and the
+    scaling can force the limit to 0.
+    """
+    lam = Fraction(lam)
+    if lam != 2:
+        raise ValueError("the exact t_N=4^N witness is stated for lam=2")
+    rows: List[Dict[str, object]] = []
+    bounds: List[Fraction] = []
+    for N in N_values:
+        N = int(N)
+        if N < 1:
+            raise ValueError("N >= 1")
+        E_tau = interval_expected_time_finite(lam, N)
+        t_N = 4 ** N
+        bound = E_tau / t_N
+        bounds.append(bound)
+        rows.append({
+            "N": N,
+            "t_N": str(t_N),
+            "E_tau_N": str(E_tau),
+            "markov_bound": str(bound),
+            "bound_le_2_to_minus_N": bound <= Fraction(1, 2 ** N),
+        })
+    decreasing = all(bounds[i + 1] < bounds[i] for i in range(len(bounds) - 1))
+    return {
+        "lam": "2",
+        "t_N_formula": "4^N",
+        "E_tau_N_formula": "2^N - 1",
+        "markov_inequality": (
+            "P_N(tau_N>4^N) <= E_1^N[tau_N]/4^N = (2^N-1)/4^N"
+        ),
+        "rows": rows,
+        "strictly_decreasing": decreasing,
+        "last_N": int(N_values[-1]) if N_values else None,
+        "last_markov_bound": str(bounds[-1]) if bounds else None,
+        "limit": "0",
+        "bound_le_2_to_minus_N_all": all(
+            row["bound_le_2_to_minus_N"] for row in rows
+        ),
+        "shows_not_universal_convergence_to_2_over_3": (
+            decreasing and bool(bounds) and bounds[-1] <= Fraction(1, 2 ** len(bounds))
+        ),
+    }
+
+
+SINGLE_SEED_GROWING_HORIZON_CLAIM = (
+    "From the single seed k=1, (L2) in either form "
+    "(P(T_N>h_N)->1 or P(tau_N>t_N)->1) is FALSE and strict (L2)->1 fails: "
+    "first-event death has probability 1/5 at lambda=2, giving "
+    "P_N(T>h)<=4/5 for all h>=1.  For any sequence t_N->infinity, "
+    "P_N(tau_N>t_N) <= P_inf(tau_inf>t_N) -> p_1=2/3, so "
+    "limsup_N P_N(tau_N>t_N) <= 2/3 (upper bound, NOT convergence to 2/3).  "
+    "Depending on scaling the limit can tend to 0: t_N=4^N gives by Markov "
+    "P_N(tau_N>4^N) <= (2^N-1)/4^N -> 0.  The positive-probability diagonal "
+    "limit 2/3 is an existence statement for a specially chosen diagonal "
+    "sequence (T_j large then N_j large), not universal convergence.  "
+    "Positive persistence is still exact: fixed-horizon limits equal "
+    "P_inf(tau>t)>0 for t>0, and the infinite-line survival probability is "
+    "P_inf(tau=inf)=2/3.  The diagonal result has limit p_1<1 and is NOT "
+    "(L2); the model does NOT realize (L2)->1 from a single seed."
+)
+
+
+def single_seed_growing_horizon_correction() -> Dict[str, object]:
+    """Structured corrected single-seed growing-horizon record (blocker 1)."""
+    return {
+        "claim": SINGLE_SEED_GROWING_HORIZON_CLAIM,
+        "limsup_bound_statement": (
+            "for any sequence t_N->infinity, P_N(tau_N>t_N) <= "
+            "P_inf(tau_inf>t_N) -> p_1=2/3, so limsup_N P_N(tau_N>t_N) <= "
+            "2/3 (upper bound, NOT convergence to 2/3)"
+        ),
+        "limsup_bound_is_upper_bound_only": True,
+        "limsup_bound_convergence_claimed": False,
+        "universal_convergence_to_2_over_3": False,
+        "zero_limit_scaling_counterexample": (
+            "t_N=4^N gives by Markov P_N(tau_N>4^N) <= (2^N-1)/4^N -> 0"
+        ),
+        "diagonal_limit_existence_only": True,
+        "diagonal_limit_statement": (
+            "the positive-probability diagonal limit 2/3 is an existence "
+            "statement for a specially chosen diagonal sequence (T_j large "
+            "then N_j large), not universal convergence"
+        ),
+        "strict_L2_to_1_fails": True,
+        "markov_t_N_4_pow_N_witness": single_seed_markov_scaling_witness(),
+    }
+
+
 def l2_single_seed_interval_refutation() -> Dict[str, object]:
     """Exact refutation of (L2) for the single-seed interval colony at lam=2.
 
     First-event boundary damage has probability 1/5 for every cap N>1 (and 1
     for N=1), so event-indexed P_N(T_N>h)<=4/5 for all h>=1.  Coupling the
-    cap-N process to the infinite line gives P_N(tau_N>t)<=P_inf(tau_inf>t)
-    and hence limsup_N P_N(tau_N>t_N)<=p1=2/3<1 for every t_N->infinity.  The
-    positive-probability diagonal limit p1 is NOT (L2).
+    cap-N process to the infinite line gives, for any sequence
+    t_N->infinity, P_N(tau_N>t_N) <= P_inf(tau_inf>t_N) -> p_1=2/3, hence
+    limsup_N P_N(tau_N>t_N) <= p_1=2/3<1.  This is an upper bound only, NOT
+    convergence to 2/3: t_N=4^N gives by Markov
+    P_N(tau_N>4^N) <= (2^N-1)/4^N -> 0.  The positive-probability diagonal
+    limit p_1 is an existence statement for a specially chosen diagonal
+    sequence (T_j large then N_j large), not universal convergence, and is
+    NOT (L2).
     """
     lam = Fraction(2)
     p1 = interval_survival_prob(lam)
@@ -1132,6 +1366,7 @@ def l2_single_seed_interval_refutation() -> Dict[str, object]:
         str(N): str(interval_first_event_death_probability(lam, N))
         for N in (1, 2, 3, 4)
     }
+    corr = single_seed_growing_horizon_correction()
     return {
         "definition": PERSISTENCE_DEFINITIONS["L2"],
         "lam": str(lam),
@@ -1149,6 +1384,15 @@ def l2_single_seed_interval_refutation() -> Dict[str, object]:
             "(total exit rate from k=1 is 5)"
         ),
         "coupling_limsup_bound": str(p1),
+        "limsup_bound_is_upper_bound_only": corr["limsup_bound_is_upper_bound_only"],
+        "limsup_bound_convergence_claimed": corr["limsup_bound_convergence_claimed"],
+        "universal_convergence_to_2_over_3": corr["universal_convergence_to_2_over_3"],
+        "limsup_bound_statement": corr["limsup_bound_statement"],
+        "zero_limit_scaling_counterexample": corr["zero_limit_scaling_counterexample"],
+        "diagonal_limit_existence_only": corr["diagonal_limit_existence_only"],
+        "diagonal_limit_statement": corr["diagonal_limit_statement"],
+        "strict_L2_to_1_fails": corr["strict_L2_to_1_fails"],
+        "markov_t_N_4_pow_N_witness": corr["markov_t_N_4_pow_N_witness"],
         "limsup_bound_strictly_below_1": p1 < 1,
         "diagonal_positive_probability_limit": str(p1),
         "diagonal_limit_equals_1": p1 == 1,
@@ -1156,8 +1400,14 @@ def l2_single_seed_interval_refutation() -> Dict[str, object]:
         "L2_satisfied": False,
         "reason": (
             "L2 requires P(...)->1.  At lambda=2 first-event death is 1/5 for "
-            "every N>1, giving P_N(T_N>h)<=4/5 for every h>=1, and coupling "
-            "gives limsup_N P_N(tau_N>t_N)<=p1=2/3<1 for every t_N->infinity.  "
-            "The positive-probability diagonal limit p1=2/3 is NOT (L2)."
+            "every N>1, giving P_N(T_N>h)<=4/5 for every h>=1.  For any "
+            "sequence t_N->infinity, coupling gives "
+            "P_N(tau_N>t_N)<=P_inf(tau_inf>t_N)->p_1=2/3, so "
+            "limsup_N P_N(tau_N>t_N)<=2/3 (upper bound, NOT convergence to "
+            "2/3); t_N=4^N gives the zero-limit counterexample "
+            "P_N(tau_N>4^N)<=(2^N-1)/4^N->0.  The positive-probability "
+            "diagonal limit p_1=2/3 is an existence statement for a "
+            "specially chosen diagonal sequence, not universal convergence, "
+            "and is NOT (L2)."
         ),
     }

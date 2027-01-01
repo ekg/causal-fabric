@@ -1625,10 +1625,21 @@ def run_checks(R: Dict[str, Any]) -> List[Dict[str, Any]]:
     rc = st["register_cost_sensitivity_n8"]["1/20"]
     vals = [rc[k]["expected_absorption_float"] for k in ("tree_e7", "kappa2_e8", "diam2_wagner_e12", "complete_diam1_e28")]
     th = st["interior_positive_thresholds_n8"]
+    # exact threshold evaluation at n=8 including M=36: stored condition string,
+    # (M-1)p+p**(M-1) sign, independent penultimate drift and k_cap must agree
     th_ok = all(
         th[label]["M"] == M
         and th[label]["p_eq_1_over_M_k_cap"] == M - 1
         and th[label]["p_eq_1_over_M_minus_1_k_cap"] == M - 2
+        and th[label]["exact_condition_all_nonfull_positive"]
+        == f"({M - 1})*p + p**{M - 1} < 1"
+        and all(
+            ((M - 1) * p_chk + p_chk ** (M - 1) < 1)
+            == (sum(pr * (k2 - (M - 1))
+                    for k2, pr in ind_chain_transitions(M, p_chk)[M - 1]) > 0)
+            == (out_kcap(p_chk) >= M - 1)
+            for p_chk in (Fraction(1, M), Fraction(1, M - 1))
+        )
         for label, M in (("tree_e7", 15), ("kappa2_e8", 16),
                         ("diam2_wagner_e12", 20), ("complete_diam1_e28", 36))
     )

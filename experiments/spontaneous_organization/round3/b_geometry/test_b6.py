@@ -370,10 +370,18 @@ def test_stochastic_chain_exact():
     d_over = C.expected_drift(M_star + 1, p)
     assert d_over[M_star] <= 0
     assert d_over[M_star + 1] < 0
-    # threshold factor: 1/M passes, 1/(M-1) fails by one capacity step
+    # threshold factor: 1/M passes, 1/(M-1) fails by one capacity step;
+    # exact (M-1)p + p**(M-1) evaluation matches penultimate drift and k_cap
     for M2 in (15, 16, 20, 36):
-        assert C.capacity_k(Fraction(1, M2)) == M2 - 1
-        assert C.capacity_k(Fraction(1, M2 - 1)) == M2 - 2
+        p_lo, p_hi = Fraction(1, M2), Fraction(1, M2 - 1)
+        assert C.capacity_k(p_lo) == M2 - 1
+        assert C.capacity_k(p_hi) == M2 - 2
+        assert (M2 - 1) * p_lo + p_lo ** (M2 - 1) < 1
+        assert (M2 - 1) * p_hi + p_hi ** (M2 - 1) > 1
+        for p_check in (p_lo, p_hi):
+            dr_check = C.expected_drift(M2, p_check)
+            assert dr_check[M2 - 1] == C.interior_drift_formula(M2 - 1, p_check)
+            assert ((M2 - 1) * p_check + p_check ** (M2 - 1) < 1) == (dr_check[M2 - 1] > 0)
     # lifetimes strictly increasing in M but saturating above capacity
     e15 = C.expected_absorption_times(15, p)[15]
     e19 = C.expected_absorption_times(19, p)[19]
@@ -580,6 +588,13 @@ def test_results_and_verification_consistency():
     assert ex["M_15_tree_e7"]["penultimate_drift_positive"] is True
     assert ex["M_20_wagner_e12"]["penultimate_drift_positive"] is False
     assert ex["more_registers_lowers_tolerable_p"] is True
+    # stored n=8 threshold formulas must use p**(M-1), including M=36 -> p**35
+    th = R["stochastic"]["interior_positive_thresholds_n8"]
+    for label, M in (("tree_e7", 15), ("kappa2_e8", 16),
+                     ("diam2_wagner_e12", 20), ("complete_diam1_e28", 36)):
+        assert th[label]["M"] == M
+        assert th[label]["exact_condition_all_nonfull_positive"] == (
+            f"({M - 1})*p + p**{M - 1} < 1")
     assert R["headline"]["maintenance_identity"]["n8_minimum_writes_per_cycle"] == 15
     mi = R["headline"]["maintenance_identity"]
     assert mi["cycle5_initially_live_bits"] == 10

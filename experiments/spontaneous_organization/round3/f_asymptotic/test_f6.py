@@ -274,6 +274,18 @@ def test_persistence_definition_witness_L2_single_seed_refutation():
     assert r["P_N_T_gt_h_upper_bound_for_h_ge_1_and_N_gt_1"] == "4/5"
     assert r["coupling_limsup_bound"] == "2/3"
     assert r["limsup_bound_strictly_below_1"] is True
+    # Blocker-1 correction: limsup 2/3 is an upper bound, NOT convergence.
+    assert r["limsup_bound_is_upper_bound_only"] is True
+    assert r["limsup_bound_convergence_claimed"] is False
+    assert r["universal_convergence_to_2_over_3"] is False
+    assert "P_N(tau_N>t_N) <= P_inf(tau_inf>t_N)" in r["limsup_bound_statement"]
+    assert "upper bound, NOT convergence to 2/3" in r["limsup_bound_statement"]
+    assert "t_N=4^N" in r["zero_limit_scaling_counterexample"]
+    assert "(2^N-1)/4^N" in r["zero_limit_scaling_counterexample"]
+    assert r["diagonal_limit_existence_only"] is True
+    assert "specially chosen diagonal sequence" in r["diagonal_limit_statement"]
+    assert "not universal convergence" in r["diagonal_limit_statement"]
+    assert r["strict_L2_to_1_fails"] is True
     assert r["diagonal_positive_probability_limit"] == "2/3"
     assert r["diagonal_limit_equals_1"] is False
     assert r["diagonal_is_L2"] is False
@@ -287,9 +299,41 @@ def test_persistence_definition_witness_L2_single_seed_refutation():
     for N in range(2, 7):
         for h in range(1, 6):
             assert core.event_survival_at_h(lam, N, h) <= Fraction(4, 5)
+    # Exact rational t_N=4^N Markov witness for N=1..8.
+    w = r["markov_t_N_4_pow_N_witness"]
+    assert w["t_N_formula"] == "4^N"
+    assert w["E_tau_N_formula"] == "2^N - 1"
+    assert w["limit"] == "0"
+    assert w["strictly_decreasing"] is True
+    assert w["bound_le_2_to_minus_N_all"] is True
+    assert w["shows_not_universal_convergence_to_2_over_3"] is True
+    assert [row["N"] for row in w["rows"]] == list(range(1, 9))
+    prev = None
+    for row in w["rows"]:
+        N = row["N"]
+        assert row["t_N"] == str(4 ** N)
+        assert row["E_tau_N"] == str(2 ** N - 1)
+        assert row["E_tau_N"] == str(core.interval_expected_time_finite(lam, N))
+        bound = Fraction(2 ** N - 1, 4 ** N)
+        assert row["markov_bound"] == str(bound)
+        assert bound <= Fraction(1, 2 ** N)
+        assert row["bound_le_2_to_minus_N"] is True
+        if prev is not None:
+            assert bound < prev
+        prev = bound
+    # Structured single-seed growing-horizon correction record.
+    corr = core.single_seed_growing_horizon_correction()
+    assert corr["limsup_bound_is_upper_bound_only"] is True
+    assert corr["universal_convergence_to_2_over_3"] is False
+    assert "upper bound, NOT convergence to 2/3" in corr["claim"]
+    assert "t_N=4^N" in corr["claim"]
+    assert "specially chosen diagonal sequence" in corr["claim"]
+    assert "not universal convergence" in corr["claim"]
+    assert "strict (L2)->1 fails" in corr["claim"]
+    assert corr["markov_t_N_4_pow_N_witness"]["limit"] == "0"
 
 
-def test_persistence_definition_witnesses_L3_L4_L5():
+def test_persistence_definition_witnesses_L3_L4a_L4b_L5():
     lam = Fraction(2)
     # L3 interval infinite-line event-indexed survival p1=2/3>0.
     assert core.interval_survival_prob(lam) == Fraction(2, 3)
@@ -299,10 +343,38 @@ def test_persistence_definition_witnesses_L3_L4_L5():
     assert status["event_indexed_jump_chain_defined"] is False
     assert status["event_indexed_FT_ev"] == "undefined"
     assert status["tau_infinity_a_s"] is True
-    # L4 each fixed site active probability e^{-t}->0 (1/2 at t=ln2).
+    # L4a and L4b are separate, inequivalent notions; no unqualified L4.
+    defs = core.PERSISTENCE_DEFINITIONS
+    assert "L4" not in defs
+    assert "positive asymptotic marginal" in defs["L4a"]
+    assert "need not make activity at infinitely many times almost sure" in defs["L4a"]
+    assert "pathwise local survival" in defs["L4b"]
+    assert "marginals tending to 0" in defs["L4b"]
+    assert "neither L4a nor L4b implies the other" in defs["L4b"]
+    # L4a each fixed site active probability e^{-t}->0 (1/2 at t=ln2): fails.
     assert core.death_only_site_active_probability_at_log(2) == Fraction(1, 2)
     for m in range(2, 9):
         assert core.death_only_site_active_probability_at_log(m) == Fraction(1, m)
+    site = core.death_only_site_local_persistence_status()
+    assert site["limsup_t_to_inf_P_active_marginal"] == "0"
+    assert site["limit_t_to_inf_P_active_marginal"] == "0"
+    assert site["L4a_positive_asymptotic_marginal_holds"] is False
+    assert site["L4a_satisfied"] is False
+    # L4b pathwise: active only until finite D_i, never reactivates, so active
+    # only finitely often; P(active at infinitely many times)=0, not 1.
+    assert site["reactivates"] is False
+    assert site["P_active_at_infinitely_many_times"] == "0"
+    assert site["P_active_at_infinitely_many_times_eq_1"] is False
+    assert site["L4b_pathwise_local_survival_holds"] is False
+    assert site["L4b_satisfied"] is False
+    assert site["both_L4a_and_L4b_fail"] is True
+    lw = core.persistence_local_definition_witnesses()
+    assert set(lw.keys()) == {"L4a", "L4b"}
+    assert lw["L4a"]["death_only_fixed_site"]["L4a_satisfied"] is False
+    assert lw["L4b"]["death_only_fixed_site"]["L4b_satisfied"] is False
+    assert "finitely often" in lw["L4b"]["death_only_fixed_site"]["note"]
+    assert "inequivalent" in lw["L4a"]["inequivalence_note"]
+    assert "neither L4a nor L4b implies the other" in lw["L4b"]["inequivalence_note"]
     # L5 noncommutation: outer limit 2/3>0, reverse finite-N limit 0.
     assert core.interval_survival_prob(lam) > 0
     assert core.interval_survival_prob(lam) == Fraction(2, 3)
@@ -310,3 +382,56 @@ def test_persistence_definition_witnesses_L3_L4_L5():
         assert all(x == 1 for x in
                    core.interval_finite_absorption_probabilities_direct(lam, N))
 
+
+
+def test_markov_4_pow_N_witness_independent():
+    """Independent check of the exact t_N=4^N Markov upper-bound witness."""
+    lam = Fraction(2)
+    prev = None
+    for N in range(1, 13):
+        E_tau = core.interval_expected_time_finite(lam, N)
+        assert E_tau == 2 ** N - 1
+        bound = E_tau / (4 ** N)
+        assert bound == Fraction(2 ** N - 1, 4 ** N)
+        assert bound <= Fraction(1, 2 ** N)
+        if prev is not None:
+            assert bound < prev
+        prev = bound
+    w = core.single_seed_markov_scaling_witness()
+    assert w["lam"] == "2" and w["t_N_formula"] == "4^N"
+    assert w["limit"] == "0"
+    assert w["strictly_decreasing"] is True
+    assert w["bound_le_2_to_minus_N_all"] is True
+    assert w["shows_not_universal_convergence_to_2_over_3"] is True
+    assert [row["N"] for row in w["rows"]] == list(range(1, 9))
+    assert w["rows"][-1]["markov_bound"] == str(Fraction(255, 65536))
+    assert Fraction(w["rows"][-1]["markov_bound"]) < Fraction(1, 256)
+
+
+def test_l4a_l4b_inequivalent_witnesses_and_conflation_guards():
+    """L4a (marginal) and L4b (pathwise) are separate and both fail here."""
+    defs = core.PERSISTENCE_DEFINITIONS
+    assert "L4" not in defs
+    assert "positive asymptotic marginal" in defs["L4a"]
+    assert "pathwise local survival" in defs["L4b"]
+    assert "neither L4a nor L4b implies the other" in defs["L4b"]
+    assert "need not make activity at infinitely many times almost sure" in defs["L4a"]
+    w = core.persistence_local_definition_witnesses()
+    assert set(w.keys()) == {"L4a", "L4b"}
+    assert w["L4a"] is not w["L4b"]
+    a = w["L4a"]["death_only_fixed_site"]
+    b = w["L4b"]["death_only_fixed_site"]
+    # L4a marginal: finite-time 1/2 at log2 but limsup/limit 0 -> fails.
+    assert a["P_site_active_at_log2"] == "1/2"
+    assert a["limsup_t_to_inf_P_active_marginal"] == "0"
+    assert a["positive_asymptotic_marginal_holds"] is False
+    assert a["L4a_satisfied"] is False
+    # L4b pathwise: inactive after finite D_i, no reactivation, finitely often.
+    assert b["reactivates"] is False
+    assert b["P_active_at_infinitely_many_times"] == "0"
+    assert b["P_active_at_infinitely_many_times_eq_1"] is False
+    assert b["pathwise_local_survival_holds"] is False
+    assert b["L4b_satisfied"] is False
+    # Neither record is a single conflated "local persistence" verdict.
+    assert "local_persistence_holds" not in a
+    assert "local_persistence_holds" not in b

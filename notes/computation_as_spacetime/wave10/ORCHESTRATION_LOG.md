@@ -31,15 +31,15 @@
 ## Dispatch 5 — status/manuscript integration (Draft 0.10)
 
 - A delegated worker (`499fa192-38fb-411c-a35b-75d8457c5d81`, label `W10-status-manuscript-integration`, mission `43a842bb-ee3c-461b-846c-b272e1bdff8c`) was launched but exceeded its timebox (60 min) without writing files and was interrupted/paused. It is recorded as a non-delivering attempt, not as a completed dispatch.
-- **Outcome (completed by the orchestrator in the main checkout):** created `STATUS_WAVE10.md`; updated `manuscript_causal_fabric.md` to Draft 0.10 (header/change-log row 0.10 and new §19, preserving §§1–18); updated this orchestration log. No Wave-10 lane result or hash was changed; final post-synthesis verification remains pending in Draft 0.10/status until Dispatch 6.
+- **Outcome (completed by the orchestrator in the main checkout):** created `STATUS_WAVE10.md`; updated `manuscript_causal_fabric.md` to Draft 0.10 (header/change-log row 0.10 and new §19, preserving §§1–18); updated this orchestration log. No Wave-10 lane result or hash was changed. Final post-synthesis verification was subsequently completed in Dispatch 6 and the finalized status/manuscript/log were updated after it.
 
 ## Dispatch 6 — final post-synthesis verification
 
-- Pending; results will be recorded in `FINAL_VERIFICATION_WAVE10.md` and a dated continuation of this log/status.
+- **Completed:** run `78bf941e-e256-4c41-9d54-77ff2a2f1617` (`research-worker`, label `W10-final-verification`, mission `a2872b57-2acb-4ba2-9520-b83884625de6`). Artifact: `FINAL_VERIFICATION_WAVE10.md`. Verdict **PASS-with-gaps** (verification-coverage gap only): 91 changed paths all authorized; prior waves and `claims.tsv` byte-identical; manuscript §§1–18 preserved; all lane reruns/hashes match; W10-H official snapshot `0c77b35a…`, 11/11 protocol-bound hashes, 63/63 statuses, 12/12 blinding audit and copy-only verifier pass; audit corrections E1–E4/G1–G5 present with no live stale claim; open/non-completion/no-physical-claim language intact. Sole gap: isolated final-verification worktree lacked Mathlib cache so the W10-I full Lean verifier timed out (RC 124); preserved `cf_verify_w10.json` statically validates and the integrated-main-checkout full Lean PASS (24/24 modules, 2237 constants, 1311 theorems, 1036/1036 probes, 0 violations) is inherited. Final Wave-10 integration commit created after verification.
 
 ## Concurrency count
 
-Ten delegated fresh lane workers were launched concurrently across two detached workflows (five + five), including one codex agent for W10-I Lean. All ten delivered. Dispatch 3 added three concurrent audit/review lanes; Dispatch 4 added one audit-fix run; Dispatch 5's delegated worker did not deliver and integration was completed in the main checkout; Dispatch 6 (final verification) is pending. Workers wrote only new Wave-10 notes/labs (or assigned Lean module/integration updates) in isolated worktrees; no prior-wave research edits or commits were made by them. Lane artifacts were integrated at `b45492de`, synthesis/review/verification at `bc97519b` (including the restored official W10-H verifier snapshot), and audit fixes at `1512bb01`.
+Ten delegated fresh lane workers were launched concurrently across two detached workflows (five + five), including one codex agent for W10-I Lean. All ten delivered. Dispatch 3 added three concurrent audit/review lanes; Dispatch 4 added one audit-fix run; Dispatch 5's delegated worker did not deliver and integration was completed in the main checkout; Dispatch 6 delivered final verification (PASS-with-gaps, verification-coverage gap only). Workers wrote only new Wave-10 notes/labs (or assigned Lean module/integration updates) in isolated worktrees; no prior-wave research edits or commits were made by them. Lane artifacts were integrated at `b45492de`, synthesis/review/verification at `bc97519b` (including the restored official W10-H verifier snapshot), audit fixes at `1512bb01`, status/Draft 0.10 at `ae63daaf`, and final verification/status finalization in the Wave-10 integration commit created after verification.
 
 ## Integration status
 
@@ -48,7 +48,7 @@ Ten delegated fresh lane workers were launched concurrently across two detached 
 - [x] Adversarial/verification pass (`ADVERSARIAL_REVIEW_WAVE10.md`, `VERIFICATION_WAVE10.md` + §8 addendum)
 - [x] Audit fixes E1–E4/G1–G5 (`W10_AUDIT_FIXES.md`; commit `1512bb01`)
 - [x] Status/manuscript integration (`STATUS_WAVE10.md`, Draft 0.10, this log; Dispatch 5 delegated worker failed/timeboxed and the orchestrator completed it)
-- [ ] Final post-synthesis verification (`FINAL_VERIFICATION_WAVE10.md`) — pending
-- [ ] Final Wave-10 integration commit — pending
+- [x] Final post-synthesis verification (`FINAL_VERIFICATION_WAVE10.md`) — PASS-with-gaps (verification-coverage gap only: isolated-worktree W10-I Lean cache timeout; main-checkout Lean PASS inherited)
+- [x] Final Wave-10 integration commit — created after final verification
 
-*Status entries record only actual artifacts and checks. Final post-synthesis verification is pending; the overall research program is not completed.*
+*Status entries record only actual artifacts and checks. Final post-synthesis verification passed with a verification-coverage-only gap (`FINAL_VERIFICATION_WAVE10.md`); Wave-10 integration is committed; the overall research program is not completed.*

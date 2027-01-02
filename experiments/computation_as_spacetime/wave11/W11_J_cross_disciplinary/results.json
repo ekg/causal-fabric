@@ -1,0 +1,304 @@
+{
+  "all_checks_pass": true,
+  "checks": {
+    "block_still_life_fixed": true,
+    "chem_all_fixed_points_orgs": true,
+    "chem_all_subsets_organizations": true,
+    "chem_org_ab_no_fixed_point": true,
+    "dijkstra_legit_closed_all_rows": true,
+    "dijkstra_threshold_K_ge_N_in_window": true,
+    "glider_damage_dies_out": true,
+    "glider_period4_translation": true
+  },
+  "chemistry_example2": {
+    "all_fixed_points_are_organizations": true,
+    "ode_fixed_points": [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "0"
+      ]
+    ],
+    "organization_ab_has_fixed_point_with_both_positive": false,
+    "organizations": [
+      "a",
+      "ab",
+      "b",
+      "empty"
+    ],
+    "table": {
+      "a": {
+        "closed": true,
+        "flux_witness": {
+          "a->0": "1",
+          "a->2a": "1"
+        },
+        "organization": true,
+        "self_maintaining": true
+      },
+      "ab": {
+        "closed": true,
+        "flux_witness": {
+          "a+b->a": "1",
+          "a->0": "1",
+          "a->2a": "3",
+          "b->0": "1",
+          "b->2b": "3"
+        },
+        "organization": true,
+        "self_maintaining": true
+      },
+      "b": {
+        "closed": true,
+        "flux_witness": {
+          "b->0": "1",
+          "b->2b": "1"
+        },
+        "organization": true,
+        "self_maintaining": true
+      },
+      "empty": {
+        "closed": true,
+        "flux_witness": {},
+        "organization": true,
+        "self_maintaining": true
+      }
+    }
+  },
+  "dijkstra_ring": {
+    "rows": [
+      {
+        "K": 2,
+        "N": 1,
+        "has_nonlegit_cycle": false,
+        "legit_closed": true,
+        "n_nonlegit": 0,
+        "n_states": 4,
+        "stabilizes_finite_check": true
+      },
+      {
+        "K": 3,
+        "N": 1,
+        "has_nonlegit_cycle": false,
+        "legit_closed": true,
+        "n_nonlegit": 0,
+        "n_states": 9,
+        "stabilizes_finite_check": true
+      },
+      {
+        "K": 4,
+        "N": 1,
+        "has_nonlegit_cycle": false,
+        "legit_closed": true,
+        "n_nonlegit": 0,
+        "n_states": 16,
+        "stabilizes_finite_check": true
+      },
+      {
+        "K": 5,
+        "N": 1,
+        "has_nonlegit_cycle": false,
+        "legit_closed": true,
+        "n_nonlegit": 0,
+        "n_states": 25,
+        "stabilizes_finite_check": true
+      },
+      {
+        "K": 2,
+        "N": 2,
+        "has_nonlegit_cycle": false,
+        "legit_closed": true,
+        "n_nonlegit": 2,
+        "n_states": 8,
+        "stabilizes_finite_check": true
+      },
+      {
+        "K": 3,
+        "N": 2,
+        "has_nonlegit_cycle": false,
+        "legit_closed": true,
+        "n_nonlegit": 12,
+        "n_states": 27,
+        "stabilizes_finite_check": true
+      },
+      {
+        "K": 4,
+        "N": 2,
+        "has_nonlegit_cycle": false,
+        "legit_closed": true,
+        "n_nonlegit": 36,
+        "n_states": 64,
+        "stabilizes_finite_check": true
+      },
+      {
+        "K": 5,
+        "N": 2,
+        "has_nonlegit_cycle": false,
+        "legit_closed": true,
+        "n_nonlegit": 80,
+        "n_states": 125,
+        "stabilizes_finite_check": true
+      },
+      {
+        "K": 2,
+        "N": 3,
+        "has_nonlegit_cycle": true,
+        "legit_closed": true,
+        "n_nonlegit": 8,
+        "n_states": 16,
+        "stabilizes_finite_check": false
+      },
+      {
+        "K": 3,
+        "N": 3,
+        "has_nonlegit_cycle": false,
+        "legit_closed": true,
+        "n_nonlegit": 60,
+        "n_states": 81,
+        "stabilizes_finite_check": true
+      },
+      {
+        "K": 4,
+        "N": 3,
+        "has_nonlegit_cycle": false,
+        "legit_closed": true,
+        "n_nonlegit": 216,
+        "n_states": 256,
+        "stabilizes_finite_check": true
+      },
+      {
+        "K": 5,
+        "N": 3,
+        "has_nonlegit_cycle": false,
+        "legit_closed": true,
+        "n_nonlegit": 560,
+        "n_states": 625,
+        "stabilizes_finite_check": true
+      },
+      {
+        "K": 2,
+        "N": 4,
+        "has_nonlegit_cycle": true,
+        "legit_closed": true,
+        "n_nonlegit": 22,
+        "n_states": 32,
+        "stabilizes_finite_check": false
+      },
+      {
+        "K": 3,
+        "N": 4,
+        "has_nonlegit_cycle": true,
+        "legit_closed": true,
+        "n_nonlegit": 216,
+        "n_states": 243,
+        "stabilizes_finite_check": false
+      },
+      {
+        "K": 4,
+        "N": 4,
+        "has_nonlegit_cycle": false,
+        "legit_closed": true,
+        "n_nonlegit": 972,
+        "n_states": 1024,
+        "stabilizes_finite_check": true
+      },
+      {
+        "K": 5,
+        "N": 4,
+        "has_nonlegit_cycle": false,
+        "legit_closed": true,
+        "n_nonlegit": 3040,
+        "n_states": 3125,
+        "stabilizes_finite_check": true
+      }
+    ],
+    "stabilizing_pairs": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "threshold_K_ge_N_in_window": true
+  },
+  "lane": "W11-J",
+  "life": {
+    "block_is_fixed_still_life": true,
+    "damaged_dies_out": true,
+    "damaged_populations_first_6": [
+      4,
+      2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "glider_period4_translation": true,
+    "glider_populations": [
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "glider_shift": [
+      1,
+      1
+    ]
+  },
+  "note": "Finite stdlib checks; not general proofs, not biological/physical claims."
+}

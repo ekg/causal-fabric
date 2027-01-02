@@ -21,11 +21,12 @@ import CausalFabric.Wave7Formal
 import CausalFabric.Wave8Formal
 import CausalFabric.Wave9Formal
 import CausalFabric.Wave10Formal
+import CausalFabric.Wave11Formal
 
 /-!
-# CausalFabric integration root and axiom audit (Waves 2–10)
+# CausalFabric integration root and axiom audit (Waves 2–11)
 
-Aggregate entry point for the Wave-2 through Wave-10 *Computation as Spacetime*
+Aggregate entry point for the Wave-2 through Wave-11 *Computation as Spacetime*
 Lean formal core (`proofs/lean/CausalFabric/`).  It imports every CausalFabric
 module present when this file was generated, then runs an exhaustive environment
 audit over all constants declared in `CausalFabric.*` modules:
@@ -48,7 +49,7 @@ project:
 
 ```
 cd proofs/lean_mathlib
-lake env lean --root=../lean -o /tmp/cf_build/CausalFabric/Config.olean ../lean/CausalFabric/Config.lean
+lake env lean --root=../lean ../lean/CausalFabric/Config.lean
 ```
 
 The supported self-contained command that compiles every module in dependency
@@ -56,7 +57,7 @@ order, runs this environment audit, runs `#print axioms` on all public
 theorems, and emits a JSON summary is:
 
 ```
-python3 proofs/lean/CausalFabric/verify_causal_fabric_lean.py
+TMPDIR=proofs/lean_mathlib/.lake/tmp python3 proofs/lean/CausalFabric/verify_causal_fabric_lean.py
 ```
 
 Standard axioms: `propext`, `Classical.choice`, `Quot.sound`.
@@ -245,3 +246,23 @@ run_cmd do
 #print axioms CausalFabric.Wave10Formal.Feasible.w3_no_representation
 #print axioms CausalFabric.Wave10Formal.Feasible.w4_robust_iff
 #print axioms CausalFabric.Wave10Formal.Feasible.repair_boundary_witness
+-- Wave-11: maintenance, aggregate blindness, survivor-only repair and roles.
+#print axioms CausalFabric.Wave11Formal.Maintenance.capacity_box
+#print axioms CausalFabric.Wave11Formal.Maintenance.trajectory_box
+#print axioms CausalFabric.Wave11Formal.Maintenance.aggregate_update
+#print axioms CausalFabric.Wave11Formal.Maintenance.graded_full_decay
+#print axioms CausalFabric.Wave11Formal.Maintenance.full_decay_fixed_iff
+#print axioms CausalFabric.Wave11Formal.Maintenance.full_decay_two_cycle
+#print axioms CausalFabric.Wave11Formal.Maintenance.phase_step
+#print axioms CausalFabric.Wave11Formal.Maintenance.no_strict_descent_on_cycle
+#print axioms CausalFabric.Wave11Formal.Maintenance.inactive_forever
+#print axioms CausalFabric.Wave11Formal.Maintenance.positive_fixed_iff
+#print axioms CausalFabric.Wave11Formal.Maintenance.threshold_witness
+#print axioms CausalFabric.Wave11Formal.Information.repairable_iff
+#print axioms CausalFabric.Wave11Formal.Information.rule_erasure_boundary
+#print axioms CausalFabric.Wave11Formal.Information.aggregate_cannot_repair_phase
+#print axioms CausalFabric.Wave11Formal.Information.phase_record_repairs
+#print axioms CausalFabric.Wave11Formal.Information.role_cap
+#print axioms CausalFabric.Wave11Formal.Information.one_bit_role_sharp
+#print axioms CausalFabric.Wave11Formal.Information.presentation_witness
+#print axioms CausalFabric.Wave11Formal.Information.support_not_determined_by_completion

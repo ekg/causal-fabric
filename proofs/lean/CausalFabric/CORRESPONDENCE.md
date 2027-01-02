@@ -1,6 +1,6 @@
 # CausalFabric — Operational Correspondence Record
 
-*Current scope: all 24 modules through Wave 10, including `Bridge.lean`, `Wave7Formal.lean`, `Wave8Formal.lean`, `Wave9Formal.lean`, and `Wave10Formal.lean`.*
+*Current scope: all 25 modules through Wave 11, including `Bridge.lean` and `Wave7Formal.lean` through `Wave11Formal.lean`.*
 
 The Wave-6 update read `DIRECTION.md`, the program charter and orientation,
 `wave6/WAVE6_BRIEF.md`, every current Lean module, the verifier, and these
@@ -23,10 +23,10 @@ shorthand, not Lean namespaces.
   cited for operational correspondence, not mechanically extracted from Lean.
 - **[N]** Informal note/prose statement only; not formalized.
 
-**Current verification.** `TMPDIR=proofs/lean_mathlib/.lake/tmp python3 proofs/lean/CausalFabric/verify_causal_fabric_lean.py --json-out experiments/computation_as_spacetime/wave10/W10_I_lean/cf_verify_w10.json`.
+**Current verification.** `TMPDIR=proofs/lean_mathlib/.lake/tmp python3 proofs/lean/CausalFabric/verify_causal_fabric_lean.py --json-out experiments/computation_as_spacetime/wave11/W11_H_lean/cf_verify_w11.json`.
 The temporary and report directories are local to the worktree; see README setup.
 
-At `2027-01-02T11:30:11Z`: **PASS**, exit 0; 24/24 modules compile, 2237 constants audited (1311 theorem constants), 1036/1036 public-theorem axiom probes. Zero forbidden/advisory token hits, compile errors, proof-hole warnings, missing imports, dependency cycles, or axiom violations. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+At `2027-01-02T16:06:06Z`: **PASS**, exit 0; 25/25 modules compile, 2411 constants audited (1404 theorem constants), 1097/1097 public-theorem axiom probes. Zero forbidden/advisory token hits, compile errors, proof-hole warnings, missing imports, dependency cycles, or axiom violations. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Historical Wave-2 gate: 7 modules, 557 constants, 316 theorems, 218/218 probes,
 zero violations (2027-01-01T23:32:57Z). That snapshot is superseded for current
@@ -716,7 +716,7 @@ posets: `TwoAntichain` and `DiamondPoset`. [L]
 
 ## 7. `Integration.lean` and `verify_causal_fabric_lean.py` — audit, no operational model
 
-**Role.** `Integration.lean` imports all 23 other current modules and runs an
+**Role.** `Integration.lean` imports all 24 other current modules and runs an
 environment axiom audit. It iterates every constant declared in a module whose
 name starts with `CausalFabric.`, calls `Lean.collectAxioms`, reports kind and
 axioms, and flags axioms outside `{propext, Classical.choice, Quot.sound}`,
@@ -740,7 +740,7 @@ over every public theorem. [L/script]
   flag (they remain in the axiom audit); the static scanner is lexical, not a
   Lean parser or macro expander, so kernel audit/probe cover macro-produced
   dependencies.
-- **Verification coverage.** The current 24-module counts appear at the top
+- **Verification coverage.** The current 25-module counts appear at the top
   of this record and in `README.md`; every public theorem discovered by the
   audit is probed. Coverage is not evidence of semantic nonvacuity: that is
   supplied separately by concrete witnesses. [verified]
@@ -784,7 +784,7 @@ shared definitions and finite witnesses, not by mechanical proof extraction.**
 | `Resources.lean` | `twoCopy_frontier_witness`: all multi-output hypotheses at `n=2`, exact two-event boundary, attained lower bound | `L1` anonymized CA fabrics; `L5` effective arity; T2 cone/frontier theorems and examples; `L8` benchmark families |
 | `Generativity.lean` | `transientStep` (transient + exact period-2); `finReflectiveChain` (`Fin (n+1)`); `natSucc_orbit_injective`; `natSucc_infinite`; `DupStage` single-module obstruction (`n≥2`) | `L8` eventual periodicity instances; `L5` period-2/duplication/noise controls; `L3` ether/glider/noise controls; T1 W0–W7 schemas |
 | `TimePresentation.lean` | `TwoAntichain` (two extensions disagree); `DiamondPoset` (`rank_coverPreserving`, `rank_unique`, `rank_fiber_left_right`, `retiming_example`) | `L2` exact enumerations of 6 finite posets, 3 strict layerings on diamond, 1 cover-preserving, retiming; `L5` arrow target |
-| `Integration.lean` | Current gate covers all 24 modules; counts at top of record (coverage, not a nonvacuity witness) | Python verifier + external L8 oracle; no semantic correspondence check |
+| `Integration.lean` | Current gate covers all 25 modules; counts at top of record (coverage, not a nonvacuity witness) | Python verifier + external L8 oracle; no semantic correspondence check |
 | `Wave7Formal.lean` | `forkFibration`, fibre counts, empty-anchor and missing-prefix boundaries; cofinal/jump completions and nonempty positive datum | W6-E §5 W1 and W6-B Theorem 5 are correspondence sources, not extracted lab data |
 | `Wave8Formal.lean` | Strict/lossless collapse realization; impossible tensor; strict/lossless stuttering product; observable nonconstant Bool task; all-depth C3/C6 views | W7-D §4 and W7-B §§1–2 are correspondence sources, not extracted lab data |
 
@@ -840,7 +840,7 @@ violations under standard axioms `{propext, Classical.choice, Quot.sound}`.
 
 ## 11. Current modules added after the original Wave-2 mapping
 
-Together with §§1–7, this table covers all 24 current modules. These are module
+Together with §§1–7, this table covers all 25 current modules. These are module
 scopes checked against Lean source; it does not certify the associated external
 experiments or infer the same semantics across independent carriers.
 
@@ -863,6 +863,7 @@ experiments or infer the same semantics across independent carriers.
 | `Wave8Formal` | Strict full-mask composition and observation-fiber boundaries (§13) | No partial masks, optimum costs, lab extraction, or general task-language classification |
 | `Wave9Formal` | Repair-damage boundary and catalytic production closure/absorption (§14) | Exact restoration; non-consuming fixed-type rules; no general generativity or lab extraction |
 | `Wave10Formal` | Finite-resource join/ceiling and repair/order boundary (§15) | Capability models, exact W3/W4; no Boolean clone census, recovery process or general generativity |
+| `Wave11Formal` | Use–decay maintenance and survivor-only repair/role/presentation boundaries (§16) | Supplied rational update and interfaces; no local consumptive construction or generativity |
 
 ### 11.1 Exact Bridge mappings
 
@@ -1208,3 +1209,94 @@ No physical geometry or sustained-generativity conclusion follows.
 The unchanged verifier independently discovers and audits all new declarations
 and public theorem probes. Earlier mathematical modules and prior-wave
 research artifacts are preserved.
+
+## 16. Wave-11 maintenance and information-preserving repair
+
+All declarations below are in `CausalFabric.Wave11Formal` in
+`Wave11Formal.lean`. The governing [DIRECTION.md](../../../DIRECTION.md)
+question concerns maintaining distinctions through use, decay and damage.
+The orientation and exact validation record are in
+[W11-H_lean_cores.md](../../../notes/computation_as_spacetime/wave11/W11-H_lean_cores.md).
+These finite cores support W11's constructive direction by separating necessary
+maintenance and repair information from insufficient scalar evidence. They do
+not construct an open-ended local world.
+
+### 16.1 W10-G E1, E2.1, E4 and E5
+
+**Model.** `Maintenance.update δ η a u = (1-δ)*a + η*u` over exact rationals.
+The finite-edge aggregate is independent of any graph representation.
+`Diamond = ℚ × ℚ` records equal per-edge loads on each of two disjoint
+length-two routes. `diamondStep` selects A iff `2α ≤ g+2β`; this is exactly
+the route comparison after subtracting A's baseline cost, with ties to A.
+`total (α,β) = 2α+2β` counts all four edges. `thresholdStep` describes a
+mandatory link used iff `θ≤a`, or the equal-load specialization on the unique
+two-link path. These are supplied synchronous specializations, not a derived
+clock, local routing algorithm or geometry. [L]
+
+| Declarations | Checked content | Correspondence and boundary |
+|---|---|---|
+| `Maintenance.update_invariant`, `capacity_box`, `trajectory_box` | `0≤a≤η/δ` preserved for `0<δ≤1`, `η≥0`, `0≤u≤1`; induction over every finite iterate | W10-G E1(i). Division-free form uses `δ*c=η`; arbitrary bounded usage, not necessarily a path |
+| `Maintenance.aggregate_update`, `graded_full_decay`, `diamond_total` | Exact finite sum recurrence; at `δ=1`, total usage `ℓ` gives activity `ηℓ`; diamond recurrence has increment `2η` | E1(ii). Fixed usage sum is explicit; no route-existence premise is silently omitted |
+| `Maintenance.full_decay_fixed_iff`, `full_decay_two_cycle` | For `η>0,g≥0,δ=1`, fixed point iff `2η≤g`; below it `(η,0)` and `(0,η)` form a distinct 2-cycle | E2.1(iii), including the equality/tie case; not all-δ classification |
+| `Maintenance.phase_step`, `phase_total`, `phase_distinct`, `phase_nonnegative` | At `δ=1/2,η=1,g=0`, `(4/3,2/3)` and `(2/3,4/3)` exchange; both nonnegative, both total 4 | Exact E4 witness with each coordinate repeated twice on the four-edge carrier [W] |
+| `Maintenance.no_strict_descent_on_cycle` | No real-valued function strictly decreases on both steps of that orbit | E4 obstruction, not a classification of non-strict Lyapunov functions |
+| `Maintenance.inactive_stays_inactive`, `inactive_forever`, `zero_absorbing` | For `0≤δ≤1`, nonnegative activity strictly below threshold remains below it for every iterate; positive threshold makes zero absorbing | Scalar specialization of E5(i), no general disconnection theorem |
+| `Maintenance.positive_fixed_iff` | For `δ>0,η>0`, a positive scalar fixed point exists iff `θ≤η/δ` | Exact mandatory-link E5 capacity criterion; no claim that all initial conditions reach it |
+| `Maintenance.threshold_witness` | `3→5/2→9/4<5/2` then inactive forever at `δ=1/2,η=1,θ=5/2`; `a=2` fixed and zero absorbing at `θ=1` | Collapse, persistence and failure-to-recover controls [W] |
+
+**Gaps and precision.** The graph-to-symmetric-pair identification is manual;
+there is no Lean path library bridge or enumeration of general route candidates.
+General E2, gradient telescoping/convergence E3, observer examples E6, arbitrary
+graph disconnection, the all-parameter partial-decay 2-cycle formula and the
+intermediate gap window are not proved. Rational activities specialize the
+note's real model. The general E2.1(ii) prose assertion that the selected-route
+cost is equal at both phases requires `g=0`: at a positive baseline gap the
+cost difference is that gap. This module uses the stated `g=0` witness and
+does not inherit the broader cost-equality wording. The prior note is preserved.
+
+### 16.2 W10-J Theorems 1(3), 2 and 3(b)
+
+**Model.** `Information.Repairable F damage target` requires a map from the
+survivor type to an admissible member of `F` with the original target value.
+The map sees only the survivor. There is no constraint on computation,
+locality, cost, material availability or allowed reconstruction transitions.
+`Input b` is `Fin b → Bool`, and `Role b` maps those inputs to a Boolean.
+`Formula b` has variable, NOT, AND and OR constructors and a recursive
+evaluation; it is a finite fan-in syntax, without a free-constant constructor.
+`Presentation` is a fixed three-event chain with a supplied first value and
+two COPY/NOT/constant rules. Its completion forgets those rules. [L]
+
+| Declarations | Checked content | Correspondence and boundary |
+|---|---|---|
+| `Information.repairable_iff`, `no_repair_of_collision` | On nonempty `F`, admissible target-preserving repair exists iff equal survivors imply equal targets | W10-J Theorem 2. Classical representative choice; nonempty class supplies an off-image default |
+| `Information.rule_erasure_boundary` | Two rule choices at a fixed false source cannot both be repaired after total rule erasure; retaining the choice permits repair | Abstract two-world COPY/NOT witness, not a rule-execution or repair protocol [W] |
+| `Information.role_count`, `role_cap`, `formula_role_cap` | At most `2^(2^b)` binary role functions in any finite sample of event indices; same bound for evaluated formulas | Theorem 1(3) after deterministic factorization is supplied; no general well-founded-DAG existence/uniqueness proof |
+| `Information.one_bit_role_sharp` | Variable, negation, contradiction and tautology have four distinct roles at `b=1` | Nonempty exact syntax/evaluation witness; no all-b basis completeness or minimum-depth census [W] |
+| `Information.presentation_witness`, `support_not_determined_by_completion` | Completed chain `(false,true,false)` has supplied counts 1 and 3; no function of completed labels recovers supplied count for all presentations | Theorem 3(b), on the same fixed chain; no basis-relative minimum-source theorem [W] |
+
+The role count is a bound on Boolean functions, not on all operational types
+or algorithms. It permits initial semantic expansion within the cap. It says
+nothing about infinite interfaces, stochastic outcomes or unbounded alphabets.
+W10-J's unrestricted-support vacuity, law trilemma, full DAG determination and
+probabilistic reading are not asserted by this module.
+
+### 16.3 Shared nonvacuity and synthesis
+
+`Information.aggregate_cannot_repair_phase` applies the general collision
+theorem to the exact maintenance cycle: both distinct Boolean phase labels
+leave survivor `total(phase b)=4`, so no uniform reconstruction can restore the
+phase. `phaseRecord b` observes whether the first route load is below 1;
+`phaseRecord_exact` and `phase_record_repairs` prove that this single bit
+suffices. Thus the maintenance and repair cores meet on the same evaluated
+orbit, with negative and positive record controls. [L, W]
+
+This is a useful boundary for constructive worlds: report what survives
+damage, not just an activity aggregate. The record is still a supplied
+observation and the reconstruction map has no local implementation. There is
+no theorem equating oscillation with generativity, and no comparison of
+geometric and low-diameter carriers. W10-D/F were read but are not formalized
+here. No laboratory results were rerun, extracted or silently rewritten.
+
+`Integration.lean` adds the import and 19 explicit anchors; the unchanged
+verifier independently discovers all public theorem probes and all constants.
+Earlier mathematical modules and prior-wave research artifacts are unchanged.

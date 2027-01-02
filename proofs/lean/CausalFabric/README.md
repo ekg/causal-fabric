@@ -1,12 +1,12 @@
-# CausalFabric — Lean core through Wave 10
+# CausalFabric — Lean core through Wave 11
 
-This directory contains **24 verified modules**, including the aggregate
+This directory contains **25 verified modules**, including the aggregate
 `Integration.lean`. It specializes the question in [DIRECTION.md](../../../DIRECTION.md)
 to explicit causal, configuration, constraint, observer, and resource models,
 chiefly finite with declared infinite boundary cases. Theorems and audit counts are evidence about those stated models;
 they are not by themselves a theory of sustained generative organization.
 
-At `2027-01-02T11:30:11Z`: **PASS**, exit 0; 24/24 modules compile, 2237 constants audited (1311 theorem constants), 1036/1036 public-theorem axiom probes. Zero forbidden/advisory token hits, compile errors, proof-hole warnings, missing imports, dependency cycles, or axiom violations. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+At `2027-01-02T16:06:06Z`: **PASS**, exit 0; 25/25 modules compile, 2411 constants audited (1404 theorem constants), 1097/1097 public-theorem axiom probes. Zero forbidden/advisory token hits, compile errors, proof-hole warnings, missing imports, dependency cycles, or axiom violations. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 *Provenance note (post-audit, E4/G2):* the recorded
 `experiments/computation_as_spacetime/wave10/W10_I_lean/cf_verify_w10.json`
@@ -24,8 +24,8 @@ resolving the earlier verification gap G2.
 From the repository root:
 
 ```bash
-mkdir -p proofs/lean_mathlib/.lake/tmp experiments/computation_as_spacetime/wave10/W10_I_lean
-TMPDIR=proofs/lean_mathlib/.lake/tmp python3 proofs/lean/CausalFabric/verify_causal_fabric_lean.py --json-out experiments/computation_as_spacetime/wave10/W10_I_lean/cf_verify_w10.json
+mkdir -p proofs/lean_mathlib/.lake/tmp experiments/computation_as_spacetime/wave11/W11_H_lean
+TMPDIR=proofs/lean_mathlib/.lake/tmp python3 proofs/lean/CausalFabric/verify_causal_fabric_lean.py --json-out experiments/computation_as_spacetime/wave11/W11_H_lean/cf_verify_w11.json
 ```
 
 Use the Mathlib-enabled `proofs/lean_mathlib` project, toolchain
@@ -41,11 +41,51 @@ For a targeted check of the new module (which imports only Mathlib):
 
 ```bash
 cd proofs/lean_mathlib
-lake env lean --root=../lean ../lean/CausalFabric/Wave10Formal.lean
+lake env lean --root=../lean ../lean/CausalFabric/Wave11Formal.lean
 ```
 
 The full verifier handles dependency builds automatically. Do not reuse the
 old seven-module compile loop: it misses later modules and their imports.
+
+If dependencies are absent, materialize the pinned packages and cache inside
+the worktree (run from `proofs/lean_mathlib` after creating `.lake/tmp`):
+
+```bash
+MATHLIB_CACHE_DIR=.lake/cache XDG_CACHE_HOME=.lake/xdg TMPDIR=.lake/tmp lake exe cache get
+```
+
+## Wave-11: maintenance and information-preserving repair
+
+`Wave11Formal.lean` formalizes W10-G and W10-J cores and connects them with
+one shared witness:
+
+- **W10-G.** Rational use–decay preserves its capacity box, including along
+  every finite iterate. Finite sums give the aggregate recurrence. A two-route
+  diamond has a fixed point at full decay exactly when `2η ≤ g`; below that
+  gap it has a nontrivial 2-cycle. The exact partial-decay orbit at `δ=1/2`
+  has total activity 4 and prevents any strictly decreasing real-valued
+  function on the orbit. A single mandatory-link threshold model has a
+  positive fixed point exactly when `θ ≤ η/δ`; inactivity is permanent,
+  with exact collapse, persistence and zero-state witnesses.
+- **W10-J.** A deterministic repair returning an admissible realization exists
+  exactly when the target is constant on surviving-data fibers (nonempty
+  realization class, unrestricted repair maps). Binary roles from `b` inputs
+  have capacity `2^(2^b)`, with an exact one-bit formula witness. The same
+  completed three-event chain has presentations with 1 and 3 supplied values.
+- **Shared boundary.** The conserved total of the diamond orbit cannot
+  reconstruct its phase. One explicit threshold observation bit can. Thus a
+  stationary maintenance aggregate is insufficient evidence of repair capacity.
+
+The update, routing, thresholds, formula basis and observation maps are supplied.
+The diamond is the symmetric two-route reduction; the threshold model has one
+mandatory link (also representing equal loads on the unique two-link path).
+The general repair existence proof uses classical representatives, without a
+locality, cost or reachability guarantee. Neither the formula count nor the
+oscillator establishes sustained generativity. W10-D/F, full graph routing,
+general partial-decay classification, DAG determination and arbitrary-basis
+tightness remain outside this addition. See
+[CORRESPONDENCE.md §16](CORRESPONDENCE.md#16-wave-11-maintenance-and-information-preserving-repair)
+and [W11-H_lean_cores.md](../../../notes/computation_as_spacetime/wave11/W11-H_lean_cores.md).
 
 ## Wave-10: semantic construction ceilings and deletion feasibility
 
@@ -244,6 +284,7 @@ non-heredity, four global sections, and shared parents on the same system.
 | [Wave8Formal.lean](Wave8Formal.lean) | Strict full-mask tensor obstruction and synchronized products; observation factorization, selection boundary, all-depth C3/C6 views |
 | [Wave9Formal.lean](Wave9Formal.lean) | Single/double-erasure repair boundary; production closure, finite saturation/cycles, renewal non-identifiability and absorption |
 | [Wave10Formal.lean](Wave10Formal.lean) | Finite-resource join/ceiling and base-condition boundary; deletion-feasible downsets and exact W3/W4 antimatroids |
+| [Wave11Formal.lean](Wave11Formal.lean) | Use–decay invariants, fixed/2-cycle and threshold boundaries; survivor-only repair, role capacity and presentation relativity |
 
 Detailed definitions, assumptions, witness mappings, and the inherited external
 lab index are in [CORRESPONDENCE.md](CORRESPONDENCE.md). The Wave-6 research
@@ -253,15 +294,15 @@ the Wave-7 record is [W7-I_lean_wave6.md](../../../notes/computation_as_spacetim
 ## Current machine-readable summary
 
 This is a compact projection of
-`experiments/computation_as_spacetime/wave10/W10_I_lean/cf_verify_w10.json`, not a replacement for
+`experiments/computation_as_spacetime/wave11/W11_H_lean/cf_verify_w11.json`, not a replacement for
 rerunning the verifier after source changes. The theorem-constant count includes
 generated/private helpers; the public probe count is a distinct measure.
 
 ```json
 {
   "schema": "causal-fabric-lean-verification-v1",
-  "generated_utc": "2027-01-02T11:30:11Z",
-  "module_count": 24,
+  "generated_utc": "2027-01-02T16:06:06Z",
+  "module_count": 25,
   "modules": [
     "CausalFabric.Bridge",
     "CausalFabric.Compatibility",
@@ -284,19 +325,20 @@ generated/private helpers; the public probe count is a distinct measure.
     "CausalFabric.TimeAlgebra",
     "CausalFabric.TimePresentation",
     "CausalFabric.Wave10Formal",
+    "CausalFabric.Wave11Formal",
     "CausalFabric.Wave7Formal",
     "CausalFabric.Wave8Formal",
     "CausalFabric.Wave9Formal"
   ],
   "static_scan": {
-    "files_scanned": 24,
+    "files_scanned": 25,
     "forbidden_hits": [],
     "advisory_hits": [],
     "status": "pass"
   },
   "compile": {
     "all_ok": true,
-    "modules_passed": 24,
+    "modules_passed": 25,
     "error_count": 0,
     "sorry_warnings": 0
   },
@@ -306,12 +348,12 @@ generated/private helpers; the public probe count is a distinct measure.
   },
   "integration": {
     "status": "pass",
-    "import_count": 23,
+    "import_count": 24,
     "missing_imports": []
   },
   "axiom_audit": {
-    "checked_constants": 2237,
-    "theorems": 1311,
+    "checked_constants": 2411,
+    "theorems": 1404,
     "violation_count": 0,
     "allowed": [
       "propext",
@@ -321,8 +363,8 @@ generated/private helpers; the public probe count is a distinct measure.
     "status": "pass"
   },
   "print_axioms": {
-    "requested": 1036,
-    "observed": 1036,
+    "requested": 1097,
+    "observed": 1097,
     "missing": [],
     "violations": [],
     "status": "pass"
@@ -342,7 +384,7 @@ sustained-organization theorem. `TimePresentation` continues to start from a
 signature. No lab JSON extraction or automatic lab-to-Lean correspondence
 exists; the full gate checks proof artifacts, not external experimental claims.
 
-`Bridge.lean`, `Wave7Formal.lean`, `Wave8Formal.lean`, `Wave9Formal.lean`, and `Wave10Formal.lean` compile without warnings. Existing modules still emit linter
+`Bridge.lean`, `Wave7Formal.lean`, `Wave8Formal.lean`, `Wave9Formal.lean`, `Wave10Formal.lean`, and `Wave11Formal.lean` compile without warnings. Existing modules still emit linter
 warnings (unused variables/simp arguments and deprecated tactics/names);
 `Resources.boundary_separates`
 retains its pre-existing unused `hA` warning. There are no proof-hole warnings.
@@ -366,6 +408,7 @@ These counts are retained as history and do not describe current coverage.
 | Wave 7, 2027-01-02T04:46:20Z | 21 | 1871 | 1116 | 861/861 | PASS |
 | Wave 8, 2027-01-02T06:14:44Z | 22 | 2027 | 1189 | 932/932 | PASS |
 | Wave 9, 2027-01-02T07:36:13Z | 23 | 2146 | 1251 | 984/984 | PASS |
+| Wave 10, 2027-01-02T11:30:11Z | 24 | 2237 | 1311 | 1036/1036 | PASS |
 
 Wave 4 repaired `FactorizationInvariants` without weakening theorem statements;
 its historical JSON SHA-256 was
@@ -380,3 +423,9 @@ Wave 10 adds `Wave10Formal` and its integration anchors. Its verification
 adds 91 audited constants, 60 theorem constants and 52 public probes over
 the Wave-9 snapshot. Earlier mathematical modules and the verifier are
 unchanged; these counts measure artifact coverage, not conceptual progress.
+
+Wave 11 adds `Wave11Formal` and 19 integration anchors. Its full verifier
+adds 174 audited constants, 93 theorem constants and 61 public probes over
+the Wave-10 snapshot (including generated declarations). Dependencies and
+Mathlib cache were materialized inside this worktree; earlier mathematical
+modules, laboratory artifacts and the verifier remain unchanged.

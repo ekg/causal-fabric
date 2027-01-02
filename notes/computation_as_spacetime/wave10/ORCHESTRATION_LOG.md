@@ -11,9 +11,11 @@
 
 ## Dispatch 2 — relaunch in isolated per-lane worktrees
 
-- Relaunched 2027-01-02 after incident recovery; all ten independent lanes are assigned separate managed git worktrees branching from the committed Wave-10 baseline. The W10-I Lean lane is the same external codex writer as Dispatch 1. Workflow ids are recorded after launch.
-- Baseline at relaunch: Wave 9 `61833272` plus this Wave-10 brief/log planning commit.
-- Workflow ids: pending.
+- Relaunched 2027-01-02 after incident recovery; all ten independent lanes are assigned separate managed git worktrees branching from the committed Wave-10 baseline. The W10-I Lean lane is the same external codex writer as Dispatch 1. Workflow ids are recorded above.
+- Baseline at relaunch: Wave 9 `61833272` plus Wave-10 brief/log commit `e06e4161`.
+- Relaunch batch A–E workflow id: `0b0875af-32b0-4196-a60e-e3399272225a`; mission id: `033b6d0d-88a3-4519-ad3d-0bb51486d265`. Labels: `W10-A-meaningful-regularity`, `W10-B-infinite-rank-restricted`, `W10-C-ulrf-positive-or-boundary`, `W10-D-common-ctxt-alle`, `W10-E-minimum-base-general`.
+- Relaunch batch F–J workflow id: `b91b06b1-0a1b-43d2-8948-6cf784abb139`; mission id: `ecb0bea8-ba61-4a8f-9300-b7e5c85cf810`. Labels: `W10-F-intrinsic-geometry-value`, `W10-G-endogenous-coupling`, `W10-H-blinded-round5`, `W10-I-lean-wave9`, `W10-J-fresh-alternative`.
+- Each of the ten lanes was allocated its own managed git worktree from `e06e4161`; prompts use only relative paths inside that worktree and include the operational rule not to touch paths outside it. The main checkout remains clean at `e06e4161`.
 
 ## Concurrency count
 

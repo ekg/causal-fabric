@@ -1,0 +1,308 @@
+{
+  "all_checks_pass": true,
+  "checks": {
+    "bounded_volume_graphs": {
+      "one_state_two_loop_graph": {
+        "all_words_len5_are_paths": true,
+        "edges": [
+          [
+            0,
+            "0",
+            0
+          ],
+          [
+            0,
+            "1",
+            0
+          ]
+        ],
+        "lasso": {
+          "cycle_labels": [
+            "0"
+          ],
+          "pre_labels": []
+        },
+        "not_all_paths_ultimately_periodic_hint": true,
+        "num_words_len5": 32,
+        "zero_run_exists": true
+      },
+      "rows": [
+        {
+          "edge_universe_size": 2,
+          "every_nonempty_has_ultimately_periodic_path": true,
+          "graphs_with_infinite_all_zero_run": 2,
+          "lasso_failures": 0,
+          "lasso_verified": 3,
+          "max_lasso_len": 1,
+          "nonempty_infinite_path_set": 3,
+          "start_graphs_total": 4,
+          "states": 1
+        },
+        {
+          "edge_universe_size": 8,
+          "every_nonempty_has_ultimately_periodic_path": true,
+          "graphs_with_infinite_all_zero_run": 352,
+          "lasso_failures": 0,
+          "lasso_verified": 474,
+          "max_lasso_len": 2,
+          "nonempty_infinite_path_set": 474,
+          "start_graphs_total": 512,
+          "states": 2
+        }
+      ]
+    },
+    "c4_ulrf": {
+      "alphabet": [
+        "B",
+        "0",
+        "1"
+      ],
+      "alphabet_size": 3,
+      "branch_factor_ok": true,
+      "dead_ends": 0,
+      "depth_checked": 8,
+      "example_depth3_codes": [
+        "1110000",
+        "1110001",
+        "1110010",
+        "1110011",
+        "1110100",
+        "1110101",
+        "1110110",
+        "1110111"
+      ],
+      "full_shift_at_depth": true,
+      "leaves": 256,
+      "max_branch_factor": 2,
+      "max_lhs_len": 1,
+      "max_rhs_len": 2,
+      "nodes_by_depth": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256
+      ],
+      "nodes_power_ok": true,
+      "oracle_or_stream": false,
+      "recorded_bits_ok": true,
+      "rule_count": 2,
+      "rules": [
+        [
+          "B",
+          "0B"
+        ],
+        [
+          "B",
+          "1B"
+        ]
+      ],
+      "seed": "B",
+      "type_code_decode_ok": true,
+      "type_code_length_formula_2n_plus_1": true,
+      "type_codes_injective_at_depth": true,
+      "type_codes_prefix_free": true,
+      "uniform_site_rewriting": true,
+      "word_length_ok": true,
+      "word_shape_ok": true,
+      "zero_branch_exists": true
+    },
+    "kraft_antichains": {
+      "bad_antichain_sum_bound_verified": "<= 2^{-(c+1)}",
+      "conservative_Rc_lower_measure_for_c": {
+        "1": "1/2",
+        "2": "3/4",
+        "3": "7/8"
+      },
+      "counts_by_size": {
+        "0": 1,
+        "1": 15,
+        "2": 71,
+        "3": 166,
+        "4": 207,
+        "5": 146,
+        "6": 58,
+        "7": 12,
+        "8": 1
+      },
+      "kraft_le_1_and_bad_bounds_ok": true,
+      "max_kraft_sum": "1/1",
+      "max_string_length": 3,
+      "num_prefix_free_sets": 677,
+      "num_strings": 15
+    },
+    "static_ports": {
+      "cases": [
+        {
+          "N_m": 3,
+          "m": 1,
+          "num_relations_bound": "512",
+          "num_relations_bound_bits": 9,
+          "q": 2
+        },
+        {
+          "N_m": 7,
+          "m": 2,
+          "num_relations_bound": "562949953421312",
+          "num_relations_bound_bits": 49,
+          "q": 2
+        },
+        {
+          "N_m": 4,
+          "m": 1,
+          "num_relations_bound": "65536",
+          "num_relations_bound_bits": 16,
+          "q": 3
+        },
+        {
+          "N_m": 13,
+          "m": 2,
+          "num_relations_bound": "748288838313422294120286634350736906063837462003712",
+          "num_relations_bound_bits": 169,
+          "q": 3
+        },
+        {
+          "N_m": 5,
+          "m": 1,
+          "num_relations_bound": "33554432",
+          "num_relations_bound_bits": 25,
+          "q": 4
+        }
+      ],
+      "q2_m1_exact_enumeration": {
+        "N_m": 3,
+        "formula_N_m_squared_plus_1": 10,
+        "formula_ok": true,
+        "longest_inclusion_chain": 10,
+        "num_relations": 512
+      }
+    },
+    "tm_to_semithue": {
+      "alphabet_finite": true,
+      "alphabet_size": 7,
+      "configs_checked": 25,
+      "deterministic_exactly_one_redex_on_nonhalting": true,
+      "halting_configs_have_no_redex": true,
+      "inputs_checked": [
+        "",
+        "0",
+        "1",
+        "00",
+        "01",
+        "10",
+        "11",
+        "000",
+        "101"
+      ],
+      "max_lhs_len": 2,
+      "max_rhs_len": 3,
+      "num_rules": 8,
+      "one_step_correspondence_ok": true,
+      "outputs": {
+        "0": "1",
+        "00": "11",
+        "000": "111",
+        "01": "10",
+        "1": "0",
+        "10": "01",
+        "101": "010",
+        "11": "00",
+        "<empty>": ""
+      },
+      "outputs_expected_flip": true,
+      "rules_length_bounded": true,
+      "sample_tm": "one-state bit-flip scanner halting on blank",
+      "sigma": [
+        "_",
+        "0",
+        "1"
+      ],
+      "states": [
+        "q0"
+      ],
+      "tm_steps_checked": 16
+    },
+    "toy_ks_tree": {
+      "K_s_monotone_in_s": true,
+      "T_c_monotone_in_c": true,
+      "Tc_rows": [
+        {
+          "c": 0,
+          "dead_ends_within_depth": [
+            "000",
+            "001",
+            "010",
+            "011"
+          ],
+          "downward_closed": true,
+          "size": 23,
+          "size_by_length": {
+            "0": 1,
+            "1": 2,
+            "2": 4,
+            "3": 8,
+            "4": 8
+          }
+        },
+        {
+          "c": 1,
+          "dead_ends_within_depth": [],
+          "downward_closed": true,
+          "size": 31,
+          "size_by_length": {
+            "0": 1,
+            "1": 2,
+            "2": 4,
+            "3": 8,
+            "4": 16
+          }
+        },
+        {
+          "c": 2,
+          "dead_ends_within_depth": [],
+          "downward_closed": true,
+          "size": 31,
+          "size_by_length": {
+            "0": 1,
+            "1": 2,
+            "2": 4,
+            "3": 8,
+            "4": 16
+          }
+        }
+      ],
+      "machine_domain": "all 8 binary strings of length 3",
+      "machine_outputs": {
+        "000": "0000",
+        "001": "0001",
+        "010": "0010",
+        "011": "0011",
+        "100": "0100",
+        "101": "0101",
+        "110": "0110",
+        "111": "0111"
+      },
+      "max_len": 4,
+      "note": "toy prefix-free machine for syntactic checks only; not universal"
+    }
+  },
+  "deterministic": true,
+  "lab": "W7_A_ulrf_generativity",
+  "note": "notes/computation_as_spacetime/wave7/W7-A_ulrf_generativity.md",
+  "stdlib_only": true,
+  "summary_flags": {
+    "bounded_volume_lasso_ok": true,
+    "c4_full_binary_prefix": true,
+    "c4_no_dead_ends": true,
+    "c4_rule_table_finite": true,
+    "c4_type_codes_ok": true,
+    "kraft_bounds_ok": true,
+    "static_ports_longest_chain_ok": true,
+    "tm_compilation_ok": true,
+    "toy_ks_tree_ok": true
+  }
+}

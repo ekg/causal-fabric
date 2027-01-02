@@ -1,0 +1,200 @@
+{
+  "all_checks_pass": true,
+  "block_stack": {
+    "configurations": 33,
+    "events": 96,
+    "fresh_input_bits_per_step": 1,
+    "interior_dead_ends": [
+      "0"
+    ],
+    "maximal_configurations": 17,
+    "nodes": 33,
+    "persistence_step_ok": true,
+    "type_count": 33
+  },
+  "checks": {
+    "block_stack_persistence": true,
+    "full_stage_deletion_ambiguous": true,
+    "greedy_no_go_census": true,
+    "repair_one_deletion_all_patterns": true,
+    "repair_two_deletions_all_patterns": true,
+    "tower_downward_closed": true,
+    "tower_greedy_reaches_depth": true,
+    "toy_tree_downward_closed": true,
+    "toy_tree_greedy_stalls_at_dead_end": true,
+    "toy_tree_has_interior_dead_end": true,
+    "trace_encoding": true
+  },
+  "explicit_non_claims": [
+    "finite truncations only; no infinite path or randomness claim",
+    "no Kolmogorov complexity computation",
+    "no ULRF/bounded-interface claim",
+    "no physical, biological, selection or agency claim"
+  ],
+  "greedy_no_go_census": {
+    "all_checks_pass": true,
+    "depth_bound": 3,
+    "greedy_path_violations_when_no_dead_end": [],
+    "total_trees": 676,
+    "trees_with_interior_dead_end": 421,
+    "trees_without_interior_dead_end": 255
+  },
+  "metadata": {
+    "computes_kolmogorov": false,
+    "deterministic": true,
+    "infinite_claims_symbolic": true,
+    "lane": "W7-F",
+    "repair_copies": 3,
+    "stdlib_only": true,
+    "toy_depth_bound": 5,
+    "toy_exclusion_stages": {
+      "00": 1,
+      "01": 1
+    }
+  },
+  "repair_budget_checks": {
+    "at_most_1_deletion_per_block": {
+      "block_prefixes": [
+        "1",
+        "10",
+        "100"
+      ],
+      "deletions_per_block": 1,
+      "failures": [],
+      "patterns": 64,
+      "repaired_ok": 64
+    },
+    "at_most_2_deletions_per_block": {
+      "block_prefixes": [
+        "1",
+        "10",
+        "100"
+      ],
+      "deletions_per_block": 2,
+      "failures": [],
+      "patterns": 343,
+      "repaired_ok": 343
+    },
+    "full_stage_deletion": {
+      "deterministic_map_can_restore_both": false,
+      "histories_differ": true,
+      "history_size": 9,
+      "local_repair_of_common_survivor_size": 6,
+      "possible_target_types": [
+        "100",
+        "101"
+      ],
+      "repair_equals_h0": false,
+      "repair_equals_h1": false,
+      "repairs_stage_deleted_block": false,
+      "survivor_size": 6,
+      "survivors_equal": true
+    }
+  },
+  "separation_finite_proxies": {
+    "block_stack_same_T": {
+      "fresh_input_bits_per_step": 1,
+      "interior_dead_ends": [
+        "0"
+      ],
+      "local_repair_available": true,
+      "maximal_configurations": 17,
+      "nodes": 33,
+      "type_count": 33
+    },
+    "noise_tree_same_T": {
+      "fresh_input_bits_per_step": 1,
+      "interior_dead_ends": [
+        "0"
+      ],
+      "local_repair_available": false,
+      "maximal_configurations": 17,
+      "nodes": 33,
+      "type_count": 33
+    },
+    "tower_same_depth": {
+      "fresh_input_bits_per_step": 0,
+      "interior_dead_ends": [],
+      "local_repair_available": true,
+      "maximal_configurations": 1,
+      "nodes": 6,
+      "type_count": 6
+    }
+  },
+  "tower": {
+    "census": {
+      "boundary_nodes": 1,
+      "configurations": 7,
+      "events": 6,
+      "greedy_path": "00000",
+      "greedy_reaches_depth": true,
+      "interior_dead_ends": [],
+      "maximal_configurations": 1,
+      "nodes": 6
+    },
+    "nodes": [
+      "",
+      "0",
+      "00",
+      "000",
+      "0000",
+      "00000"
+    ]
+  },
+  "toy_tree": {
+    "census": {
+      "boundary_nodes": 16,
+      "configurations": 34,
+      "events": 33,
+      "greedy_path": "0",
+      "greedy_reaches_depth": false,
+      "interior_dead_ends": [
+        "0"
+      ],
+      "maximal_configurations": 17,
+      "nodes": 33
+    },
+    "nodes": [
+      "",
+      "0",
+      "1",
+      "10",
+      "11",
+      "100",
+      "101",
+      "110",
+      "111",
+      "1000",
+      "1001",
+      "1010",
+      "1011",
+      "1100",
+      "1101",
+      "1110",
+      "1111",
+      "10000",
+      "10001",
+      "10010",
+      "10011",
+      "10100",
+      "10101",
+      "10110",
+      "10111",
+      "11000",
+      "11001",
+      "11010",
+      "11011",
+      "11100",
+      "11101",
+      "11110",
+      "11111"
+    ]
+  },
+  "trace_encoding": {
+    "all_checks_pass": true,
+    "injective": true,
+    "maxlen": 10,
+    "n_block_length_formula": "n(n+2)",
+    "parser_ok": true
+  }
+}

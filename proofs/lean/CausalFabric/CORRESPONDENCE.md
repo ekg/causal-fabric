@@ -1,6 +1,6 @@
 # CausalFabric — Operational Correspondence Record
 
-*Current scope: all 20 modules through Wave 6, including `Bridge.lean`.*
+*Current scope: all 21 modules through Wave 7, including `Bridge.lean` and `Wave7Formal.lean`.*
 
 The Wave-6 update read `DIRECTION.md`, the program charter and orientation,
 `wave6/WAVE6_BRIEF.md`, every current Lean module, the verifier, and these
@@ -23,9 +23,9 @@ shorthand, not Lean namespaces.
   cited for operational correspondence, not mechanically extracted from Lean.
 - **[N]** Informal note/prose statement only; not formalized.
 
-**Current verification.** `python3 proofs/lean/CausalFabric/verify_causal_fabric_lean.py --json-out /tmp/cf_verify_w6.json`.
+**Current verification.** `python3 proofs/lean/CausalFabric/verify_causal_fabric_lean.py --json-out /tmp/cf_verify_w7.json`.
 
-At `2027-01-02T02:48:18Z`: **PASS**, exit 0; 20/20 modules compile, 1795 constants audited (1069 theorem constants), 826/826 public-theorem axiom probes. Zero forbidden/advisory token hits, compile errors, proof-hole warnings, missing imports, dependency cycles, or axiom violations. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+At `2027-01-02T04:46:20Z`: **PASS**, exit 0; 21/21 modules compile, 1871 constants audited (1116 theorem constants), 861/861 public-theorem axiom probes. Zero forbidden/advisory token hits, compile errors, proof-hole warnings, missing imports, dependency cycles, or axiom violations. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Historical Wave-2 gate: 7 modules, 557 constants, 316 theorems, 218/218 probes,
 zero violations (2027-01-01T23:32:57Z). That snapshot is superseded for current
@@ -715,7 +715,7 @@ posets: `TwoAntichain` and `DiamondPoset`. [L]
 
 ## 7. `Integration.lean` and `verify_causal_fabric_lean.py` — audit, no operational model
 
-**Role.** `Integration.lean` imports all 19 other current modules and runs an
+**Role.** `Integration.lean` imports all 20 other current modules and runs an
 environment axiom audit. It iterates every constant declared in a module whose
 name starts with `CausalFabric.`, calls `Lean.collectAxioms`, reports kind and
 axioms, and flags axioms outside `{propext, Classical.choice, Quot.sound}`,
@@ -739,7 +739,7 @@ over every public theorem. [L/script]
   flag (they remain in the axiom audit); the static scanner is lexical, not a
   Lean parser or macro expander, so kernel audit/probe cover macro-produced
   dependencies.
-- **Verification coverage.** The current 20-module counts appear at the top
+- **Verification coverage.** The current 21-module counts appear at the top
   of this record and in `README.md`; every public theorem discovered by the
   audit is probed. Coverage is not evidence of semantic nonvacuity: that is
   supplied separately by concrete witnesses. [verified]
@@ -783,7 +783,8 @@ shared definitions and finite witnesses, not by mechanical proof extraction.**
 | `Resources.lean` | `twoCopy_frontier_witness`: all multi-output hypotheses at `n=2`, exact two-event boundary, attained lower bound | `L1` anonymized CA fabrics; `L5` effective arity; T2 cone/frontier theorems and examples; `L8` benchmark families |
 | `Generativity.lean` | `transientStep` (transient + exact period-2); `finReflectiveChain` (`Fin (n+1)`); `natSucc_orbit_injective`; `natSucc_infinite`; `DupStage` single-module obstruction (`n≥2`) | `L8` eventual periodicity instances; `L5` period-2/duplication/noise controls; `L3` ether/glider/noise controls; T1 W0–W7 schemas |
 | `TimePresentation.lean` | `TwoAntichain` (two extensions disagree); `DiamondPoset` (`rank_coverPreserving`, `rank_unique`, `rank_fiber_left_right`, `retiming_example`) | `L2` exact enumerations of 6 finite posets, 3 strict layerings on diamond, 1 cover-preserving, retiming; `L5` arrow target |
-| `Integration.lean` | Current gate covers all 20 modules; counts at top of record (coverage, not a nonvacuity witness) | Python verifier + external L8 oracle; no semantic correspondence check |
+| `Integration.lean` | Current gate covers all 21 modules; counts at top of record (coverage, not a nonvacuity witness) | Python verifier + external L8 oracle; no semantic correspondence check |
+| `Wave7Formal.lean` | `forkFibration`, fibre counts, empty-anchor and missing-prefix boundaries; cofinal/jump completions and nonempty positive datum | W6-E §5 W1 and W6-B Theorem 5 are correspondence sources, not extracted lab data |
 
 ---
 
@@ -837,7 +838,7 @@ violations under standard axioms `{propext, Classical.choice, Quot.sound}`.
 
 ## 11. Current modules added after the original Wave-2 mapping
 
-Together with §§1–7, this table covers all 20 current modules. These are module
+Together with §§1–7, this table covers all 21 current modules. These are module
 scopes checked against Lean source; it does not certify the associated external
 experiments or infer the same semantics across independent carriers.
 
@@ -856,6 +857,7 @@ experiments or infer the same semantics across independent carriers.
 | `GenerativitySemantics` | Seriality plus all progressive finite paths iff conflict-robust progress; ray/tree/cycle witnesses | Operational type labels supplied; no algorithmic innovation theorem |
 | `OperationalFactorization` | Deterministic mask/reachability witness, exact chart/unstratified losses | Finite star/parity examples; no universal minimal-resource premium |
 | `Bridge` | Maps and preservation/obstruction theorems below | Graded Boolean LocalSystem specialization |
+| `Wave7Formal` | Anchored fibre invariance and missing-prefix witness; finite cofinal and positive-data obstructions (§12) | Declared finite set/path specialization; no labelled-poset bridge or topological closedness proof |
 
 ### 11.1 Exact Bridge mappings
 
@@ -877,3 +879,62 @@ shared parent interface on the same `Fin 4` system.
 `twoCopy_no_downset_configFabric` explicitly refutes the originally requested
 unconditional hereditary-downset conversion. This is a boundary theorem, not
 an unresolved Lean proof or a changed definition.
+
+## 12. Wave-7 finite core of Wave-6 fibre invariance and cofinality
+
+`Wave7Formal.lean` adds two requested W7-I cores. All names below are under
+`CausalFabric.Wave7Formal`. The stage orientation, exact hypotheses, commands,
+and limitations are recorded in
+[W7-I_lean_wave6.md](../../../notes/computation_as_spacetime/wave7/W7-I_lean_wave6.md).
+Earlier modules and laboratory artifacts are unchanged. No experimental JSON
+is extracted, and the verifier does not validate informal correspondence.
+
+### 12.1 Anchored configuration fibres — W6-E Theorem 1
+
+**Carrier.** The existing finite rooted `ConflictStructures.ConfStruct`, with
+no arbitrary-subset heredity. `Anchored.Fibration` supplies an event map,
+injectivity on configurations, image preservation, configuration coverage,
+restriction closure over admitted base subsets, and unique one-event extension
+lifting from nonempty source configurations. The fibre contains source
+configurations with the specified image. Restriction is the actual filter
+`{x ∈ C | p(x) ∈ D}`. `Step` adds one new event with both configurations
+admitted; `Path` is its reflexive-transitive closure. [L]
+
+| Declarations | Proved content | Correspondence and limits |
+|---|---|---|
+| `Anchored.Fibration.image_restrict`, `decompose` | Exact image of restriction; decomposition over a one-event extension using configuration injectivity | W6-E Theorem 1's set calculations |
+| `Anchored.Fibration.restriction_bijective_step`, `restriction_bijective_path`, `fiber_card_eq_of_path` | Actual restriction is bijective along any admitted finite extension path from a nonempty anchor; fibre cardinalities agree | Finite core of W6-E Theorem 1; no labelled-poset carrier or proof that every poset prefix admits a path |
+| `Anchored.forkFibration`, `fork_fiber_counts`, `fork_event_fibers_differ`, `fork_restriction_bijective` | All hypotheses checked on source `∅,{0},{1},{0,2},{1,2}` over base `∅,{0},{0,1}`, map `0,1↦0; 2↦1`; configuration fibres `1,2,2`, event fibres `2,1` | Exact set-level W6-E §5 W1 nonvacuity [W] |
+| `Anchored.empty_restriction_not_injective` | Two distinct singleton histories restrict to the empty history | Empty-anchor exclusion is necessary [W] |
+| `Anchored.rooted_lifting_not_enough` | Source `∅,{0},{0,2},{1,3}`, map `0,1↦0; 2,3↦1`, has configuration injectivity, image preservation, coverage, and unique anchored event lifting, yet fibre sizes `1,2`; restriction of `{1,3}` to `{0}` is not admitted | New finite boundary: rootedness alone cannot supply PES prefix closure [W] |
+
+**Gap.** For labelled poset configurations, prefix closure and the induced
+local orders justify restriction, and a linear extension supplies the path.
+Those arguments remain external. Requiring restriction for every admitted
+subset is a declared stronger set-only specialization when inclusion is not
+actual down-closed prefixhood. The result does not generalize A1–A4 to all
+rooted set families; the explicit counterexample prevents that reading. There
+is no formalized properness, history-surjectivity, least-base uniqueness,
+event-surjectivity condition for unused events, observer recovery, or infinite
+event fibration here.
+
+### 12.2 Finite cofinal witnesses and positive data — W6-B
+
+| Declarations | Proved content | Correspondence and limits |
+|---|---|---|
+| `Cofinality.finite_directed_has_top` | Every nonempty finite directed subset of any preorder has a member above all members | Finite directedness lemma used to delimit W6-B §2.1's witness format |
+| `Cofinality.no_finite_proper_cofinal_family`, `no_finite_proper_cover` | A finite directed family of proper histories cannot cover every event; first theorem allows arbitrary carriers and infinite histories, second specializes to finite events/histories | No finite proper `CofScheme`; not the full countable equivalence or positive existence criteria |
+| `Cofinality.full_cofAcc`, `jump_not_cofAcc` | Initial segments witness cofinal accumulation in `P(ℕ)`; `P(K) ∪ {ℕ}` for finite `K` has no strict cofinal sequence | Explicit positive and negative completions [W] |
+| `Cofinality.no_finite_positive_certificate` | Every finite family of finite positive observations on `ℕ` has rooted completions on that same infinite carrier, both containing the top, with opposite `CofAcc` truth values | W6-B Definition 3.1/Theorem 5 positive-data obstruction, with a simpler jump completion; no closedness or infinitely-many-configurations claim |
+| `Cofinality.positive_datum_witness` | Nonempty datum `{{0,1},{2}}` is realized by rooted `P({0,1,2}) ∪ {ℕ}` without cofinal accumulation | In-Lean witness; the datum itself need not be rooted [W] |
+
+`CofAcc T` quantifies over one strict sequence of admitted histories covering
+the entire natural-number carrier. It is not branch-relative generativity.
+The witness index is an order on the sequence, not a physical global clock.
+`Datum` has positive observations only; finite programs and global assumptions
+are different inputs. The negative completion has finitely many configurations
+on an infinite event carrier. Topological closedness, the specific disjoint-tail
+construction, countable `CofAcc ↔ CofScheme`, FPA+PD/SC+PP, negative observations,
+computability, randomness, ULRF compilation, and organized generativity remain
+outside this formalization. These bounds concern what finite data establish,
+not whether a system can sustain, repair, or reproduce organization.

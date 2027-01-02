@@ -17,11 +17,12 @@ import CausalFabric.Resources
 import CausalFabric.SustainedGeometry
 import CausalFabric.TimeAlgebra
 import CausalFabric.TimePresentation
+import CausalFabric.Wave7Formal
 
 /-!
-# CausalFabric integration root and axiom audit (Waves 2–6)
+# CausalFabric integration root and axiom audit (Waves 2–7)
 
-Aggregate entry point for the Wave-2 through Wave-6 *Computation as Spacetime*
+Aggregate entry point for the Wave-2 through Wave-7 *Computation as Spacetime*
 Lean formal core (`proofs/lean/CausalFabric/`).  It imports every CausalFabric
 module present when this file was generated, then runs an exhaustive environment
 audit over all constants declared in `CausalFabric.*` modules:
@@ -170,3 +171,19 @@ run_cmd do
 #print axioms CausalFabric.LocalSystem.mem_backCone_ancestor
 #print axioms CausalFabric.ResourceWitnesses.twoCopy_bridge_witness
 #print axioms CausalFabric.ResourceWitnesses.twoCopy_no_downset_configFabric
+-- Wave-7: anchored configuration fibres and finite-data cofinality boundaries.
+#print axioms CausalFabric.Wave7Formal.Anchored.Fibration.restriction_bijective_step
+#print axioms CausalFabric.Wave7Formal.Anchored.Fibration.restriction_bijective_path
+#print axioms CausalFabric.Wave7Formal.Anchored.Fibration.fiber_card_eq_of_path
+#print axioms CausalFabric.Wave7Formal.Anchored.fork_fiber_counts
+#print axioms CausalFabric.Wave7Formal.Anchored.fork_event_fibers_differ
+#print axioms CausalFabric.Wave7Formal.Anchored.fork_restriction_bijective
+#print axioms CausalFabric.Wave7Formal.Anchored.empty_restriction_not_injective
+#print axioms CausalFabric.Wave7Formal.Anchored.rooted_lifting_not_enough
+#print axioms CausalFabric.Wave7Formal.Cofinality.finite_directed_has_top
+#print axioms CausalFabric.Wave7Formal.Cofinality.no_finite_proper_cofinal_family
+#print axioms CausalFabric.Wave7Formal.Cofinality.no_finite_proper_cover
+#print axioms CausalFabric.Wave7Formal.Cofinality.full_cofAcc
+#print axioms CausalFabric.Wave7Formal.Cofinality.jump_not_cofAcc
+#print axioms CausalFabric.Wave7Formal.Cofinality.no_finite_positive_certificate
+#print axioms CausalFabric.Wave7Formal.Cofinality.positive_datum_witness

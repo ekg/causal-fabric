@@ -1,19 +1,19 @@
-# CausalFabric — Lean core through Wave 6
+# CausalFabric — Lean core through Wave 7
 
-This directory contains **20 verified modules**, including the aggregate
+This directory contains **21 verified modules**, including the aggregate
 `Integration.lean`. It specializes the question in [DIRECTION.md](../../../DIRECTION.md)
-to explicit finite causal, configuration, constraint, observer, and resource
-models. Theorems and audit counts are evidence about those stated models;
+to explicit causal, configuration, constraint, observer, and resource models,
+chiefly finite with declared infinite boundary cases. Theorems and audit counts are evidence about those stated models;
 they are not by themselves a theory of sustained generative organization.
 
-At `2027-01-02T02:48:18Z`: **PASS**, exit 0; 20/20 modules compile, 1795 constants audited (1069 theorem constants), 826/826 public-theorem axiom probes. Zero forbidden/advisory token hits, compile errors, proof-hole warnings, missing imports, dependency cycles, or axiom violations. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+At `2027-01-02T04:46:20Z`: **PASS**, exit 0; 21/21 modules compile, 1871 constants audited (1116 theorem constants), 861/861 public-theorem axiom probes. Zero forbidden/advisory token hits, compile errors, proof-hole warnings, missing imports, dependency cycles, or axiom violations. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Verify the complete current source set
 
 From the repository root:
 
 ```bash
-python3 proofs/lean/CausalFabric/verify_causal_fabric_lean.py --json-out /tmp/cf_verify_w6.json
+python3 proofs/lean/CausalFabric/verify_causal_fabric_lean.py --json-out /tmp/cf_verify_w7.json
 ```
 
 Use the Mathlib-enabled `proofs/lean_mathlib` project, toolchain
@@ -35,6 +35,34 @@ LEAN_PATH=/tmp/cf_w6_build lake env lean --root=../lean \
 
 The full verifier handles dependency builds automatically. Do not reuse the
 old seven-module compile loop: it misses later modules and their imports.
+
+## Wave-7: finite core of Wave-6 fibre invariance and cofinality
+
+`Wave7Formal.lean` formalizes two W7-I targets, W6-E and W6-B:
+
+- **Anchored configuration fibres.** For a finite rooted configuration map
+  with configuration injectivity, restriction closure, and unique anchored
+  one-event lifting, the actual restriction map is bijective along admitted
+  finite extension paths. Configuration fibre cardinalities agree. The W6-E
+  three-event witness has configuration fibres `1,2,2` and event fibres `2,1`;
+  restricting to the empty anchor is not injective.
+- **Restriction is a substantive hypothesis.** A four-event rooted witness
+  has configuration injectivity, coverage, and unique anchored event lifting,
+  yet configuration fibres of sizes `1,2`. Its missing source prefix explains
+  why the labelled-poset proof cannot transfer to rooted sets alone.
+- **Finite cofinal witnesses and positive data.** A finite directed covering
+  family of histories contains the top, so cannot consist entirely of proper
+  histories. Every finite positive datum on `ℕ` has rooted completions on that
+  same infinite carrier with opposite cofinal-accumulation truth values:
+  `P(ℕ)` versus `P(K) ∪ {ℕ}`, where `K` is the union of observed histories.
+
+These results have explicit Lean witnesses. They do not prove the labelled
+poset-prefix/path bridge, minimum-base uniqueness, topological closedness of
+completions, the countable positive cofinality criteria, or organized
+generativity. The negative completion has finitely many configurations on an
+infinite event carrier. See [CORRESPONDENCE.md §12](CORRESPONDENCE.md#12-wave-7-finite-core-of-wave-6-fibre-invariance-and-cofinality)
+and [W7-I_lean_wave6.md](../../../notes/computation_as_spacetime/wave7/W7-I_lean_wave6.md)
+for exact hypotheses and gaps.
 
 ## Multi-output frontier and concrete nonvacuity
 
@@ -109,22 +137,24 @@ non-heredity, four global sections, and shared parents on the same system.
 | [SustainedGeometry.lean](SustainedGeometry.lean) | Finite cone-depth capacity, binary-tree equality, fan-in counterexample |
 | [TimeAlgebra.lean](TimeAlgebra.lean) | Order presentations, additive support, Rule-90 cancellation, abstract frontier bit capacity |
 | [TimePresentation.lean](TimePresentation.lean) | Linear extensions and retiming of a supplied poset; diamond/antichain witnesses |
+| [Wave7Formal.lean](Wave7Formal.lean) | Anchored restriction bijections and prefix boundary; finite cofinal witness and positive-data obstructions |
 
 Detailed definitions, assumptions, witness mappings, and the inherited external
 lab index are in [CORRESPONDENCE.md](CORRESPONDENCE.md). The Wave-6 research
-record is [W6-I_formal_bridge.md](../../../notes/computation_as_spacetime/wave6/W6-I_formal_bridge.md).
+record is [W6-I_formal_bridge.md](../../../notes/computation_as_spacetime/wave6/W6-I_formal_bridge.md);
+the Wave-7 record is [W7-I_lean_wave6.md](../../../notes/computation_as_spacetime/wave7/W7-I_lean_wave6.md).
 
 ## Current machine-readable summary
 
-This is a compact projection of `/tmp/cf_verify_w6.json`, not a replacement for
+This is a compact projection of `/tmp/cf_verify_w7.json`, not a replacement for
 rerunning the verifier after source changes. The theorem-constant count includes
 generated/private helpers; the public probe count is a distinct measure.
 
 ```json
 {
   "schema": "causal-fabric-lean-verification-v1",
-  "generated_utc": "2027-01-02T02:48:18Z",
-  "module_count": 20,
+  "generated_utc": "2027-01-02T04:46:20Z",
+  "module_count": 21,
   "modules": [
     "CausalFabric.Bridge",
     "CausalFabric.Compatibility",
@@ -145,17 +175,18 @@ generated/private helpers; the public probe count is a distinct measure.
     "CausalFabric.Resources",
     "CausalFabric.SustainedGeometry",
     "CausalFabric.TimeAlgebra",
-    "CausalFabric.TimePresentation"
+    "CausalFabric.TimePresentation",
+    "CausalFabric.Wave7Formal"
   ],
   "static_scan": {
-    "files_scanned": 20,
+    "files_scanned": 21,
     "forbidden_hits": [],
     "advisory_hits": [],
     "status": "pass"
   },
   "compile": {
     "all_ok": true,
-    "modules_passed": 20,
+    "modules_passed": 21,
     "error_count": 0,
     "sorry_warnings": 0
   },
@@ -165,12 +196,12 @@ generated/private helpers; the public probe count is a distinct measure.
   },
   "integration": {
     "status": "pass",
-    "import_count": 19,
+    "import_count": 20,
     "missing_imports": []
   },
   "axiom_audit": {
-    "checked_constants": 1795,
-    "theorems": 1069,
+    "checked_constants": 1871,
+    "theorems": 1116,
     "violation_count": 0,
     "allowed": [
       "propext",
@@ -180,8 +211,8 @@ generated/private helpers; the public probe count is a distinct measure.
     "status": "pass"
   },
   "print_axioms": {
-    "requested": 826,
-    "observed": 826,
+    "requested": 861,
+    "observed": 861,
     "missing": [],
     "violations": [],
     "status": "pass"
@@ -193,7 +224,7 @@ generated/private helpers; the public probe count is a distinct measure.
 
 ## Limits and warnings
 
-The specialization assumes finite Boolean events, deterministic local rules,
+The LocalSystem bridge assumes finite Boolean events, deterministic local rules,
 parents, and a strict rank. Rank is an induction certificate, not a supplied
 global clock; the bridge derives no metric, dimension, physics, or general
 sustained-organization theorem. `TimePresentation` continues to start from a
@@ -201,7 +232,7 @@ sustained-organization theorem. `TimePresentation` continues to start from a
 signature. No lab JSON extraction or automatic lab-to-Lean correspondence
 exists; the full gate checks proof artifacts, not external experimental claims.
 
-`Bridge.lean` compiles without warnings. Existing modules still emit linter
+`Bridge.lean` and `Wave7Formal.lean` compile without warnings. Existing modules still emit linter
 warnings (unused variables/simp arguments and deprecated tactics/names);
 `Resources.boundary_separates`
 retains its pre-existing unused `hA` warning. There are no proof-hole warnings.
@@ -221,9 +252,11 @@ These counts are retained as history and do not describe current coverage.
 | Wave 3, 2027-01-02T01:01:43Z | 10 | 860 | 501 | 358/358 | PASS |
 | Wave 4, 2027-01-02T01:31:47Z | 17 | 1425 | 819 | 625/625 | PASS |
 | Wave 5, 2027-01-02T01:56:32Z | 19 | 1725 | 1012 | 781/781 | PASS |
+| Wave 6, 2027-01-02T02:48:18Z | 20 | 1795 | 1069 | 826/826 | PASS |
 
 Wave 4 repaired `FactorizationInvariants` without weakening theorem statements;
 its historical JSON SHA-256 was
 `031494941563b9e052a568f7b4c9d52f39bf3ad0781a0bb187ac31db9e1b8c9e`.
 Wave 5 added `GenerativitySemantics` and `OperationalFactorization`. Wave 6
-adds the carrier bridge and corrects the frontier's old vacuity limitation.
+added the carrier bridge and corrected the frontier's old vacuity limitation.
+Wave 7 adds `Wave7Formal`; prior mathematical modules and the verifier are unchanged.

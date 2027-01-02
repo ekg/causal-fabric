@@ -1,6 +1,6 @@
 # CausalFabric — Operational Correspondence Record
 
-*Current scope: all 23 modules through Wave 9, including `Bridge.lean`, `Wave7Formal.lean`, `Wave8Formal.lean`, and `Wave9Formal.lean`.*
+*Current scope: all 24 modules through Wave 10, including `Bridge.lean`, `Wave7Formal.lean`, `Wave8Formal.lean`, `Wave9Formal.lean`, and `Wave10Formal.lean`.*
 
 The Wave-6 update read `DIRECTION.md`, the program charter and orientation,
 `wave6/WAVE6_BRIEF.md`, every current Lean module, the verifier, and these
@@ -23,9 +23,10 @@ shorthand, not Lean namespaces.
   cited for operational correspondence, not mechanically extracted from Lean.
 - **[N]** Informal note/prose statement only; not formalized.
 
-**Current verification.** `python3 proofs/lean/CausalFabric/verify_causal_fabric_lean.py --json-out /tmp/cf_verify_w9.json`.
+**Current verification.** `TMPDIR=proofs/lean_mathlib/.lake/tmp python3 proofs/lean/CausalFabric/verify_causal_fabric_lean.py --json-out experiments/computation_as_spacetime/wave10/W10_I_lean/cf_verify_w10.json`.
+The temporary and report directories are local to the worktree; see README setup.
 
-At `2027-01-02T07:36:13Z`: **PASS**, exit 0; 23/23 modules compile, 2146 constants audited (1251 theorem constants), 984/984 public-theorem axiom probes. Zero forbidden/advisory token hits, compile errors, proof-hole warnings, missing imports, dependency cycles, or axiom violations. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+At `2027-01-02T11:30:11Z`: **PASS**, exit 0; 24/24 modules compile, 2237 constants audited (1311 theorem constants), 1036/1036 public-theorem axiom probes. Zero forbidden/advisory token hits, compile errors, proof-hole warnings, missing imports, dependency cycles, or axiom violations. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Historical Wave-2 gate: 7 modules, 557 constants, 316 theorems, 218/218 probes,
 zero violations (2027-01-01T23:32:57Z). That snapshot is superseded for current
@@ -715,7 +716,7 @@ posets: `TwoAntichain` and `DiamondPoset`. [L]
 
 ## 7. `Integration.lean` and `verify_causal_fabric_lean.py` — audit, no operational model
 
-**Role.** `Integration.lean` imports all 21 other current modules and runs an
+**Role.** `Integration.lean` imports all 23 other current modules and runs an
 environment axiom audit. It iterates every constant declared in a module whose
 name starts with `CausalFabric.`, calls `Lean.collectAxioms`, reports kind and
 axioms, and flags axioms outside `{propext, Classical.choice, Quot.sound}`,
@@ -739,7 +740,7 @@ over every public theorem. [L/script]
   flag (they remain in the axiom audit); the static scanner is lexical, not a
   Lean parser or macro expander, so kernel audit/probe cover macro-produced
   dependencies.
-- **Verification coverage.** The current 22-module counts appear at the top
+- **Verification coverage.** The current 24-module counts appear at the top
   of this record and in `README.md`; every public theorem discovered by the
   audit is probed. Coverage is not evidence of semantic nonvacuity: that is
   supplied separately by concrete witnesses. [verified]
@@ -783,7 +784,7 @@ shared definitions and finite witnesses, not by mechanical proof extraction.**
 | `Resources.lean` | `twoCopy_frontier_witness`: all multi-output hypotheses at `n=2`, exact two-event boundary, attained lower bound | `L1` anonymized CA fabrics; `L5` effective arity; T2 cone/frontier theorems and examples; `L8` benchmark families |
 | `Generativity.lean` | `transientStep` (transient + exact period-2); `finReflectiveChain` (`Fin (n+1)`); `natSucc_orbit_injective`; `natSucc_infinite`; `DupStage` single-module obstruction (`n≥2`) | `L8` eventual periodicity instances; `L5` period-2/duplication/noise controls; `L3` ether/glider/noise controls; T1 W0–W7 schemas |
 | `TimePresentation.lean` | `TwoAntichain` (two extensions disagree); `DiamondPoset` (`rank_coverPreserving`, `rank_unique`, `rank_fiber_left_right`, `retiming_example`) | `L2` exact enumerations of 6 finite posets, 3 strict layerings on diamond, 1 cover-preserving, retiming; `L5` arrow target |
-| `Integration.lean` | Current gate covers all 22 modules; counts at top of record (coverage, not a nonvacuity witness) | Python verifier + external L8 oracle; no semantic correspondence check |
+| `Integration.lean` | Current gate covers all 24 modules; counts at top of record (coverage, not a nonvacuity witness) | Python verifier + external L8 oracle; no semantic correspondence check |
 | `Wave7Formal.lean` | `forkFibration`, fibre counts, empty-anchor and missing-prefix boundaries; cofinal/jump completions and nonempty positive datum | W6-E §5 W1 and W6-B Theorem 5 are correspondence sources, not extracted lab data |
 | `Wave8Formal.lean` | Strict/lossless collapse realization; impossible tensor; strict/lossless stuttering product; observable nonconstant Bool task; all-depth C3/C6 views | W7-D §4 and W7-B §§1–2 are correspondence sources, not extracted lab data |
 
@@ -839,7 +840,7 @@ violations under standard axioms `{propext, Classical.choice, Quot.sound}`.
 
 ## 11. Current modules added after the original Wave-2 mapping
 
-Together with §§1–7, this table covers all 22 current modules. These are module
+Together with §§1–7, this table covers all 24 current modules. These are module
 scopes checked against Lean source; it does not certify the associated external
 experiments or infer the same semantics across independent carriers.
 
@@ -861,6 +862,7 @@ experiments or infer the same semantics across independent carriers.
 | `Wave7Formal` | Anchored fibre invariance and missing-prefix witness; finite cofinal and positive-data obstructions (§12) | Declared finite set/path specialization; no labelled-poset bridge or topological closedness proof |
 | `Wave8Formal` | Strict full-mask composition and observation-fiber boundaries (§13) | No partial masks, optimum costs, lab extraction, or general task-language classification |
 | `Wave9Formal` | Repair-damage boundary and catalytic production closure/absorption (§14) | Exact restoration; non-consuming fixed-type rules; no general generativity or lab extraction |
+| `Wave10Formal` | Finite-resource join/ceiling and repair/order boundary (§15) | Capability models, exact W3/W4; no Boolean clone census, recovery process or general generativity |
 
 ### 11.1 Exact Bridge mappings
 
@@ -1125,3 +1127,84 @@ interpretation is present. The parallel-round index is a proof device.
 verifier additionally discovers and probes every public theorem. Older
 mathematical modules, prior-wave research files, laboratory results and the
 verifier are preserved. Verification counts attest these formal claims only.
+
+
+## 15. Wave-10 finite core of Wave-9 construction and repair
+
+All declarations here belong to `CausalFabric.Wave10Formal` in
+`Wave10Formal.lean`. Following [DIRECTION.md](../../../DIRECTION.md), the
+question is what composition and interventions require of organization, and
+what an order representation loses. The full orientation, commands and limits
+are in [W10-I_lean_wave9.md](../../../notes/computation_as_spacetime/wave10/W10-I_lean_wave9.md).
+The two carriers remain separate; no equivalence between them is asserted.
+
+### 15.1 W9-A Definition 2.1 and Lemmas 3.1–3.2 / Theorem 3.3
+
+**Carrier.** `Semantics.System B` has `impl : Finset B → B → Prop`,
+monotonicity, singleton identity, substitution through a finite intermediate
+resource set, and a binary parallel operation with introduction and both
+projections. These are explicit model hypotheses (structure fields), not new
+logical axioms. `Dominates a b` means `impl {a} b`, matching W9-A's orientation
+`a ⪰ b`. `Equivalent` is mutual dominance; `JointSep` and `JointDom` retain
+incomparability and both single-resource exclusions. [L]
+
+| Declarations | Kernel-checked content | Correspondence and limits |
+|---|---|---|
+| `System.join_collapse`, `jointDom_collapses` | Joint implementation plus dominance of both inputs gives equivalence to their parallel pair | W9-A Lemma 3.1; incomparability is not needed for collapse itself |
+| `System.finite_ceiling` | Every nonempty finite resource set implements some behavior dominating all its implementable behaviors | W9-A Lemma 3.2(2); the top is constructed by finite induction using pairing, not postulated |
+| `System.prior`, `staged_closed`, `staged_ceiling` | `prior P b (n+1) = P ∪ {b₀,…,bₙ}`; realizable base and successor clauses imply all stages are implementable from P and have one fixed implementable ceiling | W9-A Theorem 3.3 with corrected base condition; stage indices are proof bookkeeping |
+| `System.escape_requires_failed_hypothesis` | A stage outside the initial closure contradicts the conjunction of base and step hypotheses | Corrected failure clause; no unconditional external-primitive inference |
+| `capabilities`, `capabilities_dominates` | Resource behaviors are finite atom sets; implementation is containment in the union of supplied capabilities; all system hypotheses are proved | Explicit model, not the Boolean-circuit/oracle protocol model |
+| `jointDom_nonvacuous`, `jointSep_not_jointDom` | Two Boolean atoms give dominance jointness; four atoms give non-separable jointness without dominance | Nonempty finite witnesses with distinct incomparable resources [W] |
+| `exampleStage_from_primitives`, `staged_nonvacuous` | Two singleton primitives, strict initial expansion and all infinitely indexed stage premises satisfy the ceiling theorem on a finite carrier | Nonvacuity includes the actual induction hypotheses [W] |
+| `missing_base_counterexample` | A constant external singleton has every successor realizable from predecessors while the base is outside the primitive closure | Explicit counterexample to deleting the base hypothesis [W] |
+
+**Gaps.** Finitarity I5 is avoided by using finite resource sets throughout;
+there is no extension of `impl` to arbitrary resource sets or proof of
+`ℳ(ℳ(P))=ℳ(P)` in that language. No protocol syntax, HKR transfer, Boolean
+clone enumeration, CAF consuming dynamics, advice semantics, or gadget/noise
+reduction is formalized. A finite primitive set does not imply a finite
+semantic closure or finite height. The finite capability model witnesses
+consistency of the abstract assumptions; it is not a re-encoding of W9-A's
+Boolean clone lab. No automatic extraction from that lab is claimed.
+
+### 15.2 W9-J Theorem 3 and W3/W4 finite antimatroids
+
+**Carrier.** `Feasible.Antimatroid F` requires an empty feasible set, binary
+union closure, and single-element accessibility of each nonempty member.
+`DeletionRobust F S` requires `S ∈ F` and feasibility after every single
+delete. `Forces F x y` quantifies over feasible sets containing y. `Down R S`
+is lower closure for a supplied relation R; `Represents R F` requires exact
+equality of feasible sets and downsets, not merely inclusion. The witnesses
+also prove that the full carrier belongs to F. [L]
+
+| Declarations | Kernel-checked content | Correspondence and limits |
+|---|---|---|
+| `down_inter`, `represented_intersectionClosed` | Every binary-relation downset representation has intersection-closed feasible sets | Necessary half of W9-J Theorem 2, including relations beyond partial orders |
+| `robust_down_no_strict_prerequisite`, `robust_down_primitive` | In a robust downset every prerequisite of y equals y; each surviving element's singleton is feasible | W9-J Theorem 3; the proof needs neither order laws nor antimatroid laws |
+| `robust_dependency_no_representation` | A robust feasible set with a nonprimitive element refutes all binary-relation downset representations | Finite-support formulation of the repair/order obstruction |
+| `w3_antimatroid`, `w3_full`, `w3_robust`, `w3_nonprimitive` | Exact seven-member family on Fin 3, full and deletion-robust, with `{2}` infeasible | W9-J W3; all hypotheses checked by kernel `decide` [W] |
+| `w3_disjunctive`, `w3_forcing_identity`, `w3_no_representation` | Feasibility is exactly `2 ∈ S → 0 ∈ S ∨ 1 ∈ S`; forcing is equality; no relation represents it | Derived disjunction despite absence of distinct global forcing [W] |
+| `w4_antimatroid`, `w4_full`, `w4_not_intersectionClosed`, `w4_no_representation` | Exact eight-member family on Fin 4 is full and non-poset | W9-J W4 counterexample [W] |
+| `w4_robust_iff`, `w4_robust_all_primitive`, `repair_boundary_witness` | Only ∅ and `{0}` are robust in W4; they have only primitive elements | Non-poset feasibility alone does not guarantee robust dependency [W] |
+
+**Manual correspondence.** `w3` and `w4` list exactly the sets in W9-J
+§§2.2–2.3, with the same numerical labels as the lab. They are checked inside
+Lean, not loaded from a bounded census. The W9-J phrase “every element is
+individually constructible” in the W3 forcing-order paragraph cannot mean
+singleton-feasible: `{2}` is explicitly infeasible. The proved statements keep
+the correct distinction between occurrence, singleton feasibility and forcing.
+The prior note is preserved.
+
+**Gaps.** No general converse to the intersection-closure representation
+criterion, antimatroid normal-form construction, multiset/support simulation,
+valuation count, consuming history, or census theorem is included. Deletion
+feasibility is not restoration, a repair algorithm or a time/resource guarantee.
+The result excludes an exact fixed-order representation of these feasible
+supports; it does not exclude an event unfolding with alternative occurrences.
+No physical geometry or sustained-generativity conclusion follows.
+
+`Integration.lean` imports the new module and adds 17 explicit axiom anchors.
+The unchanged verifier independently discovers and audits all new declarations
+and public theorem probes. Earlier mathematical modules and prior-wave
+research artifacts are preserved.

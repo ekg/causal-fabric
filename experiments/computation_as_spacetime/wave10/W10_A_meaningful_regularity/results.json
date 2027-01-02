@@ -1,0 +1,324 @@
+{
+ "all_checks_pass": true,
+ "checks": [
+  {
+   "name": "structured spec alpha2 = 4",
+   "pass": true
+  },
+  {
+   "name": "structured naive MI alpha2 = 4",
+   "pass": true
+  },
+  {
+   "name": "raw proxy spec alpha2 = 0",
+   "pass": true
+  },
+  {
+   "name": "raw proxy naive MI alpha2 = 0",
+   "pass": true
+  },
+  {
+   "name": "dup raw naive MI alpha1 = 4 (padding attack)",
+   "pass": true
+  },
+  {
+   "name": "dup raw typed spec content=0",
+   "pass": true
+  },
+  {
+   "name": "all 16 dup naive MI = 4",
+   "pass": true
+  },
+  {
+   "name": "all 16 dup typed spec = 0",
+   "pass": true
+  },
+  {
+   "name": "structured family spec=4 all 16",
+   "pass": true
+  },
+  {
+   "name": "raw nonsimple count = 256 - simple",
+   "pass": true
+  },
+  {
+   "name": "tower residual = 0 at singleton budget",
+   "pass": true
+  },
+  {
+   "name": "B turnover live counts 1,2,1,2,1",
+   "pass": true
+  },
+  {
+   "name": "B 4 branches",
+   "pass": true
+  },
+  {
+   "name": "B 5 nonroot modules unique producers",
+   "pass": true
+  },
+  {
+   "name": "B one-token incomparable",
+   "pass": true
+  },
+  {
+   "name": "B no proper-submultiset module producers",
+   "pass": true
+  },
+  {
+   "name": "B 64 repair patterns all restored",
+   "pass": true
+  },
+  {
+   "name": "B full-stage ambiguity",
+   "pass": true
+  },
+  {
+   "name": "C typed spec invariant under gadget (1,2 bits)",
+   "pass": true
+  },
+  {
+   "name": "C naive MI padding g=1 all 256 = 1",
+   "pass": true
+  },
+  {
+   "name": "C naive MI padding g=2 all 256 = 2",
+   "pass": true
+  },
+  {
+   "name": "C typed spec padded raw at alpha1 = 0",
+   "pass": true
+  }
+ ],
+ "n_checks": 22,
+ "n_pass": 22,
+ "part_A_D": {
+  "M": 8,
+  "duplication_padding": {
+   "all_16_dup_naive_mi_alpha_1": [
+    4
+   ],
+   "all_16_dup_typed_content4_alpha_1": [
+    0
+   ],
+   "naive_mi_alpha_1": 4,
+   "typed_spec_content4_alpha_1": 0,
+   "x_dup": "10111011"
+  },
+  "n_bits": 256,
+  "n_models": 391,
+  "raw_proxy_family": {
+   "examples": [
+    "10000000",
+    "10000001",
+    "10000010",
+    "10000011",
+    "10000100"
+   ],
+   "n_nonsimple_at_cost_le_2": 120,
+   "n_with_positive_typed_spec_alpha_2": 136
+  },
+  "structured_family": {
+   "n": 16,
+   "naive_mi_alpha_2_values": [
+    4
+   ],
+   "residual_bits": 4,
+   "skeleton_bits": 4,
+   "typed_spec_alpha_2_values": [
+    4
+   ]
+  },
+  "table": {
+   "dup_raw_10111011": {
+    "h_alpha_0": 8,
+    "h_alpha_1": 4,
+    "h_alpha_2": 4,
+    "h_alpha_4": 4,
+    "naive_mi_alpha_2": 4,
+    "naive_mi_alpha_4": 4,
+    "typed_spec_alpha_2": 4,
+    "x": "10111011"
+   },
+   "raw_proxy_10110110": {
+    "h_alpha_0": 8,
+    "h_alpha_1": 8,
+    "h_alpha_2": 8,
+    "h_alpha_4": 6,
+    "naive_mi_alpha_2": 0,
+    "naive_mi_alpha_4": 2,
+    "typed_spec_alpha_2": 0,
+    "x": "10110110"
+   },
+   "structured_00001011": {
+    "h_alpha_0": 8,
+    "h_alpha_1": 8,
+    "h_alpha_2": 4,
+    "h_alpha_4": 4,
+    "naive_mi_alpha_2": 4,
+    "naive_mi_alpha_4": 4,
+    "typed_spec_alpha_2": 4,
+    "x": "00001011"
+   },
+   "tower_00000000": {
+    "h_alpha_0": 8,
+    "h_alpha_1": 4,
+    "h_alpha_2": 4,
+    "h_alpha_4": 4,
+    "naive_mi_alpha_2": 4,
+    "naive_mi_alpha_4": 4,
+    "typed_spec_alpha_2": 4,
+    "x": "00000000"
+   }
+  },
+  "tower_fully_determined": {
+   "h_alpha_10": 0,
+   "residual_bits": 0,
+   "specificity_alpha_10": 8
+  }
+ },
+ "part_B": {
+  "branches": [
+   {
+    "branch": "0000",
+    "final": "M(0000)",
+    "fires": 4,
+    "live_counts": [
+     1,
+     2,
+     1,
+     2,
+     1
+    ]
+   },
+   {
+    "branch": "0001",
+    "final": "M(0001)",
+    "fires": 4,
+    "live_counts": [
+     1,
+     2,
+     1,
+     2,
+     1
+    ]
+   },
+   {
+    "branch": "0010",
+    "final": "M(0010)",
+    "fires": 4,
+    "live_counts": [
+     1,
+     2,
+     1,
+     2,
+     1
+    ]
+   },
+   {
+    "branch": "0011",
+    "final": "M(0011)",
+    "fires": 4,
+    "live_counts": [
+     1,
+     2,
+     1,
+     2,
+     1
+    ]
+   }
+  ],
+  "full_stage_ambiguity": {
+   "deterministic_record_only_repair": false,
+   "distinct_targets": 4,
+   "survivor_classes": 1
+  },
+  "knockout_module_producer_violations": 0,
+  "live_counts_per_branch": [
+   [
+    1,
+    2,
+    1,
+    2,
+    1
+   ],
+   [
+    1,
+    2,
+    1,
+    2,
+    1
+   ],
+   [
+    1,
+    2,
+    1,
+    2,
+    1
+   ],
+   [
+    1,
+    2,
+    1,
+    2,
+    1
+   ]
+  ],
+  "n_branches": 4,
+  "n_cross_lane_pairs": 5,
+  "n_joint_rules": 5,
+  "n_modules": 8,
+  "n_nonroot_modules": 5,
+  "n_rules": 10,
+  "n_split_rules": 5,
+  "nonroot_modules": [
+   "M(00)",
+   "M(0000)",
+   "M(0001)",
+   "M(0010)",
+   "M(0011)"
+  ],
+  "one_token_incomparable": true,
+  "one_token_reachability": {
+   "A(,0)": [],
+   "A(00,0)": [],
+   "A(00,1)": [],
+   "B(,0)": [],
+   "B(00,0)": [],
+   "B(00,1)": []
+  },
+  "prefixes": [
+   "",
+   "00",
+   "0000",
+   "0001",
+   "0010",
+   "0011"
+  ],
+  "repair_all_ok": true,
+  "repair_checked": 64,
+  "repair_ok": 64,
+  "turnover_non_monotone": true,
+  "unique_producer_each_nonroot": true
+ },
+ "part_C": {
+  "all_typed_spec_invariant": true,
+  "n_comparisons": 2560,
+  "n_invariant": 2560,
+  "padding_attack": {
+   "g1_all_padded_raw_naive_mi": [
+    1
+   ],
+   "g1_all_typed_spec_ext_alpha": [
+    0
+   ],
+   "g2_all_padded_raw_naive_mi": [
+    2
+   ],
+   "g2_all_typed_spec_ext_alpha": [
+    0
+   ],
+   "note": "naive MI counts computable redundancy as meaningful; typed content-projected specificity at the same budget alpha=1 is 0"
+  }
+ }
+}

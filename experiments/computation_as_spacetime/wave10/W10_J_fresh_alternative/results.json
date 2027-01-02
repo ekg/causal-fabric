@@ -1,0 +1,297 @@
+{
+  "digest_sha256": "e91273b2f50725119c68ca1a9cf14eee7ec2b1bb6de2515d9c4f0de39436f0aa",
+  "lab": "W10_J_fresh_alternative",
+  "presentation_swap": {
+    "P1_const_support": [
+      0
+    ],
+    "P1_rules": {
+      "0": [
+        "const",
+        0
+      ],
+      "1": [
+        "not",
+        0
+      ],
+      "2": [
+        "not",
+        1
+      ]
+    },
+    "P1_support_size": 1,
+    "P2_const_support": [
+      0,
+      1,
+      2
+    ],
+    "P2_rules": {
+      "0": [
+        "const",
+        0
+      ],
+      "1": [
+        "const",
+        1
+      ],
+      "2": [
+        "const",
+        0
+      ]
+    },
+    "P2_support_size": 3,
+    "all_distinct_const_supports_for_this_completed_fabric": [
+      [
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "completed_edges": "0>1,1>2",
+    "completed_labels": [
+      0,
+      1,
+      0
+    ],
+    "min_support": 1,
+    "same_completed_fabric": true
+  },
+  "presentations_3node": {
+    "distinct_support_set_size_counts": {
+      "1": 8,
+      "2": 32,
+      "4": 24
+    },
+    "min_support_counts": {
+      "1": 24,
+      "2": 32,
+      "3": 8
+    },
+    "n_distinct_completed_labelled_fabrics": 64,
+    "n_graphs": 8,
+    "per_graph": {
+      "0>1": {
+        "max_topo_orders": 3,
+        "n_completed_labelings": 8,
+        "n_presentations": 16
+      },
+      "0>1,0>2": {
+        "max_topo_orders": 2,
+        "n_completed_labelings": 8,
+        "n_presentations": 32
+      },
+      "0>1,1>2": {
+        "max_topo_orders": 1,
+        "n_completed_labelings": 8,
+        "n_presentations": 32
+      },
+      "0>1,1>2,0>2": {
+        "max_topo_orders": 1,
+        "n_completed_labelings": 8,
+        "n_presentations": 64
+      },
+      "0>2": {
+        "max_topo_orders": 3,
+        "n_completed_labelings": 8,
+        "n_presentations": 16
+      },
+      "1>2": {
+        "max_topo_orders": 3,
+        "n_completed_labelings": 8,
+        "n_presentations": 16
+      },
+      "1>2,0>2": {
+        "max_topo_orders": 2,
+        "n_completed_labelings": 8,
+        "n_presentations": 32
+      },
+      "empty": {
+        "max_topo_orders": 6,
+        "n_completed_labelings": 8,
+        "n_presentations": 8
+      }
+    },
+    "topo_invariance_checks": 216,
+    "total_presentations": 216
+  },
+  "repair_boundary": {
+    "F1_rules": {
+      "0": [
+        "const",
+        0
+      ],
+      "1": [
+        "not",
+        0
+      ]
+    },
+    "F1_target": 1,
+    "F2_rules": {
+      "0": [
+        "const",
+        0
+      ],
+      "1": [
+        "copy",
+        0
+      ]
+    },
+    "F2_target": 0,
+    "candidate_repair_outcomes": {
+      "('const', 0)": 0,
+      "('const', 1)": 1,
+      "('copy', 0)": 0,
+      "('not', 0)": 1
+    },
+    "candidates_matching_F1_target": [
+      "('const', 1)",
+      "('not', 0)"
+    ],
+    "candidates_matching_F2_target": [
+      "('const', 0)",
+      "('copy', 0)"
+    ],
+    "candidates_matching_both_targets": [],
+    "no_uniform_deterministic_repair": true,
+    "positive_control_recompute_target": 1,
+    "positive_control_result": 1,
+    "positive_control_succeeds": true,
+    "surviving_data": {
+      "const_labels": {
+        "0": 0
+      },
+      "damaged_rule_node": 1,
+      "edges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "nodes": [
+        0,
+        1
+      ]
+    },
+    "targets_differ": true
+  },
+  "role_capacity": {
+    "1": {
+      "depth_histogram": {
+        "0": 1,
+        "1": 1,
+        "2": 2
+      },
+      "essential_variable_counts": {
+        "0": 2,
+        "none": 2
+      },
+      "max_min_depth": 2,
+      "missing_count": 0,
+      "n_functions": 4,
+      "n_realized_by_closure": 4
+    },
+    "2": {
+      "depth_histogram": {
+        "0": 2,
+        "1": 4,
+        "2": 8,
+        "3": 2
+      },
+      "essential_variable_counts": {
+        "0": 2,
+        "0,1": 10,
+        "1": 2,
+        "none": 2
+      },
+      "max_min_depth": 3,
+      "missing_count": 0,
+      "n_functions": 16,
+      "n_realized_by_closure": 16
+    },
+    "3": {
+      "depth_histogram": {
+        "0": 3,
+        "1": 9,
+        "2": 40,
+        "3": 114,
+        "4": 88,
+        "5": 2
+      },
+      "essential_variable_counts": {
+        "0": 2,
+        "0,1": 10,
+        "0,1,2": 218,
+        "0,2": 10,
+        "1": 2,
+        "1,2": 10,
+        "2": 2,
+        "none": 2
+      },
+      "max_min_depth": 5,
+      "missing_count": 0,
+      "n_functions": 256,
+      "n_realized_by_closure": 256
+    },
+    "b2_split": {
+      "check_union": 16,
+      "constants": 2,
+      "function_of_x_only": 4,
+      "function_of_y_only": 4,
+      "genuinely_both": 10
+    }
+  },
+  "specialization": "finite well-founded DAG causal fabrics, two labels, basis {const,copy,not,and,or}",
+  "syntactic_vs_semantic": {
+    "n_distinct_roles": 2,
+    "n_events": 4,
+    "role_cap_b1": 4,
+    "role_functions": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "rules": [
+      [
+        "const",
+        "b"
+      ],
+      [
+        "not",
+        0
+      ],
+      [
+        "copy",
+        1
+      ],
+      [
+        "not",
+        2
+      ]
+    ],
+    "unbounded_event_count_with_bounded_roles": true
+  }
+}

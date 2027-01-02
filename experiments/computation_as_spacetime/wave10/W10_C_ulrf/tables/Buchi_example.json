@@ -1,0 +1,55 @@
+{
+  "accepting_states": [
+    "f"
+  ],
+  "counters": [
+    "A"
+  ],
+  "initial_counter": [
+    0
+  ],
+  "initial_state": "s",
+  "name": "Buchi_one_counter_pump",
+  "states": [
+    "s",
+    "f"
+  ],
+  "transitions": [
+    {
+      "from": "s",
+      "id": "inc",
+      "label": "a",
+      "post": [
+        1
+      ],
+      "pre": [
+        0
+      ],
+      "to": "s"
+    },
+    {
+      "from": "s",
+      "id": "go",
+      "label": "b",
+      "post": [
+        0
+      ],
+      "pre": [
+        0
+      ],
+      "to": "f"
+    },
+    {
+      "from": "f",
+      "id": "loop",
+      "label": "c",
+      "post": [
+        1
+      ],
+      "pre": [
+        0
+      ],
+      "to": "f"
+    }
+  ]
+}

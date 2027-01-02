@@ -1,0 +1,369 @@
+{
+  "artifact_hashes_final": {
+    "audits/permutation/predictions.json": "5cddd0704690545ac00cec929a87cbffbae6fc55f234f94056765f7e3ebeb02a",
+    "audits/public_id_relabel/predictions.json": "31c9b5c5171e78afdc5919f0a9013f29c3ec3b149f48eeaad0f1922a96f038cb",
+    "blinding_audit.json": "5a2ba94b79b07805aca988683366957bd91a749e7da8b6d78c4fc3defbcd180f",
+    "commitment/prereveal_commitment.json": "274ff6b7ad32d1fd039d7d6f7137d83d4d8572dc7c1f292b1828e5c7648effbf",
+    "commitment/salt_reveal.json": "d9cb851a1ba59d4a5297489c9026a06df1dba56aa70eeed44ce3d9516e8ff451",
+    "commitment/truth_commitment.json": "b89159cbb1209e6d9c00f2918330f078d9f5299e4685411fbeab6077cb484fb0",
+    "evaluation/evaluation.json": "08078a8d64c30b5bc3c1c50ac2d685c3f1b26d08f61fe225bd88a015ef1aff74",
+    "observer_self_report.json": "d83413e49741d61a861740f175a8d1207bb684fbc1b92bc6d7913d496667d2bc",
+    "predictions.json": "5cddd0704690545ac00cec929a87cbffbae6fc55f234f94056765f7e3ebeb02a",
+    "private/truth_private.json": "95f8c836b32039ba45a18b198f87caf5364fe722e9f0ce5f83355162fb9d052b",
+    "public/public_fabrics.json": "e3d1ed61b5f56e90fbf1d6d9e1410bdb4bde6eaacd07572e546a68c04ee7b9d0"
+  },
+  "audits": {
+    "permutation": {
+      "n": 160,
+      "same": 160
+    },
+    "public_id_relabel": {
+      "n": 160,
+      "same": 160
+    }
+  },
+  "blinding_design": {
+    "public_bundle_order": "SHA-256(domain|salt_hex|split|bundle_order) seeded Fisher-Yates shuffle",
+    "public_id": "SHA-256(domain|salt_hex|split|canonical_index)[:16]",
+    "salt_commitment_algorithm": "SHA-256 of raw 16-byte salt",
+    "salt_commitment_sha256": "4c91f59d4dcc15426a7fc1c9112d9c68350f9b35e2c27408e22d81a3254ddc9f",
+    "salt_passed_to_generator_only_via_env_key": "W10H_SALT_HEX",
+    "salt_revealed_after_all_observers": true,
+    "salt_source": "os.urandom(16) in orchestrator memory only"
+  },
+  "calibration": {
+    "path": "frozen_calibration.json",
+    "sha256": "52e256b9c4fdf5d2e5298d9359472330c0b6594173ec4e97e44cfe1621e4bfb9"
+  },
+  "commitments": {
+    "prereveal_commitment": {
+      "path": "commitment/prereveal_commitment.json",
+      "payload": {
+        "calibration_sha256": "52e256b9c4fdf5d2e5298d9359472330c0b6594173ec4e97e44cfe1621e4bfb9",
+        "format": "w10h_prereveal_commitment_v1",
+        "n_predictions": 160,
+        "note": "persisted after salt reveal and before evaluator start; binds predictions, public, truth, salt commitment, verifier hash and prereg/calibration",
+        "persisted_utc": "2027-01-02T11:31:28.526982Z",
+        "predictions_sha256": "5cddd0704690545ac00cec929a87cbffbae6fc55f234f94056765f7e3ebeb02a",
+        "prereg_sha256": "8d457d582929c595ab9793f11a9a1623c977b047c0763405175dc15148b2b2c8",
+        "public_sha256": "e3d1ed61b5f56e90fbf1d6d9e1410bdb4bde6eaacd07572e546a68c04ee7b9d0",
+        "salt_reveal_sha256": "d9cb851a1ba59d4a5297489c9026a06df1dba56aa70eeed44ce3d9516e8ff451",
+        "salt_sha256": "4c91f59d4dcc15426a7fc1c9112d9c68350f9b35e2c27408e22d81a3254ddc9f",
+        "split": "eval",
+        "truth_sha256": "95f8c836b32039ba45a18b198f87caf5364fe722e9f0ce5f83355162fb9d052b",
+        "verifier_sha256": "be5db8d52fadf752c03ef1b56c1b5191907c082d411ad4ccebac3b15d66c6e59"
+      },
+      "sha256": "274ff6b7ad32d1fd039d7d6f7137d83d4d8572dc7c1f292b1828e5c7648effbf"
+    },
+    "salt_commitment": {
+      "algorithm": "SHA-256 of raw 16-byte salt",
+      "created_utc": "2027-01-02T11:31:27.154614Z",
+      "persisted_in": "commitment/truth_commitment.json",
+      "salt_commitment_sha256": "4c91f59d4dcc15426a7fc1c9112d9c68350f9b35e2c27408e22d81a3254ddc9f"
+    },
+    "salt_reveal": {
+      "path": "commitment/salt_reveal.json",
+      "sha256": "d9cb851a1ba59d4a5297489c9026a06df1dba56aa70eeed44ce3d9516e8ff451"
+    },
+    "truth_commitment": {
+      "path": "commitment/truth_commitment.json",
+      "payload": {
+        "calibration_sha256": "52e256b9c4fdf5d2e5298d9359472330c0b6594173ec4e97e44cfe1621e4bfb9",
+        "created_utc": "2027-01-02T11:31:27.154614Z",
+        "format": "w10h_truth_commitment_v1",
+        "generator_pid": 1479127,
+        "generator_sha256": "e160e923de709bbc511ffcd81f078167c67261ee13d85f4408c6ce539e4d4bd6",
+        "note": "persisted after generator and before observer launch; contains salt hash only and the preregistered verifier hash",
+        "prereg_sha256": "8d457d582929c595ab9793f11a9a1623c977b047c0763405175dc15148b2b2c8",
+        "public_sha256": "e3d1ed61b5f56e90fbf1d6d9e1410bdb4bde6eaacd07572e546a68c04ee7b9d0",
+        "salt_commitment_algorithm": "SHA-256 of raw 16-byte os.urandom salt",
+        "salt_commitment_sha256": "4c91f59d4dcc15426a7fc1c9112d9c68350f9b35e2c27408e22d81a3254ddc9f",
+        "salt_reveal_policy": "salt_hex is revealed only after official and audit observer processes exit and predictions are written (salt_reveal.json)",
+        "split": "eval",
+        "truth_sha256": "95f8c836b32039ba45a18b198f87caf5364fe722e9f0ce5f83355162fb9d052b",
+        "verifier_sha256": "be5db8d52fadf752c03ef1b56c1b5191907c082d411ad4ccebac3b15d66c6e59"
+      },
+      "sha256": "b89159cbb1209e6d9c00f2918330f078d9f5299e4685411fbeab6077cb484fb0"
+    }
+  },
+  "created_utc": "2027-01-02T11:31:26.775563Z",
+  "format": "w10h_protocol_log_v1",
+  "frozen_hash_check": {
+    "actual": {
+      "audit_blinding.py": "6df6ff35e4c62eb70d0aa6715bb11f80527bfef81958614ccd9ca66a3446d6ec",
+      "calibrate.py": "9557d525b4ac97f247b18feade2d5c0538f6d418336cc14ef9e3c31eaa298303",
+      "evaluator.py": "1ceec8aeaea5f88e409af692c970e32dcd39d00e7b81147b481ba5fbf331f426",
+      "frozen_calibration.json": "52e256b9c4fdf5d2e5298d9359472330c0b6594173ec4e97e44cfe1621e4bfb9",
+      "generator.py": "e160e923de709bbc511ffcd81f078167c67261ee13d85f4408c6ce539e4d4bd6",
+      "independent_verify.py": "be5db8d52fadf752c03ef1b56c1b5191907c082d411ad4ccebac3b15d66c6e59",
+      "observer.py": "9e76b4304bf5042ab59006917f881510a0b0ad7a1534a70f8b6cdc0cd6670698",
+      "run_experiment.py": "9d678c6a33e922a65165ebb2490efd470652dfcb6e2b63ce66ca9b476d511309"
+    },
+    "expected": {
+      "audit_blinding.py": "6df6ff35e4c62eb70d0aa6715bb11f80527bfef81958614ccd9ca66a3446d6ec",
+      "calibrate.py": "9557d525b4ac97f247b18feade2d5c0538f6d418336cc14ef9e3c31eaa298303",
+      "evaluator.py": "1ceec8aeaea5f88e409af692c970e32dcd39d00e7b81147b481ba5fbf331f426",
+      "frozen_calibration.json": "52e256b9c4fdf5d2e5298d9359472330c0b6594173ec4e97e44cfe1621e4bfb9",
+      "generator.py": "e160e923de709bbc511ffcd81f078167c67261ee13d85f4408c6ce539e4d4bd6",
+      "independent_verify.py": "be5db8d52fadf752c03ef1b56c1b5191907c082d411ad4ccebac3b15d66c6e59",
+      "observer.py": "9e76b4304bf5042ab59006917f881510a0b0ad7a1534a70f8b6cdc0cd6670698",
+      "run_experiment.py": "9d678c6a33e922a65165ebb2490efd470652dfcb6e2b63ce66ca9b476d511309"
+    },
+    "mismatches": [],
+    "ok": true
+  },
+  "isolation_assertions": {
+    "audit_permutation_probe": "PermissionError",
+    "audit_public_id_relabel_probe": "PermissionError",
+    "observer_command_relative_paths_only": true,
+    "observer_cwd_is_sandbox": true,
+    "observer_env_keys": [
+      "PATH",
+      "PYTHONDONTWRITEBYTECODE"
+    ],
+    "observer_process_restricted_probe": "PermissionError",
+    "observer_process_restricted_probe_blocked": true,
+    "observer_source_audit": {
+      "allowed_imports": [
+        "json",
+        "math",
+        "os",
+        "sys"
+      ],
+      "audit_hook_present": true,
+      "forbidden_strings_found": [],
+      "forbidden_strings_ok": true,
+      "imports": [
+        "json",
+        "os",
+        "sys"
+      ],
+      "imports_ok": true,
+      "source_sha256": "9e76b4304bf5042ab59006917f881510a0b0ad7a1534a70f8b6cdc0cd6670698"
+    },
+    "orchestrator_restricted_probe_blocked": true,
+    "orchestrator_restricted_probe_result": "PermissionError",
+    "permutation_identical": "160/160",
+    "private_dir_inside_sandbox": false,
+    "private_dir_mode_before": "0o775",
+    "private_dir_mode_during_all_observers": "0o0",
+    "relabel_identical": "160/160",
+    "sandbox_contains_private_dir": false,
+    "sandbox_files_after": [
+      "frozen_calibration.json",
+      "observer.py",
+      "observer_self_report.json",
+      "predictions.json",
+      "public_fabrics.json"
+    ],
+    "sandbox_files_before": [
+      "frozen_calibration.json",
+      "observer.py",
+      "public_fabrics.json"
+    ],
+    "sandbox_files_before_exact": true,
+    "sandbox_root": "/tmp/w10h_observer_root_74ygbznr",
+    "sandbox_root_outside_run_eval": true
+  },
+  "lane": "W10-H",
+  "observer_source_audit": {
+    "allowed_imports": [
+      "json",
+      "math",
+      "os",
+      "sys"
+    ],
+    "audit_hook_present": true,
+    "forbidden_strings_found": [],
+    "forbidden_strings_ok": true,
+    "imports": [
+      "json",
+      "os",
+      "sys"
+    ],
+    "imports_ok": true,
+    "source_sha256": "9e76b4304bf5042ab59006917f881510a0b0ad7a1534a70f8b6cdc0cd6670698"
+  },
+  "orchestrator_pid": 1479125,
+  "phase_order": [
+    {
+      "end_utc": "2027-01-02T11:31:27.151782Z",
+      "phase": "generator"
+    },
+    {
+      "created_utc": "2027-01-02T11:31:27.154614Z",
+      "phase": "truth_commitment"
+    },
+    {
+      "phase": "salt_reveal",
+      "revealed_utc": "2027-01-02T11:31:28.522972Z"
+    },
+    {
+      "persisted_utc": "2027-01-02T11:31:28.526982Z",
+      "phase": "prereveal_commitment"
+    },
+    {
+      "end_utc": "2027-01-02T11:31:28.790570Z",
+      "phase": "evaluator"
+    },
+    {
+      "end_utc": "2027-01-02T11:31:28.963300Z",
+      "phase": "audit_blinding"
+    },
+    {
+      "completed_utc": "2027-01-02T11:31:28.963354Z",
+      "phase": "complete"
+    }
+  ],
+  "preregistration": {
+    "path": "PREREGISTRATION.md",
+    "sha256": "8d457d582929c595ab9793f11a9a1623c977b047c0763405175dc15148b2b2c8"
+  },
+  "processes": [
+    {
+      "command": [
+        "/bin/python3",
+        "-I",
+        "/home/erikg/worktrees/causal-fabric/pi-worktree-0a08a9b1-6e50-4412-94f5-73deb9dcd973-s0-0/experiments/computation_as_spacetime/wave10/W10_H_blinded_round5/generator.py",
+        "--split",
+        "eval",
+        "--out-public",
+        "/home/erikg/worktrees/causal-fabric/pi-worktree-0a08a9b1-6e50-4412-94f5-73deb9dcd973-s0-0/experiments/computation_as_spacetime/wave10/W10_H_blinded_round5/run_eval/public/public_fabrics.json",
+        "--out-truth",
+        "/home/erikg/worktrees/causal-fabric/pi-worktree-0a08a9b1-6e50-4412-94f5-73deb9dcd973-s0-0/experiments/computation_as_spacetime/wave10/W10_H_blinded_round5/run_eval/private/truth_private.json"
+      ],
+      "cwd": "/home/erikg/worktrees/causal-fabric/pi-worktree-0a08a9b1-6e50-4412-94f5-73deb9dcd973-s0-0/experiments/computation_as_spacetime/wave10/W10_H_blinded_round5",
+      "end_utc": "2027-01-02T11:31:27.151782Z",
+      "env_keys": [
+        "PATH",
+        "PYTHONDONTWRITEBYTECODE",
+        "W10H_SALT_HEX"
+      ],
+      "exit_code": 0,
+      "label": "generator",
+      "pid": 1479127,
+      "start_utc": "2027-01-02T11:31:26.775696Z",
+      "stderr": "",
+      "stdin_bytes": 0,
+      "stdout": "{\"split\": \"eval\", \"n_examples\": 160, \"n_sources\": 40}\n",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/bin/python3",
+        "-I",
+        "observer.py",
+        "public_fabrics.json",
+        "predictions.json"
+      ],
+      "cwd": "/tmp/w10h_observer_root_74ygbznr/sandbox_observer",
+      "end_utc": "2027-01-02T11:31:27.478990Z",
+      "env_keys": [
+        "PATH",
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "exit_code": 0,
+      "label": "observer",
+      "pid": 1479136,
+      "start_utc": "2027-01-02T11:31:27.197679Z",
+      "stderr": "",
+      "stdin_bytes": 191,
+      "stdout": "",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/bin/python3",
+        "-I",
+        "observer.py",
+        "public_fabrics.json",
+        "predictions.json"
+      ],
+      "cwd": "/tmp/w10h_observer_root_74ygbznr/sandbox_permutation",
+      "end_utc": "2027-01-02T11:31:27.932560Z",
+      "env_keys": [
+        "PATH",
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "exit_code": 0,
+      "label": "audit_permutation",
+      "pid": 1479144,
+      "start_utc": "2027-01-02T11:31:27.648642Z",
+      "stderr": "",
+      "stdin_bytes": 191,
+      "stdout": "",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/bin/python3",
+        "-I",
+        "observer.py",
+        "public_fabrics.json",
+        "predictions.json"
+      ],
+      "cwd": "/tmp/w10h_observer_root_74ygbznr/sandbox_relabel",
+      "end_utc": "2027-01-02T11:31:28.433627Z",
+      "env_keys": [
+        "PATH",
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "exit_code": 0,
+      "label": "audit_public_id_relabel",
+      "pid": 1479153,
+      "start_utc": "2027-01-02T11:31:28.151098Z",
+      "stderr": "",
+      "stdin_bytes": 191,
+      "stdout": "",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/bin/python3",
+        "-I",
+        "/home/erikg/worktrees/causal-fabric/pi-worktree-0a08a9b1-6e50-4412-94f5-73deb9dcd973-s0-0/experiments/computation_as_spacetime/wave10/W10_H_blinded_round5/evaluator.py",
+        "--run-dir",
+        "/home/erikg/worktrees/causal-fabric/pi-worktree-0a08a9b1-6e50-4412-94f5-73deb9dcd973-s0-0/experiments/computation_as_spacetime/wave10/W10_H_blinded_round5/run_eval"
+      ],
+      "cwd": "/home/erikg/worktrees/causal-fabric/pi-worktree-0a08a9b1-6e50-4412-94f5-73deb9dcd973-s0-0/experiments/computation_as_spacetime/wave10/W10_H_blinded_round5",
+      "end_utc": "2027-01-02T11:31:28.790570Z",
+      "env_keys": [
+        "PATH",
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "exit_code": 0,
+      "label": "evaluator",
+      "pid": 1479164,
+      "start_utc": "2027-01-02T11:31:28.528203Z",
+      "stderr": "",
+      "stdin_bytes": 0,
+      "stdout": "{\"failed_checks\": [], \"n_checks\": 63, \"n_passed\": 63, \"prereg_all_checked_pass\": true}\n",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/bin/python3",
+        "-I",
+        "/home/erikg/worktrees/causal-fabric/pi-worktree-0a08a9b1-6e50-4412-94f5-73deb9dcd973-s0-0/experiments/computation_as_spacetime/wave10/W10_H_blinded_round5/audit_blinding.py",
+        "--run-dir",
+        "/home/erikg/worktrees/causal-fabric/pi-worktree-0a08a9b1-6e50-4412-94f5-73deb9dcd973-s0-0/experiments/computation_as_spacetime/wave10/W10_H_blinded_round5/run_eval"
+      ],
+      "cwd": "/home/erikg/worktrees/causal-fabric/pi-worktree-0a08a9b1-6e50-4412-94f5-73deb9dcd973-s0-0/experiments/computation_as_spacetime/wave10/W10_H_blinded_round5",
+      "end_utc": "2027-01-02T11:31:28.963300Z",
+      "env_keys": [
+        "PATH",
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "exit_code": 0,
+      "label": "audit_blinding",
+      "pid": 1479172,
+      "start_utc": "2027-01-02T11:31:28.790718Z",
+      "stderr": "",
+      "stdin_bytes": 0,
+      "stdout": "{\"checks\": {\"observer_forbidden_strings_ok\": true, \"observer_imports_ok\": true, \"permutation_identical\": true, \"public_id_relabel_identical\": true, \"salt_absent_observer_surfaces\": true, \"salt_absent_public\": true, \"schema_leak_scan_clean\": true, \"with_salt_public_ids_reconstructed\": true, \"with_salt_truth_specs_reconstructed\": true, \"without_salt_canonical_class_at_chance\": true, \"without_salt_exact_spec_matches_low\": true, \"without_salt_legacy_ids_none\": true}, \"ok\": true}\n",
+      "timed_out": false
+    }
+  ],
+  "split": "eval",
+  "verifier_sha256_at_eval_time": "be5db8d52fadf752c03ef1b56c1b5191907c082d411ad4ccebac3b15d66c6e59"
+}

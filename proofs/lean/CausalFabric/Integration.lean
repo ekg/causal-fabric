@@ -20,11 +20,12 @@ import CausalFabric.TimePresentation
 import CausalFabric.Wave7Formal
 import CausalFabric.Wave8Formal
 import CausalFabric.Wave9Formal
+import CausalFabric.Wave10Formal
 
 /-!
-# CausalFabric integration root and axiom audit (Waves 2–9)
+# CausalFabric integration root and axiom audit (Waves 2–10)
 
-Aggregate entry point for the Wave-2 through Wave-9 *Computation as Spacetime*
+Aggregate entry point for the Wave-2 through Wave-10 *Computation as Spacetime*
 Lean formal core (`proofs/lean/CausalFabric/`).  It imports every CausalFabric
 module present when this file was generated, then runs an exhaustive environment
 audit over all constants declared in `CausalFabric.*` modules:
@@ -226,3 +227,21 @@ run_cmd do
 #print axioms CausalFabric.Wave9Formal.Production.closure_withLoops
 #print axioms CausalFabric.Wave9Formal.Production.renewal_not_determined_by_closure
 #print axioms CausalFabric.Wave9Formal.Production.expansion_witness
+-- Wave-10: semantic construction ceilings and deletion-feasibility boundary.
+#print axioms CausalFabric.Wave10Formal.Semantics.System.join_collapse
+#print axioms CausalFabric.Wave10Formal.Semantics.System.jointDom_collapses
+#print axioms CausalFabric.Wave10Formal.Semantics.System.finite_ceiling
+#print axioms CausalFabric.Wave10Formal.Semantics.System.staged_closed
+#print axioms CausalFabric.Wave10Formal.Semantics.System.staged_ceiling
+#print axioms CausalFabric.Wave10Formal.Semantics.System.escape_requires_failed_hypothesis
+#print axioms CausalFabric.Wave10Formal.Semantics.jointDom_nonvacuous
+#print axioms CausalFabric.Wave10Formal.Semantics.jointSep_not_jointDom
+#print axioms CausalFabric.Wave10Formal.Semantics.staged_nonvacuous
+#print axioms CausalFabric.Wave10Formal.Semantics.missing_base_counterexample
+#print axioms CausalFabric.Wave10Formal.Feasible.robust_down_primitive
+#print axioms CausalFabric.Wave10Formal.Feasible.robust_dependency_no_representation
+#print axioms CausalFabric.Wave10Formal.Feasible.w3_disjunctive
+#print axioms CausalFabric.Wave10Formal.Feasible.w3_forcing_identity
+#print axioms CausalFabric.Wave10Formal.Feasible.w3_no_representation
+#print axioms CausalFabric.Wave10Formal.Feasible.w4_robust_iff
+#print axioms CausalFabric.Wave10Formal.Feasible.repair_boundary_witness

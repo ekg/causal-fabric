@@ -242,3 +242,28 @@ Additional Wave-2 lab entry points linked by the same operational picture:
 - **Independent verification.** Run the Python verifier above from a clean
   checkout of this directory; it writes no repository artifacts except an
   optional `--json-out` file and removes its temporary build directory.
+
+## Wave-3 verification snapshot (2027-01-02T01:01:43Z)
+
+The Wave-2 snapshot above is retained as history. Re-running
+`python3 proofs/lean/CausalFabric/verify_causal_fabric_lean.py --json-out /tmp/cf_wave3_snapshot.json`
+after adding `InfluenceConfig.lean`, `TimeAlgebra.lean`,
+`ObstructionBoundary.lean` and updating `Integration.lean` gives exit 0 PASS:
+
+- modules (10): `CausalFabric.Compatibility`, `Config`, `Generativity`,
+  `InfluenceConfig`, `Observers`, `ObstructionBoundary`, `Resources`,
+  `TimeAlgebra`, `TimePresentation`, `Integration`;
+- static scan: pass (no forbidden executable tokens); compile: 10/10 pass;
+- axiom audit: 860 constants checked, 501 theorems, 0 violations; allowed
+  `{propext, Classical.choice, Quot.sound}`;
+- explicit `#print axioms` probe: 358 requested / 358 observed / 0 missing /
+  0 violations.
+
+Wave-3 Lean scope notes: `GenerativityBounds.lean` and
+`ConflictStructures.lean` were planned but are **absent**; no theorem about
+T1's asymptotic oracle boundary or T3's full conflict order/prime multiplicity
+is formalized in Lean. `InfluenceConfig` formalizes the finite grounded
+production/intervention implication; `TimeAlgebra` formalizes finite linear
+thought experiments and the Rule-90 cancellation witness; `ObstructionBoundary`
+formalizes finite S2/odd-cycle obstructions and a cofinal `WithTop ℕ` boundary.
+No physical/quantum-gravity claim follows.

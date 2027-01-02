@@ -1,0 +1,925 @@
+{
+  "causal_horizon_limits": {
+    "depth_truncated_past_universe": [
+      {
+        "codes_h0_to_h4": [
+          "(4, (0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0))",
+          "(4, (0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0))",
+          "(4, (0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0))",
+          "(4, (0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0))",
+          "(4, (0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0))"
+        ],
+        "scenario": "C4@3"
+      },
+      {
+        "codes_h0_to_h4": [
+          "(4, (0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0))",
+          "(4, (0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0))",
+          "(4, (0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0))",
+          "(4, (0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0))",
+          "(4, (0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0))"
+        ],
+        "scenario": "C5@3"
+      },
+      {
+        "codes_h0_to_h4": [
+          "(2, (0,), (0,))",
+          "(4, (0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0))",
+          "(4, (0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0))",
+          "(4, (0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0))",
+          "(4, (0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0))"
+        ],
+        "scenario": "fan@y"
+      },
+      {
+        "codes_h0_to_h4": [
+          "(1, (), ())",
+          "(3, (0, 0, 0), (0, 0, 0))",
+          "(3, (0, 0, 0), (0, 0, 0))",
+          "(3, (0, 0, 0), (0, 0, 0))",
+          "(3, (0, 0, 0), (0, 0, 0))"
+        ],
+        "scenario": "crownC8@max0"
+      }
+    ],
+    "finite_extension_pairs": [
+      {
+        "larger": "C3@b1",
+        "outside_horizon_larger": 1,
+        "outside_horizon_smaller": 0,
+        "past_size": 2,
+        "past_views_equal": true,
+        "smaller": "C2@b1"
+      },
+      {
+        "larger": "C4@b2",
+        "outside_horizon_larger": 1,
+        "outside_horizon_smaller": 0,
+        "past_size": 3,
+        "past_views_equal": true,
+        "smaller": "C3@b2"
+      },
+      {
+        "larger": "C5@b3",
+        "outside_horizon_larger": 1,
+        "outside_horizon_smaller": 0,
+        "past_size": 4,
+        "past_views_equal": true,
+        "smaller": "C4@b3"
+      },
+      {
+        "larger": "C6@b4",
+        "outside_horizon_larger": 1,
+        "outside_horizon_smaller": 0,
+        "past_size": 5,
+        "past_views_equal": true,
+        "smaller": "C5@b4"
+      },
+      {
+        "larger": "C7@b5",
+        "outside_horizon_larger": 1,
+        "outside_horizon_smaller": 0,
+        "past_size": 6,
+        "past_views_equal": true,
+        "smaller": "C6@b5"
+      }
+    ],
+    "ray_limit": {
+      "certificate": "down(n-1) in (N,<) is the n-event chain, identical to the whole finite chain C_n; the difference is the causal horizon (future), which no passive past view can read",
+      "finite_fabric_has_terminal_event": true,
+      "ray_has_terminal_event": false,
+      "rows": [
+        {
+          "finite_endpoint_view_equals_ray_at_n_minus_1": true,
+          "finite_outside_horizon": 0,
+          "n": 2,
+          "ray_outside_horizon": "infinite (symbolic)"
+        },
+        {
+          "finite_endpoint_view_equals_ray_at_n_minus_1": true,
+          "finite_outside_horizon": 0,
+          "n": 3,
+          "ray_outside_horizon": "infinite (symbolic)"
+        },
+        {
+          "finite_endpoint_view_equals_ray_at_n_minus_1": true,
+          "finite_outside_horizon": 0,
+          "n": 4,
+          "ray_outside_horizon": "infinite (symbolic)"
+        },
+        {
+          "finite_endpoint_view_equals_ray_at_n_minus_1": true,
+          "finite_outside_horizon": 0,
+          "n": 5,
+          "ray_outside_horizon": "infinite (symbolic)"
+        },
+        {
+          "finite_endpoint_view_equals_ray_at_n_minus_1": true,
+          "finite_outside_horizon": 0,
+          "n": 6,
+          "ray_outside_horizon": "infinite (symbolic)"
+        }
+      ],
+      "same_past_at_every_finite_stage": true
+    }
+  },
+  "covering_fibration_twins": {
+    "base": {
+      "name": "base_diamond",
+      "num_configurations": 6,
+      "num_events": 4,
+      "past_view_codes_by_event": {
+        "a": "(1, (), ())",
+        "b": "(2, (0,), (0,))",
+        "c": "(2, (0,), (0,))",
+        "d": "(4, (0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0))"
+      },
+      "strict_poset": true
+    },
+    "cover_view_checks": [
+      {
+        "all_views_equal_to_base": true,
+        "independent_bijection_check_all": true,
+        "name": "base_diamond_cover2",
+        "views": [
+          {
+            "code": "(1, (), ())",
+            "code_equals_base": true,
+            "event": "(0,a)"
+          },
+          {
+            "code": "(2, (0,), (0,))",
+            "code_equals_base": true,
+            "event": "(0,b)"
+          },
+          {
+            "code": "(2, (0,), (0,))",
+            "code_equals_base": true,
+            "event": "(0,c)"
+          },
+          {
+            "code": "(4, (0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0))",
+            "code_equals_base": true,
+            "event": "(0,d)"
+          },
+          {
+            "code": "(1, (), ())",
+            "code_equals_base": true,
+            "event": "(1,a)"
+          },
+          {
+            "code": "(2, (0,), (0,))",
+            "code_equals_base": true,
+            "event": "(1,b)"
+          },
+          {
+            "code": "(2, (0,), (0,))",
+            "code_equals_base": true,
+            "event": "(1,c)"
+          },
+          {
+            "code": "(4, (0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0))",
+            "code_equals_base": true,
+            "event": "(1,d)"
+          }
+        ]
+      },
+      {
+        "all_views_equal_to_base": true,
+        "independent_bijection_check_all": true,
+        "name": "base_diamond_cover3",
+        "views": [
+          {
+            "code": "(1, (), ())",
+            "code_equals_base": true,
+            "event": "(0,a)"
+          },
+          {
+            "code": "(2, (0,), (0,))",
+            "code_equals_base": true,
+            "event": "(0,b)"
+          },
+          {
+            "code": "(2, (0,), (0,))",
+            "code_equals_base": true,
+            "event": "(0,c)"
+          },
+          {
+            "code": "(4, (0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0))",
+            "code_equals_base": true,
+            "event": "(0,d)"
+          },
+          {
+            "code": "(1, (), ())",
+            "code_equals_base": true,
+            "event": "(1,a)"
+          },
+          {
+            "code": "(2, (0,), (0,))",
+            "code_equals_base": true,
+            "event": "(1,b)"
+          },
+          {
+            "code": "(2, (0,), (0,))",
+            "code_equals_base": true,
+            "event": "(1,c)"
+          },
+          {
+            "code": "(4, (0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0))",
+            "code_equals_base": true,
+            "event": "(1,d)"
+          },
+          {
+            "code": "(1, (), ())",
+            "code_equals_base": true,
+            "event": "(2,a)"
+          },
+          {
+            "code": "(2, (0,), (0,))",
+            "code_equals_base": true,
+            "event": "(2,b)"
+          },
+          {
+            "code": "(2, (0,), (0,))",
+            "code_equals_base": true,
+            "event": "(2,c)"
+          },
+          {
+            "code": "(4, (0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0))",
+            "code_equals_base": true,
+            "event": "(2,d)"
+          }
+        ]
+      }
+    ],
+    "different_geometry": {
+      "explanation": "each sheet is an alternative history; different sheet counts change event count, number of maximal events and configuration count, while every event's rooted causal past (poset+conflict) is identical to the base view",
+      "num_configurations_2_sheet": 11,
+      "num_configurations_3_sheet": 16,
+      "num_maximal_2_sheet": 2,
+      "num_maximal_3_sheet": 3,
+      "same_past_views": true,
+      "size_2_sheet": 8,
+      "size_3_sheet": 12
+    },
+    "fibres_2": {
+      "a": 2,
+      "b": 2,
+      "c": 2,
+      "d": 2
+    },
+    "fibres_3": {
+      "a": 3,
+      "b": 3,
+      "c": 3,
+      "d": 3
+    },
+    "negative_control_twisted_view_match": false,
+    "no_single_history": {
+      "every_event_in_some_configuration": true,
+      "has_global_configuration_of_all_events": false,
+      "num_configurations": 11
+    },
+    "twins": [
+      {
+        "conflict_hereditary": false,
+        "name": "base_diamond_cover2",
+        "num_causal_relations": 10,
+        "num_configurations": 11,
+        "num_conflict_pairs": 16,
+        "num_events": 8,
+        "num_maximal_events": 2,
+        "strict_poset": true
+      },
+      {
+        "conflict_hereditary": false,
+        "name": "base_diamond_cover3",
+        "num_causal_relations": 15,
+        "num_configurations": 16,
+        "num_conflict_pairs": 48,
+        "num_events": 12,
+        "num_maximal_events": 3,
+        "strict_poset": true
+      }
+    ]
+  },
+  "experiment": "R6_infinite_obstructions",
+  "independent_checks": {
+    "all_passed": true,
+    "checks": {
+      "cofinal_FIN_c_boundary_exact": true,
+      "cover2_config_count_formula": true,
+      "cover3_config_count_formula": true,
+      "decrement_boundary_exact": true,
+      "diamond_view_code_partition": true,
+      "fan_cover_closure_equals_order": true,
+      "horizon_outside_differs": true,
+      "horizon_past_size_equal": true,
+      "triangle_edge_counting_no_2coloring": true,
+      "triangle_every_two_edges_satisfiable": true
+    }
+  },
+  "infinite_locally_finite_fabrics": {
+    "families": {
+      "N_chain": {
+        "symbolic": {
+          "FF": false,
+          "LF": true,
+          "PF": true,
+          "bounded_comparability_degree": false,
+          "bounded_cover_valency": true,
+          "certificate": "all intervals [i,j] finite; i has i predecessors -> unbounded",
+          "has_terminal_event": false
+        },
+        "windows": [
+          {
+            "max_comparability_degree": 4,
+            "max_cover_valency": 2,
+            "max_interval_size": 5,
+            "n": 5,
+            "num_links": 4,
+            "num_relations": 10,
+            "window_param": 5
+          },
+          {
+            "max_comparability_degree": 6,
+            "max_cover_valency": 2,
+            "max_interval_size": 7,
+            "n": 7,
+            "num_links": 6,
+            "num_relations": 21,
+            "window_param": 7
+          },
+          {
+            "max_comparability_degree": 8,
+            "max_cover_valency": 2,
+            "max_interval_size": 9,
+            "n": 9,
+            "num_links": 8,
+            "num_relations": 36,
+            "window_param": 9
+          }
+        ]
+      },
+      "N_with_top": {
+        "symbolic": {
+          "FF": false,
+          "LF": false,
+          "PF": false,
+          "bounded_cover_valency": true,
+          "certificate": "terminal T above all n; [0,T] has N+1 elements for all N; no immediate predecessor of T in the infinite limit",
+          "has_terminal_limit_event": true
+        },
+        "windows": [
+          {
+            "max_comparability_degree": 5,
+            "max_cover_valency": 2,
+            "max_interval_size": 6,
+            "n": 6,
+            "num_links": 5,
+            "num_relations": 15,
+            "window_param": 5
+          },
+          {
+            "max_comparability_degree": 7,
+            "max_cover_valency": 2,
+            "max_interval_size": 8,
+            "n": 8,
+            "num_links": 7,
+            "num_relations": 28,
+            "window_param": 7
+          },
+          {
+            "max_comparability_degree": 9,
+            "max_cover_valency": 2,
+            "max_interval_size": 10,
+            "n": 10,
+            "num_links": 9,
+            "num_relations": 45,
+            "window_param": 9
+          }
+        ]
+      },
+      "N_x_N_product": {
+        "symbolic": {
+          "FF": false,
+          "LF": true,
+          "PF": true,
+          "bounded_cover_valency": true,
+          "certificate": "past of (i,j) has size (i+1)(j+1)-1, unbounded; width grows",
+          "unbounded_past_size": true
+        },
+        "windows": [
+          {
+            "max_comparability_degree": 24,
+            "max_cover_valency": 4,
+            "max_interval_size": 25,
+            "n": 25,
+            "num_links": 40,
+            "num_relations": 200,
+            "window_param": 5
+          },
+          {
+            "max_comparability_degree": 48,
+            "max_cover_valency": 4,
+            "max_interval_size": 49,
+            "n": 49,
+            "num_links": 84,
+            "num_relations": 735,
+            "window_param": 7
+          },
+          {
+            "max_comparability_degree": 80,
+            "max_cover_valency": 4,
+            "max_interval_size": 81,
+            "n": 81,
+            "num_links": 144,
+            "num_relations": 1944,
+            "window_param": 9
+          }
+        ]
+      },
+      "P_fin_N": {
+        "symbolic": {
+          "FF": false,
+          "LF": true,
+          "PF": true,
+          "bounded_cover_valency": false,
+          "certificate": "finite subsets of N under inclusion; countable directed PF; cofinal chain exists",
+          "cofinal_chain": true,
+          "directed": true
+        },
+        "windows": [
+          {
+            "max_comparability_degree": 7,
+            "max_cover_valency": 3,
+            "max_interval_size": 8,
+            "n": 8,
+            "num_links": 12,
+            "num_relations": 19,
+            "window_param": 3
+          },
+          {
+            "max_comparability_degree": 15,
+            "max_cover_valency": 4,
+            "max_interval_size": 16,
+            "n": 16,
+            "num_links": 32,
+            "num_relations": 65,
+            "window_param": 4
+          },
+          {
+            "max_comparability_degree": 31,
+            "max_cover_valency": 5,
+            "max_interval_size": 32,
+            "n": 32,
+            "num_links": 80,
+            "num_relations": 211,
+            "window_param": 5
+          }
+        ]
+      },
+      "Z_chain": {
+        "symbolic": {
+          "FF": false,
+          "LF": true,
+          "PF": false,
+          "bounded_comparability_degree": false,
+          "bounded_cover_valency": true,
+          "certificate": "each interval finite; every element has infinite past/future",
+          "has_terminal_event": false
+        },
+        "windows": [
+          {
+            "max_comparability_degree": 10,
+            "max_cover_valency": 2,
+            "max_interval_size": 11,
+            "n": 11,
+            "num_links": 10,
+            "num_relations": 55,
+            "window_param": 5
+          },
+          {
+            "max_comparability_degree": 14,
+            "max_cover_valency": 2,
+            "max_interval_size": 15,
+            "n": 15,
+            "num_links": 14,
+            "num_relations": 105,
+            "window_param": 7
+          },
+          {
+            "max_comparability_degree": 18,
+            "max_cover_valency": 2,
+            "max_interval_size": 19,
+            "n": 19,
+            "num_links": 18,
+            "num_relations": 171,
+            "window_param": 9
+          }
+        ]
+      },
+      "infinite_antichain": {
+        "symbolic": {
+          "FF": true,
+          "LF": true,
+          "PF": true,
+          "bounded_cover_valency": true,
+          "certificate": "no relations; no influence",
+          "comparable_pairs": 0,
+          "has_infinite_chain": false
+        },
+        "windows": [
+          {
+            "max_comparability_degree": 0,
+            "max_cover_valency": 0,
+            "max_interval_size": 0,
+            "n": 5,
+            "num_links": 0,
+            "num_relations": 0,
+            "window_param": 5
+          },
+          {
+            "max_comparability_degree": 0,
+            "max_cover_valency": 0,
+            "max_interval_size": 0,
+            "n": 7,
+            "num_links": 0,
+            "num_relations": 0,
+            "window_param": 7
+          },
+          {
+            "max_comparability_degree": 0,
+            "max_cover_valency": 0,
+            "max_interval_size": 0,
+            "n": 9,
+            "num_links": 0,
+            "num_relations": 0,
+            "window_param": 9
+          }
+        ]
+      },
+      "infinite_fence": {
+        "symbolic": {
+          "FF": true,
+          "LF": true,
+          "PF": true,
+          "bounded_comparability_degree": true,
+          "bounded_cover_valency": true,
+          "certificate": "a_i<b_i>a_{i+1}; valency <=2, comparability degree <=2, height 2, connected",
+          "has_infinite_chain": false
+        },
+        "windows": [
+          {
+            "max_comparability_degree": 2,
+            "max_cover_valency": 2,
+            "max_interval_size": 2,
+            "n": 11,
+            "num_links": 10,
+            "num_relations": 10,
+            "window_param": 5
+          },
+          {
+            "max_comparability_degree": 2,
+            "max_cover_valency": 2,
+            "max_interval_size": 2,
+            "n": 15,
+            "num_links": 14,
+            "num_relations": 14,
+            "window_param": 7
+          },
+          {
+            "max_comparability_degree": 2,
+            "max_cover_valency": 2,
+            "max_interval_size": 2,
+            "n": 19,
+            "num_links": 18,
+            "num_relations": 18,
+            "window_param": 9
+          }
+        ]
+      },
+      "merged_binary_tree": {
+        "symbolic": {
+          "LF": false,
+          "bounded_cover_valency": true,
+          "certificate": "x<b<y and infinite binary tree between x,y; all links present; [x,y] infinite; in the limit y's only lower link is b (finite windows add boundary leaf links)"
+        },
+        "windows": [
+          {
+            "max_comparability_degree": 64,
+            "max_cover_valency": 33,
+            "max_interval_size": 65,
+            "n": 65,
+            "num_links": 96,
+            "num_relations": 323,
+            "window_param": 5
+          },
+          {
+            "max_comparability_degree": 256,
+            "max_cover_valency": 129,
+            "max_interval_size": 257,
+            "n": 257,
+            "num_links": 384,
+            "num_relations": 1795,
+            "window_param": 7
+          },
+          {
+            "max_comparability_degree": 1024,
+            "max_cover_valency": 513,
+            "max_interval_size": 1025,
+            "n": 1025,
+            "num_links": 1536,
+            "num_relations": 9219,
+            "window_param": 9
+          }
+        ]
+      },
+      "parallel_fan": {
+        "symbolic": {
+          "LF": false,
+          "bounded_cover_valency": false,
+          "certificate": "x<z_i<y for all i; [x,y] infinite though cover relation generates order; y has N lower links",
+          "cover_generated": true
+        },
+        "windows": [
+          {
+            "max_comparability_degree": 6,
+            "max_cover_valency": 5,
+            "max_interval_size": 7,
+            "n": 7,
+            "num_links": 10,
+            "num_relations": 11,
+            "window_param": 5
+          },
+          {
+            "max_comparability_degree": 8,
+            "max_cover_valency": 7,
+            "max_interval_size": 9,
+            "n": 9,
+            "num_links": 14,
+            "num_relations": 15,
+            "window_param": 7
+          },
+          {
+            "max_comparability_degree": 10,
+            "max_cover_valency": 9,
+            "max_interval_size": 11,
+            "n": 11,
+            "num_links": 18,
+            "num_relations": 19,
+            "window_param": 9
+          }
+        ]
+      }
+    },
+    "merged_tree_windows": [
+      {
+        "depth": 1,
+        "interval_xy_size": 5,
+        "lower_links_of_b": [
+          "x"
+        ],
+        "lower_links_of_y": [
+          "b",
+          "t0",
+          "t1"
+        ],
+        "num_tree_nodes": 3
+      },
+      {
+        "depth": 2,
+        "interval_xy_size": 9,
+        "lower_links_of_b": [
+          "x"
+        ],
+        "lower_links_of_y": [
+          "b",
+          "t00",
+          "t01",
+          "t10",
+          "t11"
+        ],
+        "num_tree_nodes": 7
+      },
+      {
+        "depth": 3,
+        "interval_xy_size": 17,
+        "lower_links_of_b": [
+          "x"
+        ],
+        "lower_links_of_y": [
+          "b",
+          "t000",
+          "t001",
+          "t010",
+          "t011",
+          "t100",
+          "t101",
+          "t110",
+          "t111"
+        ],
+        "num_tree_nodes": 15
+      }
+    ],
+    "parallel_fan_cover_generation": [
+      {
+        "interval_xy_size": 7,
+        "order_equals_cover_closure": true,
+        "window_param": 5
+      },
+      {
+        "interval_xy_size": 9,
+        "order_equals_cover_closure": true,
+        "window_param": 7
+      },
+      {
+        "interval_xy_size": 11,
+        "order_equals_cover_closure": true,
+        "window_param": 9
+      }
+    ],
+    "separations": {
+      "LF_PF_bounded_valency_not_infinite_chain": "infinite_fence",
+      "LF_not_PF": "Z_chain",
+      "bounded_cover_valency_not_LF": "merged_binary_tree",
+      "cover_generation_not_LF": "parallel_fan",
+      "incommensurable_past_sizes": "N_x_N_product"
+    }
+  },
+  "obstructions": {
+    "cofinal_FIN": {
+      "certificate": "any finite subset uses finitely many L_n; set those to 1 and all others to 0, satisfying FIN.  Globally L_n force all x_n=1, so {n: x_n=1} is infinite, violating FIN.",
+      "every_finite_constraint_subset_satisfiable": true,
+      "global_assignment_exists": false,
+      "infinitary_condition": "FIN: only finitely many n have x_n = 1",
+      "local_constraints": "x_n = 1 for all n in N",
+      "windows": [
+        {
+          "FIN_c_satisfiable": {
+            "0": false,
+            "1": false,
+            "2": false,
+            "3": true,
+            "4": true
+          },
+          "finite_subsets_all_satisfiable": true,
+          "local_constraints_all_ones_force": true,
+          "subset_count_checked": 15,
+          "window_vars": 3
+        },
+        {
+          "FIN_c_satisfiable": {
+            "0": false,
+            "1": false,
+            "2": false,
+            "3": false,
+            "4": false,
+            "5": true,
+            "6": true
+          },
+          "finite_subsets_all_satisfiable": true,
+          "local_constraints_all_ones_force": true,
+          "subset_count_checked": 63,
+          "window_vars": 5
+        },
+        {
+          "FIN_c_satisfiable": {
+            "0": false,
+            "1": false,
+            "2": false,
+            "3": false,
+            "4": false,
+            "5": false,
+            "6": false,
+            "7": true,
+            "8": true
+          },
+          "finite_subsets_all_satisfiable": true,
+          "local_constraints_all_ones_force": true,
+          "subset_count_checked": 255,
+          "window_vars": 7
+        }
+      ],
+      "witness_requires_unbounded_c": true
+    },
+    "decrement_counter": {
+      "certificate": "q_n = q_0 - n < 0 for n > q_0; no finite domain bound compactness assumption holds",
+      "every_finite_subset_satisfiable": true,
+      "global_assignment_exists": false,
+      "local_domain": "N (infinite)",
+      "rule": "q_{n+1} = q_n - 1",
+      "windows": [
+        {
+          "q0_N_satisfies": true,
+          "q0_values_0_to_Nminus1_all_fail": true,
+          "unique_valuation_given_q0": true,
+          "window_edges": 2
+        },
+        {
+          "q0_N_satisfies": true,
+          "q0_values_0_to_Nminus1_all_fail": true,
+          "unique_valuation_given_q0": true,
+          "window_edges": 4
+        },
+        {
+          "q0_N_satisfies": true,
+          "q0_values_0_to_Nminus1_all_fail": true,
+          "unique_valuation_given_q0": true,
+          "window_edges": 6
+        },
+        {
+          "q0_N_satisfies": true,
+          "q0_values_0_to_Nminus1_all_fail": true,
+          "unique_valuation_given_q0": true,
+          "window_edges": 8
+        },
+        {
+          "q0_N_satisfies": true,
+          "q0_values_0_to_Nminus1_all_fail": true,
+          "unique_valuation_given_q0": true,
+          "window_edges": 10
+        }
+      ]
+    },
+    "odd_cycle_interpretation": "Finite-domain finitary constraints on an infinite fabric are unsat only with a finite witness (Cowen CCT); the minimal witness here is the entire discrete cycle.  No cofinal-only obstruction exists in this class.",
+    "odd_cycle_landscape": [
+      {
+        "cycle_length": 4,
+        "has_smaller_finite_witness": false,
+        "minimal_unsat_sizes": [
+          4
+        ],
+        "minimal_unsat_witness_count": 1,
+        "num_constraints": 4
+      },
+      {
+        "cycle_length": 6,
+        "has_smaller_finite_witness": false,
+        "minimal_unsat_sizes": [
+          6
+        ],
+        "minimal_unsat_witness_count": 1,
+        "num_constraints": 6
+      },
+      {
+        "cycle_length": 8,
+        "has_smaller_finite_witness": false,
+        "minimal_unsat_sizes": [
+          8
+        ],
+        "minimal_unsat_witness_count": 1,
+        "num_constraints": 8
+      }
+    ],
+    "triangle_minimal_unsat": {
+      "all_subsets": {
+        "[0, 1, 2]": false,
+        "[0, 1]": true,
+        "[0, 2]": true,
+        "[0]": true,
+        "[1, 2]": true,
+        "[1]": true,
+        "[2]": true,
+        "[]": true
+      },
+      "constraints": [
+        "x0 != x1",
+        "x1 != x2",
+        "x0 != x2"
+      ],
+      "minimal_unsat_size": 1,
+      "minimal_unsat_witnesses": [
+        [
+          0,
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "primary_sources": [
+    {
+      "citation": "R. Cowen, A compactness theorem for infinite constraint satisfaction, Reports on Mathematical Logic 32 (1998), 97-107.",
+      "read": "Theorem 3.1 p. 99 (CCT: finitary constraints over finite domains; every finite W satisfiable => whole family satisfiable); Theorem 3.5 p. 101 (CCT implies BPI).",
+      "url": "https://rml.tcs.uj.edu.pl/rml-32/cowen.pdf"
+    },
+    {
+      "citation": "A. Krebs and O. Verbitsky, Universal covers, color refinement, and two-variable counting logic: Lower bounds for the depth, LICS 2015, 689-700; arXiv:1407.3175v2.",
+      "read": "Sec. 2.1 U_x(G) non-backtracking walk tree; Lemma 2.1 (cover of tree is iso); Lemma 2.7 (depth 2n-1 suffices for connected graphs on <= n vertices); Fig. 1 caption C6 covers C3, infinite path is universal cover of both.",
+      "url": "https://arxiv.org/abs/1407.3175"
+    },
+    {
+      "citation": "S. Surya, The causal set approach to quantum gravity, Living Reviews in Relativity 22 (2019); arXiv:1903.11544v2.",
+      "read": "Abstract/Living Reviews: causal set = locally finite poset, local finiteness = every order interval finite; Sec. 6.1 past-finite sample space Omega_g (as recorded in T7).",
+      "url": "https://arxiv.org/abs/1903.11544"
+    },
+    {
+      "citation": "P. Boldi and S. Vigna, Fibrations of graphs, Discrete Mathematics 243 (2002), 21-66; Vigna fibrations page.",
+      "read": "Fibration = unique lifting along fibres (local in-isomorphism); covering = fibration + opfibration. Used only as definitional background for the acyclic conflict-fabric cover; no graph theorem is transferred.",
+      "url": "https://vigna.di.unimi.it/fibrations/"
+    }
+  ],
+  "scope": "Exact finite-window and finite-object computations plus explicit symbolic certificates; classical acyclic poset and acyclic conflict fabrics.  No physical/quantum-gravity claim.",
+  "wave": "wave3"
+}

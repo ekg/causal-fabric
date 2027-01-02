@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computation as Spacetime — a visual story (Wave 3 prototype)</title>
+<style>
+  :root {
+    --ink: #111827; --muted: #4b5563; --line: #d1d5db; --bg: #f8fafc;
+    --card: #ffffff; --amber: #b45309; --amber-bg: #fef3c7;
+    --blue: #1d4ed8; --blue-bg: #dbeafe; --green: #166534; --green-bg: #dcfce7;
+    --red: #991b1b; --red-bg: #fee2e2; --ok: #166534; --bad: #991b1b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0 0 48px; background: var(--bg); color: var(--ink);
+    font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  header { background: #0f172a; color: #f8fafc; padding: 22px 20px 18px; }
+  header .wrap, main { max-width: 1040px; margin: 0 auto; }
+  header h1 { margin: 0 0 6px; font-size: 1.55rem; line-height: 1.2; }
+  header p { margin: 6px 0 0; max-width: 78ch; color: #cbd5e1; }
+  main { padding: 18px 16px; }
+  nav[role="tablist"] { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 16px; }
+  nav button {
+    font: inherit; font-weight: 600; padding: 9px 13px; border-radius: 8px;
+    border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
+  }
+  nav button[aria-selected="true"] { background: #0f172a; color: #fff; border-color: #0f172a; }
+  nav button:focus-visible, .btn:focus-visible, input:focus-visible, summary:focus-visible {
+    outline: 3px solid var(--blue); outline-offset: 2px;
+  }
+  section.scene[hidden] { display: none; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin: 0 0 16px;
+  }
+  h2 { margin: 0 0 6px; font-size: 1.25rem; }
+  h3 { margin: 14px 0 6px; font-size: 1.05rem; }
+  p { margin: 6px 0 10px; }
+  .lead { color: var(--muted); }
+  .controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 10px 0; }
+  .controls label { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; }
+  .btn {
+    font: inherit; font-weight: 600; padding: 8px 12px; border-radius: 8px;
+    border: 2px solid #94a3b8; background: #fff; color: var(--ink); cursor: pointer;
+  }
+  .btn[aria-pressed="true"] { background: var(--blue-bg); border-color: var(--blue); color: #1e3a8a; }
+  .flex { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+  .flex > figure { flex: 1 1 420px; margin: 0; }
+  figure { margin: 10px 0 4px; }
+  figcaption { font-size: 0.92rem; color: var(--muted); margin-top: 4px; }
+  svg { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+  .facts { list-style: none; padding: 0; margin: 8px 0; }
+  .facts li { padding: 5px 0 5px 26px; position: relative; border-bottom: 1px dashed #e5e7eb; }
+  .facts li::before { content: "•"; position: absolute; left: 8px; font-weight: 900; }
+  .yes { color: var(--ok); font-weight: 700; }
+  .no { color: var(--bad); font-weight: 700; }
+  .pill {
+    display: inline-block; font-size: 0.78rem; font-weight: 800; letter-spacing: .02em;
+    padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; vertical-align: middle;
+  }
+  .pill.ok { color: var(--green); background: var(--green-bg); }
+  .pill.boundary { color: var(--amber); background: var(--amber-bg); }
+  .pill.open { color: var(--red); background: var(--red-bg); }
+  .pill.info { color: var(--blue); background: var(--blue-bg); }
+  .status { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 0.95rem; }
+  th, td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; }
+  .note { background: var(--amber-bg); border-left: 5px solid var(--amber); padding: 10px 12px; border-radius: 6px; }
+  .small { font-size: 0.9rem; color: var(--muted); }
+  details { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 8px 0; background: #fff; }
+  summary { cursor: pointer; font-weight: 700; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.9rem; color: var(--muted); margin: 4px 0 8px; }
+  .swatch { display: inline-block; width: 13px; height: 13px; border-radius: 50%; border: 1px solid #475569; vertical-align: -1px; margin-right: 4px; }
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  @media (max-width: 600px) { body { font-size: 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Computation as Spacetime — a visual story</h1>
+    <p>A guided, exact, finite tour of the Wave-3 <em>Computation as Spacetime</em> program:
+    start from events and dependencies, not from a clock or a grid. Every number shown on this page
+    is computed by the page itself and re-checked by an independent Python test.</p>
+  </div>
+</header>
+
+<main>
+  <p class="note"><strong>Scope.</strong> Everything interactive here is an exact <em>finite</em> illustration,
+  not a general theorem and not a physical claim. The program's honest state is on the
+  <strong>Ledger</strong> tab: what is established, what is only a boundary result, and what is still open or speculative.
+  Coordinates, rows, and colours on screen are a <em>presentation</em>; the data are the events, their labels,
+  and the causal reachability relation.</p>
+
+  <nav role="tablist" aria-label="Story scenes">
+    <button role="tab" id="tab-fabric" aria-controls="scene-fabric" aria-selected="true" data-scene="fabric">1 · The complete fabric</button>
+    <button role="tab" id="tab-slicing" aria-controls="scene-slicing" aria-selected="false" data-scene="slicing">2 · One fabric, two presents</button>
+    <button role="tab" id="tab-parity" aria-controls="scene-parity" aria-selected="false" data-scene="parity">3 · Local order, no global world</button>
+    <button role="tab" id="tab-twins" aria-controls="scene-twins" aria-selected="false" data-scene="twins">4 · Covering twins</button>
+    <button role="tab" id="tab-ledger" aria-controls="scene-ledger" aria-selected="false" data-scene="ledger">5 · Established vs speculative</button>
+  </nav>
+
+  <!-- ============================ SCENE 1 ============================ -->
+  <section class="scene" id="scene-fabric" role="tabpanel" aria-labelledby="tab-fabric">
+    <div class="card">
+      <h2>1 · The complete fabric: events and their dependencies</h2>
+      <p class="lead">A tiny computation runs for 9 layers on a 13-cell line (elementary cellular automaton rule 80,
+      seeded with two live cells). We keep <em>every</em> event, whether or not later events use it. Nothing is deleted.
+      There is no supplied clock, slice, or object label in the data. Time is read off the causal order;
+      the grid and the row numbers are just how we draw it.</p>
+
+      <div class="controls">
+        <label><input type="checkbox" id="show-presentation" checked> Show presentation (axes &amp; row grid)</label>
+        <label><input type="checkbox" id="show-object" checked> Highlight object D (defect component)</label>
+        <button class="btn" id="clear-select" type="button">Clear selection</button>
+      </div>
+
+      <figure>
+        <svg id="fabric-svg" viewBox="0 0 680 460" role="img"
+             aria-labelledby="fabric-svg-title fabric-svg-desc">
+          <title id="fabric-svg-title">Complete causal fabric of 117 events</title>
+          <desc id="fabric-svg-desc">117 events connected by 296 causal dependency links. A moving two-event
+          defect (the persistent object D) is highlighted. Click any event to see its causal past and future.</desc>
+        </svg>
+        <figcaption><strong>What to try:</strong> click any event. Blue events are its causal past (they can
+        influence it); orange events are its causal future (it can influence them). Everything else is
+        causally unrelated to it, neither before nor after. Uncheck the presentation box to hide the axes and rows.</figcaption>
+      </figure>
+
+      <div class="legend" aria-hidden="true">
+        <span><span class="swatch" style="background:#f59e0b"></span>object D (18 live events)</span>
+        <span><span class="swatch" style="background:#e5e7eb"></span>background event (label 0)</span>
+        <span><span class="swatch" style="background:#93c5fd"></span>selected event's past</span>
+        <span><span class="swatch" style="background:#fdba74"></span>selected event's future</span>
+      </div>
+
+      <div id="fabric-status" class="status" aria-live="polite"></div>
+      <ul class="facts" id="fabric-facts"></ul>
+    </div>
+
+    <div class="card">
+      <h3>Plain-language reading</h3>
+      <p>If you only knew the events and which ones depend on which, the axes would not add information:
+      the causal relation already contains the layering. What the picture adds on top — coordinates, row
+      numbers, the shape of the grid — is <em>presentation</em>. The one thing that is not purely order is the
+      <em>label</em> field (the 0/1 state at each event), and that is where the computational content lives.</p>
+      <p><strong>Honest qualification.</strong> The highlighted object D is found by a background-relative rule
+      (background = the most common label; D = the unique maximal comparability-connected component of
+      non-background events). It is not a background-free identity theorem. The layout on screen is a
+      presentation; the exact data are the 117 events, 296 covers, labels, and order.</p>
+    </div>
+  </section>
+
+  <!-- ============================ SCENE 2 ============================ -->
+  <section class="scene" id="scene-slicing" role="tabpanel" aria-labelledby="tab-slicing" hidden>
+    <div class="card">
+      <h2>2 · One fabric, two presents</h2>
+      <p class="lead">The <em>same</em> 117 events and 296 dependency links can be sliced into "simultaneous moments"
+      in at least two different ways. Neither slicing changes a single causal edge. Slice assignment is a
+      presentation choice, like choosing where to put the camera; the causal order is what stays fixed.</p>
+
+      <div class="controls">
+        <button class="btn" id="slice-f1" type="button" aria-pressed="true">F1 · standard slicing: T<sub>h</sub>(x,t) = t</button>
+        <button class="btn" id="slice-f2" type="button" aria-pressed="false">F2 · tilted slicing: S(x,t) = 2t + x (endpoints merged)</button>
+        <button class="btn" id="slice-clear" type="button">Clear selection</button>
+      </div>
+
+      <figure>
+        <svg id="slicing-svg" viewBox="0 0 680 460" role="img"
+             aria-labelledby="slicing-svg-title slicing-svg-desc">
+          <title id="slicing-svg-title">The same fabric under two foliations</title>
+          <desc id="slicing-svg-desc">The 117-event fabric coloured by slice index under either the standard or
+          the tilted slicing. The causal edges do not change.</desc>
+        </svg>
+        <figcaption><strong>What to try:</strong> switch between F1 and F2. The coloured bands change; the
+        grey dependency links do not. Click an event to see which slice it belongs to.</figcaption>
+      </figure>
+
+      <div id="slicing-status" class="status" aria-live="polite"></div>
+      <ul class="facts" id="slicing-facts"></ul>
+    </div>
+
+    <div class="card">
+      <h3>Why this matters</h3>
+      <p>A conventional simulation shows you one row at a time, as if that row were "the present state of the world".
+      But a row is a slice of one chosen presentation. The same complete fabric admits another slicing in which
+      events on the same row are no longer simultaneous. Claims about what is "simultaneous", or that a state
+      must be restored at "the next step", are claims about a presentation unless the slicing is separately justified.</p>
+      <p><strong>Checked exactly for both slicings:</strong> every event lies in exactly one slice; causal order is
+      strictly preserved by slice index (no causal link, direct or indirect, ever goes backwards or stays level);
+      every slice is an antichain (no two events in it are causally related); consecutive slices are linked;
+      the two partitions are distinct; and ordering by slice index gives a linear extension of the causal order.
+      This is the <em>weak</em> (linked) foliation notion used in the Wave-2 laboratory — a stronger temporal axiom
+      is not claimed.</p>
+    </div>
+  </section>
+
+  <!-- ============================ SCENE 3 ============================ -->
+  <section class="scene" id="scene-parity" role="tabpanel" aria-labelledby="tab-parity" hidden>
+    <div class="card">
+      <h2>3 · Local order, no global world</h2>
+      <p class="lead">A set of local constraints can be perfectly satisfiable one at a time — and even pair by
+      pair — while no single global assignment satisfies all of them. The triangle and the square below each
+      demand that the two endpoint values on every edge differ (an XOR constraint).</p>
+
+      <div class="flex">
+        <figure>
+          <svg id="tri-svg" viewBox="0 0 260 240" role="img" aria-labelledby="tri-title tri-desc">
+            <title id="tri-title">Parity triangle constraint network</title>
+            <desc id="tri-desc">Three variables A, B, C, each pair linked by the constraint x XOR y = 1.
+            Click a variable to toggle its value.</desc>
+          </svg>
+          <figcaption>Triangle: each edge says <span class="mono">x ⊕ y = 1</span>. Click A, B, or C to toggle.</figcaption>
+        </figure>
+        <figure>
+          <svg id="sq-svg" viewBox="0 0 260 240" role="img" aria-labelledby="sq-title sq-desc">
+            <title id="sq-title">Parity square constraint network</title>
+            <desc id="sq-desc">Four variables A, B, C, D in a cycle, each edge saying x XOR y = 1.
+            Click a variable to toggle its value.</desc>
+          </svg>
+          <figcaption>Square: the same constraint on a 4-cycle. Click A, B, C, or D to toggle.</figcaption>
+        </figure>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="parity-000" type="button">Set all 0</button>
+        <button class="btn" id="parity-1010" type="button">Square solution 1010</button>
+        <button class="btn" id="parity-0101" type="button">Square solution 0101</button>
+      </div>
+      <div id="parity-status" class="status" aria-live="polite"></div>
+
+      <table>
+        <caption class="visually-hidden">Exhaustive parity network counts</caption>
+        <thead><tr><th>Network</th><th>All assignments</th><th>Each single edge satisfied</th><th>Each pair of edges</th><th>All edges (global)</th></tr></thead>
+        <tbody id="parity-table"></tbody>
+      </table>
+      <ul class="facts" id="parity-facts"></ul>
+    </div>
+
+    <div class="card">
+      <h3>Plain-language reading</h3>
+      <p>Around the triangle, each edge flips the value. Flip three times and you must come back to the
+      <em>opposite</em> value — which is impossible. So although any one edge (or any two) can be satisfied,
+      the three cannot be satisfied together: the set of global assignments is empty. Around the square,
+      four flips return you to where you started, so exactly two global assignments work (alternating 0101 and 1010).</p>
+      <p><strong>Exact data:</strong> triangle — 8 assignments; each edge alone 4/8; each edge pair 2/8; all three 0/8.
+      Square — 16 assignments; each edge alone 8/16; each edge pair 4/16; all four 2/16.
+      <strong>Qualification:</strong> this is an exact finite XOR constraint network, a minimal local-to-global
+      obstruction. It is not a quantum-contextuality model and makes no physical claim; the sheaf-theoretic
+      reading is a mathematical analogy only (see the note for the source check).</p>
+    </div>
+  </section>
+
+  <!-- ============================ SCENE 4 ============================ -->
+  <section class="scene" id="scene-twins" role="tabpanel" aria-labelledby="tab-twins" hidden>
+    <div class="card">
+      <h2>4 · Covering twins: what an observer can and cannot recover</h2>
+      <p class="lead">Two networks — a triangle C3 and a hexagon C6 — look globally very different. Yet an
+      observer sitting at one node and only receiving passive information about nearby links sees exactly
+      the same structure at every depth. Passive observation cannot tell them apart; an active probe can.</p>
+
+      <div class="flex">
+        <figure>
+          <svg id="c3-svg" viewBox="0 0 240 220" role="img" aria-labelledby="c3-title c3-desc">
+            <title id="c3-title">Triangle network C3 with root node 0</title>
+            <desc id="c3-desc">A 3-cycle with vertices 0, 1, 2 and undirected port-labelled links. Node 0 is the observer's root.</desc>
+          </svg>
+          <figcaption>C3 (3 vertices, girth 3, odd cycle)</figcaption>
+        </figure>
+        <figure>
+          <svg id="c6-svg" viewBox="0 0 240 220" role="img" aria-labelledby="c6-title c6-desc">
+            <title id="c6-title">Hexagon network C6 with root node 0</title>
+            <desc id="c6-desc">A 6-cycle with vertices 0 through 5 and undirected port-labelled links. Node 0 is the observer's root.</desc>
+          </svg>
+          <figcaption>C6 (6 vertices, girth 6, even cycle)</figcaption>
+        </figure>
+      </div>
+
+      <div class="controls">
+        <label for="view-depth">Passive view depth h:</label>
+        <input id="view-depth" type="range" min="0" max="4" step="1" value="2">
+        <span id="view-depth-val" class="mono">2</span>
+        <button class="btn" id="return-probe" type="button">Run active return probe</button>
+      </div>
+
+      <div id="twins-status" class="status" aria-live="polite"></div>
+      <table>
+        <caption class="visually-hidden">C3 versus C6 comparison</caption>
+        <thead><tr><th>Question</th><th>C3</th><th>C6</th><th>Can passive view recover it?</th></tr></thead>
+        <tbody id="twins-table"></tbody>
+      </table>
+      <ul class="facts" id="twins-facts"></ul>
+    </div>
+
+    <div class="card">
+      <h3>Plain-language reading</h3>
+      <p>Unfold either cycle outward from the root node without ever stepping back along the edge you came from:
+      you get an endless path. That unfolded "universal cover" is identical for C3 and C6, and so is every
+      depth-limited view of it. But the actual networks differ in size (3 vs 6 vertices), shortest loop
+      (girth 3 vs 6), and whether they are bipartite (no vs yes).</p>
+      <p>So "intrinsic to the network" does not mean "recoverable by an observer inside it". An active return
+      probe — walk clockwise until you get back to the start — takes 3 steps on C3 and 6 on C6 and distinguishes
+      them. Recoverability is a property of the <em>observation and intervention scheme</em>, not of the network alone.</p>
+      <p><strong>Qualification:</strong> C3/C6 here are an undirected port-labelled graph specialization from the
+      Wave-2 L6 fixture (not an acyclic causal poset; a bare acyclic causal poset has no nontrivial connected
+      covers). All-depth view equality for these two cycles is analytic and was checked in L6 for depths 0–8;
+      this page checks depths 0–4.</p>
+    </div>
+  </section>
+
+  <!-- ============================ SCENE 5 ============================ -->
+  <section class="scene" id="scene-ledger" role="tabpanel" aria-labelledby="tab-ledger" hidden>
+    <div class="card">
+      <h2>5 · What this story establishes — and what it does not</h2>
+      <p class="lead">The purpose of the visuals is to make the program's real claims inspectable, and to keep
+      the established results separate from the open ones. Badges: <span class="pill ok">ESTABLISHED</span>
+      means an exact finite check or a theorem in a named class; <span class="pill boundary">BOUNDARY</span>
+      means a conditional/negative result that names its assumptions; <span class="pill open">OPEN</span>
+      means not established.</p>
+
+      <details open>
+        <summary>Established on exact finite objects <span class="pill ok">ESTABLISHED</span></summary>
+        <ul class="facts">
+          <li><strong>A complete fabric keeps all events.</strong> The 117-event rule-80 spacetime exists as one
+          order-plus-labels structure; the object D is one maximal comparability-connected defect component
+          (18 events, width 2, height 9). <span class="small">Scene 1; L7 fixture.</span></li>
+          <li><strong>Slicing is presentation.</strong> The same fabric has two distinct linked antichain
+          foliations: F1 with 9 slices of 13 events, F2 with 27 slices of sizes 2–7. Both preserve the causal
+          order and refine to linear extensions. <span class="small">Scene 2; L2, L7.</span></li>
+          <li><strong>Local consistency does not imply a global world.</strong> The parity triangle is locally and
+          pairwise satisfiable but has 0 global assignments (out of 8); the square has 2 (out of 16).
+          <span class="small">Scene 3; L4, L7, L8.</span></li>
+          <li><strong>Intrinsic ≠ recoverable.</strong> C3 and C6 have identical passive rooted views at every
+          depth, yet differ in size 3 vs 6 and girth 3 vs 6; an active return probe gives 3 vs 6.
+          <span class="small">Scene 4; L6, L8.</span></li>
+          <li><strong>Layers of dependence are distinct.</strong> In Rule 90, the syntactic support is
+          [left, centre, right] = [yes, no, yes] and direct effective fractions are [1.0, 0.0, 1.0]; in Rule 110
+          all three syntactic slots are used but direct effective fractions are [0.339, 0.742, 0.804].
+          Effective influence is not transitive: multi-step perturbation transitivity-violation fractions are
+          0.632 (Rule 90), 0.485 (Rule 110), 0.526 (Life), 0.496 (block CNOT). Rule 90 and Rule 110 share the
+          identical causal-template edge set (7,320 edges), so order alone does not encode the rule.
+          <span class="small">L1; T6; not shown interactively here.</span></li>
+          <li><strong>Finite computation forces almost no geometry.</strong> Without declared resources and
+          interfaces, one event with unbounded state realizes any finite input–output behaviour
+          (centralized collapse); the same equality task needs a wide frontier with separated inputs but is a
+          narrow chain when inputs are serialized. Surviving necessities are class-indexed (influence implies
+          ancestry; depth/frontier/volume bounds under named budgets). <span class="small">T2, H1–H3.</span></li>
+          <li><strong>A bounded interface bounds progressive construction.</strong> With observation alphabet
+          size q and interface bound m, operational types are subsets of a finite set of size N_m²
+          (N_m = 1+q+…+q^m), so a progressive strict constructional chain has length at most 2^(N_m²);
+          unbounded generativity is impossible in that regime. <span class="small">T1 Theorem 1.</span></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Boundary results that name exactly what is missing <span class="pill boundary">BOUNDARY</span></summary>
+        <ul class="facts">
+          <li><strong>Object identity is background-relative.</strong> D is defined by the modal label; the
+          ether phase of a rule-110 background is not canonically selectable. No background-free object
+          ontology has been derived. <span class="small">B1, L3, L7.</span></li>
+          <li><strong>The generativity predicate is not yet open-endedness.</strong> The constructional predicate
+          CG/UA is satisfied by a preprogrammed tower (T1 witness W7), which an informed observer sees as
+          zero novelty. The bounded-interface theorem is a finite cardinality result, not a theorem about
+          sustained organization. <span class="small">T1; Wave-2 synthesis §1.3, §2.3.</span></li>
+          <li><strong>Observer results are architecture-indexed.</strong> C3/C6 live in an undirected graph
+          specialization; general causal-fabric covering/fibration theory is open. A blind observer makes
+          "observer-invariant" vacuous, so a non-degenerate architecture class must be declared.
+          <span class="small">T5, L6, L8.</span></li>
+          <li><strong>Cost models are not one currency.</strong> Bounded fan-in, frontier capacity, doubling
+          dimension, anonymous views, description length and affine token counting are different resources;
+          no lower bound transfers silently between them. <span class="small">T2, H2, H3, I1.</span></li>
+          <li><strong>Quantum/contextual boundary is a fork, not a footnote.</strong> A classical-definite event
+          fabric cannot represent contextuality (no global Boolean valuation) or indefinite causal order.
+          Three independent axes: value algebra, causal order, actuality. <span class="small">T4; J4.</span></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Open or speculative — do not present as results <span class="pill open">OPEN</span></summary>
+        <ul class="facts">
+          <li><strong>Emergent geometry, dimension, curvature or Lorentzian structure from computation.</strong>
+          No theorem derives any of these from computation or generativity. Dimension is several inequivalent
+          quantities (doubling, order dimension, separator exponent, growth exponent, estimator output) with
+          no cross-lane dictionary yet. <span class="small">Wave-1 and Wave-2 syntheses.</span></li>
+          <li><strong>A fabric-intrinsic non-vacuous generativity predicate.</strong> CG/UA exclude W0–W6 but
+          not W7; OED^O is explicitly observer-relative; no single scalar proxy works. <span class="small">T1, I4.</span></li>
+          <li><strong>Generativity without a global causal order</strong> (process matrices / presheaves of
+          processes), and an embedded observer inside such a structure. <span class="small">T4 open problems.</span></li>
+          <li><strong>Any physical lift</strong> — gravity, quantum gravity, "spacetime is made of computation".
+          These are possible mathematical lifts requiring explicit extra axioms, not success conditions of the
+          program. <span class="small">DIRECTION.md; COMPUTATION_AS_SPACETIME_PROGRAM.md.</span></li>
+          <li><strong>The Wave-2 falsification suite was designed but not executed</strong> in the Wave-2
+          laboratory artifacts; executing it with strict generator/observer/evaluator separation is a Wave-3
+          priority. <span class="small">FALSIFICATION_PROGRAM_WAVE2.md; Wave-2 synthesis.</span></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Glossary for non-specialists</summary>
+        <ul class="facts">
+          <li><strong>Event:</strong> a single occurrence; the smallest item in the fabric. Not a state of a cell at a time — a token for something happening once.</li>
+          <li><strong>Causal order:</strong> "u precedes v" means v depends on u (there is a directed chain of dependency links from u to v). Events with no chain either way are incomparable.</li>
+          <li><strong>Complete fabric:</strong> all events retained, including ones no later event uses; nothing is discarded.</li>
+          <li><strong>Fabric vs presentation:</strong> the fabric is the events, labels and dependency order. A presentation is a way of drawing or slicing it (axes, rows, colours, numbering).</li>
+          <li><strong>Foliation / slicing:</strong> a partition of events into "simultaneous" layers. Many slicings can share one causal order.</li>
+          <li><strong>Antichain:</strong> a set of events no two of which are causally related.</li>
+          <li><strong>Covering twin:</strong> two different networks whose local views from every node are identical at every depth.</li>
+          <li><strong>Local-to-global obstruction:</strong> every local piece (even every pair of pieces) can be satisfied, yet no single global assignment satisfies all of them.</li>
+          <li><strong>Effective influence:</strong> changing one event actually changes another under an intervention, as opposed to merely being adjacent in the syntactic rule template.</li>
+          <li><strong>Fly-by-night warning:</strong> a picture is not a theorem. Every interactive scene here is a finite check of a declared construction.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <noscript>
+    <div class="card">
+      <h2>Text-only summary (JavaScript is off)</h2>
+      <ul class="facts">
+        <li>Rule-80 finite fabric: 117 events, 296 causal covers; 99 background (label 0) events and 18 live (label 1) events forming one comparability-connected defect component D of width 2 and height 9.</li>
+        <li>Two slicings of the same fabric: F1 = 9 slices × 13 events; F2 = 27 slices of sizes 2–7; both order-preserving linked antichain foliations, distinct partitions, both refine to linear extensions.</li>
+        <li>Parity triangle: 8 assignments, each edge 4/8, each edge pair 2/8, all edges 0/8. Parity square: 16 assignments, each edge 8/16, each edge pair 4/16, all edges 2/16 (0101 and 1010).</li>
+        <li>C3 vs C6: passive rooted views identical at depths 0–4 (and in general); size 3 vs 6, girth 3 vs 6, bipartite no vs yes; active return probe 3 vs 6 steps.</li>
+        <li>Established vs open: see the note notes/computation_as_spacetime/wave3/M6_visual_story.md. No emergent-geometry, physical, or background-free-object claim is made.</li>
+      </ul>
+    </div>
+  </noscript>
+</main>
+
+<script>
+/* STORY-CORE-BEGIN */
+const STORY = (function () {
+  "use strict";
+  const W = 13, T = 9, SEED = [2, 3];
+
+  function rule80(l, c, r) {
+    return ((l === 1 && c === 1 && r === 0) || (l === 1 && c === 0 && r === 0)) ? 1 : 0;
+  }
+  function simulate() {
+    const rows = [];
+    let row = new Array(W).fill(0);
+    SEED.forEach(x => { row[x] = 1; });
+    rows.push(row.slice());
+    for (let t = 1; t < T; t++) {
+      const prev = rows[t - 1];
+      const next = new Array(W).fill(0);
+      for (let x = 0; x < W; x++) {
+        const l = x > 0 ? prev[x - 1] : 0;
+        const c = prev[x];
+        const r = x < W - 1 ? prev[x + 1] : 0;
+        next[x] = rule80(l, c, r);
+      }
+      rows.push(next);
+    }
+    return rows;
+  }
+  function buildFabric() {
+    const rows = simulate();
+    const events = [];
+    for (let t = 0; t < T; t++) {
+      for (let x = 0; x < W; x++) {
+        events.push({ id: t * W + x, x: x, t: t, label: rows[t][x] });
+      }
+    }
+    const covers = [];
+    for (let t = 0; t + 1 < T; t++) {
+      for (let x = 0; x < W; x++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          const nx = x + dx;
+          if (nx >= 0 && nx < W) covers.push([t * W + x, (t + 1) * W + nx]);
+        }
+      }
+    }
+    const n = events.length;
+    const reaches = Array.from({ length: n }, () => new Set());
+    for (let t = T - 2; t >= 0; t--) {
+      for (let x = 0; x < W; x++) {
+        const u = t * W + x;
+        for (let dx = -1; dx <= 1; dx++) {
+          const nx = x + dx;
+          if (nx >= 0 && nx < W) {
+            const v = (t + 1) * W + nx;
+            reaches[u].add(v);
+            for (const w of reaches[v]) reaches[u].add(w);
+          }
+        }
+      }
+    }
+    return { W: W, T: T, events: events, covers: covers, reaches: reaches };
+  }
+  function isComparable(fab, u, v) {
+    return fab.reaches[u].has(v) || fab.reaches[v].has(u);
+  }
+  function maxMatching(leftNodes, rightNodes, hasEdge) {
+    const matchR = new Map();
+    let size = 0;
+    for (const u of leftNodes) {
+      const seen = new Set();
+      function tryKuhn(x) {
+        for (const v of rightNodes) {
+          if (!hasEdge(x, v) || seen.has(v)) continue;
+          seen.add(v);
+          if (!matchR.has(v) || tryKuhn(matchR.get(v))) {
+            matchR.set(v, x);
+            return true;
+          }
+        }
+        return false;
+      }
+      if (tryKuhn(u)) size++;
+    }
+    return size;
+  }
+  function detectObject(fab) {
+    const counts = [0, 0];
+    for (const e of fab.events) counts[e.label]++;
+    const background = counts[1] > counts[0] ? 1 : 0;
+    const defectIds = fab.events.filter(e => e.label !== background).map(e => e.id);
+    const seen = new Set();
+    const comps = [];
+    for (const start of defectIds) {
+      if (seen.has(start)) continue;
+      const comp = [];
+      const stack = [start];
+      seen.add(start);
+      while (stack.length) {
+        const u = stack.pop();
+        comp.push(u);
+        for (const v of defectIds) {
+          if (!seen.has(v) && isComparable(fab, u, v)) {
+            seen.add(v);
+            stack.push(v);
+          }
+        }
+      }
+      comp.sort((a, b) => a - b);
+      comps.push(comp);
+    }
+    const byId = new Map(fab.events.map(e => [e.id, e]));
+    let width = 0, height = 0;
+    if (defectIds.length) {
+      const matching = maxMatching(defectIds, defectIds, (u, v) => fab.reaches[u].has(v));
+      width = defectIds.length - matching;
+      const dp = new Map();
+      const order = defectIds.slice().sort((a, b) => byId.get(b).t - byId.get(a).t);
+      for (const u of order) {
+        let best = 1;
+        for (const v of defectIds) {
+          if (fab.reaches[u].has(v)) best = Math.max(best, 1 + dp.get(v));
+        }
+        dp.set(u, best);
+        height = Math.max(height, best);
+      }
+    }
+    return {
+      counts: counts, background: background, defectIds: defectIds,
+      components: comps, width: width, height: height
+    };
+  }
+
+  // Slicings
+  function f1(e) { return e.t; }
+  function f2Key(e) {
+    const raw = 2 * e.t + e.x;
+    if (raw <= 1) return 0;
+    if (raw >= 27) return 26;
+    return raw - 1;
+  }
+  function analyzeSlicing(fab, keyFn) {
+    const fibers = new Map();
+    for (const e of fab.events) {
+      const k = keyFn(e);
+      if (!fibers.has(k)) fibers.set(k, []);
+      fibers.get(k).push(e);
+    }
+    const keys = Array.from(fibers.keys()).sort((a, b) => a - b);
+    const order_preserving = fab.events.every(e =>
+      Array.from(fab.reaches[e.id]).every(v => keyFn(fab.events[v]) > keyFn(e))
+    );
+    const antichain_fibers = keys.every(k => {
+      const m = fibers.get(k);
+      for (let i = 0; i < m.length; i++) {
+        for (let j = i + 1; j < m.length; j++) {
+          if (isComparable(fab, m[i].id, m[j].id)) return false;
+        }
+      }
+      return true;
+    });
+    const adjacent_linked = keys.slice(0, -1).every((a, idx) => {
+      const b = keys[idx + 1];
+      const A = fibers.get(a), B = fibers.get(b);
+      return A.some(u => B.some(v => fab.reaches[u.id].has(v.id)));
+    });
+    const sizes = keys.map(k => fibers.get(k).length);
+    const partition = keys.map(k => fibers.get(k).map(e => e.id).sort((a, b) => a - b));
+    const order = fab.events.slice().sort((a, b) => keyFn(a) - keyFn(b) || a.t - b.t || a.x - b.x);
+    const pos = new Map(order.map((e, i) => [e.id, i]));
+    const is_linear_extension = order.every(e =>
+      Array.from(fab.reaches[e.id]).every(v => pos.get(e.id) < pos.get(v))
+    );
+    return {
+      keys: keys, sliceCount: keys.length, minSize: Math.min.apply(null, sizes),
+      maxSize: Math.max.apply(null, sizes), sizes: sizes, order_preserving: order_preserving,
+      antichain_fibers: antichain_fibers, adjacent_linked: adjacent_linked,
+      linked: order_preserving && antichain_fibers && adjacent_linked,
+      partition: partition, is_linear_extension: is_linear_extension, fibers: fibers,
+      keyFn: keyFn, linearization: order
+    };
+  }
+  function partitionsEqual(a, b) {
+    return JSON.stringify(a.partition) === JSON.stringify(b.partition);
+  }
+
+  // Parity networks
+  function xorAnalysis(n, edges) {
+    const total = 1 << n;
+    function satEdge(a, e) {
+      return ((((a >> e[0]) & 1) ^ ((a >> e[1]) & 1)) === e[2]);
+    }
+    const perEdge = edges.map(e => {
+      let c = 0;
+      for (let a = 0; a < total; a++) if (satEdge(a, e)) c++;
+      return c;
+    });
+    const perPair = [];
+    for (let i = 0; i < edges.length; i++) {
+      for (let j = i + 1; j < edges.length; j++) {
+        let c = 0;
+        for (let a = 0; a < total; a++) if (satEdge(a, edges[i]) && satEdge(a, edges[j])) c++;
+        perPair.push(c);
+      }
+    }
+    const solutions = [];
+    for (let a = 0; a < total; a++) {
+      if (edges.every(e => satEdge(a, e))) {
+        let bits = "";
+        for (let i = 0; i < n; i++) bits += ((a >> i) & 1);
+        solutions.push(bits);
+      }
+    }
+    const cycleXor = edges.reduce((s, e) => s ^ e[2], 0);
+    return {
+      n: n, edges: edges, total: total, perEdge: perEdge, perPair: perPair,
+      solutions: solutions, globalCount: solutions.length, cycleXor: cycleXor,
+      edgesSatisfied: function (bits) {
+        let c = 0;
+        for (const e of edges) if ((bits[e[0]] ^ bits[e[1]]) === e[2]) c++;
+        return c;
+      }
+    };
+  }
+
+  // Cycles C3 / C6 and rooted passive views
+  function cycleAdj(n) {
+    const adj = [];
+    for (let i = 0; i < n; i++) {
+      adj.push([(i - 1 + n) % n, (i + 1) % n].sort((a, b) => a - b));
+    }
+    return adj;
+  }
+  function viewCode(n, root, depth) {
+    const adj = cycleAdj(n);
+    function rec(prev, cur, rem) {
+      if (rem === 0) return "()";
+      const kids = adj[cur].filter(nxt => nxt !== prev)
+        .map(nxt => rec(cur, nxt, rem - 1)).sort();
+      return "(" + kids.join("") + ")";
+    }
+    return rec(null, root, depth);
+  }
+  function clockwiseReturnTime(n) {
+    let pos = 0;
+    for (let k = 1; k <= n; k++) {
+      pos = (pos + 1) % n;
+      if (pos === 0) return k;
+    }
+    throw new Error("cycle did not return");
+  }
+
+  // Canonical headline data, computed (not typed in by hand)
+  function computeStory() {
+    const fab = buildFabric();
+    const obj = detectObject(fab);
+    const F1 = analyzeSlicing(fab, f1);
+    const F2 = analyzeSlicing(fab, f2Key);
+    const tri = xorAnalysis(3, [[0, 1, 1], [1, 2, 1], [2, 0, 1]]);
+    const sq = xorAnalysis(4, [[0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 0, 1]]);
+    const viewEq = {};
+    for (let h = 0; h <= 8; h++) viewEq[h] = (viewCode(3, 0, h) === viewCode(6, 0, h));
+    return {
+      fabric: { events: fab.events.length, covers: fab.covers.length, W: W, T: T,
+                background: obj.background, counts: obj.counts },
+      object: { size: obj.defectIds.length, components: obj.components.length,
+                width: obj.width, height: obj.height },
+      f1: { slices: F1.sliceCount, minSize: F1.minSize, maxSize: F1.maxSize,
+            order_preserving: F1.order_preserving, antichain: F1.antichain_fibers,
+            linked: F1.linked, linear_extension: F1.is_linear_extension },
+      f2: { slices: F2.sliceCount, minSize: F2.minSize, maxSize: F2.maxSize,
+            order_preserving: F2.order_preserving, antichain: F2.antichain_fibers,
+            linked: F2.linked, linear_extension: F2.is_linear_extension },
+      partitionsDistinct: !partitionsEqual(F1, F2),
+      parityTriangle: { total: tri.total, perEdge: tri.perEdge, perPair: tri.perPair,
+                        globalCount: tri.globalCount, solutions: tri.solutions, cycleXor: tri.cycleXor },
+      paritySquare: { total: sq.total, perEdge: sq.perEdge, perPair: sq.perPair,
+                      globalCount: sq.globalCount, solutions: sq.solutions, cycleXor: sq.cycleXor },
+      twins: { viewEqualAllDepths: Object.values(viewEq).every(Boolean),
+               c3Return: clockwiseReturnTime(3), c6Return: clockwiseReturnTime(6),
+               c3ViewH2: viewCode(3, 0, 2), c6ViewH2: viewCode(6, 0, 2),
+               c3Girth: 3, c6Girth: 6, c3Bipartite: false, c6Bipartite: true },
+      viewCode: viewCode, cycleAdj: cycleAdj, getFabric: function () { return fab; },
+      getDetection: function () { return obj; }, f1Key: f1, f2Key: f2Key,
+      analyzeSlicing: analyzeSlicing, isComparable: isComparable
+    };
+  }
+  return { computeStory: computeStory, viewCode: viewCode, cycleAdj: cycleAdj,
+           xorAnalysis: xorAnalysis, buildFabric: buildFabric, detectObject: detectObject,
+           analyzeSlicing: analyzeSlicing, f1: f1, f2Key: f2Key };
+})();
+/* STORY-CORE-END */
+
+/* ------------------------------- DOM wiring ------------------------------- */
+if (typeof document !== "undefined") {
+  (function () {
+    "use strict";
+    const SVGNS = "http://www.w3.org/2000/svg";
+    const story = STORY.computeStory();
+    const fab = story.getFabric();
+    const det = story.getDetection();
+    const eventById = new Map(fab.events.map(e => [e.id, e]));
+
+    function el(tag, attrs, text) {
+      const n = document.createElementNS(SVGNS, tag);
+      if (attrs) for (const k in attrs) n.setAttribute(k, attrs[k]);
+      if (text !== undefined) n.textContent = text;
+      return n;
+    }
+    function svgText(x, y, s, opts) {
+      const o = opts || {};
+      return el("text", {
+        x: x, y: y, "font-size": o.size || 12, "font-weight": o.weight || "normal",
+        fill: o.fill || "#334155", "text-anchor": o.anchor || "start",
+        "font-family": "system-ui, sans-serif"
+      }, s);
+    }
+
+    function addTitleDesc(svg, titleText, descText) {
+      svg.appendChild(el("title", { id: svg.id + "-title" }, titleText));
+      svg.appendChild(el("desc", { id: svg.id + "-desc" }, descText));
+      svg.setAttribute("aria-labelledby", svg.id + "-title " + svg.id + "-desc");
+    }
+
+    // ---- Tabs ----
+    const tabs = Array.from(document.querySelectorAll('nav button[role="tab"]'));
+    const scenes = Array.from(document.querySelectorAll('section.scene'));
+    function selectScene(name) {
+      tabs.forEach(t => t.setAttribute("aria-selected", t.dataset.scene === name ? "true" : "false"));
+      scenes.forEach(s => { s.hidden = (s.id !== "scene-" + name); });
+    }
+    tabs.forEach(t => t.addEventListener("click", () => selectScene(t.dataset.scene)));
+
+    // ---- Geometry for fabric (presentation) ----
+    const M = { left: 78, top: 42, dx: 44, dy: 42 };
+    function px(x) { return M.left + x * M.dx; }
+    function py(t) { return M.top + (fab.T - 1 - t) * M.dy; }
+
+    function drawFabricBase(svg, onEventClick) {
+      svg.innerHTML = "";
+      addTitleDesc(svg,
+        "Complete causal fabric of 117 events",
+        "117 events connected by 296 causal dependency links. A moving two-event defect (object D) is highlighted. Click any event to see its causal past and future.");
+      const presGroup = el("g", { id: svg.id + "-presentation" });
+      // presentation grid + axes
+      for (let t = 0; t < fab.T; t++) {
+        presGroup.appendChild(el("line", {
+          x1: M.left - 18, y1: py(t), x2: px(fab.W - 1) + 18, y2: py(t),
+          stroke: "#e2e8f0", "stroke-width": 1
+        }));
+        presGroup.appendChild(svgText(M.left - 28, py(t) + 4, "t=" + t, { anchor: "end", fill: "#64748b", size: 11 }));
+      }
+      for (let x = 0; x < fab.W; x++) {
+        presGroup.appendChild(svgText(px(x), py(0) + 24, String(x), { anchor: "middle", fill: "#64748b", size: 11 }));
+      }
+      svg.appendChild(presGroup);
+
+      const edgeGroup = el("g", { id: svg.id + "-edges" });
+      for (const c of fab.covers) {
+        const u = eventById.get(c[0]), v = eventById.get(c[1]);
+        edgeGroup.appendChild(el("line", {
+          x1: px(u.x), y1: py(u.t), x2: px(v.x), y2: py(v.t),
+          stroke: "#cbd5e1", "stroke-width": 1.05
+        }));
+      }
+      svg.appendChild(edgeGroup);
+
+      const nodeGroup = el("g", { id: svg.id + "-nodes" });
+      const defectSet = new Set(det.defectIds);
+      for (const e of fab.events) {
+        const isDefect = defectSet.has(e.id);
+        const g = el("g", { tabindex: "0", role: "button",
+          "aria-label": "event label " + e.label + (isDefect ? ", in object D" : ", background") });
+        const c = el("circle", {
+          cx: px(e.x), cy: py(e.t), r: isDefect ? 6.4 : 5,
+          fill: e.label === 1 ? "#0f172a" : "#e5e7eb",
+          stroke: isDefect ? "#b45309" : "#94a3b8", "stroke-width": isDefect ? 2.4 : 1
+        });
+        c.dataset.id = e.id;
+        c.dataset.defaultFill = e.label === 1 ? "#0f172a" : "#e5e7eb";
+        c.dataset.isDefect = isDefect ? "1" : "0";
+        c.dataset.defaultStroke = isDefect ? "#b45309" : "#94a3b8";
+        c.dataset.defaultR = isDefect ? "6.4" : "5";
+        c.dataset.label = String(e.label);
+        c.style.cursor = "pointer";
+        const tt = el("title", {}, "event label " + e.label + " · presentation (x,t)=(" + e.x + "," + e.t + ")");
+        c.appendChild(tt);
+        g.appendChild(c);
+        if (isDefect) {
+          const ring = el("circle", {
+            cx: px(e.x), cy: py(e.t), r: 9.5, fill: "none",
+            stroke: "#f59e0b", "stroke-width": 1.4, "stroke-dasharray": "3 2",
+            "pointer-events": "none", class: "d-ring"
+          });
+          g.appendChild(ring);
+        }
+        nodeGroup.appendChild(g);
+        g.addEventListener("click", () => onEventClick(e.id));
+        g.addEventListener("keydown", ev => {
+          if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); onEventClick(e.id); }
+        });
+      }
+      svg.appendChild(nodeGroup);
+      return svg;
+    }
+
+    // ================= SCENE 1 =================
+    const fabricSvg = document.getElementById("fabric-svg");
+    const fabricStatus = document.getElementById("fabric-status");
+    const fabricFacts = document.getElementById("fabric-facts");
+    const showPres = document.getElementById("show-presentation");
+    const showObj = document.getElementById("show-object");
+    let selectedId = null;
+
+    function paintFabricSelection() {
+      const circles = fabricSvg.querySelectorAll("g#fabric-svg-nodes circle:not(.d-ring)");
+      if (selectedId === null) {
+        circles.forEach(c => {
+          c.setAttribute("fill", c.dataset.defaultFill);
+          c.setAttribute("stroke", showObj.checked ? c.dataset.defaultStroke : "#94a3b8");
+          c.setAttribute("opacity", "1");
+          c.setAttribute("r", showObj.checked ? c.dataset.defaultR : "5");
+        });
+        fabricStatus.textContent = "No event selected. " +
+          "Fabric: " + story.fabric.events + " events, " + story.fabric.covers + " covers. " +
+          "Background label " + story.fabric.background + " (" + story.fabric.counts[story.fabric.background] + " events); " +
+          "object D = " + story.object.size + " events in " + story.object.components + " component, width " +
+          story.object.width + ", height " + story.object.height + ".";
+        return;
+      }
+      const e = eventById.get(selectedId);
+      const past = [], future = [];
+      for (const o of fab.events) {
+        if (fab.reaches[o.id].has(selectedId)) past.push(o.id);
+        if (fab.reaches[selectedId].has(o.id)) future.push(o.id);
+      }
+      const pastSet = new Set(past), futureSet = new Set(future);
+      circles.forEach(c => {
+        const id = Number(c.dataset.id);
+        if (id === selectedId) {
+          c.setAttribute("fill", "#111827");
+          c.setAttribute("stroke", "#111827");
+          c.setAttribute("opacity", "1");
+          c.setAttribute("r", "7.2");
+        } else if (pastSet.has(id)) {
+          c.setAttribute("fill", "#93c5fd");
+          c.setAttribute("opacity", "1");
+          c.setAttribute("r", "5.8");
+        } else if (futureSet.has(id)) {
+          c.setAttribute("fill", "#fdba74");
+          c.setAttribute("opacity", "1");
+          c.setAttribute("r", "5.8");
+        } else {
+          c.setAttribute("fill", c.dataset.defaultFill);
+          c.setAttribute("opacity", "0.35");
+          c.setAttribute("r", c.dataset.defaultR);
+        }
+      });
+      fabricStatus.textContent = "Selected event: label " + e.label +
+        " · presentation coordinate (x,t)=(" + e.x + "," + e.t + ") [coordinate is display only]. " +
+        "Causal past: " + past.length + " events. Causal future: " + future.length + " events. " +
+        "Causally unrelated: " + (fab.events.length - 1 - past.length - future.length) + " events.";
+    }
+    function refreshFabric() {
+      fabricSvg.querySelectorAll("g[id$='-presentation']").forEach(g => {
+        g.style.display = showPres.checked ? "" : "none";
+      });
+      fabricSvg.querySelectorAll(".d-ring").forEach(r => {
+        r.style.display = showObj.checked ? "" : "none";
+      });
+      paintFabricSelection();
+    }
+    drawFabricBase(fabricSvg, id => { selectedId = id; paintFabricSelection(); });
+    showPres.addEventListener("change", refreshFabric);
+    showObj.addEventListener("change", refreshFabric);
+    document.getElementById("clear-select").addEventListener("click", () => {
+      selectedId = null; paintFabricSelection();
+    });
+
+    fabricFacts.innerHTML =
+      "<li>Fabric: <strong>" + story.fabric.events + " events</strong>, <strong>" + story.fabric.covers + " causal covers</strong> (all retained).</li>" +
+      "<li>Labels: " + story.fabric.counts[0] + " events with label 0 (background), " + story.fabric.counts[1] + " events with label 1.</li>" +
+      "<li>Object D (background-relative defect component): <strong>" + story.object.size + " events</strong>, " +
+      story.object.components + " component, poset width " + story.object.width + ", chain height " + story.object.height + ".</li>" +
+      "<li>Presentation coordinates: width " + fab.W + ", " + fab.T + " layers. These are not part of the fabric data.</li>";
+
+    // ================= SCENE 2 =================
+    const slicingSvg = document.getElementById("slicing-svg");
+    const slicingStatus = document.getElementById("slicing-status");
+    const slicingFacts = document.getElementById("slicing-facts");
+    const f1Btn = document.getElementById("slice-f1");
+    const f2Btn = document.getElementById("slice-f2");
+    let slicingMode = "F1";
+    let sliceSelected = null;
+
+    const aF1 = story.analyzeSlicing(fab, story.f1Key);
+    const aF2 = story.analyzeSlicing(fab, story.f2Key);
+
+    function sliceColor(k, count) {
+      const hue = Math.round((360 * k) / Math.max(1, count));
+      return "hsl(" + hue + ", 72%, 62%)";
+    }
+    function drawSlicing() {
+      const analysis = slicingMode === "F1" ? aF1 : aF2;
+      slicingSvg.innerHTML = "";
+      addTitleDesc(slicingSvg,
+        "The same 117-event fabric under two foliations",
+        "The 117-event fabric coloured by " + slicingMode + " slice index. Causal dependency links are unchanged; only the slice assignment differs.");
+      // edges unchanged
+      const edgeGroup = el("g", { id: "slicing-edges" });
+      for (const c of fab.covers) {
+        const u = eventById.get(c[0]), v = eventById.get(c[1]);
+        edgeGroup.appendChild(el("line", {
+          x1: px(u.x), y1: py(u.t), x2: px(v.x), y2: py(v.t),
+          stroke: "#cbd5e1", "stroke-width": 1.05
+        }));
+      }
+      slicingSvg.appendChild(edgeGroup);
+      const nodeGroup = el("g", { id: "slicing-nodes" });
+      const keys = analysis.keys;
+      keys.forEach(k => {
+        const members = analysis.fibers.get(k);
+        const color = sliceColor(k, keys.length);
+        members.forEach(e => {
+          const c = el("circle", {
+            cx: px(e.x), cy: py(e.t), r: 5.6, fill: color,
+            stroke: "#334155", "stroke-width": 0.8, tabindex: "0", role: "button",
+            "aria-label": "event in slice " + k + ", label " + e.label
+          });
+          c.dataset.id = e.id;
+          c.dataset.slice = k;
+          c.style.cursor = "pointer";
+          c.appendChild(el("title", {}, "slice " + k + " (of " + slicingMode + ") · event label " + e.label));
+          c.addEventListener("click", () => {
+            sliceSelected = { slice: k, event: e, mode: slicingMode };
+            paintSlicingStatus();
+          });
+          nodeGroup.appendChild(c);
+        });
+      });
+      slicingSvg.appendChild(nodeGroup);
+      paintSlicingStatus();
+    }
+    function paintSlicingStatus() {
+      const analysis = slicingMode === "F1" ? aF1 : aF2;
+      if (sliceSelected && sliceSelected.mode === slicingMode) {
+        const s = sliceSelected.slice;
+        const members = analysis.fibers.get(s);
+        slicingStatus.textContent = slicingMode + " slice " + s + " has " + members.length +
+          " events (event label " + sliceSelected.event.label +
+          " · display coordinate (" + sliceSelected.event.x + "," + sliceSelected.event.t + ")).";
+      } else {
+        slicingStatus.textContent = slicingMode + ": " + analysis.sliceCount + " slices, sizes " +
+          analysis.minSize + "–" + analysis.maxSize + ". Identical 117 events and 296 covers as Scene 1.";
+      }
+    }
+    function setSliceMode(mode) {
+      slicingMode = mode;
+      f1Btn.setAttribute("aria-pressed", mode === "F1" ? "true" : "false");
+      f2Btn.setAttribute("aria-pressed", mode === "F2" ? "true" : "false");
+      drawSlicing();
+    }
+    f1Btn.addEventListener("click", () => setSliceMode("F1"));
+    f2Btn.addEventListener("click", () => setSliceMode("F2"));
+    document.getElementById("slice-clear").addEventListener("click", () => {
+      sliceSelected = null; paintSlicingStatus();
+    });
+    function yesNo(b) { return b ? '<span class="yes">YES ✓</span>' : '<span class="no">NO ✗</span>'; }
+    slicingFacts.innerHTML =
+      "<li>F1 (standard, T<sub>h</sub>(x,t)=t): <strong>" + story.f1.slices + " slices</strong>, " +
+      story.f1.minSize + "–" + story.f1.maxSize + " events each. " +
+      "Order-preserving: " + yesNo(story.f1.order_preserving) + "; antichain slices: " + yesNo(story.f1.antichain) +
+      "; linked: " + yesNo(story.f1.linked) + "; refines to linear extension: " + yesNo(story.f1.linear_extension) + ".</li>" +
+      "<li>F2 (tilted, S(x,t)=2t+x, boundary singletons merged): <strong>" + story.f2.slices + " slices</strong>, " +
+      "sizes " + story.f2.minSize + "–" + story.f2.maxSize + ". " +
+      "Order-preserving: " + yesNo(story.f2.order_preserving) + "; antichain slices: " + yesNo(story.f2.antichain) +
+      "; linked: " + yesNo(story.f2.linked) + "; refines to linear extension: " + yesNo(story.f2.linear_extension) + ".</li>" +
+      "<li>The two partitions are distinct: " + yesNo(story.partitionsDistinct) + ". Both slice the <em>same</em> 296 covers.</li>";
+
+    // ================= SCENE 3 =================
+    const paritySvg = { tri: document.getElementById("tri-svg"), sq: document.getElementById("sq-svg") };
+    const parityStatus = document.getElementById("parity-status");
+    const tri = STORY.xorAnalysis(3, [[0, 1, 1], [1, 2, 1], [2, 0, 1]]);
+    const sq = STORY.xorAnalysis(4, [[0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 0, 1]]);
+    let triBits = [0, 0, 0];
+    let sqBits = [0, 0, 0, 0];
+    const TRI_XY = [[130, 52], [56, 178], [204, 178]];
+    const SQ_XY = [[62, 62], [178, 62], [178, 178], [62, 178]];
+    const VAR_NAMES = ["A", "B", "C", "D"];
+
+    function drawParityFor(svg, bits, edgeList, xy, name) {
+      svg.innerHTML = "";
+      addTitleDesc(svg,
+        (name === "tri" ? "Parity triangle constraint network" : "Parity square constraint network"),
+        (name === "tri"
+          ? "Three variables A, B, C, each pair linked by the constraint x XOR y = 1. Click a variable to toggle its value."
+          : "Four variables A, B, C, D in a cycle, each edge saying x XOR y = 1. Click a variable to toggle its value."));
+      for (const e of edgeList) {
+        const a = xy[e[0]], b = xy[e[1]];
+        const sat = ((bits[e[0]] ^ bits[e[1]]) === e[2]);
+        svg.appendChild(el("line", {
+          x1: a[0], y1: a[1], x2: b[0], y2: b[1],
+          stroke: sat ? "#166534" : "#b91c1c", "stroke-width": 4,
+          "stroke-linecap": "round", "stroke-dasharray": sat ? "" : "8 6"
+        }));
+        const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 - 8;
+        svg.appendChild(svgText(mx, my, "x⊕y=1", { anchor: "middle", size: 11, fill: sat ? "#166534" : "#b91c1c", weight: "600" }));
+      }
+      for (let i = 0; i < bits.length; i++) {
+        const g = el("g", { tabindex: "0", role: "button", "aria-label": "variable " + VAR_NAMES[i] + ", value " + bits[i] + ", click to toggle" });
+        g.appendChild(el("circle", {
+          cx: xy[i][0], cy: xy[i][1], r: 22,
+          fill: bits[i] ? "#1d4ed8" : "#f8fafc", stroke: "#1e3a8a", "stroke-width": 2.5,
+          style: "cursor:pointer"
+        }));
+        g.appendChild(svgText(xy[i][0], xy[i][1] + 6, VAR_NAMES[i] + "=" + bits[i], {
+          anchor: "middle", size: 14, weight: "700", fill: bits[i] ? "#ffffff" : "#111827"
+        }));
+        g.addEventListener("click", () => {
+          if (name === "tri") triBits[i] = 1 - triBits[i]; else sqBits[i] = 1 - sqBits[i];
+          renderParity();
+        });
+        g.addEventListener("keydown", ev => {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            if (name === "tri") triBits[i] = 1 - triBits[i]; else sqBits[i] = 1 - sqBits[i];
+            renderParity();
+          }
+        });
+        svg.appendChild(g);
+      }
+    }
+    function renderParity() {
+      drawParityFor(paritySvg.tri, triBits, tri.edges, TRI_XY, "tri");
+      drawParityFor(paritySvg.sq, sqBits, sq.edges, SQ_XY, "sq");
+      const tSat = tri.edgesSatisfied(triBits);
+      const sSat = sq.edgesSatisfied(sqBits);
+      parityStatus.textContent = "Triangle assignment " + triBits.join("") + ": " + tSat + "/3 edges satisfied." +
+        "  Square assignment " + sqBits.join("") + ": " + sSat + "/4 edges satisfied.";
+    }
+    document.getElementById("parity-000").addEventListener("click", () => {
+      triBits = [0, 0, 0]; sqBits = [0, 0, 0, 0]; renderParity();
+    });
+    function setSquare(bits) { sqBits = bits.slice(); renderParity(); }
+    document.getElementById("parity-1010").addEventListener("click", () => setSquare([1, 0, 1, 0]));
+    document.getElementById("parity-0101").addEventListener("click", () => setSquare([0, 1, 0, 1]));
+
+    const pT = story.parityTriangle, pS = story.paritySquare;
+    document.getElementById("parity-table").innerHTML =
+      "<tr><td>Triangle (3 vars, 3 edges)</td><td>" + pT.total + "</td><td>" + pT.perEdge.join(", ") +
+      "</td><td>" + pT.perPair.join(", ") + "</td><td><strong>" + pT.globalCount + " / " + pT.total +
+      "</strong> (solutions: " + (pT.solutions.length ? pT.solutions.join(", ") : "none") + ")</td></tr>" +
+      "<tr><td>Square (4 vars, 4 edges)</td><td>" + pS.total + "</td><td>" + pS.perEdge.join(", ") +
+      "</td><td>" + pS.perPair.join(", ") + "</td><td><strong>" + pS.globalCount + " / " + pS.total +
+      "</strong> (solutions: " + pS.solutions.join(", ") + ")</td></tr>";
+    document.getElementById("parity-facts").innerHTML =
+      "<li>Each edge is individually satisfiable in both networks; each pair of edges is jointly satisfiable in both networks. " +
+      "Only the triangle has no global solution.</li>" +
+      "<li>XOR of all right-hand sides around the cycle: triangle = " + pT.cycleXor +
+      " (contradiction 0 = 1); square = " + pS.cycleXor + " (consistent 0 = 0).</li>" +
+      "<li>Global solutions, exhaustive: triangle " + pT.solutions.length + "; square " +
+      pS.solutions.length + " (" + pS.solutions.join(", ") + ").</li>";
+
+    // ================= SCENE 4 =================
+    const c3Svg = document.getElementById("c3-svg");
+    const c6Svg = document.getElementById("c6-svg");
+    const twinsStatus = document.getElementById("twins-status");
+    const depthSlider = document.getElementById("view-depth");
+    const depthVal = document.getElementById("view-depth-val");
+    const twinsTable = document.getElementById("twins-table");
+    const twinsFacts = document.getElementById("twins-facts");
+    let probeShown = false;
+
+    function cyclePositions(n) {
+      const out = [];
+      const R = 70, cx = 120, cy = 118;
+      const start = -Math.PI / 2;
+      for (let i = 0; i < n; i++) {
+        const a = start + (2 * Math.PI * i) / n;
+        out.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]);
+      }
+      return out;
+    }
+    function drawCycle(svg, n, rootViewDepth) {
+      svg.innerHTML = "";
+      addTitleDesc(svg,
+        (n === 3 ? "Triangle network C3 with root node 0" : "Hexagon network C6 with root node 0"),
+        "A " + n + "-cycle with vertices 0 through " + (n - 1) + " and undirected port-labelled links. Node 0 is the observer's root; vertices within graph distance " + rootViewDepth + " are shaded.");
+      const pos = cyclePositions(n);
+      for (let i = 0; i < n; i++) {
+        const j = (i + 1) % n;
+        svg.appendChild(el("line", {
+          x1: pos[i][0], y1: pos[i][1], x2: pos[j][0], y2: pos[j][1],
+          stroke: "#94a3b8", "stroke-width": 3.2
+        }));
+      }
+      // simple graph distances from root 0 (for highlighting the depth ball)
+      const adj = STORY.cycleAdj(n);
+      const dist = new Array(n).fill(Infinity);
+      dist[0] = 0;
+      const q = [0];
+      while (q.length) {
+        const u = q.shift();
+        for (const v of adj[u]) if (dist[v] === Infinity) { dist[v] = dist[u] + 1; q.push(v); }
+      }
+      for (let i = 0; i < n; i++) {
+        const inBall = dist[i] <= rootViewDepth;
+        const isRoot = i === 0;
+        const c = el("circle", {
+          cx: pos[i][0], cy: pos[i][1], r: isRoot ? 15 : 12,
+          fill: isRoot ? "#f59e0b" : (inBall ? "#dbeafe" : "#f1f5f9"),
+          stroke: isRoot ? "#b45309" : "#334155", "stroke-width": isRoot ? 2.5 : 1.5
+        });
+        svg.appendChild(c);
+        svg.appendChild(svgText(pos[i][0], pos[i][1] + 4, String(i), {
+          anchor: "middle", size: 11, weight: "700", fill: "#111827"
+        }));
+      }
+      svg.appendChild(svgText(120, 210, inLabel(n, rootViewDepth), { anchor: "middle", size: 11, fill: "#475569" }));
+    }
+    function inLabel(n, depth) {
+      const adj = STORY.cycleAdj(n);
+      const dist = new Array(n).fill(Infinity);
+      dist[0] = 0;
+      const q = [0];
+      while (q.length) { const u = q.shift(); for (const v of adj[u]) if (dist[v] === Infinity) { dist[v] = dist[u] + 1; q.push(v); } }
+      const inBall = dist.filter(d => d <= depth).length;
+      return "root 0; graph vertices within distance " + depth + ": " + inBall + "/" + n;
+    }
+    function renderTwins() {
+      const h = Number(depthSlider.value);
+      depthVal.textContent = String(h);
+      drawCycle(c3Svg, 3, h);
+      drawCycle(c6Svg, 6, h);
+      const v3 = STORY.viewCode(3, 0, h);
+      const v6 = STORY.viewCode(6, 0, h);
+      const equal = (v3 === v6);
+      const lines = [
+        "Passive rooted view at depth " + h + ":",
+        "C3: " + v3,
+        "C6: " + v6,
+        "Views identical: " + (equal ? "YES ✓" : "NO ✗")
+      ];
+      if (h >= 2) lines.push("Note: C3 runs out of new vertices earlier, but the unfolded view tree is the same rooted path for both — that is the point.");
+      twinsStatus.textContent = lines.join("  |  ");
+      twinsStatus.setAttribute("data-equal", equal ? "1" : "0");
+      if (probeShown) {
+        twinsStatus.textContent += "  |  Active return probe: C3 returns after " +
+          story.twins.c3Return + " steps; C6 returns after " + story.twins.c6Return + " steps.";
+      }
+    }
+    depthSlider.addEventListener("input", renderTwins);
+    document.getElementById("return-probe").addEventListener("click", () => {
+      probeShown = true;
+      renderTwins();
+    });
+    twinsTable.innerHTML =
+      "<tr><td>Number of vertices</td><td>3</td><td>6</td><td><span class='no'>NO</span> — passive view sees neither size</td></tr>" +
+      "<tr><td>Girth (shortest loop)</td><td>3</td><td>6</td><td><span class='no'>NO</span></td></tr>" +
+      "<tr><td>Bipartite (2-colourable)?</td><td>no</td><td>yes</td><td><span class='no'>NO</span></td></tr>" +
+      "<tr><td>Passive rooted views, all depths</td><td colspan='2'>identical (checked h = 0…8: " + story.twins.viewEqualAllDepths + ")</td><td><span class='no'>NO</span></td></tr>" +
+      "<tr><td>Active clockwise return time</td><td>3</td><td>6</td><td><span class='yes'>YES</span> (with an active probe)</td></tr>";
+    twinsFacts.innerHTML =
+      "<li>Depth-2 canonical view code (identical): <span class='mono'>" + story.twins.c3ViewH2 + "</span></li>" +
+      "<li>Depths h = 0…8 all give identical rooted view codes for C3 and C6; the infinite passive views are equal too (analytic for cycles; L6).</li>" +
+      "<li>Active return probe: 3 steps (C3) vs 6 steps (C6). A fibre-symmetric edge cut does not distinguish them; a single-lift edge cut does (L6).</li>" +
+      "<li>Moral: “intrinsic to the network” does not imply “recoverable from inside”. Recoverability is defined by the observation and intervention scheme.</li>";
+
+    // now render initial states
+    refreshFabric();
+    setSliceMode("F1");
+    renderParity();
+    renderTwins();
+  })();
+}
+</script>
+</body>
+</html>

@@ -1,16 +1,19 @@
 import CausalFabric.Compatibility
 import CausalFabric.Config
 import CausalFabric.Generativity
+import CausalFabric.InfluenceConfig
 import CausalFabric.Observers
+import CausalFabric.ObstructionBoundary
 import CausalFabric.Resources
+import CausalFabric.TimeAlgebra
 import CausalFabric.TimePresentation
 
 /-!
-# CausalFabric integration root and axiom audit
+# CausalFabric integration root and axiom audit (Wave 2 + Wave 3)
 
-Aggregate entry point for the Wave-2 *Computation as Spacetime* Lean formal
-core (`proofs/lean/CausalFabric/`).  It imports every CausalFabric module
-present when this file was generated, then runs an exhaustive environment
+Aggregate entry point for the Wave-2/Wave-3 *Computation as Spacetime* Lean
+formal core (`proofs/lean/CausalFabric/`).  It imports every CausalFabric
+module present when this file was generated, then runs an exhaustive environment
 audit over all constants declared in `CausalFabric.*` modules:
 
 * every constant's transitive axiom dependencies (via `Lean.collectAxioms`,
@@ -93,3 +96,16 @@ run_cmd do
 #print axioms CausalFabric.TimePresentation.le_iff_all_linearExtensions
 #print axioms CausalFabric.TimePresentation.retiming_invariant
 #print axioms CausalFabric.TimePresentation.DiamondPoset.rank_unique
+-- Wave-3 anchors: influence/configuration, obstruction boundaries, time algebra.
+#print axioms CausalFabric.InfluenceConfig.StableEventStructure.localLe_iff_eq_of_hereditary
+#print axioms CausalFabric.InfluenceConfig.StableEventStructure.InterventionAlgebra.effectiveDep_localAncestor
+#print axioms CausalFabric.InfluenceConfig.Witnesses.disjunctive_witness
+#print axioms CausalFabric.InfluenceConfig.Witnesses.indefinite_witness
+#print axioms CausalFabric.ObstructionBoundary.s2_obstruction
+#print axioms CausalFabric.ObstructionBoundary.odd_cycle_parity_obstruction
+#print axioms CausalFabric.ObstructionBoundary.compactness_of_finite
+#print axioms CausalFabric.ObstructionBoundary.cofinal_boundary
+#print axioms CausalFabric.TimeAlgebra.causalOrder_eq_intersection
+#print axioms CausalFabric.TimeAlgebra.retiming_invariant
+#print axioms CausalFabric.TimeAlgebra.rule90_effective_influence_not_transitive
+#print axioms CausalFabric.TimeAlgebra.frontier_cut_bound_tight

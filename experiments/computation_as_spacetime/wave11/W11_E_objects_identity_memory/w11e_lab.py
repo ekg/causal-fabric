@@ -116,25 +116,47 @@ def main():
     def dmg_single0_fns():
         return [lambda x: zero_at(x, 0), lambda x: flip_at(x, 0)]
 
+    # Explicit target predicates (audit-fix E7):
+    #   encoding-specific same-codeword targets:
+    #     tau_A^enc(x) := (x == 1111) for A_1;  tau_B^enc(x) := (x == 1010) for B_1
+    #   logical-bit targets (either declared encoding of the same bit):
+    #     tau_bit1(x) := x in {1111, 1010};  tau_bit0(x) := x in {0000, 0101}
     rep1111 = lambda x: x == st("1111")
     rep1010 = lambda x: x == st("1010")
+    bit1 = lambda x: x in (st("1111"), st("1010"))
+    bit0 = lambda x: x in (st("0000"), st("0101"))
     hom = lambda x: len(set(x)) == 1
     sing1 = lambda x: x[0] == 1
 
     rc = {}
+    # Encoding-specific (same-codeword) repair closure:
     rc["rep_1111_Rcopy"] = repair_closed([st("1111")], rep1111, R_copy, dmg_single_fns())[0]
     rc["rep_1111_Rcn"] = repair_closed([st("1111")], rep1111, R_cn, dmg_single_fns())[0]
     rc["alt_1010_Rcopy"] = repair_closed([st("1010")], rep1010, R_copy, dmg_single_fns())[0]
     rc["alt_1010_Rcn"] = repair_closed([st("1010")], rep1010, R_cn, dmg_single_fns())[0]
+    # Logical-bit (either-encoding) repair closure:
+    rc["bit1_from_1111_Rcopy"] = repair_closed([st("1111")], bit1, R_copy, dmg_single_fns())[0]
+    rc["bit1_from_1111_Rcn"] = repair_closed([st("1111")], bit1, R_cn, dmg_single_fns())[0]
+    rc["bit1_from_1010_Rcopy"] = repair_closed([st("1010")], bit1, R_copy, dmg_single_fns())[0]
+    rc["bit1_from_1010_Rcn"] = repair_closed([st("1010")], bit1, R_cn, dmg_single_fns())[0]
+    rc["bit0_from_0000_Rcopy"] = repair_closed([st("0000")], bit0, R_copy, dmg_single_fns())[0]
+    rc["bit0_from_0101_Rcopy"] = repair_closed([st("0101")], bit0, R_copy, dmg_single_fns())[0]
     rc["single_1_Rcopy"] = repair_closed([st("1000")], sing1, R_copy, dmg_single0_fns())[0]
     rc["single_1_Rcn"] = repair_closed([st("1000")], sing1, R_cn, dmg_single0_fns())[0]
     rc["hom_Rcopy"] = repair_closed(H, hom, R_copy, dmg_single_fns())[0]
     rc["hom_Rcn"] = repair_closed(H, hom, R_cn, dmg_single_fns())[0]
-    checks["repair_flags"] = (rc["rep_1111_Rcopy"] and not rc["alt_1010_Rcopy"]
+    checks["repair_flags_encoding_specific"] = (rc["rep_1111_Rcopy"] and not rc["alt_1010_Rcopy"]
                               and rc["alt_1010_Rcn"] and not rc["single_1_Rcopy"]
                               and rc["single_1_Rcn"] and rc["hom_Rcopy"])
+    checks["repair_flags_logical_bit_variant"] = all(
+        rc[k] for k in ("bit1_from_1111_Rcopy", "bit1_from_1111_Rcn",
+                        "bit1_from_1010_Rcopy", "bit1_from_1010_Rcn"))
+    checks["repair_flags_logical_bit0_variant"] = (rc["bit0_from_0000_Rcopy"]
+                                                   and rc["bit0_from_0101_Rcopy"])
     single_detail_copy = repair_closed([st("1000")], sing1, R_copy, dmg_single0_fns())[1]
     single_detail_cn = repair_closed([st("1000")], sing1, R_cn, dmg_single0_fns())[1]
+    alt_enc_detail_copy = repair_closed([st("1010")], rep1010, R_copy, dmg_single_fns())[1]
+    alt_bit_detail_copy = repair_closed([st("1010")], bit1, R_copy, dmg_single_fns())[1]
 
     # 3. Local encoding conversion A->B and B->A under cnot rules
     def path_between(src, dst, rules, max_len=6):
@@ -323,8 +345,14 @@ def main():
         "behavior_table": out_beh,
         "behavior_equivalence_classes_sizes": sorted([len(v) for v in classes.values()]),
         "repair_closure": rc,
+        "repair_target_predicates": {
+            "encoding_specific": "tau_A^enc(x): x==1111; tau_B^enc(x): x==1010",
+            "logical_bit": "tau_bit1(x): x in {1111,1010}; tau_bit0(x): x in {0000,0101}",
+        },
         "single_site_repair_detail_Rcopy": single_detail_copy,
         "single_site_repair_detail_Rcn": single_detail_cn,
+        "alt_1010_encoding_specific_detail_Rcopy": alt_enc_detail_copy,
+        "alt_1010_logical_bit_detail_Rcopy": alt_bit_detail_copy,
         "encoding_conversion": conv,
         "replacement": {"x0": "1100", "h1": "1110", "h2": "1111",
                         "after_zero_01": "0011",

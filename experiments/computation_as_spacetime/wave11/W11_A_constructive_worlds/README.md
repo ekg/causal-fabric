@@ -6,15 +6,16 @@ Deterministic stdlib-only lab/checker/tests for the Wave-11 lane W11-A note
 ## Files
 
 - `w11a_lab.py` — model, exact state-graph/maximal-run enumeration, repair and
-  control analyses, token-provenance causal-reach runs, seeded rule-noise
-  ensemble; writes `results.json`.
+  control analyses, token-provenance causal-reach runs, and a declared
+  exogenous token-relabeling control (not a rule-instance world; does not
+  conserve mass); writes `results.json`.
 - `check_w11a.py` — independent from-scratch checker (does not import the lab);
   re-implements the local rewrite semantics via generic consume/produce vectors
-  and recomputes 93 checks against `results.json`.
+  and recomputes 95 checks against `results.json` (including noise mass drift).
 - `test_w11a.py` — 11 stdlib `unittest` tests.
 - `results.json` — deterministic output (SHA-256
-  `8126479382458112a0bda13bef1277644af6c4d2c6be9fc6123085d5d92a3c69`; canonical
-  JSON digest `659eaa73fde1bdf282cdee82cc19240ee8ee5a0d26c35f934c728064fdab49cd`).
+  `4195709f25a64880df8ed3f86e57deeb3cd551e41a26d9a5931d0255da9f35c4`; canonical
+  JSON digest `c2481a2e4db00e61df4623b3be04f6a04baa397ca6c3fd76b9c00899e9c01ed2`).
 - `README.md` — this file.
 
 ## Model in one paragraph
@@ -43,7 +44,7 @@ Observed in this lane:
 
 - lab exit 0, deterministic `results.json` (re-run under
   `PYTHONHASHSEED=123` gives the same SHA-256);
-- checker: `checks_total=93 checks_passed=93` / `CHECK OK`;
+- checker: `checks_total=95 checks_passed=95` / `CHECK OK`;
 - tests: 11/11 OK.
 
 ## Scope and limits
@@ -51,7 +52,7 @@ Observed in this lane:
 Finite declared worlds only. The interface vocabulary `{F,A,C,D,T}`, supporter
 budget convention, carrier graphs and control semantics are supplied. The
 positive rules do not encode a module/site/pattern; the controls are declared.
-No physical, geometric-dimension, curvature, quantum or selection claim is made.
+The noisy control is a declared exogenous token-relabeling process, **not** a rule-instance world and not a property of the positive rule class; it does not conserve the declared mass (initial 8, observed range 8–22, max drift 14). No physical, geometric-dimension, curvature, quantum or selection claim is made.
 See the lane note for exact results, controls, honest negative results
 (non-uniform active-A repair under adversarial continuations, finite structural
 vocabulary, supplied carrier/budget) and unresolved items.

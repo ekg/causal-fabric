@@ -482,6 +482,10 @@ def adj_matrix(adj):
 
 
 def four_cycles(adj):
+    # Standard identity for a simple graph:
+    #   tr(A^4) = 2E + 2*sum_v d_v(d_v-1) + 8*C4
+    # where C4 is the number of simple unoriented 4-cycles (each counted once).
+    # Note 4*sum_v C(d_v,2) = 2*sum_v d_v(d_v-1).
     A = adj_matrix(adj)
     n = len(A)
     A2 = matmul(A, A)
@@ -507,7 +511,7 @@ def tree_ball_size(Delta, r):
 
 def check_girth_doubling_bound(adj):
     """For Delta-regular G with girth g and g > 4r+1, verify at r=1 (if
-    applicable) the exact bound lambda >= ((Delta-2)/Delta)(Delta-1)^r,
+    applicable) the exact bound Lambda_dbl >= ((Delta-2)/Delta)(Delta-1)^r,
     using the actual maximum ratio |B(v,2r)| / tree_ball_size(Delta, r).
     Also verify tree balls for r and 2r occur (girth condition)."""
     inv = invariants(adj)

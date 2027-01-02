@@ -1,6 +1,6 @@
 {
   "all_checks_pass": true,
-  "canonical_json_sha256": "5efbd47223615c02d3ac3218e034de436a4034ff828e61213f7243ed2404b4a2",
+  "canonical_json_sha256": "d5c9e08474e51593f2a28f89ffc4061e9dba228d61d9c44ae6f0320d2432c2f2",
   "checks": [
     {
       "name": "binary L=1: minimal basis {a,b}",
@@ -99,6 +99,10 @@
       "pass": true
     },
     {
+      "name": "doubling declared parametric scheme has bounded 1-in/1-out ports <= b=2",
+      "pass": true
+    },
+    {
       "name": "subword profiles <= 2^|probes|",
       "pass": true
     },
@@ -108,8 +112,8 @@
     }
   ],
   "lab": "W11-I port-event causal fabrics exact checks",
-  "n_checks": 26,
-  "n_pass": 26,
+  "n_checks": 27,
+  "n_pass": 27,
   "section_a_word_poset": {
     "binary_subword": [
       {
@@ -491,8 +495,11 @@
       ]
     },
     "doubling_refinement": {
+      "arity_bound_b": 2,
       "fresh_events_under_equality": 7,
       "fresh_events_under_subword": 1,
+      "input_ports_per_event": 1,
+      "output_ports_per_event": 1,
       "outputs_lengths": [
         1,
         2,
@@ -502,6 +509,8 @@
         32,
         64
       ],
+      "ports_within_declared_bound": true,
+      "rule_scheme": "Dbl[X]: X -> X X (declared finite parametric meta-schema over word types)",
       "unbounded_antichain_under_equality_as_N_grows": "yes (finite witness at N=6: width 7)",
       "width_under_equality": 7,
       "width_under_subword": 1

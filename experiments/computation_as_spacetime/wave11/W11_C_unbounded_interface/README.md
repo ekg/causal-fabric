@@ -1,13 +1,15 @@
-# W11-C lab — unbounded interface/type growth in a local assembly world
+# W11-C lab — finite-seed retaining term-grammar closure (budget-indexed roles, not semantic novelty)
 
 Stdlib-only, deterministic lab supporting `notes/computation_as_spacetime/wave11/W11-C_unbounded_interface_growth.md`.
+
+**Scope qualification.** This is a finite-seed **retaining term-grammar closure** over the supplied constructor basis `{e,s,p}`: every firing retains its inputs and increases token count by one (unbounded token-count/retention cost), the reachable types are the free term algebra over the supplied basis, fixed interface budget `b` caps roles at `q_b`, and deleting both seed leaves is a two-token absorbing failure. It is not semantic novelty at a fixed budget, not an anti-spectator witness, and not a W10-B/W10-J escape; its trace is computable (fails `¬Comp`/`Nov`).
 
 ## World
 
 - Types: finite terms over one leaf `e`, unary wrapper `s` and ordered binary pair `p`:
   `e`, `s(t)`, `p(a,b)`.
-- Seed: `{e: 2}` (two leaf tokens). No other supplied types, names, oracle or stream.
-- Fixed finite local rule schema (retains all inputs, adds one wrapper):
+- Seed: `{e: 2}` (two leaf tokens). Supplied constructor basis `{e, s, p}`; no other supplied types, names, oracle or stream.
+- Fixed finite local rule schema (retains all inputs, adds one wrapper; unbounded token count/retention cost):
   - `s(x): x -> x + s(x)`
   - `p(x,y): x + y -> x + y + p(x,y)`
 - Size = number of constructor nodes; every term has a derivation in at most `size` firings
@@ -57,7 +59,7 @@ python3 -m unittest -v test_w11c.py
 
 ## Limits
 
-Finite enumerations (`N=4`, and BFS at `N=2`) certify finite facts only. Unbounded claims
+Retention/non-conservation is load-bearing (each firing adds one token); fixed-budget roles are capped at `q_b`; `{e,s,p}` is supplied; two-token (both-leaf) deletion is absorbing; the trace is computable and not an anti-spectator/W10-B escape. Finite enumerations (`N=4`, and BFS at `N=2`) certify finite facts only. Unbounded claims
 (infinitely many distinct types; unbounded profile count `q_b`; witness pairs for all `b`;
 repair for all `N`) are symbolic inductions proved in the note, not finite checks. No
 Kolmogorov-complexity value, randomness, physical, spacetime, dimension or selection claim

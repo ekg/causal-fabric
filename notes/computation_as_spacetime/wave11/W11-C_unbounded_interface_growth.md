@@ -1,6 +1,9 @@
-# W11-C — Endogenous unbounded type/interface growth: a local assembly world, cumulative role hierarchy, and exact fixed-interface ceiling
+# W11-C — Finite-seed retaining term-grammar closure: unbounded token-count structural growth, budget-indexed roles, and an exact fixed-interface ceiling (not semantic novelty or an anti-spectator escape)
 
-*Wave-11 lane W11-C, independent research-worker note. Read `DIRECTION.md` in full, `notes/computation_as_spacetime/wave11/WAVE11_BRIEF.md`, W10-B, W10-J, W9-J, W8-E and the W10-B lab limitations before writing. Only new Wave-11 files under `notes/computation_as_spacetime/wave11/` and `experiments/computation_as_spacetime/wave11/W11_C_unbounded_interface/` were created; no prior file modified; no commit; no staged files. Timeboxed ~20 min.*
+
+**Headline qualification (audit-fix E3, post-review).** W11-C is a **finite-seed retaining term-grammar closure**, not a supplied-structure-free semantic-novelty or anti-spectator world. Its supplied data are the constructor basis `{e,s,p}` (one leaf `e`, unary `s`, binary `p`), the finite seed `{e:2}`, and the declared depth-truncation interface semantics. Every firing retains its inputs and increases token count by one, so the unbounded type set is paid for by an **unbounded token-count/retention cost** (no non-increasing additive valuation; W9-J Thm 4 blocks conserved finite-resource growth). The reachable types are exactly the free term algebra over the supplied constructors (large Schröder counts `[1,2,6,22,90,…]`), i.e. a standard grammar closure, not new symbols/roles created from consumptive interactions. At every fixed interface budget `b`, roles are capped at `q_b = 1+q_{b−1}+q_{b−1}^2` (`1,3,13,183,33673,1133904603,…`); the unbounded role hierarchy is only budget-indexed. Deleting one leaf is repairable (one remains), but deleting **both seed leaves is a two-token absorbing failure**. The trace is computable and gadget-like relative to a fixed semantic structure: it fails `¬Comp`/`Nov`, does not refute W10-B Lemma 3.1 or W10-J Theorem 1, and is **not** an anti-spectator or W10-B escape. The surviving positive content is structural/interface growth with single-token repair and an exact fixed-budget cap, with the retention and growing-observer-budget qualification carried whenever the lane is summarized.
+
+*Wave-11 lane W11-C, independent research-worker note. Read `DIRECTION.md` in full, `notes/computation_as_spacetime/wave11/WAVE11_BRIEF.md`, W10-B, W10-J, W9-J, W8-E and the W10-B lab limitations before writing. This lane is a **finite-seed retaining term-grammar closure with unbounded token count/retention cost, supplied constructor basis `{e,s,p}`, fixed-budget role cap `q_b`, and two-token absorbing failure**; it is **not** semantic novelty, an anti-spectator witness, or a W10-B/W10-J escape. Only new Wave-11 files under `notes/computation_as_spacetime/wave11/` and `experiments/computation_as_spacetime/wave11/W11_C_unbounded_interface/` were created; no prior file modified; no commit; no staged files. Timeboxed ~20 min.*
 
 **Evidence labels.** **[D]** definition, theorem, proof or judgment of this note; **[H]** hand proof; **[E]** exact finite computation in the W11-C lab (`results.json`, checker, tests); **[I]** inherited prior result read here, not re-proved unless restated; **[P]** primary external page read this pass (locator stated); **[P-abs]** abstract read this pass; **[P-snip]** search snippet only, not primary-read and not load-bearing; **[S]** declared supplied hypothesis; **[B]** boundary/obstruction; **[O]** open.
 
@@ -68,7 +71,7 @@ Let `T_n := {t∈T : |t|≤n}` and `a_n := |{t∈T : |t|=n}|`.
 
 ## 2. Cumulative organization: interface roles, growth, repair, separation
 
-### 2.1 Endogenous interface budget and role profiles
+### 2.1 Declared depth-truncation interface budget and role profiles
 
 The finite seed alone does not make distinctions visible: an observer needs an interface through which records are read. The interface itself is built from the same constructor grammar (probe terms); the lane declares an explicit depth-budget observational semantics, which the lab can count exactly.
 

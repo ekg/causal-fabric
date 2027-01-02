@@ -49,12 +49,20 @@ class TestW11E(unittest.TestCase):
         self.assertEqual(beh["1111"], beh["1000"])
         self.assertEqual(beh["0000"], beh["0101"])
         rc = res["repair_closure"]
+        # Encoding-specific same-codeword repair closure:
         self.assertTrue(rc["rep_1111_Rcopy"])
         self.assertFalse(rc["alt_1010_Rcopy"])
         self.assertTrue(rc["alt_1010_Rcn"])
         self.assertFalse(rc["single_1_Rcopy"])
         self.assertTrue(rc["single_1_Rcn"])
         self.assertTrue(rc["hom_Rcopy"])
+        # Logical-bit target {1111,1010}: both A_1 and B_1 repairable under R_copy.
+        self.assertTrue(rc["bit1_from_1111_Rcopy"])
+        self.assertTrue(rc["bit1_from_1010_Rcopy"])
+        self.assertTrue(rc["bit1_from_1111_Rcn"])
+        self.assertTrue(rc["bit1_from_1010_Rcn"])
+        self.assertIn("encoding_specific", res["repair_target_predicates"])
+        self.assertIn("logical_bit", res["repair_target_predicates"])
 
     def test_deterministic_rerun_hash_seeds(self):
         hashes = []

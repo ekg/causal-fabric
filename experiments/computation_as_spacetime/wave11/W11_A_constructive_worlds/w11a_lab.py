@@ -6,7 +6,8 @@ No global clock, scheduler, or designated persistent module is part of the model
 a world is (carrier graph, fixed local rule set, initial token multiset); a run is
 any maximal sequence of enabled local reaction events.  The lab enumerates exact
 finite state/transition graphs and maximal-run distributions, plus explicit
-token-provenance runs for causal reach/cost and seeded rule-noise controls.
+token-provenance runs for causal reach/cost and a declared exogenous token-species
+relabeling control (not a rule-instance world; does not conserve mass).
 """
 
 from collections import Counter, deque
@@ -39,8 +40,11 @@ HARDENED_RULES = (
     "H2 site: 2C -> D",
     "H3 site: C + D -> T",
 )
-# Noise control: at each step one token at a random site is changed to a
-# uniformly random different species (seeded; ensemble statistics in results).
+# Exogenous token-relabeling control (NOT a rule-instance world and NOT a noisy
+# variant of the positive rules): at each step one token at a random site is
+# relabeled to a uniformly random different species (seeded). Token count is
+# fixed but the declared mass weight F=1,A=1,C=1,D=2,T=3 is not conserved.
+MASS_WEIGHT = (1, 1, 1, 2, 3)
 NOISE_STEPS = 200
 NOISE_SEEDS = list(range(1, 21))
 
@@ -374,10 +378,18 @@ def noise_world_run(seed, n=2, m=3, steps=NOISE_STEPS):
     max_spell = 0
     prev = False
     last_state = None
+    initial_mass = sum(MASS_WEIGHT[sp] for _v, sp in tokens)
+    current_mass = initial_mass
+    min_mass = max_mass = initial_mass
+    max_abs_drift = 0
     for _t in range(steps):
         i = rng.randrange(len(tokens))
         v, sp = tokens[i]
         tokens[i][1] = rng.choice([x for x in range(5) if x != sp])
+        current_mass = sum(MASS_WEIGHT[ss] for _vv, ss in tokens)
+        min_mass = min(min_mass, current_mass)
+        max_mass = max(max_mass, current_mass)
+        max_abs_drift = max(max_abs_drift, abs(current_mass - initial_mass))
         st = [[0] * 5 for _ in range(n)]
         for vv, ss in tokens:
             st[vv][ss] += 1
@@ -399,12 +411,18 @@ def noise_world_run(seed, n=2, m=3, steps=NOISE_STEPS):
         "episodes": episodes,
         "max_org_spell": max_spell,
         "final_org": bool(org(last_state)),
+        "initial_mass": initial_mass,
+        "final_mass": current_mass,
+        "min_mass": min_mass,
+        "max_mass": max_mass,
+        "max_abs_mass_drift": max_abs_drift,
     }
 
 
 def noise_ensemble():
     rows = [noise_world_run(s) for s in NOISE_SEEDS]
     return {
+        "declared_process": "exogenous token-species relabeling; not a rule-instance world; token count fixed, declared mass not conserved",
         "steps": NOISE_STEPS,
         "seeds": NOISE_SEEDS,
         "rows": rows,
@@ -416,6 +434,11 @@ def noise_ensemble():
         "seeds_with_sustained_last_half": sum(
             1 for r in rows if r["max_org_spell"] >= NOISE_STEPS // 2
         ),
+        "initial_mass_common": rows[0]["initial_mass"] if rows else None,
+        "mass_min_overall": min(r["min_mass"] for r in rows),
+        "mass_max_overall": max(r["max_mass"] for r in rows),
+        "max_abs_mass_drift_overall": max(r["max_abs_mass_drift"] for r in rows),
+        "mass_conserved": all(r["min_mass"] == r["initial_mass"] == r["max_mass"] for r in rows),
     }
 
 

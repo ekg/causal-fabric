@@ -171,6 +171,12 @@ def main():
     dbl = d["doubling_refinement"]
     checks.append(("doubling widths 1 vs 7",
                    dbl["width_under_subword"] == 1 and dbl["width_under_equality"] == 7))
+    checks.append(("doubling scheme declared ports 1-in/1-out <= b=2",
+                   dbl["input_ports_per_event"] == 1
+                   and dbl["output_ports_per_event"] == 1
+                   and dbl["arity_bound_b"] == 2
+                   and dbl["ports_within_declared_bound"] is True
+                   and "parametric meta-schema" in dbl["rule_scheme"]))
 
     # file digest
     digest = hashlib.sha256(raw).hexdigest()

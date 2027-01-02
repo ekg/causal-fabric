@@ -15,8 +15,13 @@ Declared damage classes: single-site zero (`x_i:=0`) and single-site flip (`x_i:
 
 * Behaviour table: with readout `x_0`, the states `1111`, `1010`, `1000` have identical baseline plus all
   eight immediate single-site damage readouts; `0000` and `0101` likewise.
-* Repair closure under rule sets `R_copy` and `R_copy+cnot`: `1111` copy-repairable; `1010` only with cnot;
-  single-site `1000` not copy-repairable but cnot-repairable; homogeneous type `H={0000,1111}` copy-repairable.
+* Repair closure under rule sets `R_copy` and `R_copy+cnot` with explicit target predicates:
+  - encoding-specific same-codeword targets (`{1111}` for `A_1`, `{1010}` for `B_1`): `1111` copy-repairable;
+    `1010` only with cnot; single-site `1000` not copy-repairable but cnot-repairable; homogeneous type
+    `H={0000,1111}` copy-repairable;
+  - logical-bit targets (`tau_bit1 = {1111,1010}`, `tau_bit0 = {0000,0101}`): both `A_1` and `B_1` are
+    single-site repairable under `R_copy` and `R_copy+cnot` (damaged `1010` can reach `1111`).
+  Both variants are recorded in `results.json`; the target predicate is part of the declared module.
 * Encoding conversion: `A_b <-> B_b` reachable by local `copy`/`cnot` events.
 * Replacement: `1100 -> 1110 -> 1111`, then external zeroing of sites `{0,1}` gives `0011` (disjoint support
   of the pair type); `1111` has two disjoint pair realizations swapped by the reflection automorphism.

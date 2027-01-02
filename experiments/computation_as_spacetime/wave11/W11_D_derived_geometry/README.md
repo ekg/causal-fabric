@@ -30,7 +30,8 @@ sha256sum experiments/computation_as_spacetime/wave11/W11_D_derived_geometry/res
   `beta_1 = 1` and fixed-terminal cut `lambda(0,2) = 2` remain unchanged.
 - Matched `(N=16, Delta=4)` pairs: `torus4x4` vs `circ16(1,4)` (`D=4` vs `3`);
   `torus4x4` vs `circ16(1,5)` identical full anonymous ball profile and coarse
-  invariants but different 4-cycle counts (`24` vs `32`) and `trace A^4` (`640` vs `704`).
+  invariants but different standard unoriented 4-cycle counts (`24` vs `32`;
+  `tr(A^4) = 2E + 2*sum_v d_v(d_v-1) + 8*C4 = 640` vs `704`).
 - Explicit isomorphism `Q4 ~= C4 x C4 = torus4x4` (Gray-code map).
 - Finite Margulis-Gabber-Galil simple-graph vs torus growth table for `N=16..256`.
 - Girth-doubling finite check on Petersen/Heawood/MK16/Desargues20.

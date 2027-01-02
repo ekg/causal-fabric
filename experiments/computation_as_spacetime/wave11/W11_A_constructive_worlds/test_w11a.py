@@ -116,6 +116,11 @@ class W11ATests(unittest.TestCase):
         self.assertEqual(ens["seeds_with_sustained_last_half"], 0)
         self.assertLess(ens["max_org_spell_observed"], lab.NOISE_STEPS // 2)
         self.assertGreater(ens["episodes_min"], 1)
+        # Declared exogenous token-relabeling process, not a rule-instance world.
+        self.assertIn("exogenous", ens["declared_process"].lower())
+        self.assertFalse(ens["mass_conserved"])
+        self.assertGreater(ens["max_abs_mass_drift_overall"], 0)
+        self.assertEqual(ens["initial_mass_common"], 8)
 
     def test_causal_reach_path_and_star(self):
         p = lab.colonize_path(food=4)

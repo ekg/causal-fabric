@@ -272,6 +272,11 @@ def section_d():
             "cumulative_incomparable_novelty": 0,
         },
         "doubling_refinement": {
+            "rule_scheme": "Dbl[X]: X -> X X (declared finite parametric meta-schema over word types)",
+            "input_ports_per_event": 1,
+            "output_ports_per_event": 1,
+            "arity_bound_b": 2,
+            "ports_within_declared_bound": True,
             "outputs_lengths": [len(w) for w in doub],
             "fresh_events_under_subword": fresh_d_sub,
             "fresh_events_under_equality": fresh_d_eq,
@@ -373,6 +378,12 @@ def main():
                    and dbl["fresh_events_under_equality"] == 7
                    and dbl["width_under_subword"] == 1
                    and dbl["width_under_equality"] == 7))
+    checks.append(("doubling declared parametric scheme has bounded 1-in/1-out ports <= b=2",
+                   dbl["input_ports_per_event"] == 1
+                   and dbl["output_ports_per_event"] == 1
+                   and dbl["arity_bound_b"] == 2
+                   and dbl["ports_within_declared_bound"] is True
+                   and "parametric meta-schema" in dbl["rule_scheme"]))
     # E checks
     e = result["section_e_test_profiles"]
     checks.append(("subword profiles <= 2^|probes|",

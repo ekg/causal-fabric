@@ -60,7 +60,7 @@ Every entry in §2 records bibliography, URL, read status, exact locator(s), and
 
 #### S2. Dittrich & Speroni di Fenizio, *Chemical organization theory* — `[P]`
 
-- **Citation/version read:** P. Dittrich, P. Speroni di Fenizio, "Chemical organization theory: towards a theory of constructive dynamical systems", arXiv:q-bio/0501016 (22 June 2005), PDF read at https://users.fmi.uni-jena.de/~dittrich/p/DS2005.pdf (7 pp.; preprint version).
+- **Citation/version read:** P. Dittrich, P. Speroni di Fenizio, "Chemical organization theory: towards a theory of constructive dynamical systems", arXiv:q-bio/0501016v1 (submitted 12 January 2005; journal version *Bull. Math. Biol.* 69(4) (2007) 1199–1231, DOI 10.1007/s11538-006-9130-8); PDF read at https://users.fmi.uni-jena.de/~dittrich/p/DS2005.pdf is a 7-page copy headed 22 June 2005. (Post-audit correction: the 22 June 2005 date is the local PDF copy's header, not the arXiv submission date.)
 - **Verified locators:** Definitions 1–13, Lemma 1, Lemma 2, Lemma 3, Theorem 1, Example 1, Example 2 (preprint internal pp. 1–6; page numbers below are PDF pages).
 - **Exact content read:**
   - **Def. 1** algebraic chemistry `⟨M,R⟩` with `R: P_M(M)×P_M(M)`, reactions `A→B` on multisets; inflow/outflow via `∅→a` / `a→∅`.
@@ -391,7 +391,7 @@ sha256sum experiments/computation_as_spacetime/wave11/W11_J_cross_disciplinary/w
 ### Residual risks and open items `[O]`
 
 1. **Not every source was primary-read to theorem/page depth:** Gács (`S10`) and quantum graphity (`S18`) are abstract/overview `[P-a]`; Surya/BHS are inherited prior primary reads `[I]`; Jaeger, npj Complexity, minimal-RAF hardness, Life universality, Gánti, and the computable-closure literature are `[S]`; the Assembly Theory selection dispute is not adjudicated.
-2. **Primary-text caveats:** Dijkstra's OCR says `K>N` in the solution heading and Note 1; the finite `[E]` check finds `K≥N` in its window. This is recorded, not resolved as a historical/version claim. Dittrich `S2` is the 2005 arXiv preprint; publication pagination/theorem numbers in the later journal version are not verified. Louie `S6` is a commentary/derivation restating Rosen; Rosen's book was not read.
+2. **Primary-text caveats:** Dijkstra's OCR says `K>N` in the solution heading and Note 1; the finite `[E]` check finds `K≥N` in its window. This is recorded, not resolved as a historical/version claim. Dittrich `S2` is the 2005 arXiv v1 (12 January 2005; journal version 2007) and the 7-page PDF read this pass is headed 22 June 2005; publication pagination/theorem numbers in the later journal version are not verified against the journal text. Louie `S6` is a commentary/derivation restating Rosen; Rosen's book was not read.
 3. **No general necessity theorem:** none of the mechanisms is shown necessary for sustained generative organization; every source has supplied data; the transfer hypotheses H1–H9 are designs, not results.
 4. **No geometry or physical claim:** causal-set/network material is conditional analogy; no metric, dimension, curvature, Lorentz, quantum-gravity, agency, or selection claim is made; low diameter is not dimension; graph topology is supplied.
 5. **Finite lab scope:** the lab covers only small finite cases; it does not prove population-protocol semilinearity, Gács self-organization, autopoiesis, morphogenesis, or assembly complexity; it is corroboration only.

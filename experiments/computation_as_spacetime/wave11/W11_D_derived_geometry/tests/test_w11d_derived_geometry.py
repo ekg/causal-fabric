@@ -290,6 +290,22 @@ class TestW11D(unittest.TestCase):
         self.assertEqual(tr4(A), 640)
         self.assertEqual(tr4(B), 704)
         self.assertNotEqual(tr4(A), tr4(B))
+        # Direct independent enumeration of simple unoriented 4-cycles
+        # (4-vertex subsets inducing a 4-cycle); confirms the trace-derived 24/32
+        # and that 24/32 are the standard counts, not half-counts.
+        import itertools
+        SA = [set(x) for x in self.torus4]
+        SB = [set(x) for x in c15]
+        def c4_direct(adjset):
+            return sum(1 for comb in itertools.combinations(range(16), 4)
+                       if all(len(adjset[u] & set(comb)) == 2 for u in comb))
+        self.assertEqual(c4_direct(SA), 24)
+        self.assertEqual(c4_direct(SB), 32)
+        # standard identity tr(A^4) = 2E + 2*sum d(d-1) + 8*C4
+        for X, c4 in ((A, 24), (B, 32)):
+            E = sum(sum(row) for row in X) // 2
+            deg = [sum(row) for row in X]
+            self.assertEqual(tr4(X), 2 * E + 2 * sum(d * (d - 1) for d in deg) + 8 * c4)
 
     def test_09_degenerate_rule_erases_carrier_geometry(self):
         carriers = [path(4), cycle(4), adj_from_edges(4, [(i, j) for i in range(4) for j in range(i + 1, 4)])]

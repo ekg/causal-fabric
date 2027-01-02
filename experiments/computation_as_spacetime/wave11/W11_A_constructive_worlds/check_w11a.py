@@ -283,16 +283,25 @@ def noise_recompute(seed, n=2, m=3, steps=200):
         toks.append([v, 1])
         for _ in range(m):
             toks.append([v, 0])
+    mass_weight = (1, 1, 1, 2, 3)
     org_steps = 0
     episodes = 0
     spell = 0
     max_spell = 0
     prev = False
     last = None
+    initial_mass = sum(mass_weight[sp] for _v, sp in toks)
+    cur_mass = initial_mass
+    min_mass = max_mass = initial_mass
+    max_abs_drift = 0
     for _ in range(steps):
         i = rng.randrange(len(toks))
         v, sp = toks[i]
         toks[i][1] = rng.choice([x for x in range(5) if x != sp])
+        cur_mass = sum(mass_weight[ss] for _vv, ss in toks)
+        min_mass = min(min_mass, cur_mass)
+        max_mass = max(max_mass, cur_mass)
+        max_abs_drift = max(max_abs_drift, abs(cur_mass - initial_mass))
         st = [[0] * 5 for _ in range(n)]
         for vv, ss in toks:
             st[vv][ss] += 1
@@ -307,7 +316,8 @@ def noise_recompute(seed, n=2, m=3, steps=200):
         if o and not prev:
             episodes += 1
         prev = o
-    return org_steps, episodes, max_spell, bool(org(last))
+    return (org_steps, episodes, max_spell, bool(org(last)),
+            initial_mass, cur_mass, min_mass, max_mass, max_abs_drift)
 
 
 def main():
@@ -427,14 +437,19 @@ def main():
     ok_noise = True
     max_spell = 0
     for rec in rows:
-        o, e, msp, fin = noise_recompute(rec["seed"])
+        o, e, msp, fin, im, fm, mn, mx, drift = noise_recompute(rec["seed"])
         max_spell = max(max_spell, msp)
-        if (o, e, msp, fin) != (
-            rec["org_steps"], rec["episodes"], rec["max_org_spell"], rec["final_org"]
+        if (o, e, msp, fin, im, fm, mn, mx, drift) != (
+            rec["org_steps"], rec["episodes"], rec["max_org_spell"], rec["final_org"],
+            rec["initial_mass"], rec["final_mass"], rec["min_mass"], rec["max_mass"],
+            rec["max_abs_mass_drift"],
         ):
             ok_noise = False
     chk("noise:ensemble_recomputed", ok_noise)
     chk("noise:no_sustained_half", max_spell < 100 and res["noise_control"]["seeds_with_sustained_last_half"] == 0)
+    chk("noise:declared_exogenous_not_rule_world", "exogenous" in res["noise_control"]["declared_process"].lower())
+    chk("noise:declared_mass_not_conserved", res["noise_control"]["mass_conserved"] is False
+        and res["noise_control"]["max_abs_mass_drift_overall"] > 0)
 
     # 6. Rule-genericity / no target module encoded
     pos_rules = res["model"]["positive_rules"]

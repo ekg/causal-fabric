@@ -19,6 +19,20 @@ full-verifier run in the integrated main checkout passed with the same counts
 probes, 0 violations, allowed axioms only `propext`/`Classical.choice`/`Quot.sound`),
 resolving the earlier verification gap G2.
 
+*Wave-11 provenance note (post-audit, item 10):* the preserved
+`experiments/computation_as_spacetime/wave11/W11_H_lean/cf_verify_w11.json`
+(SHA-256 `cd2db05c406fb737c373129a2253394a148c2ade11318a8a1121628f5be11797`,
+unchanged) embeds absolute compile-command/warning paths rooted at the W11-H
+generation worktree `pi-worktree-dec16ac3-9e51-4c08-b0da-99c58a58ad9d-s0-0`,
+not at this integrated checkout. This is generation provenance only. An
+independent post-audit full-verifier rerun in the integrated worktree
+(`notes/computation_as_spacetime/wave11/VERIFICATION_WAVE11.md` §5 and
+`W11_AUDIT_FIXES.md`) exited 0: `passed=true`, `failures=[]`, 25/25 modules,
+2411 audited constants, 1404 theorem constants, 1097/1097 public-theorem
+probes, 0 violations, allowed axioms only `propext`, `Classical.choice`,
+`Quot.sound`; stable fields matched the preserved report, with only
+`generated_utc` and the compile-path root differing.
+
 ## Verify the complete current source set
 
 From the repository root:

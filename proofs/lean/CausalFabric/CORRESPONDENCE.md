@@ -25,6 +25,17 @@ shorthand, not Lean namespaces.
 
 **Current verification.** `TMPDIR=proofs/lean_mathlib/.lake/tmp python3 proofs/lean/CausalFabric/verify_causal_fabric_lean.py --json-out experiments/computation_as_spacetime/wave11/W11_H_lean/cf_verify_w11.json`.
 The temporary and report directories are local to the worktree; see README setup.
+Provenance caveat (post-audit, item 10): the preserved Wave-11 report
+`experiments/computation_as_spacetime/wave11/W11_H_lean/cf_verify_w11.json`
+(SHA-256 `cd2db05c406fb737c373129a2253394a148c2ade11318a8a1121628f5be11797`,
+unchanged) embeds absolute compile-command/warning paths rooted at the W11-H
+generation worktree `pi-worktree-dec16ac3-9e51-4c08-b0da-99c58a58ad9d-s0-0`;
+this is generation provenance only. An independent post-audit full-verifier
+rerun in the integrated worktree (`VERIFICATION_WAVE11.md` §5) passed with
+`passed=true`, `failures=[]`, 25/25 modules, 2411 audited constants, 1404
+theorem constants, 1097/1097 public-theorem probes, 0 violations, allowed
+axioms only `propext`, `Classical.choice`, `Quot.sound` (stable fields
+identical; only `generated_utc` and compile-root provenance differ).
 
 At `2027-01-02T16:06:06Z`: **PASS**, exit 0; 25/25 modules compile, 2411 constants audited (1404 theorem constants), 1097/1097 public-theorem axiom probes. Zero forbidden/advisory token hits, compile errors, proof-hole warnings, missing imports, dependency cycles, or axiom violations. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
@@ -1300,3 +1311,9 @@ here. No laboratory results were rerun, extracted or silently rewritten.
 `Integration.lean` adds the import and 19 explicit anchors; the unchanged
 verifier independently discovers all public theorem probes and all constants.
 Earlier mathematical modules and prior-wave research artifacts are unchanged.
+The preserved `cf_verify_w11.json` report (SHA-256 `cd2db05c…be11797`,
+unchanged) embeds generation-worktree absolute paths rooted at
+`pi-worktree-dec16ac3-9e51-4c08-b0da-99c58a58ad9d-s0-0`; the post-audit
+independent full-verifier rerun in the integrated worktree passed with 25/25
+modules, 2411 constants, 1404 theorem constants, 1097/1097 probes, 0
+violations, allowed axioms only `propext`/`Classical.choice`/`Quot.sound`.

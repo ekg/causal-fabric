@@ -93,6 +93,24 @@ def main():
     H = [S("0000"), S("1111")]
     ck("hom_copy_ok", rep_closed(H, lambda z: len(set(z)) == 1, RC, dmg_all))
 
+    # Logical-bit target variant (audit-fix E7): tau_bit1(x) <=> x in {1111,1010}.
+    # This is distinct from encoding-specific targets {1111} / {1010}.
+    bit1 = lambda z: z in (S("1111"), S("1010"))
+    bit0 = lambda z: z in (S("0000"), S("0101"))
+    ck("logical_bit1_from_1111_copy_ok", rep_closed([S("1111")], bit1, RC, dmg_all))
+    ck("logical_bit1_from_1010_copy_ok", rep_closed([S("1010")], bit1, RC, dmg_all))
+    ck("logical_bit1_rcn_ok", rep_closed([S("1111")], bit1, RCN, dmg_all)
+       and rep_closed([S("1010")], bit1, RCN, dmg_all))
+    ck("logical_bit0_copy_ok", rep_closed([S("0000")], bit0, RC, dmg_all)
+       and rep_closed([S("0101")], bit0, RC, dmg_all))
+    ck("results_target_predicates_recorded",
+       "encoding_specific" in res.get("repair_target_predicates", {})
+       and "logical_bit" in res.get("repair_target_predicates", {}))
+    ck("results_logical_bit_flags", all(
+        res["repair_closure"][k] for k in (
+            "bit1_from_1111_Rcopy", "bit1_from_1010_Rcopy",
+            "bit1_from_1111_Rcn", "bit1_from_1010_Rcn")))
+
     # encoding conversion A<->B under copy+cnot
     ck("A_to_B_reachable", B[1] in fixpoint([A[1]], RCN) and B[0] in fixpoint([A[0]], RCN))
     ck("B_to_A_reachable", A[1] in fixpoint([B[1]], RCN) and A[0] in fixpoint([B[0]], RCN))

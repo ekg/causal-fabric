@@ -1,0 +1,2808 @@
+{
+  "experiment": "R14_uniform_repair_geometry",
+  "wave": "wave5",
+  "scope": "Finite exact laboratory over declared graph families; one fixed anonymous symmetric rule f_rep and matched budget; no asymptotic claim from finite windows; no physical/quantum-gravity/emergent-spacetime claim; no novelty claim beyond packaging.",
+  "orientation": {
+    "question": "Under ONE common symmetric uniform local rule and matched budget, do repair, regeneration and accumulation force a geometry (grid/tree/expander/rewired)?",
+    "alternatives": [
+      "repair+accumulation forces a low-doubling/grid geometry",
+      "only conditional cone/coding/degree bounds are forced; topology and doubling remain unforced",
+      "same degree sequence fixes geometry (to be refuted by grid vs rewired)",
+      "fixed finite fabric accumulates unbounded configurations (to be refuted)",
+      "local decoder syntax cone equals effective dependence (to be tested)"
+    ],
+    "advance_if": "same rule/task repairs and accumulates on all carriers while volume/doubling/separator/frontier/syntactic-cone metrics differ and conditional bounds hold",
+    "failure_if": "repair fails on some carrier, rule differs across carriers, or conditional bound is violated / radius-2 negative control passes",
+    "avoiding_substitute_progress": "not counting tests/theorems; the decisive question is whether any geometric invariant is selected without being supplied in the task"
+  },
+  "budget": {
+    "alphabet_size": 4,
+    "bits_per_event_b": 2,
+    "max_degree_budget_Delta": 4,
+    "closed_neighbourhood_arity": 5,
+    "block_len": 4,
+    "min_interblock_distance": 3,
+    "fault_tolerance_f": 3,
+    "heal_epochs_R": 3,
+    "task": "E2 single-burst transient event deletion <=3 at one epoch; distributed block-anchor decoder reads own 4-vertex block after R=3; A-cap supplied-write capacity n blocks; no endogenous configuration accumulation claimed",
+    "rule_sha256": "3f4c5776d66b7dddad861d5dc9f3db6cb49cceafb6333a0c3768f5edc63c8250"
+  },
+  "rule": {
+    "name": "f_rep_majority_heal_deferred_blank",
+    "description": "if self in {0,1}: output self; if self inert: inert; if self blank: majority of 0/1 neighbour multiset, ties->0, none->keep blank until a bit neighbour arrives",
+    "states": {
+      "0": "blank",
+      "1": "inert",
+      "2": "0",
+      "3": "1"
+    },
+    "alphabet_size": 4,
+    "bits_per_event": 2,
+    "max_degree_budget": 4,
+    "closed_neighbourhood_arity": 5,
+    "truth_table_entries": 1024,
+    "truth_table_sha256": "3f4c5776d66b7dddad861d5dc9f3db6cb49cceafb6333a0c3768f5edc63c8250",
+    "symmetric_in_neighbour_slots": true,
+    "bits_persist_lemma": true,
+    "inert_never_copies_lemma": true
+  },
+  "exact_controls": {
+    "P4_heal_trace": {
+      "graph": "P4",
+      "record_bit": 1,
+      "deleted_cells": [
+        0,
+        1,
+        2
+      ],
+      "trace_t0_to_t3": [
+        [
+          "blank",
+          "blank",
+          "blank",
+          "1"
+        ],
+        [
+          "blank",
+          "blank",
+          "1",
+          "1"
+        ],
+        [
+          "blank",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      ],
+      "healed_at_t2": false,
+      "healed_at_t3": true
+    },
+    "P4_conditional_bounds": {
+      "local_anchor_radius3_cones": {
+        "min": 4,
+        "mean": 4.0
+      },
+      "local_singleton_required_m": 4,
+      "local_singleton_holds": true,
+      "local_hamming_q4_holds": true,
+      "local_hypothetical_max_bits_at_min_cone": 4,
+      "local_radius2_cones_min": 3,
+      "local_radius2_bound_says_impossible": true,
+      "global_anchor_vertex": 0,
+      "global_anchor_radius": 3,
+      "global_cone_m": 4,
+      "full_record_singleton_required_m": 4,
+      "full_record_singleton_holds": true,
+      "full_record_hamming_q4_holds": true,
+      "degree_lower_bound_R": 1,
+      "degree_bound_holds_global": true,
+      "pass": true
+    },
+    "P4_packing": {
+      "n_blocks": 1,
+      "blocks": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    "carriers": {
+      "Q4_4x4_torus": {
+        "name": "Q4_4x4_torus",
+        "N": 16,
+        "within_budget_max_degree": true,
+        "degrees": {
+          "max_degree": 4,
+          "min_degree": 4,
+          "degree_sequence": "4444444444444444"
+        },
+        "diameter_stats": {
+          "diameter": 4,
+          "radius": 4,
+          "mean_distance": 2.0
+        },
+        "volume_profile": {
+          "0": {
+            "mean": 1.0,
+            "min": 1,
+            "max": 1
+          },
+          "1": {
+            "mean": 5.0,
+            "min": 5,
+            "max": 5
+          },
+          "2": {
+            "mean": 11.0,
+            "min": 11,
+            "max": 11
+          },
+          "3": {
+            "mean": 15.0,
+            "min": 15,
+            "max": 15
+          },
+          "4": {
+            "mean": 16.0,
+            "min": 16,
+            "max": 16
+          }
+        },
+        "doubling": {
+          "r1": {
+            "scale_r": 1,
+            "exact": true,
+            "cover_exact_max": 3,
+            "cover_exact_mean": 3.0,
+            "cover_exact_min": 3
+          },
+          "r2": {
+            "scale_r": 2,
+            "exact": true,
+            "cover_exact_max": 2,
+            "cover_exact_mean": 2.0,
+            "cover_exact_min": 2
+          }
+        },
+        "balanced_separator_beta_2over3": {
+          "beta": 0.666667,
+          "exact": true,
+          "value": 5,
+          "example_removed": [
+            0,
+            1,
+            2,
+            7,
+            15
+          ],
+          "search_max_k": 6
+        },
+        "frontier_ball_r2": {
+          "radius": 2,
+          "vertex_boundary_mean": 4.0,
+          "vertex_boundary_max": 4,
+          "edge_boundary_mean": 12.0,
+          "edge_boundary_max": 12
+        },
+        "frontier_ball_r3": {
+          "radius": 3,
+          "vertex_boundary_mean": 1.0,
+          "vertex_boundary_max": 1,
+          "edge_boundary_mean": 4.0,
+          "edge_boundary_max": 4
+        },
+        "packing": {
+          "n_blocks": 1,
+          "support": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "support_size": 4,
+          "support_fraction": 0.25,
+          "n_candidate_4paths": 288,
+          "min_interblock_distance": null,
+          "blocks": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        "support_frontier": {
+          "support_size": 4,
+          "outside_vertex_frontier": 8,
+          "edge_boundary": 8
+        },
+        "code": {
+          "pass": true,
+          "exact_min_distance": 4,
+          "exact_distance_enumerated": true,
+          "code_size": 2,
+          "length_support": 4,
+          "erasure_correction_f_verified": true,
+          "construction": "4-fold repetition per logical bit; min distance 4"
+        },
+        "repair": {
+          "exhaustive_all_del_u3": true,
+          "n_deletion_sets_tested": 697,
+          "n_bit_patterns_tested": 2,
+          "n_blocks": 1,
+          "failures": [],
+          "n_failures": 0,
+          "max_heal_time": 2,
+          "pass": true,
+          "deletions_needing_3_epochs": 0
+        },
+        "effective_dependence": {
+          "pass": true,
+          "decoder_correct_all_records_and_3deletions": true,
+          "n_blocks": 1,
+          "local_effective_influence_sets": [
+            [
+              0
+            ]
+          ],
+          "mean_local_effective_slots": 1.0,
+          "syntactic_cone_radius3": {
+            "mean": 15.0,
+            "min": 15,
+            "max": 15
+          },
+          "anchors": [
+            0
+          ]
+        },
+        "conditional_bounds": {
+          "local_anchor_radius3_cones": {
+            "min": 15,
+            "mean": 15.0
+          },
+          "local_singleton_required_m": 4,
+          "local_singleton_holds": true,
+          "local_hamming_q4_holds": true,
+          "local_hypothetical_max_bits_at_min_cone": 24,
+          "local_radius2_cones_min": 11,
+          "local_radius2_bound_says_impossible": false,
+          "global_anchor_vertex": 0,
+          "global_anchor_radius": 3,
+          "global_cone_m": 15,
+          "full_record_singleton_required_m": 4,
+          "full_record_singleton_holds": true,
+          "full_record_hamming_q4_holds": true,
+          "degree_lower_bound_R": 1,
+          "degree_bound_holds_global": true,
+          "pass": true
+        },
+        "accumulation": {
+          "n_blocks_capacity": 1,
+          "record_bits": 1,
+          "n_distinct_records": 2,
+          "all_records_pristine_stable": true,
+          "supplied_write_growth": [
+            {
+              "blocks_written": 0,
+              "support": 0,
+              "persisting": true
+            },
+            {
+              "blocks_written": 1,
+              "support": 4,
+              "persisting": true
+            }
+          ],
+          "write_growth_persists": true,
+          "endogenous_growth_claimed": false,
+          "fixed_fabric_config_ceiling": "2^(2*16)",
+          "pass": true
+        }
+      },
+      "cycle16": {
+        "name": "cycle16",
+        "N": 16,
+        "within_budget_max_degree": true,
+        "degrees": {
+          "max_degree": 2,
+          "min_degree": 2,
+          "degree_sequence": "2222222222222222"
+        },
+        "diameter_stats": {
+          "diameter": 8,
+          "radius": 8,
+          "mean_distance": 4.0
+        },
+        "volume_profile": {
+          "0": {
+            "mean": 1.0,
+            "min": 1,
+            "max": 1
+          },
+          "1": {
+            "mean": 3.0,
+            "min": 3,
+            "max": 3
+          },
+          "2": {
+            "mean": 5.0,
+            "min": 5,
+            "max": 5
+          },
+          "3": {
+            "mean": 7.0,
+            "min": 7,
+            "max": 7
+          },
+          "4": {
+            "mean": 9.0,
+            "min": 9,
+            "max": 9
+          }
+        },
+        "doubling": {
+          "r1": {
+            "scale_r": 1,
+            "exact": true,
+            "cover_exact_max": 2,
+            "cover_exact_mean": 2.0,
+            "cover_exact_min": 2
+          },
+          "r2": {
+            "scale_r": 2,
+            "exact": true,
+            "cover_exact_max": 2,
+            "cover_exact_mean": 2.0,
+            "cover_exact_min": 2
+          }
+        },
+        "balanced_separator_beta_2over3": {
+          "beta": 0.666667,
+          "exact": true,
+          "value": 2,
+          "example_removed": [
+            0,
+            5
+          ],
+          "search_max_k": 6
+        },
+        "frontier_ball_r2": {
+          "radius": 2,
+          "vertex_boundary_mean": 2.0,
+          "vertex_boundary_max": 2,
+          "edge_boundary_mean": 2.0,
+          "edge_boundary_max": 2
+        },
+        "frontier_ball_r3": {
+          "radius": 3,
+          "vertex_boundary_mean": 2.0,
+          "vertex_boundary_max": 2,
+          "edge_boundary_mean": 2.0,
+          "edge_boundary_max": 2
+        },
+        "packing": {
+          "n_blocks": 2,
+          "support": [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7,
+            8,
+            9
+          ],
+          "support_size": 8,
+          "support_fraction": 0.5,
+          "n_candidate_4paths": 16,
+          "min_interblock_distance": 3,
+          "blocks": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              6,
+              7,
+              8,
+              9
+            ]
+          ]
+        },
+        "support_frontier": {
+          "support_size": 8,
+          "outside_vertex_frontier": 4,
+          "edge_boundary": 4
+        },
+        "code": {
+          "pass": true,
+          "exact_min_distance": 4,
+          "exact_distance_enumerated": true,
+          "code_size": 4,
+          "length_support": 8,
+          "erasure_correction_f_verified": true,
+          "construction": "4-fold repetition per logical bit; min distance 4"
+        },
+        "repair": {
+          "exhaustive_all_del_u3": true,
+          "n_deletion_sets_tested": 697,
+          "n_bit_patterns_tested": 2,
+          "n_blocks": 2,
+          "failures": [],
+          "n_failures": 0,
+          "max_heal_time": 3,
+          "pass": true,
+          "deletions_needing_3_epochs": 8
+        },
+        "effective_dependence": {
+          "pass": true,
+          "decoder_correct_all_records_and_3deletions": true,
+          "n_blocks": 2,
+          "local_effective_influence_sets": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "mean_local_effective_slots": 1.0,
+          "syntactic_cone_radius3": {
+            "mean": 7.0,
+            "min": 7,
+            "max": 7
+          },
+          "anchors": [
+            0,
+            6
+          ]
+        },
+        "conditional_bounds": {
+          "local_anchor_radius3_cones": {
+            "min": 7,
+            "mean": 7.0
+          },
+          "local_singleton_required_m": 4,
+          "local_singleton_holds": true,
+          "local_hamming_q4_holds": true,
+          "local_hypothetical_max_bits_at_min_cone": 9,
+          "local_radius2_cones_min": 5,
+          "local_radius2_bound_says_impossible": false,
+          "global_anchor_vertex": 0,
+          "global_anchor_radius": 9,
+          "global_cone_m": 16,
+          "full_record_singleton_required_m": 4,
+          "full_record_singleton_holds": true,
+          "full_record_hamming_q4_holds": true,
+          "degree_lower_bound_R": 1,
+          "degree_bound_holds_global": true,
+          "pass": true
+        },
+        "accumulation": {
+          "n_blocks_capacity": 2,
+          "record_bits": 2,
+          "n_distinct_records": 4,
+          "all_records_pristine_stable": true,
+          "supplied_write_growth": [
+            {
+              "blocks_written": 0,
+              "support": 0,
+              "persisting": true
+            },
+            {
+              "blocks_written": 1,
+              "support": 4,
+              "persisting": true
+            },
+            {
+              "blocks_written": 2,
+              "support": 8,
+              "persisting": true
+            }
+          ],
+          "write_growth_persists": true,
+          "endogenous_growth_claimed": false,
+          "fixed_fabric_config_ceiling": "2^(2*16)",
+          "pass": true
+        }
+      },
+      "path16": {
+        "name": "path16",
+        "N": 16,
+        "within_budget_max_degree": true,
+        "degrees": {
+          "max_degree": 2,
+          "min_degree": 1,
+          "degree_sequence": "2222222222222211"
+        },
+        "diameter_stats": {
+          "diameter": 15,
+          "radius": 8,
+          "mean_distance": 5.3125
+        },
+        "volume_profile": {
+          "0": {
+            "mean": 1.0,
+            "min": 1,
+            "max": 1
+          },
+          "1": {
+            "mean": 2.875,
+            "min": 2,
+            "max": 3
+          },
+          "2": {
+            "mean": 4.625,
+            "min": 3,
+            "max": 5
+          },
+          "3": {
+            "mean": 6.25,
+            "min": 4,
+            "max": 7
+          },
+          "4": {
+            "mean": 7.75,
+            "min": 5,
+            "max": 9
+          }
+        },
+        "doubling": {
+          "r1": {
+            "scale_r": 1,
+            "exact": true,
+            "cover_exact_max": 2,
+            "cover_exact_mean": 1.875,
+            "cover_exact_min": 1
+          },
+          "r2": {
+            "scale_r": 2,
+            "exact": true,
+            "cover_exact_max": 2,
+            "cover_exact_mean": 1.875,
+            "cover_exact_min": 1
+          }
+        },
+        "balanced_separator_beta_2over3": {
+          "beta": 0.666667,
+          "exact": true,
+          "value": 1,
+          "example_removed": [
+            5
+          ],
+          "search_max_k": 6
+        },
+        "frontier_ball_r2": {
+          "radius": 2,
+          "vertex_boundary_mean": 1.625,
+          "vertex_boundary_max": 2,
+          "edge_boundary_mean": 1.625,
+          "edge_boundary_max": 2
+        },
+        "frontier_ball_r3": {
+          "radius": 3,
+          "vertex_boundary_mean": 1.5,
+          "vertex_boundary_max": 2,
+          "edge_boundary_mean": 1.5,
+          "edge_boundary_max": 2
+        },
+        "packing": {
+          "n_blocks": 3,
+          "support": [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7,
+            8,
+            9,
+            12,
+            13,
+            14,
+            15
+          ],
+          "support_size": 12,
+          "support_fraction": 0.75,
+          "n_candidate_4paths": 13,
+          "min_interblock_distance": 3,
+          "blocks": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              6,
+              7,
+              8,
+              9
+            ],
+            [
+              12,
+              13,
+              14,
+              15
+            ]
+          ]
+        },
+        "support_frontier": {
+          "support_size": 12,
+          "outside_vertex_frontier": 4,
+          "edge_boundary": 4
+        },
+        "code": {
+          "pass": true,
+          "exact_min_distance": 4,
+          "exact_distance_enumerated": true,
+          "code_size": 8,
+          "length_support": 12,
+          "erasure_correction_f_verified": true,
+          "construction": "4-fold repetition per logical bit; min distance 4"
+        },
+        "repair": {
+          "exhaustive_all_del_u3": true,
+          "n_deletion_sets_tested": 697,
+          "n_bit_patterns_tested": 2,
+          "n_blocks": 3,
+          "failures": [],
+          "n_failures": 0,
+          "max_heal_time": 3,
+          "pass": true,
+          "deletions_needing_3_epochs": 12
+        },
+        "effective_dependence": {
+          "pass": true,
+          "decoder_correct_all_records_and_3deletions": true,
+          "n_blocks": 3,
+          "local_effective_influence_sets": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "mean_local_effective_slots": 1.0,
+          "syntactic_cone_radius3": {
+            "mean": 6.0,
+            "min": 4,
+            "max": 7
+          },
+          "anchors": [
+            0,
+            6,
+            12
+          ]
+        },
+        "conditional_bounds": {
+          "local_anchor_radius3_cones": {
+            "min": 4,
+            "mean": 6.0
+          },
+          "local_singleton_required_m": 4,
+          "local_singleton_holds": true,
+          "local_hamming_q4_holds": true,
+          "local_hypothetical_max_bits_at_min_cone": 4,
+          "local_radius2_cones_min": 3,
+          "local_radius2_bound_says_impossible": true,
+          "global_anchor_vertex": 0,
+          "global_anchor_radius": 15,
+          "global_cone_m": 16,
+          "full_record_singleton_required_m": 5,
+          "full_record_singleton_holds": true,
+          "full_record_hamming_q4_holds": true,
+          "degree_lower_bound_R": 1,
+          "degree_bound_holds_global": true,
+          "pass": true
+        },
+        "accumulation": {
+          "n_blocks_capacity": 3,
+          "record_bits": 3,
+          "n_distinct_records": 8,
+          "all_records_pristine_stable": true,
+          "supplied_write_growth": [
+            {
+              "blocks_written": 0,
+              "support": 0,
+              "persisting": true
+            },
+            {
+              "blocks_written": 1,
+              "support": 4,
+              "persisting": true
+            },
+            {
+              "blocks_written": 2,
+              "support": 8,
+              "persisting": true
+            },
+            {
+              "blocks_written": 3,
+              "support": 12,
+              "persisting": true
+            }
+          ],
+          "write_growth_persists": true,
+          "endogenous_growth_claimed": false,
+          "fixed_fabric_config_ceiling": "2^(2*16)",
+          "pass": true
+        }
+      },
+      "binary_tree_heap16": {
+        "name": "binary_tree_heap16",
+        "N": 16,
+        "within_budget_max_degree": true,
+        "degrees": {
+          "max_degree": 3,
+          "min_degree": 1,
+          "degree_sequence": "3333332211111111"
+        },
+        "diameter_stats": {
+          "diameter": 7,
+          "radius": 4,
+          "mean_distance": 3.4375
+        },
+        "volume_profile": {
+          "0": {
+            "mean": 1.0,
+            "min": 1,
+            "max": 1
+          },
+          "1": {
+            "mean": 2.875,
+            "min": 2,
+            "max": 4
+          },
+          "2": {
+            "mean": 5.375,
+            "min": 3,
+            "max": 9
+          },
+          "3": {
+            "mean": 8.125,
+            "min": 5,
+            "max": 15
+          },
+          "4": {
+            "mean": 10.875,
+            "min": 7,
+            "max": 16
+          }
+        },
+        "doubling": {
+          "r1": {
+            "scale_r": 1,
+            "exact": true,
+            "cover_exact_max": 3,
+            "cover_exact_mean": 1.6875,
+            "cover_exact_min": 1
+          },
+          "r2": {
+            "scale_r": 2,
+            "exact": true,
+            "cover_exact_max": 3,
+            "cover_exact_mean": 1.8125,
+            "cover_exact_min": 1
+          }
+        },
+        "balanced_separator_beta_2over3": {
+          "beta": 0.666667,
+          "exact": true,
+          "value": 1,
+          "example_removed": [
+            0
+          ],
+          "search_max_k": 6
+        },
+        "frontier_ball_r2": {
+          "radius": 2,
+          "vertex_boundary_mean": 2.75,
+          "vertex_boundary_max": 8,
+          "edge_boundary_mean": 2.75,
+          "edge_boundary_max": 8
+        },
+        "frontier_ball_r3": {
+          "radius": 3,
+          "vertex_boundary_mean": 2.75,
+          "vertex_boundary_max": 4,
+          "edge_boundary_mean": 2.75,
+          "edge_boundary_max": 4
+        },
+        "packing": {
+          "n_blocks": 2,
+          "support": [
+            2,
+            3,
+            5,
+            6,
+            7,
+            8,
+            14,
+            15
+          ],
+          "support_size": 8,
+          "support_fraction": 0.5,
+          "n_candidate_4paths": 22,
+          "min_interblock_distance": 3,
+          "blocks": [
+            [
+              8,
+              3,
+              7,
+              15
+            ],
+            [
+              5,
+              2,
+              6,
+              14
+            ]
+          ]
+        },
+        "support_frontier": {
+          "support_size": 8,
+          "outside_vertex_frontier": 5,
+          "edge_boundary": 5
+        },
+        "code": {
+          "pass": true,
+          "exact_min_distance": 4,
+          "exact_distance_enumerated": true,
+          "code_size": 4,
+          "length_support": 8,
+          "erasure_correction_f_verified": true,
+          "construction": "4-fold repetition per logical bit; min distance 4"
+        },
+        "repair": {
+          "exhaustive_all_del_u3": true,
+          "n_deletion_sets_tested": 697,
+          "n_bit_patterns_tested": 2,
+          "n_blocks": 2,
+          "failures": [],
+          "n_failures": 0,
+          "max_heal_time": 3,
+          "pass": true,
+          "deletions_needing_3_epochs": 8
+        },
+        "effective_dependence": {
+          "pass": true,
+          "decoder_correct_all_records_and_3deletions": true,
+          "n_blocks": 2,
+          "local_effective_influence_sets": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "mean_local_effective_slots": 1.0,
+          "syntactic_cone_radius3": {
+            "mean": 8.0,
+            "min": 7,
+            "max": 9
+          },
+          "anchors": [
+            8,
+            5
+          ]
+        },
+        "conditional_bounds": {
+          "local_anchor_radius3_cones": {
+            "min": 7,
+            "mean": 8.0
+          },
+          "local_singleton_required_m": 4,
+          "local_singleton_holds": true,
+          "local_hamming_q4_holds": true,
+          "local_hypothetical_max_bits_at_min_cone": 9,
+          "local_radius2_cones_min": 4,
+          "local_radius2_bound_says_impossible": false,
+          "global_anchor_vertex": 8,
+          "global_anchor_radius": 7,
+          "global_cone_m": 16,
+          "full_record_singleton_required_m": 4,
+          "full_record_singleton_holds": true,
+          "full_record_hamming_q4_holds": true,
+          "degree_lower_bound_R": 1,
+          "degree_bound_holds_global": true,
+          "pass": true
+        },
+        "accumulation": {
+          "n_blocks_capacity": 2,
+          "record_bits": 2,
+          "n_distinct_records": 4,
+          "all_records_pristine_stable": true,
+          "supplied_write_growth": [
+            {
+              "blocks_written": 0,
+              "support": 0,
+              "persisting": true
+            },
+            {
+              "blocks_written": 1,
+              "support": 4,
+              "persisting": true
+            },
+            {
+              "blocks_written": 2,
+              "support": 8,
+              "persisting": true
+            }
+          ],
+          "write_growth_persists": true,
+          "endogenous_growth_claimed": false,
+          "fixed_fabric_config_ceiling": "2^(2*16)",
+          "pass": true
+        }
+      },
+      "random_4regular16": {
+        "name": "random_4regular16",
+        "N": 16,
+        "within_budget_max_degree": true,
+        "degrees": {
+          "max_degree": 4,
+          "min_degree": 4,
+          "degree_sequence": "4444444444444444"
+        },
+        "diameter_stats": {
+          "diameter": 4,
+          "radius": 3,
+          "mean_distance": 1.9141
+        },
+        "volume_profile": {
+          "0": {
+            "mean": 1.0,
+            "min": 1,
+            "max": 1
+          },
+          "1": {
+            "mean": 5.0,
+            "min": 5,
+            "max": 5
+          },
+          "2": {
+            "mean": 11.875,
+            "min": 10,
+            "max": 15
+          },
+          "3": {
+            "mean": 15.5,
+            "min": 14,
+            "max": 16
+          },
+          "4": {
+            "mean": 16.0,
+            "min": 16,
+            "max": 16
+          }
+        },
+        "doubling": {
+          "r1": {
+            "scale_r": 1,
+            "exact": true,
+            "cover_exact_max": 4,
+            "cover_exact_mean": 3.25,
+            "cover_exact_min": 3
+          },
+          "r2": {
+            "scale_r": 2,
+            "exact": true,
+            "cover_exact_max": 2,
+            "cover_exact_mean": 2.0,
+            "cover_exact_min": 2
+          }
+        },
+        "balanced_separator_beta_2over3": {
+          "beta": 0.666667,
+          "exact": true,
+          "value": 4,
+          "example_removed": [
+            0,
+            2,
+            6,
+            13
+          ],
+          "search_max_k": 6
+        },
+        "frontier_ball_r2": {
+          "radius": 2,
+          "vertex_boundary_mean": 3.625,
+          "vertex_boundary_max": 6,
+          "edge_boundary_mean": 7.5,
+          "edge_boundary_max": 10
+        },
+        "frontier_ball_r3": {
+          "radius": 3,
+          "vertex_boundary_mean": 0.5,
+          "vertex_boundary_max": 2,
+          "edge_boundary_mean": 1.75,
+          "edge_boundary_max": 6
+        },
+        "packing": {
+          "n_blocks": 1,
+          "support": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "support_size": 4,
+          "support_fraction": 0.25,
+          "n_candidate_4paths": 267,
+          "min_interblock_distance": null,
+          "blocks": [
+            [
+              0,
+              4,
+              2,
+              3
+            ]
+          ]
+        },
+        "support_frontier": {
+          "support_size": 4,
+          "outside_vertex_frontier": 7,
+          "edge_boundary": 10
+        },
+        "code": {
+          "pass": true,
+          "exact_min_distance": 4,
+          "exact_distance_enumerated": true,
+          "code_size": 2,
+          "length_support": 4,
+          "erasure_correction_f_verified": true,
+          "construction": "4-fold repetition per logical bit; min distance 4"
+        },
+        "repair": {
+          "exhaustive_all_del_u3": true,
+          "n_deletion_sets_tested": 697,
+          "n_bit_patterns_tested": 2,
+          "n_blocks": 1,
+          "failures": [],
+          "n_failures": 0,
+          "max_heal_time": 3,
+          "pass": true,
+          "deletions_needing_3_epochs": 4
+        },
+        "effective_dependence": {
+          "pass": true,
+          "decoder_correct_all_records_and_3deletions": true,
+          "n_blocks": 1,
+          "local_effective_influence_sets": [
+            [
+              0
+            ]
+          ],
+          "mean_local_effective_slots": 1.0,
+          "syntactic_cone_radius3": {
+            "mean": 15.0,
+            "min": 15,
+            "max": 15
+          },
+          "anchors": [
+            0
+          ]
+        },
+        "conditional_bounds": {
+          "local_anchor_radius3_cones": {
+            "min": 15,
+            "mean": 15.0
+          },
+          "local_singleton_required_m": 4,
+          "local_singleton_holds": true,
+          "local_hamming_q4_holds": true,
+          "local_hypothetical_max_bits_at_min_cone": 24,
+          "local_radius2_cones_min": 10,
+          "local_radius2_bound_says_impossible": false,
+          "global_anchor_vertex": 0,
+          "global_anchor_radius": 3,
+          "global_cone_m": 15,
+          "full_record_singleton_required_m": 4,
+          "full_record_singleton_holds": true,
+          "full_record_hamming_q4_holds": true,
+          "degree_lower_bound_R": 1,
+          "degree_bound_holds_global": true,
+          "pass": true
+        },
+        "accumulation": {
+          "n_blocks_capacity": 1,
+          "record_bits": 1,
+          "n_distinct_records": 2,
+          "all_records_pristine_stable": true,
+          "supplied_write_growth": [
+            {
+              "blocks_written": 0,
+              "support": 0,
+              "persisting": true
+            },
+            {
+              "blocks_written": 1,
+              "support": 4,
+              "persisting": true
+            }
+          ],
+          "write_growth_persists": true,
+          "endogenous_growth_claimed": false,
+          "fixed_fabric_config_ceiling": "2^(2*16)",
+          "pass": true
+        }
+      }
+    },
+    "out_of_budget_boundary_controls": {
+      "star36": {
+        "name": "star36",
+        "N": 36,
+        "within_budget_max_degree": false,
+        "degrees": {
+          "max_degree": 35,
+          "min_degree": 1,
+          "degree_sequence": "3511111111111111111111111111111111111"
+        },
+        "diameter_stats": {
+          "diameter": 2,
+          "radius": 1,
+          "mean_distance": 1.8904
+        },
+        "volume_profile": {
+          "0": {
+            "mean": 1.0,
+            "min": 1,
+            "max": 1
+          },
+          "1": {
+            "mean": 2.9444,
+            "min": 2,
+            "max": 36
+          },
+          "2": {
+            "mean": 36.0,
+            "min": 36,
+            "max": 36
+          },
+          "3": {
+            "mean": 36.0,
+            "min": 36,
+            "max": 36
+          },
+          "4": {
+            "mean": 36.0,
+            "min": 36,
+            "max": 36
+          }
+        },
+        "doubling": {
+          "r1": {
+            "scale_r": 1,
+            "cover_greedy_max": 1,
+            "cover_greedy_mean": 1.0,
+            "packing_lower_max": 1,
+            "packing_lower_mean": 1.0
+          },
+          "r2": {
+            "scale_r": 2,
+            "cover_greedy_max": 1,
+            "cover_greedy_mean": 1.0,
+            "packing_lower_max": 1,
+            "packing_lower_mean": 1.0
+          }
+        },
+        "balanced_separator_beta_2over3": {
+          "beta": 0.666667,
+          "exact": true,
+          "value": 1,
+          "example_removed": [
+            0
+          ]
+        },
+        "frontier_ball_r2": {
+          "radius": 2,
+          "vertex_boundary_mean": 0.0,
+          "vertex_boundary_max": 0,
+          "edge_boundary_mean": 0.0,
+          "edge_boundary_max": 0
+        },
+        "frontier_ball_r3": {
+          "radius": 3,
+          "vertex_boundary_mean": 0.0,
+          "vertex_boundary_max": 0,
+          "edge_boundary_mean": 0.0,
+          "edge_boundary_max": 0
+        },
+        "packing": {
+          "n_blocks": 0,
+          "support": [],
+          "support_size": 0,
+          "support_fraction": 0.0,
+          "n_candidate_4paths": 0,
+          "min_interblock_distance": null,
+          "blocks": []
+        },
+        "support_frontier": {
+          "support_size": 0,
+          "outside_vertex_frontier": 0,
+          "edge_boundary": 0
+        },
+        "code": {
+          "pass": false
+        },
+        "repair": {
+          "pass": null,
+          "note": "metrics-only boundary control"
+        },
+        "effective_dependence": null,
+        "conditional_bounds": null,
+        "accumulation": null
+      }
+    }
+  },
+  "main_carriers": {
+    "torus_6x6": {
+      "name": "torus_6x6",
+      "N": 36,
+      "within_budget_max_degree": true,
+      "degrees": {
+        "max_degree": 4,
+        "min_degree": 4,
+        "degree_sequence": "444444444444444444444444444444444444"
+      },
+      "diameter_stats": {
+        "diameter": 6,
+        "radius": 6,
+        "mean_distance": 3.0
+      },
+      "volume_profile": {
+        "0": {
+          "mean": 1.0,
+          "min": 1,
+          "max": 1
+        },
+        "1": {
+          "mean": 5.0,
+          "min": 5,
+          "max": 5
+        },
+        "2": {
+          "mean": 13.0,
+          "min": 13,
+          "max": 13
+        },
+        "3": {
+          "mean": 23.0,
+          "min": 23,
+          "max": 23
+        },
+        "4": {
+          "mean": 31.0,
+          "min": 31,
+          "max": 31
+        }
+      },
+      "doubling": {
+        "r1": {
+          "scale_r": 1,
+          "cover_greedy_max": 4,
+          "cover_greedy_mean": 4.0,
+          "packing_lower_max": 3,
+          "packing_lower_mean": 2.9444
+        },
+        "r2": {
+          "scale_r": 2,
+          "cover_greedy_max": 4,
+          "cover_greedy_mean": 3.6667,
+          "packing_lower_max": 2,
+          "packing_lower_mean": 1.9722
+        }
+      },
+      "balanced_separator_beta_2over3": {
+        "beta": 0.666667,
+        "exact": false,
+        "lower_bound": 4,
+        "upper_bound_bfs_cut": 8
+      },
+      "frontier_ball_r2": {
+        "radius": 2,
+        "vertex_boundary_mean": 10.0,
+        "vertex_boundary_max": 10,
+        "edge_boundary_mean": 20.0,
+        "edge_boundary_max": 20
+      },
+      "frontier_ball_r3": {
+        "radius": 3,
+        "vertex_boundary_mean": 8.0,
+        "vertex_boundary_max": 8,
+        "edge_boundary_mean": 20.0,
+        "edge_boundary_max": 20
+      },
+      "packing": {
+        "n_blocks": 2,
+        "support": [
+          0,
+          1,
+          2,
+          3,
+          16,
+          17,
+          18,
+          23
+        ],
+        "support_size": 8,
+        "support_fraction": 0.2222,
+        "n_candidate_4paths": 648,
+        "min_interblock_distance": 3,
+        "blocks": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            16,
+            17,
+            23,
+            18
+          ]
+        ]
+      },
+      "support_frontier": {
+        "support_size": 8,
+        "outside_vertex_frontier": 18,
+        "edge_boundary": 20
+      },
+      "code": {
+        "pass": true,
+        "exact_min_distance": 4,
+        "exact_distance_enumerated": true,
+        "code_size": 4,
+        "length_support": 8,
+        "erasure_correction_f_verified": true,
+        "construction": "4-fold repetition per logical bit; min distance 4"
+      },
+      "repair": {
+        "exhaustive_all_del_u3": false,
+        "n_deletion_sets_tested": 199,
+        "n_bit_patterns_tested": 2,
+        "n_blocks": 2,
+        "failures": [],
+        "n_failures": 0,
+        "max_heal_time": 3,
+        "pass": true,
+        "deletions_needing_3_epochs": 8
+      },
+      "effective_dependence": {
+        "pass": true,
+        "decoder_correct_all_records_and_3deletions": true,
+        "n_blocks": 2,
+        "local_effective_influence_sets": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "mean_local_effective_slots": 1.0,
+        "syntactic_cone_radius3": {
+          "mean": 23.0,
+          "min": 23,
+          "max": 23
+        },
+        "anchors": [
+          0,
+          16
+        ]
+      },
+      "conditional_bounds": {
+        "local_anchor_radius3_cones": {
+          "min": 23,
+          "mean": 23.0
+        },
+        "local_singleton_required_m": 4,
+        "local_singleton_holds": true,
+        "local_hamming_q4_holds": true,
+        "local_hypothetical_max_bits_at_min_cone": 39,
+        "local_radius2_cones_min": 13,
+        "local_radius2_bound_says_impossible": false,
+        "global_anchor_vertex": 0,
+        "global_anchor_radius": 6,
+        "global_cone_m": 36,
+        "full_record_singleton_required_m": 4,
+        "full_record_singleton_holds": true,
+        "full_record_hamming_q4_holds": true,
+        "degree_lower_bound_R": 1,
+        "degree_bound_holds_global": true,
+        "pass": true
+      },
+      "accumulation": {
+        "n_blocks_capacity": 2,
+        "record_bits": 2,
+        "n_distinct_records": 4,
+        "all_records_pristine_stable": true,
+        "supplied_write_growth": [
+          {
+            "blocks_written": 0,
+            "support": 0,
+            "persisting": true
+          },
+          {
+            "blocks_written": 1,
+            "support": 4,
+            "persisting": true
+          },
+          {
+            "blocks_written": 2,
+            "support": 8,
+            "persisting": true
+          }
+        ],
+        "write_growth_persists": true,
+        "endogenous_growth_claimed": false,
+        "fixed_fabric_config_ceiling": "2^(2*36)",
+        "pass": true
+      }
+    },
+    "cycle_36": {
+      "name": "cycle_36",
+      "N": 36,
+      "within_budget_max_degree": true,
+      "degrees": {
+        "max_degree": 2,
+        "min_degree": 2,
+        "degree_sequence": "222222222222222222222222222222222222"
+      },
+      "diameter_stats": {
+        "diameter": 18,
+        "radius": 18,
+        "mean_distance": 9.0
+      },
+      "volume_profile": {
+        "0": {
+          "mean": 1.0,
+          "min": 1,
+          "max": 1
+        },
+        "1": {
+          "mean": 3.0,
+          "min": 3,
+          "max": 3
+        },
+        "2": {
+          "mean": 5.0,
+          "min": 5,
+          "max": 5
+        },
+        "3": {
+          "mean": 7.0,
+          "min": 7,
+          "max": 7
+        },
+        "4": {
+          "mean": 9.0,
+          "min": 9,
+          "max": 9
+        }
+      },
+      "doubling": {
+        "r1": {
+          "scale_r": 1,
+          "cover_greedy_max": 3,
+          "cover_greedy_mean": 2.0278,
+          "packing_lower_max": 2,
+          "packing_lower_mean": 1.9722
+        },
+        "r2": {
+          "scale_r": 2,
+          "cover_greedy_max": 3,
+          "cover_greedy_mean": 2.0833,
+          "packing_lower_max": 2,
+          "packing_lower_mean": 1.9722
+        }
+      },
+      "balanced_separator_beta_2over3": {
+        "beta": 0.666667,
+        "exact": true,
+        "value": 2,
+        "example_removed": [
+          0,
+          11
+        ]
+      },
+      "frontier_ball_r2": {
+        "radius": 2,
+        "vertex_boundary_mean": 2.0,
+        "vertex_boundary_max": 2,
+        "edge_boundary_mean": 2.0,
+        "edge_boundary_max": 2
+      },
+      "frontier_ball_r3": {
+        "radius": 3,
+        "vertex_boundary_mean": 2.0,
+        "vertex_boundary_max": 2,
+        "edge_boundary_mean": 2.0,
+        "edge_boundary_max": 2
+      },
+      "packing": {
+        "n_blocks": 6,
+        "support": [
+          0,
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          9,
+          12,
+          13,
+          14,
+          15,
+          18,
+          19,
+          20,
+          21,
+          24,
+          25,
+          26,
+          27,
+          30,
+          31,
+          32,
+          33
+        ],
+        "support_size": 24,
+        "support_fraction": 0.6667,
+        "n_candidate_4paths": 36,
+        "min_interblock_distance": 3,
+        "blocks": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            6,
+            7,
+            8,
+            9
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ],
+          [
+            18,
+            19,
+            20,
+            21
+          ],
+          [
+            24,
+            25,
+            26,
+            27
+          ],
+          [
+            30,
+            31,
+            32,
+            33
+          ]
+        ]
+      },
+      "support_frontier": {
+        "support_size": 24,
+        "outside_vertex_frontier": 12,
+        "edge_boundary": 12
+      },
+      "code": {
+        "pass": true,
+        "exact_min_distance": 4,
+        "exact_distance_enumerated": true,
+        "code_size": 64,
+        "length_support": 24,
+        "erasure_correction_f_verified": true,
+        "construction": "4-fold repetition per logical bit; min distance 4"
+      },
+      "repair": {
+        "exhaustive_all_del_u3": false,
+        "n_deletion_sets_tested": 2386,
+        "n_bit_patterns_tested": 2,
+        "n_blocks": 6,
+        "failures": [],
+        "n_failures": 0,
+        "max_heal_time": 3,
+        "pass": true,
+        "deletions_needing_3_epochs": 24
+      },
+      "effective_dependence": {
+        "pass": true,
+        "decoder_correct_all_records_and_3deletions": true,
+        "n_blocks": 6,
+        "local_effective_influence_sets": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "mean_local_effective_slots": 1.0,
+        "syntactic_cone_radius3": {
+          "mean": 7.0,
+          "min": 7,
+          "max": 7
+        },
+        "anchors": [
+          0,
+          6,
+          12,
+          18,
+          24,
+          30
+        ]
+      },
+      "conditional_bounds": {
+        "local_anchor_radius3_cones": {
+          "min": 7,
+          "mean": 7.0
+        },
+        "local_singleton_required_m": 4,
+        "local_singleton_holds": true,
+        "local_hamming_q4_holds": true,
+        "local_hypothetical_max_bits_at_min_cone": 9,
+        "local_radius2_cones_min": 5,
+        "local_radius2_bound_says_impossible": false,
+        "global_anchor_vertex": 0,
+        "global_anchor_radius": 18,
+        "global_cone_m": 36,
+        "full_record_singleton_required_m": 6,
+        "full_record_singleton_holds": true,
+        "full_record_hamming_q4_holds": true,
+        "degree_lower_bound_R": 2,
+        "degree_bound_holds_global": true,
+        "pass": true
+      },
+      "accumulation": {
+        "n_blocks_capacity": 6,
+        "record_bits": 6,
+        "n_distinct_records": 64,
+        "all_records_pristine_stable": true,
+        "supplied_write_growth": [
+          {
+            "blocks_written": 0,
+            "support": 0,
+            "persisting": true
+          },
+          {
+            "blocks_written": 1,
+            "support": 4,
+            "persisting": true
+          },
+          {
+            "blocks_written": 2,
+            "support": 8,
+            "persisting": true
+          },
+          {
+            "blocks_written": 3,
+            "support": 12,
+            "persisting": true
+          },
+          {
+            "blocks_written": 4,
+            "support": 16,
+            "persisting": true
+          },
+          {
+            "blocks_written": 5,
+            "support": 20,
+            "persisting": true
+          },
+          {
+            "blocks_written": 6,
+            "support": 24,
+            "persisting": true
+          }
+        ],
+        "write_growth_persists": true,
+        "endogenous_growth_claimed": false,
+        "fixed_fabric_config_ceiling": "2^(2*36)",
+        "pass": true
+      }
+    },
+    "path_36": {
+      "name": "path_36",
+      "N": 36,
+      "within_budget_max_degree": true,
+      "degrees": {
+        "max_degree": 2,
+        "min_degree": 1,
+        "degree_sequence": "222222222222222222222222222222222211"
+      },
+      "diameter_stats": {
+        "diameter": 35,
+        "radius": 18,
+        "mean_distance": 11.9907
+      },
+      "volume_profile": {
+        "0": {
+          "mean": 1.0,
+          "min": 1,
+          "max": 1
+        },
+        "1": {
+          "mean": 2.9444,
+          "min": 2,
+          "max": 3
+        },
+        "2": {
+          "mean": 4.8333,
+          "min": 3,
+          "max": 5
+        },
+        "3": {
+          "mean": 6.6667,
+          "min": 4,
+          "max": 7
+        },
+        "4": {
+          "mean": 8.4444,
+          "min": 5,
+          "max": 9
+        }
+      },
+      "doubling": {
+        "r1": {
+          "scale_r": 1,
+          "cover_greedy_max": 2,
+          "cover_greedy_mean": 1.9444,
+          "packing_lower_max": 2,
+          "packing_lower_mean": 1.9444
+        },
+        "r2": {
+          "scale_r": 2,
+          "cover_greedy_max": 2,
+          "cover_greedy_mean": 1.9444,
+          "packing_lower_max": 2,
+          "packing_lower_mean": 1.9444
+        }
+      },
+      "balanced_separator_beta_2over3": {
+        "beta": 0.666667,
+        "exact": true,
+        "value": 1,
+        "example_removed": [
+          11
+        ]
+      },
+      "frontier_ball_r2": {
+        "radius": 2,
+        "vertex_boundary_mean": 1.8333,
+        "vertex_boundary_max": 2,
+        "edge_boundary_mean": 1.8333,
+        "edge_boundary_max": 2
+      },
+      "frontier_ball_r3": {
+        "radius": 3,
+        "vertex_boundary_mean": 1.7778,
+        "vertex_boundary_max": 2,
+        "edge_boundary_mean": 1.7778,
+        "edge_boundary_max": 2
+      },
+      "packing": {
+        "n_blocks": 6,
+        "support": [
+          0,
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          9,
+          12,
+          13,
+          14,
+          15,
+          18,
+          19,
+          20,
+          21,
+          24,
+          25,
+          26,
+          27,
+          30,
+          31,
+          32,
+          33
+        ],
+        "support_size": 24,
+        "support_fraction": 0.6667,
+        "n_candidate_4paths": 33,
+        "min_interblock_distance": 3,
+        "blocks": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            6,
+            7,
+            8,
+            9
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ],
+          [
+            18,
+            19,
+            20,
+            21
+          ],
+          [
+            24,
+            25,
+            26,
+            27
+          ],
+          [
+            30,
+            31,
+            32,
+            33
+          ]
+        ]
+      },
+      "support_frontier": {
+        "support_size": 24,
+        "outside_vertex_frontier": 11,
+        "edge_boundary": 11
+      },
+      "code": {
+        "pass": true,
+        "exact_min_distance": 4,
+        "exact_distance_enumerated": true,
+        "code_size": 64,
+        "length_support": 24,
+        "erasure_correction_f_verified": true,
+        "construction": "4-fold repetition per logical bit; min distance 4"
+      },
+      "repair": {
+        "exhaustive_all_del_u3": false,
+        "n_deletion_sets_tested": 2386,
+        "n_bit_patterns_tested": 2,
+        "n_blocks": 6,
+        "failures": [],
+        "n_failures": 0,
+        "max_heal_time": 3,
+        "pass": true,
+        "deletions_needing_3_epochs": 24
+      },
+      "effective_dependence": {
+        "pass": true,
+        "decoder_correct_all_records_and_3deletions": true,
+        "n_blocks": 6,
+        "local_effective_influence_sets": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "mean_local_effective_slots": 1.0,
+        "syntactic_cone_radius3": {
+          "mean": 6.5,
+          "min": 4,
+          "max": 7
+        },
+        "anchors": [
+          0,
+          6,
+          12,
+          18,
+          24,
+          30
+        ]
+      },
+      "conditional_bounds": {
+        "local_anchor_radius3_cones": {
+          "min": 4,
+          "mean": 6.5
+        },
+        "local_singleton_required_m": 4,
+        "local_singleton_holds": true,
+        "local_hamming_q4_holds": true,
+        "local_hypothetical_max_bits_at_min_cone": 4,
+        "local_radius2_cones_min": 3,
+        "local_radius2_bound_says_impossible": true,
+        "global_anchor_vertex": 0,
+        "global_anchor_radius": 33,
+        "global_cone_m": 34,
+        "full_record_singleton_required_m": 6,
+        "full_record_singleton_holds": true,
+        "full_record_hamming_q4_holds": true,
+        "degree_lower_bound_R": 2,
+        "degree_bound_holds_global": true,
+        "pass": true
+      },
+      "accumulation": {
+        "n_blocks_capacity": 6,
+        "record_bits": 6,
+        "n_distinct_records": 64,
+        "all_records_pristine_stable": true,
+        "supplied_write_growth": [
+          {
+            "blocks_written": 0,
+            "support": 0,
+            "persisting": true
+          },
+          {
+            "blocks_written": 1,
+            "support": 4,
+            "persisting": true
+          },
+          {
+            "blocks_written": 2,
+            "support": 8,
+            "persisting": true
+          },
+          {
+            "blocks_written": 3,
+            "support": 12,
+            "persisting": true
+          },
+          {
+            "blocks_written": 4,
+            "support": 16,
+            "persisting": true
+          },
+          {
+            "blocks_written": 5,
+            "support": 20,
+            "persisting": true
+          },
+          {
+            "blocks_written": 6,
+            "support": 24,
+            "persisting": true
+          }
+        ],
+        "write_growth_persists": true,
+        "endogenous_growth_claimed": false,
+        "fixed_fabric_config_ceiling": "2^(2*36)",
+        "pass": true
+      }
+    },
+    "binary_tree_heap_36": {
+      "name": "binary_tree_heap_36",
+      "N": 36,
+      "within_budget_max_degree": true,
+      "degrees": {
+        "max_degree": 3,
+        "min_degree": 1,
+        "degree_sequence": "333333333333333322111111111111111111"
+      },
+      "diameter_stats": {
+        "diameter": 9,
+        "radius": 5,
+        "mean_distance": 5.1744
+      },
+      "volume_profile": {
+        "0": {
+          "mean": 1.0,
+          "min": 1,
+          "max": 1
+        },
+        "1": {
+          "mean": 2.9444,
+          "min": 2,
+          "max": 4
+        },
+        "2": {
+          "mean": 5.7222,
+          "min": 3,
+          "max": 10
+        },
+        "3": {
+          "mean": 9.1667,
+          "min": 5,
+          "max": 19
+        },
+        "4": {
+          "mean": 13.7222,
+          "min": 7,
+          "max": 31
+        }
+      },
+      "doubling": {
+        "r1": {
+          "scale_r": 1,
+          "cover_greedy_max": 4,
+          "cover_greedy_mean": 1.7778,
+          "packing_lower_max": 3,
+          "packing_lower_mean": 1.6667
+        },
+        "r2": {
+          "scale_r": 2,
+          "cover_greedy_max": 5,
+          "cover_greedy_mean": 1.9722,
+          "packing_lower_max": 3,
+          "packing_lower_mean": 1.3333
+        }
+      },
+      "balanced_separator_beta_2over3": {
+        "beta": 0.666667,
+        "exact": true,
+        "value": 1,
+        "example_removed": [
+          0
+        ]
+      },
+      "frontier_ball_r2": {
+        "radius": 2,
+        "vertex_boundary_mean": 3.4444,
+        "vertex_boundary_max": 10,
+        "edge_boundary_mean": 3.4444,
+        "edge_boundary_max": 10
+      },
+      "frontier_ball_r3": {
+        "radius": 3,
+        "vertex_boundary_mean": 4.5556,
+        "vertex_boundary_max": 16,
+        "edge_boundary_mean": 4.5556,
+        "edge_boundary_max": 16
+      },
+      "packing": {
+        "n_blocks": 3,
+        "support": [
+          4,
+          6,
+          8,
+          9,
+          10,
+          13,
+          14,
+          17,
+          18,
+          22,
+          30,
+          35
+        ],
+        "support_size": 12,
+        "support_fraction": 0.3333,
+        "n_candidate_4paths": 62,
+        "min_interblock_distance": 3,
+        "blocks": [
+          [
+            18,
+            8,
+            17,
+            35
+          ],
+          [
+            13,
+            6,
+            14,
+            30
+          ],
+          [
+            9,
+            4,
+            10,
+            22
+          ]
+        ]
+      },
+      "support_frontier": {
+        "support_size": 12,
+        "outside_vertex_frontier": 9,
+        "edge_boundary": 9
+      },
+      "code": {
+        "pass": true,
+        "exact_min_distance": 4,
+        "exact_distance_enumerated": true,
+        "code_size": 8,
+        "length_support": 12,
+        "erasure_correction_f_verified": true,
+        "construction": "4-fold repetition per logical bit; min distance 4"
+      },
+      "repair": {
+        "exhaustive_all_del_u3": false,
+        "n_deletion_sets_tested": 396,
+        "n_bit_patterns_tested": 2,
+        "n_blocks": 3,
+        "failures": [],
+        "n_failures": 0,
+        "max_heal_time": 3,
+        "pass": true,
+        "deletions_needing_3_epochs": 12
+      },
+      "effective_dependence": {
+        "pass": true,
+        "decoder_correct_all_records_and_3deletions": true,
+        "n_blocks": 3,
+        "local_effective_influence_sets": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "mean_local_effective_slots": 1.0,
+        "syntactic_cone_radius3": {
+          "mean": 9.0,
+          "min": 7,
+          "max": 10
+        },
+        "anchors": [
+          18,
+          13,
+          9
+        ]
+      },
+      "conditional_bounds": {
+        "local_anchor_radius3_cones": {
+          "min": 7,
+          "mean": 9.0
+        },
+        "local_singleton_required_m": 4,
+        "local_singleton_holds": true,
+        "local_hamming_q4_holds": true,
+        "local_hypothetical_max_bits_at_min_cone": 9,
+        "local_radius2_cones_min": 4,
+        "local_radius2_bound_says_impossible": false,
+        "global_anchor_vertex": 18,
+        "global_anchor_radius": 9,
+        "global_cone_m": 36,
+        "full_record_singleton_required_m": 5,
+        "full_record_singleton_holds": true,
+        "full_record_hamming_q4_holds": true,
+        "degree_lower_bound_R": 1,
+        "degree_bound_holds_global": true,
+        "pass": true
+      },
+      "accumulation": {
+        "n_blocks_capacity": 3,
+        "record_bits": 3,
+        "n_distinct_records": 8,
+        "all_records_pristine_stable": true,
+        "supplied_write_growth": [
+          {
+            "blocks_written": 0,
+            "support": 0,
+            "persisting": true
+          },
+          {
+            "blocks_written": 1,
+            "support": 4,
+            "persisting": true
+          },
+          {
+            "blocks_written": 2,
+            "support": 8,
+            "persisting": true
+          },
+          {
+            "blocks_written": 3,
+            "support": 12,
+            "persisting": true
+          }
+        ],
+        "write_growth_persists": true,
+        "endogenous_growth_claimed": false,
+        "fixed_fabric_config_ceiling": "2^(2*36)",
+        "pass": true
+      }
+    },
+    "random_4regular_36": {
+      "name": "random_4regular_36",
+      "N": 36,
+      "within_budget_max_degree": true,
+      "degrees": {
+        "max_degree": 4,
+        "min_degree": 4,
+        "degree_sequence": "444444444444444444444444444444444444"
+      },
+      "diameter_stats": {
+        "diameter": 4,
+        "radius": 4,
+        "mean_distance": 2.5015
+      },
+      "volume_profile": {
+        "0": {
+          "mean": 1.0,
+          "min": 1,
+          "max": 1
+        },
+        "1": {
+          "mean": 5.0,
+          "min": 5,
+          "max": 5
+        },
+        "2": {
+          "mean": 15.8889,
+          "min": 14,
+          "max": 17
+        },
+        "3": {
+          "mean": 32.0556,
+          "min": 29,
+          "max": 35
+        },
+        "4": {
+          "mean": 36.0,
+          "min": 36,
+          "max": 36
+        }
+      },
+      "doubling": {
+        "r1": {
+          "scale_r": 1,
+          "cover_greedy_max": 6,
+          "cover_greedy_mean": 4.3611,
+          "packing_lower_max": 4,
+          "packing_lower_mean": 3.25
+        },
+        "r2": {
+          "scale_r": 2,
+          "cover_greedy_max": 4,
+          "cover_greedy_mean": 4.0,
+          "packing_lower_max": 1,
+          "packing_lower_mean": 1.0
+        }
+      },
+      "balanced_separator_beta_2over3": {
+        "beta": 0.666667,
+        "exact": false,
+        "lower_bound": 4,
+        "upper_bound_bfs_cut": 9
+      },
+      "frontier_ball_r2": {
+        "radius": 2,
+        "vertex_boundary_mean": 16.1667,
+        "vertex_boundary_max": 20,
+        "edge_boundary_mean": 25.6667,
+        "edge_boundary_max": 34
+      },
+      "frontier_ball_r3": {
+        "radius": 3,
+        "vertex_boundary_mean": 3.9444,
+        "vertex_boundary_max": 7,
+        "edge_boundary_mean": 12.3889,
+        "edge_boundary_max": 22
+      },
+      "packing": {
+        "n_blocks": 2,
+        "support": [
+          0,
+          1,
+          2,
+          5,
+          8,
+          9,
+          30,
+          35
+        ],
+        "support_size": 8,
+        "support_fraction": 0.2222,
+        "n_candidate_4paths": 642,
+        "min_interblock_distance": 3,
+        "blocks": [
+          [
+            0,
+            8,
+            1,
+            5
+          ],
+          [
+            2,
+            9,
+            30,
+            35
+          ]
+        ]
+      },
+      "support_frontier": {
+        "support_size": 8,
+        "outside_vertex_frontier": 20,
+        "edge_boundary": 20
+      },
+      "code": {
+        "pass": true,
+        "exact_min_distance": 4,
+        "exact_distance_enumerated": true,
+        "code_size": 4,
+        "length_support": 8,
+        "erasure_correction_f_verified": true,
+        "construction": "4-fold repetition per logical bit; min distance 4"
+      },
+      "repair": {
+        "exhaustive_all_del_u3": false,
+        "n_deletion_sets_tested": 198,
+        "n_bit_patterns_tested": 2,
+        "n_blocks": 2,
+        "failures": [],
+        "n_failures": 0,
+        "max_heal_time": 3,
+        "pass": true,
+        "deletions_needing_3_epochs": 8
+      },
+      "effective_dependence": {
+        "pass": true,
+        "decoder_correct_all_records_and_3deletions": true,
+        "n_blocks": 2,
+        "local_effective_influence_sets": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "mean_local_effective_slots": 1.0,
+        "syntactic_cone_radius3": {
+          "mean": 29.0,
+          "min": 29,
+          "max": 29
+        },
+        "anchors": [
+          0,
+          2
+        ]
+      },
+      "conditional_bounds": {
+        "local_anchor_radius3_cones": {
+          "min": 29,
+          "mean": 29.0
+        },
+        "local_singleton_required_m": 4,
+        "local_singleton_holds": true,
+        "local_hamming_q4_holds": true,
+        "local_hypothetical_max_bits_at_min_cone": 51,
+        "local_radius2_cones_min": 14,
+        "local_radius2_bound_says_impossible": false,
+        "global_anchor_vertex": 0,
+        "global_anchor_radius": 6,
+        "global_cone_m": 36,
+        "full_record_singleton_required_m": 4,
+        "full_record_singleton_holds": true,
+        "full_record_hamming_q4_holds": true,
+        "degree_lower_bound_R": 1,
+        "degree_bound_holds_global": true,
+        "pass": true
+      },
+      "accumulation": {
+        "n_blocks_capacity": 2,
+        "record_bits": 2,
+        "n_distinct_records": 4,
+        "all_records_pristine_stable": true,
+        "supplied_write_growth": [
+          {
+            "blocks_written": 0,
+            "support": 0,
+            "persisting": true
+          },
+          {
+            "blocks_written": 1,
+            "support": 4,
+            "persisting": true
+          },
+          {
+            "blocks_written": 2,
+            "support": 8,
+            "persisting": true
+          }
+        ],
+        "write_growth_persists": true,
+        "endogenous_growth_claimed": false,
+        "fixed_fabric_config_ceiling": "2^(2*36)",
+        "pass": true
+      }
+    },
+    "rewired_torus_6x6": {
+      "name": "rewired_torus_6x6",
+      "N": 36,
+      "within_budget_max_degree": true,
+      "degrees": {
+        "max_degree": 4,
+        "min_degree": 4,
+        "degree_sequence": "444444444444444444444444444444444444"
+      },
+      "diameter_stats": {
+        "diameter": 5,
+        "radius": 4,
+        "mean_distance": 2.5108
+      },
+      "volume_profile": {
+        "0": {
+          "mean": 1.0,
+          "min": 1,
+          "max": 1
+        },
+        "1": {
+          "mean": 5.0,
+          "min": 5,
+          "max": 5
+        },
+        "2": {
+          "mean": 15.7222,
+          "min": 13,
+          "max": 17
+        },
+        "3": {
+          "mean": 31.9444,
+          "min": 28,
+          "max": 35
+        },
+        "4": {
+          "mean": 35.9444,
+          "min": 35,
+          "max": 36
+        }
+      },
+      "doubling": {
+        "r1": {
+          "scale_r": 1,
+          "cover_greedy_max": 7,
+          "cover_greedy_mean": 4.4444,
+          "packing_lower_max": 4,
+          "packing_lower_mean": 3.2222
+        },
+        "r2": {
+          "scale_r": 2,
+          "cover_greedy_max": 4,
+          "cover_greedy_mean": 3.0278,
+          "packing_lower_max": 1,
+          "packing_lower_mean": 1.0
+        }
+      },
+      "balanced_separator_beta_2over3": {
+        "beta": 0.666667,
+        "exact": false,
+        "lower_bound": 4,
+        "upper_bound_bfs_cut": 8
+      },
+      "frontier_ball_r2": {
+        "radius": 2,
+        "vertex_boundary_mean": 16.2222,
+        "vertex_boundary_max": 20,
+        "edge_boundary_mean": 24.9444,
+        "edge_boundary_max": 34
+      },
+      "frontier_ball_r3": {
+        "radius": 3,
+        "vertex_boundary_mean": 4.0,
+        "vertex_boundary_max": 7,
+        "edge_boundary_mean": 11.5,
+        "edge_boundary_max": 24
+      },
+      "packing": {
+        "n_blocks": 2,
+        "support": [
+          5,
+          13,
+          14,
+          15,
+          17,
+          21,
+          27,
+          29
+        ],
+        "support_size": 8,
+        "support_fraction": 0.2222,
+        "n_candidate_4paths": 639,
+        "min_interblock_distance": 3,
+        "blocks": [
+          [
+            17,
+            14,
+            5,
+            29
+          ],
+          [
+            21,
+            15,
+            13,
+            27
+          ]
+        ]
+      },
+      "support_frontier": {
+        "support_size": 8,
+        "outside_vertex_frontier": 18,
+        "edge_boundary": 20
+      },
+      "code": {
+        "pass": true,
+        "exact_min_distance": 4,
+        "exact_distance_enumerated": true,
+        "code_size": 4,
+        "length_support": 8,
+        "erasure_correction_f_verified": true,
+        "construction": "4-fold repetition per logical bit; min distance 4"
+      },
+      "repair": {
+        "exhaustive_all_del_u3": false,
+        "n_deletion_sets_tested": 197,
+        "n_bit_patterns_tested": 2,
+        "n_blocks": 2,
+        "failures": [],
+        "n_failures": 0,
+        "max_heal_time": 3,
+        "pass": true,
+        "deletions_needing_3_epochs": 8
+      },
+      "effective_dependence": {
+        "pass": true,
+        "decoder_correct_all_records_and_3deletions": true,
+        "n_blocks": 2,
+        "local_effective_influence_sets": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "mean_local_effective_slots": 1.0,
+        "syntactic_cone_radius3": {
+          "mean": 31.5,
+          "min": 31,
+          "max": 32
+        },
+        "anchors": [
+          17,
+          21
+        ]
+      },
+      "conditional_bounds": {
+        "local_anchor_radius3_cones": {
+          "min": 31,
+          "mean": 31.5
+        },
+        "local_singleton_required_m": 4,
+        "local_singleton_holds": true,
+        "local_hamming_q4_holds": true,
+        "local_hypothetical_max_bits_at_min_cone": 55,
+        "local_radius2_cones_min": 15,
+        "local_radius2_bound_says_impossible": false,
+        "global_anchor_vertex": 17,
+        "global_anchor_radius": 6,
+        "global_cone_m": 36,
+        "full_record_singleton_required_m": 4,
+        "full_record_singleton_holds": true,
+        "full_record_hamming_q4_holds": true,
+        "degree_lower_bound_R": 1,
+        "degree_bound_holds_global": true,
+        "pass": true
+      },
+      "accumulation": {
+        "n_blocks_capacity": 2,
+        "record_bits": 2,
+        "n_distinct_records": 4,
+        "all_records_pristine_stable": true,
+        "supplied_write_growth": [
+          {
+            "blocks_written": 0,
+            "support": 0,
+            "persisting": true
+          },
+          {
+            "blocks_written": 1,
+            "support": 4,
+            "persisting": true
+          },
+          {
+            "blocks_written": 2,
+            "support": 8,
+            "persisting": true
+          }
+        ],
+        "write_growth_persists": true,
+        "endogenous_growth_claimed": false,
+        "fixed_fabric_config_ceiling": "2^(2*36)",
+        "pass": true
+      }
+    }
+  },
+  "size_series": {
+    "cycle": [
+      {
+        "N": 16,
+        "n_blocks": 2,
+        "support": 8,
+        "n_over_N": 0.125
+      },
+      {
+        "N": 36,
+        "n_blocks": 6,
+        "support": 24,
+        "n_over_N": 0.1667
+      },
+      {
+        "N": 64,
+        "n_blocks": 10,
+        "support": 40,
+        "n_over_N": 0.1562
+      }
+    ],
+    "torus": [
+      {
+        "N": 16,
+        "L": 4,
+        "n_blocks": 1,
+        "support": 4,
+        "n_over_N": 0.0625
+      },
+      {
+        "N": 36,
+        "L": 6,
+        "n_blocks": 2,
+        "support": 8,
+        "n_over_N": 0.0556
+      },
+      {
+        "N": 64,
+        "L": 8,
+        "n_blocks": 4,
+        "support": 16,
+        "n_over_N": 0.0625
+      }
+    ],
+    "binary_tree_heap": [
+      {
+        "N": 16,
+        "n_blocks": 2,
+        "support": 8,
+        "n_over_N": 0.125
+      },
+      {
+        "N": 36,
+        "n_blocks": 3,
+        "support": 12,
+        "n_over_N": 0.0833
+      },
+      {
+        "N": 64,
+        "n_blocks": 5,
+        "support": 20,
+        "n_over_N": 0.0781
+      }
+    ],
+    "random_4regular": [
+      {
+        "N": 16,
+        "n_blocks": 1,
+        "support": 4,
+        "n_over_N": 0.0625
+      },
+      {
+        "N": 36,
+        "n_blocks": 2,
+        "support": 8,
+        "n_over_N": 0.0556
+      },
+      {
+        "N": 64,
+        "n_blocks": 3,
+        "support": 12,
+        "n_over_N": 0.0469
+      }
+    ],
+    "rewired_torus": [
+      {
+        "N": 16,
+        "L": 4,
+        "n_blocks": 1,
+        "support": 4,
+        "n_over_N": 0.0625
+      },
+      {
+        "N": 36,
+        "L": 6,
+        "n_blocks": 2,
+        "support": 8,
+        "n_over_N": 0.0556
+      },
+      {
+        "N": 64,
+        "L": 8,
+        "n_blocks": 3,
+        "support": 12,
+        "n_over_N": 0.0469
+      }
+    ]
+  },
+  "residual_risks": [
+    "Finite N=16/36/64 exact windows only; greedy block packing gives lower bounds on capacity n, not the exact packing optimum; asymptotic n=Theta(N) is inherited from T13-C and not proved by this lab.",
+    "Single-burst E2 repair only; repeated adversarial bursts across epochs not tested.",
+    "Rule f_rep uses 4-fold repetition (m=4n) not coding-optimal redundancy; T13 binary/4-ary coding bounds are necessary, not matched achievability.",
+    "Metrics use supplied graph metric (cover metric); A4 density/doubling are supplied, not derived from behavior; finite doubling bounds are proxies.",
+    "No web/source search this pass by task instruction; inherited T13-C rule and conditional bounds are internal prior lane notes, not external novelty claims."
+  ],
+  "no_commit": true,
+  "independent_checks": {
+    "all_passed": true,
+    "checks": {
+      "rule_truth_table_1024": true,
+      "rule_symmetric": true,
+      "rule_persistence_and_inert": true,
+      "all_main_repairs_pass": true,
+      "all_main_code_pass": true,
+      "all_main_accumulation_pass": true,
+      "all_main_effective_dependence_pass": true,
+      "all_main_local_eff_sets_singleton_own_slot": true,
+      "all_main_bounds_pass": true,
+      "same_rule_hash_all_carriers": true,
+      "metrics_vary_across_same_rule_carriers": true,
+      "grid_and_rewired_same_degrees_different_metrics": true,
+      "all_exact_small_repairs_pass": true,
+      "q4_exact_doubling_and_separator": true,
+      "p4_trace_exact": true,
+      "P4_radius2_bound_says_impossible": true,
+      "accumulation_capacity_positive_all_series": true,
+      "cycle_capacity_grows": true,
+      "torus_capacity_grows": true,
+      "star_out_of_budget_density": true
+    }
+  }
+}

@@ -8,6 +8,17 @@ they are not by themselves a theory of sustained generative organization.
 
 At `2027-01-02T11:30:11Z`: **PASS**, exit 0; 24/24 modules compile, 2237 constants audited (1311 theorem constants), 1036/1036 public-theorem axiom probes. Zero forbidden/advisory token hits, compile errors, proof-hole warnings, missing imports, dependency cycles, or axiom violations. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
+*Provenance note (post-audit, E4/G2):* the recorded
+`experiments/computation_as_spacetime/wave10/W10_I_lean/cf_verify_w10.json`
+snapshot embeds absolute paths from the original isolated lane worktree in its
+recorded compile commands/warnings; this is generation provenance only and the
+snapshot is preserved unchanged (timestamp/build-path-volatile). Rerun from the
+integrated checkout with the repository-relative commands below. A post-audit
+full-verifier run in the integrated main checkout passed with the same counts
+(24/24 modules, 2237 audited constants, 1311 theorem constants, 1036/1036
+probes, 0 violations, allowed axioms only `propext`/`Classical.choice`/`Quot.sound`),
+resolving the earlier verification gap G2.
+
 ## Verify the complete current source set
 
 From the repository root:

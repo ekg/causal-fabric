@@ -153,6 +153,27 @@ instruction forbids writes outside this isolated worktree. Thus the requested
 script and all its gates are unchanged. `TMPDIR` also confines its disposable
 build directory to this worktree.
 
+**Path provenance (E4 audit note).** The preserved report
+`experiments/computation_as_spacetime/wave10/W10_I_lean/cf_verify_w10.json`
+(SHA-256 `99b40dd89f8951a00f74054cc489c61a8031421e72c44dc808d5d1026d1cd7b8`,
+`passed=true`) records its Lean compile commands, warnings and build paths with
+the absolute root of the original isolated lane worktree
+(`.../pi-worktree-73af7210-6aab-4f1b-9b07-6309e259735f-s0-0/...`). This is
+generation provenance, not a portable path; the snapshot is preserved
+unchanged so its recorded content/hash and artifact record remain intact. To
+rerun from the integrated checkout, use the repository-relative commands above
+(`cd proofs/lean_mathlib`; `lake env lean --root=../lean ...`;
+`python3 proofs/lean/CausalFabric/verify_causal_fabric_lean.py --json-out experiments/...`).
+The snapshot is timestamp/build-path-volatile, not a cross-run deterministic
+file hash, and counts are artifact coverage only.
+
+**Post-audit confirmation (G2 resolved).** After the audit, the full verifier
+was run in the integrated main checkout and passed: 24/24 modules, 2237 audited
+constants, 1311 theorem constants, 1036/1036 public-theorem axiom probes, 0
+forbidden/advisory hits, 0 violations, allowed axioms only
+`propext`/`Classical.choice`/`Quot.sound`. This resolves verification gap G2;
+the independent rerun does not change the recorded snapshot or any Lean source.
+
 ```sh
 # Working directory: proofs/lean_mathlib
 lake env lean --version

@@ -61,12 +61,16 @@ python3 -m pytest -q          # 4 passed
 | `ancprot` (P_anc) | 0.5667 | 0.500 | 40/40 | 0.500 | 1.000/0.000/0.500/0.225 |
 | `turn` (T_turn) | **0.8583** | **1.000** | 0/40 | **1.000** | **1.000/1.000**/0.700/0.575 |
 
-All **63/63** pre-registered checks pass (`prereg_all_checked_pass=true`; no
-honest misses).  independently verified: `run_eval/verification.json`
-(`ok=true`, `failures=[]`, `metric_mismatches=[]`, `status_mismatches=[]`),
-`run_eval/blinding_audit.json` (`ok=true`, salt reconstruction 160/160,
-legacy ids 0/160, order class agreement 0.2875 chance 0.25, permutation and
-relabel identical 160/160).
+All **63/63** pre-registered evaluator check statuses pass
+(`evaluation.json` `n_checks=63`, `n_passed=63`, `prereg_all_checked_pass=true`;
+no honest misses). Independently verified: `run_eval/verification.json`
+(`ok=true`; `n_checks=63`, `n_verified_checks=20` protocol/extra verifier
+predicates, `n_statuses_recomputed=63`; `failures=[]`,
+`metric_mismatches=[]`, `status_mismatches=[]`), `run_eval/blinding_audit.json`
+(`ok=true`, salt reconstruction 160/160, legacy ids 0/160, order class
+agreement 0.2875 chance 0.25, permutation and relabel identical 160/160).
+The 63 pre-registered statuses are not 63 independent verifier predicates;
+the verifier's own `checks` list has 20 entries.
 
 ## Official hashes (SHA-256)
 
@@ -86,6 +90,18 @@ relabel identical 160/160).
 - `run_eval/verification.json` `0c77b35af705615e666f45f4fea5ec8fa930ad4e52a2bd4dd33c70e00ce10031`
 - `run_eval/blinding_audit.json` `5a2ba94b79b07805aca988683366957bd91a749e7da8b6d78c4fc3defbcd180f`
 - `run_eval/protocol_log.json` `66931603b90cacb8c0d832a075c48fd16a2da515437ffec209d0d456ea4ff9bd`
+
+**Provenance notes (post-audit).** `run_eval/verification.json` is the restored
+official 11:31 snapshot (`verified_utc=2027-01-02T11:31:30.867188Z`,
+SHA-256 `0c77b35a…`); the earlier `fe9c74c9…` file was a timestamp-volatile
+integration-time rerun caused by invoking `independent_verify.py` on live
+`run_eval`, and is not part of the official record. Do not run
+`independent_verify.py` directly on live `run_eval` (its report embeds
+`verified_utc`); use a copy. `run_eval/protocol_log.json` embeds the absolute
+root of the original isolated lane worktree in recorded command/cwd paths;
+this is generation provenance only, all recorded hashes are unchanged and
+root-independent, and reruns should use the repository-relative commands
+above.
 
 ## Limits
 

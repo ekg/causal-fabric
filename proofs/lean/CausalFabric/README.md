@@ -267,3 +267,47 @@ production/intervention implication; `TimeAlgebra` formalizes finite linear
 thought experiments and the Rule-90 cancellation witness; `ObstructionBoundary`
 formalizes finite S2/odd-cycle obstructions and a cofinal `WithTop ℕ` boundary.
 No physical/quantum-gravity claim follows.
+
+## Wave-4 verification snapshot (2027-01-02T01:31:47Z)
+
+Re-running
+`python3 proofs/lean/CausalFabric/verify_causal_fabric_lean.py --json-out /tmp/cf_w4_final.json`
+after repairing `FactorizationInvariants.lean` and updating `Integration.lean`
+to import every existing module gives exit 0 PASS (JSON SHA-256
+`031494941563b9e052a568f7b4c9d52f39bf3ad0781a0bb187ac31db9e1b8c9e`).
+
+- modules (17): `CausalFabric.Compatibility`, `CausalFabric.Config`,
+  `CausalFabric.ConflictStructures`, `CausalFabric.DynamicObstruction`,
+  `CausalFabric.FactorizationInvariants`, `CausalFabric.Generativity`,
+  `CausalFabric.GenerativityBounds`, `CausalFabric.InfluenceConfig`,
+  `CausalFabric.Integration`, `CausalFabric.Observers`,
+  `CausalFabric.ObstructionBoundary`, `CausalFabric.QuantumObserverBoundary`,
+  `CausalFabric.RepairBounds`, `CausalFabric.Resources`,
+  `CausalFabric.SustainedGeometry`, `CausalFabric.TimeAlgebra`,
+  `CausalFabric.TimePresentation`;
+- static scan: 17 files, 0 forbidden hits, 0 advisory hits; compile: 17/17
+  return code 0, 0 errors, 0 `sorry` warnings; topology pass;
+- `Integration.lean` imports all 16 non-integration modules,
+  `missing_imports = []`, integration audit `pass`;
+- axiom audit: `AXIOM_AUDIT_STATUS	pass	checked=1425	theorems=819	violations=0`;
+  allowed axioms `{propext, Classical.choice, Quot.sound}`;
+- explicit `#print axioms` probe: 625 requested / 625 observed / 0 missing /
+  0 violations.
+
+Wave-4 Lean scope notes: `FactorizationInvariants.lean` now compiles with no
+`sorry`/`admit`/`native_decide`/`unsafe`/custom `axiom`. All original theorem
+statements are retained (none removed or weakened); the compile repair changed
+the `cardSet` helper to `Fintype.card` on the subtype and added helper lemmas
+`par_not`, `boxCoverNumber_spec` and `boxCoverNumber_le_of_cover`. The finite
+parity interface core (`gluingOrder_evenRel`, `boxCoverNumber_evenRel =
+2 ^ (|σ| - 1)`, `interfaceOrd_eq`, `interfaceBeta_eq`), absolute collapse
+(`absolute_invariant_collapses`), explicit nonvacuity witness
+(`interface_2_2_nonvacuous`), lossless-join support-overlap characterization
+(`lossless_iff_support_overlap`), and E5 corner/marginal blindness
+(`corner_marginals_blind`, `no_marginals_only_invariant_detects_losslessness`,
+`corner_support_witness`) are present and axiom-audited. No asymptotic or
+infinite minimal-resource lossless-premium theorem is claimed here. Earlier
+Wave-3 modules (`GenerativityBounds`, `ConflictStructures`) are now present and
+verified; `DynamicObstruction`, `QuantumObserverBoundary`, `RepairBounds` and
+`SustainedGeometry` are likewise imported and verified. No physical or
+quantum-gravity claim follows.

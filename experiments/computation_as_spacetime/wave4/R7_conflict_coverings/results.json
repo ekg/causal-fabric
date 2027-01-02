@@ -1,0 +1,2488 @@
+{
+  "carrier": {
+    "fibration_poset": "anchored configuration fibration (T7 D2 conditions 1-4); proper adds local-history isomorphism (5); weak set-only drops local orders",
+    "fibration_prime": "order fibration (T6 D3) + optional weak conflict monotonicity and unique conflict lift",
+    "minimum_base": "target of least event count; base isomorphism classes counted over all set partitions of the source events",
+    "past_view_poset": "H_S(x)={C[x]: C in Conf, x in C}, C[x]={z in C: z <=_C x}, up to root- and label-preserving poset isomorphism (Def. 3 p. 5)",
+    "past_view_prime": "v_F(e)=(down(e),<,#,root e) up to rooted order+conflict isomorphism",
+    "poset_event_structure": "(E,Conf,lambda); Conf coherent prefix-closed family of finite labelled posets, E=union Conf (Baldan-Raffaeta 2019 Def. 1-2 p. 4)",
+    "prime_conflict_fabric": "(E,<,#) finite strict poset, # symmetric irreflexive hereditary; configurations = conflict-free downsets (left-closed, not hereditary as a set system)"
+  },
+  "experiment": "R7_conflict_coverings",
+  "findings": [
+    "R6 caveat resolved: the stored conflict relation with only i<j is not symmetric but is orientation-closed; its symmetrization is hereditary and equals the derived (non-co-occurrence) conflict. The committed conflict_hereditary=False flag was a serialization-orientation artifact.",
+    "R6 cross-sheet covers are order-fibration covers and weak conflict fibrations, but NOT strong conflict fibrations: intra-fibre conflicts map to a base event not in conflict with itself (emergent conflict).",
+    "For live events in a prime fabric, derived conflict from configurations equals the hereditary symmetric conflict (checked on the R6 covers).",
+    "In non-prime poset event structures (B, P), derived conflict is symmetric but not hereditary: b#c with b<e locally, yet c and e co-occur; in P, b0#c1 with b0<e0 locally, yet c1 and e0 co-occur. Global conflict lifting is therefore not available; ACF lifts configurations/histories locally.",
+    "The rooted conflict fabric B has a connected 2-fold proper ACF cover P with disjunctive reconvergence; P has two minimal events, so T6 rooted-poset rigidity is not violated, and every P event has the same labelled past-history profile as its B image.",
+    "T7 label precision: with labels, Hist_B(b)={r<b}, Hist_B(c)={r<c} are different; Hist_B(e) has two labelled 3-chains (r<b<e and r<c<e) and one unlabelled isomorphism class. T7's sentence equating all four branch profiles to {r<b} holds only after forgetting labels.",
+    "T7 weak ACF ambiguity: p_V merges labels b,c,e, so it is a base only for the unlabelled set-only weak ACF; strict labelled D2 rejects it by mixed-label fibres, and the poset carrier also rejects its opposite local orders.",
+    "T7 proper-base counts {4:1,5:2,6:3,7:3,8:1} are reproduced when labels are forgotten. With label-preserving fibres as D2 states, proper-labelled iso counts are {4:1,5:1,6:3,7:3,8:1}; the unique minimum base is the 4-event B in both readings, and B,V are proper-prime.",
+    "R6 covers have unique minimum past-view base the 4-event diamond, verified exhaustively over all 962 conflict fabrics on 1..4 events (0 bases for sizes 1-3, 1 iso class at size 4)."
+  ],
+  "independent_checks": {
+    "B_b_vs_c_labelled_profiles_differ": true,
+    "B_derived_conflict_not_hereditary": true,
+    "B_e_one_unlabelled_history_code": true,
+    "B_e_two_labelled_history_codes": true,
+    "P_derived_conflict_not_hereditary": true,
+    "P_sheet_swap_automorphism": true,
+    "P_to_B_proper_base_non_none": true,
+    "all_passed": true,
+    "pV_order_inconsistency": true,
+    "pV_weak_labelled_invalid": true,
+    "pV_weak_unlabelled_valid": true,
+    "proper_unlabelled_matches_T7": true,
+    "r6_2sheet_config_count_formula": true,
+    "r6_3sheet_config_count_formula": true,
+    "r6_cover2_unique_size4_base": true,
+    "r6_cover3_unique_size4_base": true,
+    "r6_no_base_smaller_than_4": true,
+    "r6_oriented_storage_not_symmetric": true,
+    "r6_sym_storage_hereditary": true,
+    "weak_unlabelled_matches_T7": true
+  },
+  "limitations": [
+    "All results are finite and exact; no infinite or locally finite covering theorem, no general minimum-base uniqueness theorem, no physical claim.",
+    "The ACF carrier is stronger than Baldan-Raffaeta foldings; foldings lift existentially, ACF uniquely. No claim of novelty for graph fibrations (Boldi-Vigna), foldings/poset event structures (Baldan-Raffaeta), or prime event structure conflict heredity (Winskel).",
+    "The T7 exhaustive counts are over all set partitions of the fixed finite P, B, V, not a classification over all fabrics."
+  ],
+  "minimum_base_enumeration": {
+    "B": {
+      "poset_unlabelled": {
+        "iso_classes_by_size": {
+          "4": 1
+        },
+        "min_iso_classes": 1,
+        "min_partition_examples": [
+          [
+            [
+              "r"
+            ],
+            [
+              "b"
+            ],
+            [
+              "c"
+            ],
+            [
+              "e"
+            ]
+          ]
+        ],
+        "min_size": 4,
+        "raw_by_size": {
+          "4": 1
+        },
+        "valid_partition_count": 1
+      },
+      "poset_unlabelled_hist": {
+        "iso_classes_by_size": {
+          "4": 1
+        },
+        "min_iso_classes": 1,
+        "min_partition_examples": [
+          [
+            [
+              "r"
+            ],
+            [
+              "b"
+            ],
+            [
+              "c"
+            ],
+            [
+              "e"
+            ]
+          ]
+        ],
+        "min_size": 4,
+        "raw_by_size": {
+          "4": 1
+        },
+        "valid_partition_count": 1
+      },
+      "proper_labelled": {
+        "iso_classes_by_size": {
+          "4": 1
+        },
+        "min_iso_classes": 1,
+        "min_partition_examples": [
+          [
+            [
+              "r"
+            ],
+            [
+              "b"
+            ],
+            [
+              "c"
+            ],
+            [
+              "e"
+            ]
+          ]
+        ],
+        "min_size": 4,
+        "raw_by_size": {
+          "4": 1
+        },
+        "valid_partition_count": 1
+      },
+      "proper_unlabelled_hist": {
+        "iso_classes_by_size": {
+          "4": 1
+        },
+        "min_iso_classes": 1,
+        "min_partition_examples": [
+          [
+            [
+              "r"
+            ],
+            [
+              "b"
+            ],
+            [
+              "c"
+            ],
+            [
+              "e"
+            ]
+          ]
+        ],
+        "min_size": 4,
+        "raw_by_size": {
+          "4": 1
+        },
+        "valid_partition_count": 1
+      },
+      "weak_set_labelled": {
+        "iso_classes_by_size": {
+          "4": 1
+        },
+        "min_iso_classes": 1,
+        "min_partition_examples": [
+          [
+            [
+              "r"
+            ],
+            [
+              "b"
+            ],
+            [
+              "c"
+            ],
+            [
+              "e"
+            ]
+          ]
+        ],
+        "min_size": 4,
+        "raw_by_size": {
+          "4": 1
+        },
+        "valid_partition_count": 1
+      },
+      "weak_set_unlabelled": {
+        "iso_classes_by_size": {
+          "4": 1
+        },
+        "min_iso_classes": 1,
+        "min_partition_examples": [
+          [
+            [
+              "r"
+            ],
+            [
+              "b"
+            ],
+            [
+              "c"
+            ],
+            [
+              "e"
+            ]
+          ]
+        ],
+        "min_size": 4,
+        "raw_by_size": {
+          "4": 1
+        },
+        "valid_partition_count": 1
+      }
+    },
+    "P": {
+      "poset_unlabelled": {
+        "iso_classes_by_size": {
+          "4": 1,
+          "5": 2,
+          "6": 3,
+          "7": 3,
+          "8": 1
+        },
+        "min_iso_classes": 1,
+        "min_partition_examples": [
+          [
+            [
+              "r0",
+              "r1"
+            ],
+            [
+              "b0",
+              "b1"
+            ],
+            [
+              "c0",
+              "c1"
+            ],
+            [
+              "e0",
+              "e1"
+            ]
+          ],
+          [
+            [
+              "r0",
+              "r1"
+            ],
+            [
+              "b0",
+              "c1"
+            ],
+            [
+              "b1",
+              "c0"
+            ],
+            [
+              "e0",
+              "e1"
+            ]
+          ]
+        ],
+        "min_size": 4,
+        "raw_by_size": {
+          "4": 2,
+          "5": 3,
+          "6": 6,
+          "7": 5,
+          "8": 1
+        },
+        "valid_partition_count": 17
+      },
+      "poset_unlabelled_hist": {
+        "iso_classes_by_size": {
+          "4": 1,
+          "5": 2,
+          "6": 3,
+          "7": 3,
+          "8": 1
+        },
+        "min_iso_classes": 1,
+        "min_partition_examples": [
+          [
+            [
+              "r0",
+              "r1"
+            ],
+            [
+              "b0",
+              "b1"
+            ],
+            [
+              "c0",
+              "c1"
+            ],
+            [
+              "e0",
+              "e1"
+            ]
+          ],
+          [
+            [
+              "r0",
+              "r1"
+            ],
+            [
+              "b0",
+              "c1"
+            ],
+            [
+              "b1",
+              "c0"
+            ],
+            [
+              "e0",
+              "e1"
+            ]
+          ]
+        ],
+        "min_size": 4,
+        "raw_by_size": {
+          "4": 2,
+          "5": 3,
+          "6": 6,
+          "7": 5,
+          "8": 1
+        },
+        "valid_partition_count": 17
+      },
+      "proper_labelled": {
+        "iso_classes_by_size": {
+          "4": 1,
+          "5": 1,
+          "6": 3,
+          "7": 3,
+          "8": 1
+        },
+        "min_iso_classes": 1,
+        "min_partition_examples": [
+          [
+            [
+              "r0",
+              "r1"
+            ],
+            [
+              "b0",
+              "b1"
+            ],
+            [
+              "c0",
+              "c1"
+            ],
+            [
+              "e0",
+              "e1"
+            ]
+          ]
+        ],
+        "min_size": 4,
+        "raw_by_size": {
+          "4": 1,
+          "5": 1,
+          "6": 3,
+          "7": 3,
+          "8": 1
+        },
+        "valid_partition_count": 9
+      },
+      "proper_unlabelled_hist": {
+        "iso_classes_by_size": {
+          "4": 1,
+          "5": 2,
+          "6": 3,
+          "7": 3,
+          "8": 1
+        },
+        "min_iso_classes": 1,
+        "min_partition_examples": [
+          [
+            [
+              "r0",
+              "r1"
+            ],
+            [
+              "b0",
+              "b1"
+            ],
+            [
+              "c0",
+              "c1"
+            ],
+            [
+              "e0",
+              "e1"
+            ]
+          ],
+          [
+            [
+              "r0",
+              "r1"
+            ],
+            [
+              "b0",
+              "c1"
+            ],
+            [
+              "b1",
+              "c0"
+            ],
+            [
+              "e0",
+              "e1"
+            ]
+          ]
+        ],
+        "min_size": 4,
+        "raw_by_size": {
+          "4": 2,
+          "5": 3,
+          "6": 6,
+          "7": 5,
+          "8": 1
+        },
+        "valid_partition_count": 17
+      },
+      "weak_set_labelled": {
+        "iso_classes_by_size": {
+          "4": 1,
+          "5": 1,
+          "6": 3,
+          "7": 3,
+          "8": 1
+        },
+        "min_iso_classes": 1,
+        "min_partition_examples": [
+          [
+            [
+              "r0",
+              "r1"
+            ],
+            [
+              "b0",
+              "b1"
+            ],
+            [
+              "c0",
+              "c1"
+            ],
+            [
+              "e0",
+              "e1"
+            ]
+          ]
+        ],
+        "min_size": 4,
+        "raw_by_size": {
+          "4": 1,
+          "5": 1,
+          "6": 3,
+          "7": 3,
+          "8": 1
+        },
+        "valid_partition_count": 9
+      },
+      "weak_set_unlabelled": {
+        "iso_classes_by_size": {
+          "3": 1,
+          "4": 3,
+          "5": 4,
+          "6": 5,
+          "7": 3,
+          "8": 1
+        },
+        "min_iso_classes": 1,
+        "min_partition_examples": [
+          [
+            [
+              "r0",
+              "r1"
+            ],
+            [
+              "b0",
+              "c1",
+              "e1"
+            ],
+            [
+              "b1",
+              "c0",
+              "e0"
+            ]
+          ]
+        ],
+        "min_size": 3,
+        "raw_by_size": {
+          "3": 1,
+          "4": 7,
+          "5": 9,
+          "6": 10,
+          "7": 5,
+          "8": 1
+        },
+        "valid_partition_count": 33
+      }
+    },
+    "V": {
+      "poset_unlabelled": {
+        "iso_classes_by_size": {
+          "3": 1
+        },
+        "min_iso_classes": 1,
+        "min_partition_examples": [
+          [
+            [
+              "u"
+            ],
+            [
+              "v"
+            ],
+            [
+              "w"
+            ]
+          ]
+        ],
+        "min_size": 3,
+        "raw_by_size": {
+          "3": 1
+        },
+        "valid_partition_count": 1
+      },
+      "poset_unlabelled_hist": {
+        "iso_classes_by_size": {
+          "3": 1
+        },
+        "min_iso_classes": 1,
+        "min_partition_examples": [
+          [
+            [
+              "u"
+            ],
+            [
+              "v"
+            ],
+            [
+              "w"
+            ]
+          ]
+        ],
+        "min_size": 3,
+        "raw_by_size": {
+          "3": 1
+        },
+        "valid_partition_count": 1
+      },
+      "proper_labelled": {
+        "iso_classes_by_size": {
+          "3": 1
+        },
+        "min_iso_classes": 1,
+        "min_partition_examples": [
+          [
+            [
+              "u"
+            ],
+            [
+              "v"
+            ],
+            [
+              "w"
+            ]
+          ]
+        ],
+        "min_size": 3,
+        "raw_by_size": {
+          "3": 1
+        },
+        "valid_partition_count": 1
+      },
+      "proper_unlabelled_hist": {
+        "iso_classes_by_size": {
+          "3": 1
+        },
+        "min_iso_classes": 1,
+        "min_partition_examples": [
+          [
+            [
+              "u"
+            ],
+            [
+              "v"
+            ],
+            [
+              "w"
+            ]
+          ]
+        ],
+        "min_size": 3,
+        "raw_by_size": {
+          "3": 1
+        },
+        "valid_partition_count": 1
+      },
+      "weak_set_labelled": {
+        "iso_classes_by_size": {
+          "3": 1
+        },
+        "min_iso_classes": 1,
+        "min_partition_examples": [
+          [
+            [
+              "u"
+            ],
+            [
+              "v"
+            ],
+            [
+              "w"
+            ]
+          ]
+        ],
+        "min_size": 3,
+        "raw_by_size": {
+          "3": 1
+        },
+        "valid_partition_count": 1
+      },
+      "weak_set_unlabelled": {
+        "iso_classes_by_size": {
+          "3": 1
+        },
+        "min_iso_classes": 1,
+        "min_partition_examples": [
+          [
+            [
+              "u"
+            ],
+            [
+              "v"
+            ],
+            [
+              "w"
+            ]
+          ]
+        ],
+        "min_size": 3,
+        "raw_by_size": {
+          "3": 1
+        },
+        "valid_partition_count": 1
+      }
+    },
+    "comparisons_with_T7": {
+      "T7_proper_iso_counts": {
+        "4": 1,
+        "5": 2,
+        "6": 3,
+        "7": 3,
+        "8": 1
+      },
+      "T7_weak_set_only_iso_counts": {
+        "3": 1,
+        "4": 3,
+        "5": 4,
+        "6": 5,
+        "7": 3,
+        "8": 1
+      },
+      "note": "T7's reported proper counts are reproduced with labels forgotten; requiring label-preserving fibres as D2 states reduces the size-5 and size-6 iso-class counts, though the minimum base is still the same unique 4-event B in both readings",
+      "proper_unlabelled_hist_matches_T7": true,
+      "recomputed_proper_unlabelled_hist_iso_counts": {
+        "4": 1,
+        "5": 2,
+        "6": 3,
+        "7": 3,
+        "8": 1
+      },
+      "recomputed_weak_set_unlabelled_iso_counts": {
+        "3": 1,
+        "4": 3,
+        "5": 4,
+        "6": 5,
+        "7": 3,
+        "8": 1
+      },
+      "strict_labelled_proper_iso_counts": {
+        "4": 1,
+        "5": 1,
+        "6": 3,
+        "7": 3,
+        "8": 1
+      },
+      "strict_labelled_proper_matches_T7": false,
+      "weak_set_unlabelled_matches_T7": true
+    },
+    "minimum_base_verdict": {
+      "proper_labelled": {
+        "B_only_self_base": true,
+        "V_only_self_base": true,
+        "min_iso_classes": 1,
+        "min_size": 4,
+        "minimum_base_is_unique_size4": true
+      },
+      "proper_unlabelled_hist": {
+        "B_only_self_base": true,
+        "V_only_self_base": true,
+        "min_iso_classes": 1,
+        "min_size": 4,
+        "minimum_base_is_unique_size4": true
+      },
+      "weak_set_unlabelled": {
+        "B_only_self_base": true,
+        "V_only_self_base": true,
+        "min_iso_classes": 1,
+        "min_size": 3,
+        "minimum_base_is_V": true,
+        "nonisomorphic_weak_prime_bases": "B (4 events) and V (3 events)"
+      }
+    }
+  },
+  "poset_event_structures": {
+    "B": {
+      "configurations": [
+        {
+          "events": [],
+          "order": []
+        },
+        {
+          "events": [
+            "r"
+          ],
+          "order": []
+        },
+        {
+          "events": [
+            "b",
+            "r"
+          ],
+          "order": [
+            [
+              "r",
+              "b"
+            ]
+          ]
+        },
+        {
+          "events": [
+            "c",
+            "r"
+          ],
+          "order": [
+            [
+              "r",
+              "c"
+            ]
+          ]
+        },
+        {
+          "events": [
+            "b",
+            "e",
+            "r"
+          ],
+          "order": [
+            [
+              "b",
+              "e"
+            ],
+            [
+              "r",
+              "b"
+            ],
+            [
+              "r",
+              "e"
+            ]
+          ]
+        },
+        {
+          "events": [
+            "c",
+            "e",
+            "r"
+          ],
+          "order": [
+            [
+              "c",
+              "e"
+            ],
+            [
+              "r",
+              "c"
+            ],
+            [
+              "r",
+              "e"
+            ]
+          ]
+        }
+      ],
+      "derived_conflict": {
+        "hereditary_wrt_union_of_local_orders": false,
+        "irreflexive": true,
+        "nonheredity_witness": {
+          "conflict": [
+            "b",
+            "c"
+          ],
+          "kind": "left_upward",
+          "local_step": [
+            "b",
+            "e"
+          ],
+          "missing": [
+            "e",
+            "c"
+          ]
+        },
+        "num_pairs": 2,
+        "pairs": [
+          [
+            "b",
+            "c"
+          ]
+        ],
+        "symmetric": true
+      },
+      "events": [
+        "r",
+        "b",
+        "c",
+        "e"
+      ],
+      "family_properties": {
+        "coherence_witness": null,
+        "coherent": true,
+        "configs_are_strict_posets": true,
+        "empty_configuration": true,
+        "event_set_family_hereditary": false,
+        "event_set_family_nonhereditary_witness": {
+          "configuration": [
+            "b",
+            "e",
+            "r"
+          ],
+          "missing_subset": [
+            "b"
+          ]
+        },
+        "events_union": true,
+        "least_event_in_all_nonempty_configs": [
+          "r"
+        ],
+        "minimal_events_from_configs": [
+          "r"
+        ],
+        "prefix_closed": true,
+        "prefix_closure_witness": null,
+        "rooted_configuration_structure": true,
+        "unique_minimal_event": true
+      },
+      "hist_profiles": {
+        "labelled_profile_codes": {
+          "b": [
+            [
+              2,
+              [
+                "b",
+                "r"
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          "c": [
+            [
+              2,
+              [
+                "c",
+                "r"
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          "e": [
+            [
+              3,
+              [
+                "e",
+                "b",
+                "r"
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            [
+              3,
+              [
+                "e",
+                "c",
+                "r"
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          ],
+          "r": [
+            [
+              1,
+              [
+                "r"
+              ],
+              []
+            ]
+          ]
+        },
+        "labelled_profile_size": {
+          "b": 1,
+          "c": 1,
+          "e": 2,
+          "r": 1
+        },
+        "unlabelled_profile_codes": {
+          "b": [
+            [
+              2,
+              [],
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          "c": [
+            [
+              2,
+              [],
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          "e": [
+            [
+              3,
+              [],
+              [
+                0,
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          ],
+          "r": [
+            [
+              1,
+              [],
+              []
+            ]
+          ]
+        },
+        "unlabelled_profile_size": {
+          "b": 1,
+          "c": 1,
+          "e": 1,
+          "r": 1
+        }
+      },
+      "labels": {
+        "b": "b",
+        "c": "c",
+        "e": "e",
+        "r": "r"
+      },
+      "maximal_configurations": [
+        {
+          "events": [
+            "b",
+            "e",
+            "r"
+          ],
+          "order": [
+            [
+              "b",
+              "e"
+            ],
+            [
+              "r",
+              "b"
+            ],
+            [
+              "r",
+              "e"
+            ]
+          ]
+        },
+        {
+          "events": [
+            "c",
+            "e",
+            "r"
+          ],
+          "order": [
+            [
+              "c",
+              "e"
+            ],
+            [
+              "r",
+              "c"
+            ],
+            [
+              "r",
+              "e"
+            ]
+          ]
+        }
+      ],
+      "num_configurations": 6,
+      "rooted": {
+        "least_events": [
+          "r"
+        ],
+        "unique_minimal_event": true
+      }
+    },
+    "P": {
+      "configurations": [
+        {
+          "events": [],
+          "order": []
+        },
+        {
+          "events": [
+            "r0"
+          ],
+          "order": []
+        },
+        {
+          "events": [
+            "r1"
+          ],
+          "order": []
+        },
+        {
+          "events": [
+            "b0",
+            "r0"
+          ],
+          "order": [
+            [
+              "r0",
+              "b0"
+            ]
+          ]
+        },
+        {
+          "events": [
+            "c0",
+            "r0"
+          ],
+          "order": [
+            [
+              "r0",
+              "c0"
+            ]
+          ]
+        },
+        {
+          "events": [
+            "b1",
+            "r1"
+          ],
+          "order": [
+            [
+              "r1",
+              "b1"
+            ]
+          ]
+        },
+        {
+          "events": [
+            "c1",
+            "r1"
+          ],
+          "order": [
+            [
+              "r1",
+              "c1"
+            ]
+          ]
+        },
+        {
+          "events": [
+            "b0",
+            "e0",
+            "r0"
+          ],
+          "order": [
+            [
+              "b0",
+              "e0"
+            ],
+            [
+              "r0",
+              "b0"
+            ],
+            [
+              "r0",
+              "e0"
+            ]
+          ]
+        },
+        {
+          "events": [
+            "b1",
+            "e1",
+            "r1"
+          ],
+          "order": [
+            [
+              "b1",
+              "e1"
+            ],
+            [
+              "r1",
+              "b1"
+            ],
+            [
+              "r1",
+              "e1"
+            ]
+          ]
+        },
+        {
+          "events": [
+            "c1",
+            "e0",
+            "r1"
+          ],
+          "order": [
+            [
+              "c1",
+              "e0"
+            ],
+            [
+              "r1",
+              "c1"
+            ],
+            [
+              "r1",
+              "e0"
+            ]
+          ]
+        },
+        {
+          "events": [
+            "c0",
+            "e1",
+            "r0"
+          ],
+          "order": [
+            [
+              "c0",
+              "e1"
+            ],
+            [
+              "r0",
+              "c0"
+            ],
+            [
+              "r0",
+              "e1"
+            ]
+          ]
+        }
+      ],
+      "cooccurrence_graph": {
+        "adjacency": {
+          "b0": [
+            "e0",
+            "r0"
+          ],
+          "b1": [
+            "e1",
+            "r1"
+          ],
+          "c0": [
+            "e1",
+            "r0"
+          ],
+          "c1": [
+            "e0",
+            "r1"
+          ],
+          "e0": [
+            "b0",
+            "c1",
+            "r0",
+            "r1"
+          ],
+          "e1": [
+            "b1",
+            "c0",
+            "r0",
+            "r1"
+          ],
+          "r0": [
+            "b0",
+            "c0",
+            "e0",
+            "e1"
+          ],
+          "r1": [
+            "b1",
+            "c1",
+            "e0",
+            "e1"
+          ]
+        },
+        "components_reached_from_first": 8,
+        "connected": true,
+        "num_edges": 12,
+        "num_vertices": 8
+      },
+      "derived_conflict": {
+        "hereditary_wrt_union_of_local_orders": false,
+        "irreflexive": true,
+        "nonheredity_witness": {
+          "conflict": [
+            "r1",
+            "r0"
+          ],
+          "kind": "left_upward",
+          "local_step": [
+            "r1",
+            "e0"
+          ],
+          "missing": [
+            "e0",
+            "r0"
+          ]
+        },
+        "num_pairs": 32,
+        "pairs": [
+          [
+            "b0",
+            "b1"
+          ],
+          [
+            "b0",
+            "c0"
+          ],
+          [
+            "b0",
+            "c1"
+          ],
+          [
+            "b0",
+            "e1"
+          ],
+          [
+            "b0",
+            "r1"
+          ],
+          [
+            "b1",
+            "c0"
+          ],
+          [
+            "b1",
+            "c1"
+          ],
+          [
+            "b1",
+            "e0"
+          ],
+          [
+            "b1",
+            "r0"
+          ],
+          [
+            "c0",
+            "c1"
+          ],
+          [
+            "c0",
+            "e0"
+          ],
+          [
+            "c0",
+            "r1"
+          ],
+          [
+            "c1",
+            "e1"
+          ],
+          [
+            "c1",
+            "r0"
+          ],
+          [
+            "e0",
+            "e1"
+          ],
+          [
+            "r0",
+            "r1"
+          ]
+        ],
+        "symmetric": true
+      },
+      "events": [
+        "r0",
+        "r1",
+        "b0",
+        "b1",
+        "c0",
+        "c1",
+        "e0",
+        "e1"
+      ],
+      "family_properties": {
+        "coherence_witness": null,
+        "coherent": true,
+        "configs_are_strict_posets": true,
+        "empty_configuration": true,
+        "event_set_family_hereditary": false,
+        "event_set_family_nonhereditary_witness": {
+          "configuration": [
+            "b1",
+            "r1"
+          ],
+          "missing_subset": [
+            "b1"
+          ]
+        },
+        "events_union": true,
+        "least_event_in_all_nonempty_configs": [],
+        "minimal_events_from_configs": [
+          "r0",
+          "r1"
+        ],
+        "prefix_closed": true,
+        "prefix_closure_witness": null,
+        "rooted_configuration_structure": true,
+        "unique_minimal_event": false
+      },
+      "hist_profiles": {
+        "labelled_profile_codes": {
+          "b0": [
+            [
+              2,
+              [
+                "b",
+                "r"
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          "b1": [
+            [
+              2,
+              [
+                "b",
+                "r"
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          "c0": [
+            [
+              2,
+              [
+                "c",
+                "r"
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          "c1": [
+            [
+              2,
+              [
+                "c",
+                "r"
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          "e0": [
+            [
+              3,
+              [
+                "e",
+                "b",
+                "r"
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            [
+              3,
+              [
+                "e",
+                "c",
+                "r"
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          ],
+          "e1": [
+            [
+              3,
+              [
+                "e",
+                "b",
+                "r"
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ],
+            [
+              3,
+              [
+                "e",
+                "c",
+                "r"
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          ],
+          "r0": [
+            [
+              1,
+              [
+                "r"
+              ],
+              []
+            ]
+          ],
+          "r1": [
+            [
+              1,
+              [
+                "r"
+              ],
+              []
+            ]
+          ]
+        },
+        "labelled_profile_size": {
+          "b0": 1,
+          "b1": 1,
+          "c0": 1,
+          "c1": 1,
+          "e0": 2,
+          "e1": 2,
+          "r0": 1,
+          "r1": 1
+        },
+        "unlabelled_profile_codes": {
+          "b0": [
+            [
+              2,
+              [],
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          "b1": [
+            [
+              2,
+              [],
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          "c0": [
+            [
+              2,
+              [],
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          "c1": [
+            [
+              2,
+              [],
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          "e0": [
+            [
+              3,
+              [],
+              [
+                0,
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          ],
+          "e1": [
+            [
+              3,
+              [],
+              [
+                0,
+                0,
+                1,
+                0,
+                1,
+                1
+              ]
+            ]
+          ],
+          "r0": [
+            [
+              1,
+              [],
+              []
+            ]
+          ],
+          "r1": [
+            [
+              1,
+              [],
+              []
+            ]
+          ]
+        },
+        "unlabelled_profile_size": {
+          "b0": 1,
+          "b1": 1,
+          "c0": 1,
+          "c1": 1,
+          "e0": 1,
+          "e1": 1,
+          "r0": 1,
+          "r1": 1
+        }
+      },
+      "labels": {
+        "b0": "b",
+        "b1": "b",
+        "c0": "c",
+        "c1": "c",
+        "e0": "e",
+        "e1": "e",
+        "r0": "r",
+        "r1": "r"
+      },
+      "maximal_configurations": [
+        {
+          "events": [
+            "b0",
+            "e0",
+            "r0"
+          ],
+          "order": [
+            [
+              "b0",
+              "e0"
+            ],
+            [
+              "r0",
+              "b0"
+            ],
+            [
+              "r0",
+              "e0"
+            ]
+          ]
+        },
+        {
+          "events": [
+            "b1",
+            "e1",
+            "r1"
+          ],
+          "order": [
+            [
+              "b1",
+              "e1"
+            ],
+            [
+              "r1",
+              "b1"
+            ],
+            [
+              "r1",
+              "e1"
+            ]
+          ]
+        },
+        {
+          "events": [
+            "c1",
+            "e0",
+            "r1"
+          ],
+          "order": [
+            [
+              "c1",
+              "e0"
+            ],
+            [
+              "r1",
+              "c1"
+            ],
+            [
+              "r1",
+              "e0"
+            ]
+          ]
+        },
+        {
+          "events": [
+            "c0",
+            "e1",
+            "r0"
+          ],
+          "order": [
+            [
+              "c0",
+              "e1"
+            ],
+            [
+              "r0",
+              "c0"
+            ],
+            [
+              "r0",
+              "e1"
+            ]
+          ]
+        }
+      ],
+      "num_configurations": 11,
+      "rooted": {
+        "least_events": [],
+        "minimal_events": [
+          "r0",
+          "r1"
+        ],
+        "note": "P is rooted as a configuration structure (empty config; every event live) but has two minimal events, so T6 rooted-poset rigidity does not apply to it",
+        "unique_minimal_event": false
+      },
+      "sheet_swap_automorphism": {
+        "map": {
+          "b0": "b1",
+          "b1": "b0",
+          "c0": "c1",
+          "c1": "c0",
+          "e0": "e1",
+          "e1": "e0",
+          "r0": "r1",
+          "r1": "r0"
+        },
+        "valid": true
+      }
+    },
+    "V": {
+      "configurations": [
+        {
+          "events": [],
+          "order": []
+        },
+        {
+          "events": [
+            "u"
+          ],
+          "order": []
+        },
+        {
+          "events": [
+            "u",
+            "v"
+          ],
+          "order": [
+            [
+              "u",
+              "v"
+            ]
+          ]
+        },
+        {
+          "events": [
+            "u",
+            "w"
+          ],
+          "order": [
+            [
+              "u",
+              "w"
+            ]
+          ]
+        },
+        {
+          "events": [
+            "u",
+            "v",
+            "w"
+          ],
+          "order": [
+            [
+              "u",
+              "v"
+            ],
+            [
+              "u",
+              "w"
+            ]
+          ]
+        }
+      ],
+      "derived_conflict": {
+        "hereditary_wrt_union_of_local_orders": true,
+        "irreflexive": true,
+        "nonheredity_witness": null,
+        "num_pairs": 0,
+        "pairs": [],
+        "symmetric": true
+      },
+      "events": [
+        "u",
+        "v",
+        "w"
+      ],
+      "family_properties": {
+        "coherence_witness": null,
+        "coherent": true,
+        "configs_are_strict_posets": true,
+        "empty_configuration": true,
+        "event_set_family_hereditary": false,
+        "event_set_family_nonhereditary_witness": {
+          "configuration": [
+            "u",
+            "v"
+          ],
+          "missing_subset": [
+            "v"
+          ]
+        },
+        "events_union": true,
+        "least_event_in_all_nonempty_configs": [
+          "u"
+        ],
+        "minimal_events_from_configs": [
+          "u"
+        ],
+        "prefix_closed": true,
+        "prefix_closure_witness": null,
+        "rooted_configuration_structure": true,
+        "unique_minimal_event": true
+      },
+      "hist_profiles": {
+        "labelled_profile_codes": {
+          "u": [
+            [
+              1,
+              [
+                "u"
+              ],
+              []
+            ]
+          ],
+          "v": [
+            [
+              2,
+              [
+                "v",
+                "u"
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          "w": [
+            [
+              2,
+              [
+                "w",
+                "u"
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        },
+        "labelled_profile_size": {
+          "u": 1,
+          "v": 1,
+          "w": 1
+        },
+        "unlabelled_profile_codes": {
+          "u": [
+            [
+              1,
+              [],
+              []
+            ]
+          ],
+          "v": [
+            [
+              2,
+              [],
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          "w": [
+            [
+              2,
+              [],
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        },
+        "unlabelled_profile_size": {
+          "u": 1,
+          "v": 1,
+          "w": 1
+        }
+      },
+      "labels": {
+        "u": "u",
+        "v": "v",
+        "w": "w"
+      },
+      "num_configurations": 5
+    },
+    "cover_twin_comparison": {
+      "B_configurations": 6,
+      "B_events": 4,
+      "B_maximal_histories": 2,
+      "P_configurations": 11,
+      "P_events": 8,
+      "P_maximal_histories": 4,
+      "event_count": 8,
+      "event_profile_matches_image_count": 8,
+      "note": "every P event has the same labelled rooted-history profile as its B image, yet P has 8 events, 11 configurations and 4 maximal histories versus B's 4, 6 and 2"
+    },
+    "p_to_B": {
+      "fibre_sizes": {
+        "b": 2,
+        "c": 2,
+        "e": 2,
+        "r": 2
+      },
+      "map": {
+        "b0": "b",
+        "b1": "b",
+        "c0": "c",
+        "c1": "c",
+        "e0": "e",
+        "e1": "e",
+        "r0": "r",
+        "r1": "r"
+      },
+      "past_profile_equality_every_event": true,
+      "proper_labelled": true,
+      "proper_unlabelled_hist": true,
+      "weak_set_unlabelled": true
+    },
+    "p_to_V": {
+      "explanation": "V is a base only for the unlabelled set-only weak ACF; strict labelled D2 rejects mixed-label fibres and the poset carrier rejects the two opposite induced orders 0<1<2 and 0<2<1 on the same event set {0,1,2}",
+      "fibres": {
+        "0": [
+          "r0",
+          "r1"
+        ],
+        "1": [
+          "b0",
+          "c1",
+          "e1"
+        ],
+        "2": [
+          "b1",
+          "c0",
+          "e0"
+        ]
+      },
+      "map": {
+        "b0": 1,
+        "b1": 2,
+        "c0": 2,
+        "c1": 1,
+        "e0": 2,
+        "e1": 1,
+        "r0": 0,
+        "r1": 0
+      },
+      "mixed_label_fibres": [
+        {
+          "block": [
+            "b0",
+            "c1",
+            "e1"
+          ],
+          "labels": [
+            "b",
+            "c",
+            "e"
+          ]
+        },
+        {
+          "block": [
+            "b1",
+            "c0",
+            "e0"
+          ],
+          "labels": [
+            "b",
+            "c",
+            "e"
+          ]
+        }
+      ],
+      "order_conflict_witness": {
+        "configurations": [
+          {
+            "events": [
+              "b0",
+              "e0",
+              "r0"
+            ],
+            "image_order": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "image_set": [
+              0,
+              1,
+              2
+            ],
+            "order": [
+              [
+                "b0",
+                "e0"
+              ],
+              [
+                "r0",
+                "b0"
+              ],
+              [
+                "r0",
+                "e0"
+              ]
+            ]
+          },
+          {
+            "events": [
+              "b1",
+              "e1",
+              "r1"
+            ],
+            "image_order": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "image_set": [
+              0,
+              1,
+              2
+            ],
+            "order": [
+              [
+                "b1",
+                "e1"
+              ],
+              [
+                "r1",
+                "b1"
+              ],
+              [
+                "r1",
+                "e1"
+              ]
+            ]
+          }
+        ]
+      },
+      "order_inconsistent_event_sets": {
+        "[0, 1, 2]": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        ]
+      },
+      "poset_labelled": false,
+      "poset_unlabelled": false,
+      "weak_set_labelled": false,
+      "weak_set_unlabelled": true
+    }
+  },
+  "prime_conflict_fabrics": {
+    "base": {
+      "conflict": [],
+      "event_set_family_is_hereditary": false,
+      "event_set_family_nonhereditary_witness": {
+        "configuration": [
+          "a",
+          "c"
+        ],
+        "missing_subset": [
+          "c"
+        ]
+      },
+      "events": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "less": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "a",
+          "c"
+        ],
+        [
+          "a",
+          "d"
+        ],
+        [
+          "b",
+          "d"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ],
+      "num_configurations": 6,
+      "past_views_by_event": {
+        "a": {
+          "code": [
+            1,
+            [],
+            []
+          ],
+          "size": 1
+        },
+        "b": {
+          "code": [
+            2,
+            [
+              0,
+              1
+            ],
+            [
+              0
+            ]
+          ],
+          "size": 2
+        },
+        "c": {
+          "code": [
+            2,
+            [
+              0,
+              1
+            ],
+            [
+              0
+            ]
+          ],
+          "size": 2
+        },
+        "d": {
+          "code": [
+            4,
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "size": 4
+        }
+      },
+      "strict_poset": true
+    },
+    "covers": {
+      "2": {
+        "all_explicit_view_bijections": true,
+        "all_past_views_equal_base_image": true,
+        "configuration_count_formula": 11,
+        "conflict_graph_connected": true,
+        "fibration_checks": {
+          "conflict_monotone": false,
+          "conflict_monotone_witness": {
+            "conflict": [
+              [
+                1,
+                "c"
+              ],
+              [
+                0,
+                "c"
+              ]
+            ],
+            "images": [
+              "c",
+              "c"
+            ],
+            "intra_fibre": true
+          },
+          "intra_fibre_conflict_pairs": 8,
+          "intra_fibre_conflict_witness": {
+            "conflict": [
+              [
+                1,
+                "c"
+              ],
+              [
+                0,
+                "c"
+              ]
+            ],
+            "image": "c"
+          },
+          "is_order_fibration": true,
+          "is_strong_conflict_fibration": false,
+          "is_weak_conflict_fibration": true,
+          "order_monotone": true,
+          "surjective": true,
+          "unique_conflict_lift": true,
+          "unique_lower_order_lift": true,
+          "unique_upper_order_lift": true
+        },
+        "formula_matches": true,
+        "num_configurations_sym_conflict": 11,
+        "num_events": 8,
+        "num_order_relations": 10,
+        "order_disconnected_components": 2,
+        "stored_orientation": {
+          "is_symmetric": false,
+          "oriented_hereditary": true,
+          "oriented_hereditary_witness": null,
+          "pair_count": 16
+        },
+        "symmetrized_conflict": {
+          "derived_conflict_pair_count": 32,
+          "equals_derived_conflict": true,
+          "hereditary_witness": null,
+          "pair_count": 32,
+          "symmetric_hereditary": true
+        }
+      },
+      "3": {
+        "all_explicit_view_bijections": true,
+        "all_past_views_equal_base_image": true,
+        "configuration_count_formula": 16,
+        "conflict_graph_connected": true,
+        "fibration_checks": {
+          "conflict_monotone": false,
+          "conflict_monotone_witness": {
+            "conflict": [
+              [
+                1,
+                "c"
+              ],
+              [
+                2,
+                "c"
+              ]
+            ],
+            "images": [
+              "c",
+              "c"
+            ],
+            "intra_fibre": true
+          },
+          "intra_fibre_conflict_pairs": 24,
+          "intra_fibre_conflict_witness": {
+            "conflict": [
+              [
+                1,
+                "c"
+              ],
+              [
+                2,
+                "c"
+              ]
+            ],
+            "image": "c"
+          },
+          "is_order_fibration": true,
+          "is_strong_conflict_fibration": false,
+          "is_weak_conflict_fibration": true,
+          "order_monotone": true,
+          "surjective": true,
+          "unique_conflict_lift": true,
+          "unique_lower_order_lift": true,
+          "unique_upper_order_lift": true
+        },
+        "formula_matches": true,
+        "num_configurations_sym_conflict": 16,
+        "num_events": 12,
+        "num_order_relations": 15,
+        "order_disconnected_components": 3,
+        "stored_orientation": {
+          "is_symmetric": false,
+          "oriented_hereditary": true,
+          "oriented_hereditary_witness": null,
+          "pair_count": 48
+        },
+        "symmetrized_conflict": {
+          "derived_conflict_pair_count": 96,
+          "equals_derived_conflict": true,
+          "hereditary_witness": null,
+          "pair_count": 96,
+          "symmetric_hereditary": true
+        }
+      }
+    },
+    "minimum_base_past_view_fibration": {
+      "cover_2": {
+        "admitting_by_size": {
+          "1": {
+            "admitting": 0,
+            "fabrics_tested": 1
+          },
+          "2": {
+            "admitting": 0,
+            "fabrics_tested": 4
+          },
+          "3": {
+            "admitting": 0,
+            "fabrics_tested": 41
+          },
+          "4": {
+            "admitting": 12,
+            "fabrics_tested": 916
+          }
+        },
+        "admitting_fabric_count": 12,
+        "admitting_isomorphism_classes": 1,
+        "fabrics_tested_by_size": {
+          "1": 1,
+          "2": 4,
+          "3": 41,
+          "4": 916
+        },
+        "minimum_base_is_unique_iso_class": true,
+        "minimum_size": 4
+      },
+      "cover_3": {
+        "admitting_by_size": {
+          "1": {
+            "admitting": 0,
+            "fabrics_tested": 1
+          },
+          "2": {
+            "admitting": 0,
+            "fabrics_tested": 4
+          },
+          "3": {
+            "admitting": 0,
+            "fabrics_tested": 41
+          },
+          "4": {
+            "admitting": 12,
+            "fabrics_tested": 916
+          }
+        },
+        "admitting_fabric_count": 12,
+        "admitting_isomorphism_classes": 1,
+        "fabrics_tested_by_size": {
+          "1": 1,
+          "2": 4,
+          "3": 41,
+          "4": 916
+        },
+        "minimum_base_is_unique_iso_class": true,
+        "minimum_size": 4
+      },
+      "definition": "base B admits a surjective map p from the cover with v_F(e) isomorphic to v_B(p(e)) for every event e; enumerated over all 962 finite conflict fabrics on 1..4 events (1, 4, 41, 916 by size)"
+    },
+    "nonhereditary_conflict_obstruction": {
+      "conflict": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b",
+          "a"
+        ]
+      ],
+      "dead_events": [
+        "b",
+        "c"
+      ],
+      "events": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "conflict heredity fails: a#b with a<b forces b#b by heredity (and a#b, b<c requires a#c); comparable conflict is impossible in a prime fabric. Under conflict-free downsets b and c become dead events",
+      "less": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "a",
+          "c"
+        ],
+        [
+          "b",
+          "c"
+        ]
+      ],
+      "num_configurations": 2,
+      "symmetric_hereditary": false,
+      "witness": {
+        "conflict": [
+          "a",
+          "b"
+        ],
+        "kind": "left_upward",
+        "step": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    "t6_crown_control": {
+      "is_order_fibration": {
+        "is_order_fibration": true,
+        "order_monotone": true,
+        "surjective": true,
+        "unique_lower_order_lift": true,
+        "unique_upper_order_lift": true
+      },
+      "is_strong_conflict_fibration": true
+    }
+  },
+  "program": "Computation as Spacetime (Wave 4)"
+}

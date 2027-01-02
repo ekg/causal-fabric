@@ -1,18 +1,25 @@
 import CausalFabric.Compatibility
 import CausalFabric.Config
+import CausalFabric.ConflictStructures
+import CausalFabric.DynamicObstruction
+import CausalFabric.FactorizationInvariants
 import CausalFabric.Generativity
+import CausalFabric.GenerativityBounds
 import CausalFabric.InfluenceConfig
 import CausalFabric.Observers
 import CausalFabric.ObstructionBoundary
+import CausalFabric.QuantumObserverBoundary
+import CausalFabric.RepairBounds
 import CausalFabric.Resources
+import CausalFabric.SustainedGeometry
 import CausalFabric.TimeAlgebra
 import CausalFabric.TimePresentation
 
 /-!
-# CausalFabric integration root and axiom audit (Wave 2 + Wave 3)
+# CausalFabric integration root and axiom audit (Wave 2 + Wave 3 + Wave 4)
 
-Aggregate entry point for the Wave-2/Wave-3 *Computation as Spacetime* Lean
-formal core (`proofs/lean/CausalFabric/`).  It imports every CausalFabric
+Aggregate entry point for the Wave-2/Wave-3/Wave-4 *Computation as Spacetime*
+Lean formal core (`proofs/lean/CausalFabric/`).  It imports every CausalFabric
 module present when this file was generated, then runs an exhaustive environment
 audit over all constants declared in `CausalFabric.*` modules:
 
@@ -109,3 +116,34 @@ run_cmd do
 #print axioms CausalFabric.TimeAlgebra.retiming_invariant
 #print axioms CausalFabric.TimeAlgebra.rule90_effective_influence_not_transitive
 #print axioms CausalFabric.TimeAlgebra.frontier_cut_bound_tight
+-- Wave-4 anchors: conflict structures, dynamic obstruction, factorization
+-- invariants, generativity bounds, quantum observer boundary, repair bounds,
+-- sustained geometry.
+#print axioms CausalFabric.ConflictStructures.hereditary_s2Closed_iff_rho_le_two
+#print axioms CausalFabric.ConflictStructures.ternary_no_prime_model
+#print axioms CausalFabric.ConflictStructures.witness_bundle
+#print axioms CausalFabric.DynamicObstruction.Fabric.exists_maximal_extension
+#print axioms CausalFabric.DynamicObstruction.three_obstruction_separation
+#print axioms CausalFabric.FactorizationInvariants.gluingOrder_evenRel
+#print axioms CausalFabric.FactorizationInvariants.boxCoverNumber_evenRel
+#print axioms CausalFabric.FactorizationInvariants.interfaceOrd_eq
+#print axioms CausalFabric.FactorizationInvariants.interfaceBeta_eq
+#print axioms CausalFabric.FactorizationInvariants.absolute_invariant_collapses
+#print axioms CausalFabric.FactorizationInvariants.interface_2_2_nonvacuous
+#print axioms CausalFabric.FactorizationInvariants.lossless_iff_support_overlap
+#print axioms CausalFabric.FactorizationInvariants.corner_marginals_blind
+#print axioms CausalFabric.FactorizationInvariants.no_marginals_only_invariant_detects_losslessness
+#print axioms CausalFabric.FactorizationInvariants.corner_support_witness
+#print axioms CausalFabric.GenerativityBounds.bounded_interface_chain_bound
+#print axioms CausalFabric.GenerativityBounds.W6_max_config_and_bound
+#print axioms CausalFabric.GenerativityBounds.finTower_distinct_cards
+#print axioms CausalFabric.GenerativityBounds.ExactRepairModel.chain_length_le
+#print axioms CausalFabric.QuantumObserverBoundary.pinch_not_injective
+#print axioms CausalFabric.QuantumObserverBoundary.pinch_basisDependent
+#print axioms CausalFabric.QuantumObserverBoundary.diagonalRetraction_not_multiplicative
+#print axioms CausalFabric.RepairBounds.identityModel_attains_bound
+#print axioms CausalFabric.RepairBounds.repairClosed_without_generativity
+#print axioms CausalFabric.RepairBounds.generativity_without_exactRepairClosed
+#print axioms CausalFabric.SustainedGeometry.CausalPresentation.card_backCone_le_pow
+#print axioms CausalFabric.SustainedGeometry.binaryTree2_cone_two_sharp
+#print axioms CausalFabric.SustainedGeometry.star3_cone_violates_bound

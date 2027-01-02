@@ -1,0 +1,561 @@
+{
+  "experiment": "R3_generativity_blind_wave4",
+  "preregistration_sha256": "9a28a304c3d92d53ca1b3547b3bacea3dd4d3546599312a18dfe731c4b367f57",
+  "preregistration_file": "PREREGISTRATION.md",
+  "master_seed_start": 510001,
+  "n_seeds_per_family": 20,
+  "record_schema": "blind_binary_transcript_v1",
+  "token_length": 256,
+  "runtime_seconds": 13.908,
+  "blinding": {
+    "forbidden_violations": 0,
+    "forbidden_examples": [],
+    "schema_variation": 0,
+    "serialized_length_min": 562,
+    "serialized_length_max": 562,
+    "metadata_feature_variance": 0,
+    "metadata_classifier_ba": 0.5,
+    "metadata_classifier_note": "all wrapper features constant across records; classifier has no signal (BA 0.50)",
+    "shuffle_positive_n": 60,
+    "shuffle_positive_accept_count": 1,
+    "shuffle_positive_accept_rate": 0.016666666666666666
+  },
+  "evaluation": {
+    "n_records": 1300,
+    "n_main": 180,
+    "n_positive_main": 60,
+    "n_control_main": 120,
+    "family_summary": {
+      "POS-ACCUM-XOR": {
+        "n": 20,
+        "certificate_accepted": 20,
+        "certificate_rate": 1.0,
+        "mean_axes": {
+          "a1_new_late": 0.125,
+          "a2_incorporation": 1.0,
+          "a3_persistence": 0.9333333333333332,
+          "a4_nonperiodic": 1.0,
+          "a5_G2": 0.65,
+          "a5_novelty_delta": 136.1021734751893,
+          "a5_learn_delta": 0.3046839707513741
+        },
+        "learner_G2_pass": 13,
+        "ideal_G2_pass": 0,
+        "disagreement_ideal_fail_learner_pass": 13,
+        "state_growth_pass": 20
+      },
+      "POS-ACCUM-ROT": {
+        "n": 20,
+        "certificate_accepted": 20,
+        "certificate_rate": 1.0,
+        "mean_axes": {
+          "a1_new_late": 0.125,
+          "a2_incorporation": 1.0,
+          "a3_persistence": 0.95,
+          "a4_nonperiodic": 1.0,
+          "a5_G2": 0.65,
+          "a5_novelty_delta": 115.03973162273022,
+          "a5_learn_delta": 0.24950789366063725
+        },
+        "learner_G2_pass": 13,
+        "ideal_G2_pass": 0,
+        "disagreement_ideal_fail_learner_pass": 13,
+        "state_growth_pass": 20
+      },
+      "POS-ACCUM-CMP": {
+        "n": 20,
+        "certificate_accepted": 20,
+        "certificate_rate": 1.0,
+        "mean_axes": {
+          "a1_new_late": 0.125,
+          "a2_incorporation": 1.0,
+          "a3_persistence": 0.95,
+          "a4_nonperiodic": 1.0,
+          "a5_G2": 0.85,
+          "a5_novelty_delta": 132.95690421241724,
+          "a5_learn_delta": 0.39027375105051304
+        },
+        "learner_G2_pass": 17,
+        "ideal_G2_pass": 0,
+        "disagreement_ideal_fail_learner_pass": 17,
+        "state_growth_pass": 20
+      },
+      "NEG-2CYC": {
+        "n": 20,
+        "certificate_accepted": 0,
+        "certificate_rate": 0.0,
+        "mean_axes": {
+          "a1_new_late": 0.0,
+          "a2_incorporation": 0.0,
+          "a3_persistence": 1.0,
+          "a4_nonperiodic": 0.0,
+          "a5_G2": 0.0,
+          "a5_novelty_delta": 1.2610939447054839,
+          "a5_learn_delta": 0.01692742454464976
+        },
+        "learner_G2_pass": 0,
+        "ideal_G2_pass": 0,
+        "disagreement_ideal_fail_learner_pass": 0,
+        "state_growth_pass": 0
+      },
+      "NEG-DUP": {
+        "n": 20,
+        "certificate_accepted": 0,
+        "certificate_rate": 0.0,
+        "mean_axes": {
+          "a1_new_late": 0.0,
+          "a2_incorporation": 0.0,
+          "a3_persistence": 1.0,
+          "a4_nonperiodic": 0.0,
+          "a5_G2": 0.75,
+          "a5_novelty_delta": 2.4855149897090083,
+          "a5_learn_delta": 0.3257256454918789
+        },
+        "learner_G2_pass": 15,
+        "ideal_G2_pass": 0,
+        "disagreement_ideal_fail_learner_pass": 15,
+        "state_growth_pass": 0
+      },
+      "NEG-NOISE": {
+        "n": 20,
+        "certificate_accepted": 0,
+        "certificate_rate": 0.0,
+        "mean_axes": {
+          "a1_new_late": 0.88125,
+          "a2_incorporation": 0.07399511599511599,
+          "a3_persistence": 0.0591228348959161,
+          "a4_nonperiodic": 1.0,
+          "a5_G2": 0.3,
+          "a5_novelty_delta": 235.0311413524722,
+          "a5_learn_delta": 0.0438850746518263
+        },
+        "learner_G2_pass": 6,
+        "ideal_G2_pass": 0,
+        "disagreement_ideal_fail_learner_pass": 6,
+        "state_growth_pass": 20
+      },
+      "NEG-FSM": {
+        "n": 20,
+        "certificate_accepted": 0,
+        "certificate_rate": 0.0,
+        "mean_axes": {
+          "a1_new_late": 0.0,
+          "a2_incorporation": 0.0,
+          "a3_persistence": 1.0,
+          "a4_nonperiodic": 0.0,
+          "a5_G2": 0.0,
+          "a5_novelty_delta": 2.026357097832687,
+          "a5_learn_delta": 0.020490764963482153
+        },
+        "learner_G2_pass": 0,
+        "ideal_G2_pass": 0,
+        "disagreement_ideal_fail_learner_pass": 0,
+        "state_growth_pass": 0
+      },
+      "NEG-TOWER": {
+        "n": 20,
+        "certificate_accepted": 0,
+        "certificate_rate": 0.0,
+        "mean_axes": {
+          "a1_new_late": 0.0,
+          "a2_incorporation": 0.48636363636363633,
+          "a3_persistence": 1.0,
+          "a4_nonperiodic": 0.0,
+          "a5_G2": 1.0,
+          "a5_novelty_delta": 117.64801636465957,
+          "a5_learn_delta": 1.6324290339779217
+        },
+        "learner_G2_pass": 20,
+        "ideal_G2_pass": 0,
+        "disagreement_ideal_fail_learner_pass": 20,
+        "state_growth_pass": 20
+      },
+      "NEG-REPAIR": {
+        "n": 20,
+        "certificate_accepted": 0,
+        "certificate_rate": 0.0,
+        "mean_axes": {
+          "a1_new_late": 0.0,
+          "a2_incorporation": 0.11666666666666665,
+          "a3_persistence": 0.5714285714285714,
+          "a4_nonperiodic": 1.0,
+          "a5_G2": 0.1,
+          "a5_novelty_delta": 46.58582056605398,
+          "a5_learn_delta": 0.06426577716049521
+        },
+        "learner_G2_pass": 2,
+        "ideal_G2_pass": 0,
+        "disagreement_ideal_fail_learner_pass": 2,
+        "state_growth_pass": 20
+      }
+    },
+    "certificate": {
+      "positive_accepted": 60,
+      "control_accepted": 0,
+      "balanced_accuracy": 1.0,
+      "pooled_accuracy": 1.0,
+      "wilson_95": [
+        0.9791037501849418,
+        1.0
+      ],
+      "permutation_p": 0.000999000999000999
+    },
+    "scalar_table": {
+      "axis1_new_late": {
+        "positive_accept_rate": 1.0,
+        "control_accept_rate": 0.16666666666666666,
+        "balanced_accuracy": 0.9166666666666667,
+        "control_accepted_by_family": {
+          "NEG-2CYC": 0,
+          "NEG-DUP": 0,
+          "NEG-NOISE": 20,
+          "NEG-FSM": 0,
+          "NEG-TOWER": 0,
+          "NEG-REPAIR": 0
+        },
+        "tower_accepted": 0
+      },
+      "axis2_incorporation": {
+        "positive_accept_rate": 1.0,
+        "control_accept_rate": 0.20833333333333334,
+        "balanced_accuracy": 0.8958333333333333,
+        "control_accepted_by_family": {
+          "NEG-2CYC": 0,
+          "NEG-DUP": 0,
+          "NEG-NOISE": 0,
+          "NEG-FSM": 0,
+          "NEG-TOWER": 20,
+          "NEG-REPAIR": 5
+        },
+        "tower_accepted": 20
+      },
+      "axis4_nonperiodic": {
+        "positive_accept_rate": 1.0,
+        "control_accept_rate": 0.3333333333333333,
+        "balanced_accuracy": 0.8333333333333333,
+        "control_accepted_by_family": {
+          "NEG-2CYC": 0,
+          "NEG-DUP": 0,
+          "NEG-NOISE": 20,
+          "NEG-FSM": 0,
+          "NEG-TOWER": 0,
+          "NEG-REPAIR": 20
+        },
+        "tower_accepted": 0
+      },
+      "axis5_G2": {
+        "positive_accept_rate": 0.7166666666666667,
+        "control_accept_rate": 0.35833333333333334,
+        "balanced_accuracy": 0.6791666666666667,
+        "control_accepted_by_family": {
+          "NEG-2CYC": 0,
+          "NEG-DUP": 15,
+          "NEG-NOISE": 6,
+          "NEG-FSM": 0,
+          "NEG-TOWER": 20,
+          "NEG-REPAIR": 2
+        },
+        "tower_accepted": 20
+      },
+      "sum_equal_weight_axes124_diag_thresh1.5": {
+        "positive_accept_rate": 1.0,
+        "control_accept_rate": 0.18333333333333332,
+        "balanced_accuracy": 0.9083333333333333,
+        "control_accepted_by_family": {
+          "NEG-2CYC": 0,
+          "NEG-DUP": 0,
+          "NEG-NOISE": 20,
+          "NEG-FSM": 0,
+          "NEG-TOWER": 0,
+          "NEG-REPAIR": 2
+        },
+        "tower_accepted": 0
+      }
+    },
+    "random_baselines": {
+      "fair_coin_n": 200,
+      "fair_coin_false_accept": 0,
+      "fair_coin_rate": 0.0,
+      "fair_coin_wilson_95": [
+        0.0,
+        0.018846005918320894
+      ],
+      "majority_class_ba": 0.5,
+      "analytic_uniform_chance": 0.5
+    },
+    "bands": {
+      "B1_positives": {
+        "passed": true,
+        "conditions": {
+          "each_positive_family_ge_18_of_20": true,
+          "aggregate_positives_ge_57_of_60": true
+        },
+        "observed": {
+          "positives_accepted": 60,
+          "of": 60
+        }
+      },
+      "B2_sterile_controls": {
+        "passed": true,
+        "conditions": {
+          "each_control_le_1_of_20": true,
+          "aggregate_controls_le_2_of_120": true
+        },
+        "observed": {
+          "controls_accepted": 0,
+          "of": 120
+        }
+      },
+      "B3_observer_relative_G2": {
+        "passed": false,
+        "conditions": {
+          "ideal_G2_pass_le_1_of_20_each_family": true,
+          "learner_G2_ge_18_of_20_each_positive": false,
+          "learner_G2_tower_ge_15_of_20": true,
+          "learner_G2_noise_fail_le_2_of_20": false,
+          "disagreement_ge_18_each_positive": false,
+          "disagreement_tower_ge_15": true,
+          "state_growth_ge_19_of_20_positives": true,
+          "no_state_shrink_any_main_record": true
+        }
+      },
+      "B4_non_scalar_insufficiency": {
+        "passed": true,
+        "conditions": {
+          "no_single_axis_full_separator": true,
+          "a5_G2_alone_accepts_tower": true
+        },
+        "single_axis_full_separators": []
+      },
+      "B5_blinding": {
+        "passed": true,
+        "conditions": {
+          "zero_forbidden_metadata": true,
+          "zero_schema_variation": true,
+          "metadata_classifier_ba_le_0.60": true,
+          "shuffled_token_positive_accept_le_0.10": true
+        },
+        "observed": {
+          "forbidden_violations": 0,
+          "forbidden_examples": [],
+          "schema_variation": 0,
+          "serialized_length_min": 562,
+          "serialized_length_max": 562,
+          "metadata_feature_variance": 0,
+          "metadata_classifier_ba": 0.5,
+          "metadata_classifier_note": "all wrapper features constant across records; classifier has no signal (BA 0.50)",
+          "shuffle_positive_n": 60,
+          "shuffle_positive_accept_count": 1,
+          "shuffle_positive_accept_rate": 0.016666666666666666
+        }
+      },
+      "B6_baselines": {
+        "passed": true,
+        "conditions": {
+          "balanced_accuracy_ge_0.95": true,
+          "wilson_lower_ge_0.85": true,
+          "permutation_p_lt_0.001": true,
+          "fair_coin_false_accept_le_0.05": true
+        },
+        "observed": {
+          "balanced_accuracy": 1.0,
+          "pooled_accuracy": 1.0,
+          "wilson_lower": 0.9791037501849418,
+          "wilson_upper": 1.0,
+          "permutation_p": 0.000999000999000999,
+          "fair_coin_false_accept_rate": 0.0,
+          "fair_coin_wilson_upper": 0.018846005918320894,
+          "majority_class_baseline_ba": 0.5
+        }
+      },
+      "B7_gadget_inflation": {
+        "passed": false,
+        "conditions": {
+          "sterile_gadget_only_le_2_of_40": true,
+          "inflated_positives_ge_18_of_20_each": true,
+          "inflated_controls_le_2_of_40_each_family_k": false,
+          "max_mean_axis_increase_le_0.05": false
+        },
+        "sterile_gadget_only_accepted": 0,
+        "inflated_positive_rates": {
+          "POS-ACCUM-XOR|k=1|alt": {
+            "n": 20,
+            "accepted": 20
+          },
+          "POS-ACCUM-XOR|k=1|noise": {
+            "n": 20,
+            "accepted": 20
+          },
+          "POS-ACCUM-XOR|k=2|alt": {
+            "n": 20,
+            "accepted": 20
+          },
+          "POS-ACCUM-XOR|k=2|noise": {
+            "n": 20,
+            "accepted": 20
+          },
+          "POS-ACCUM-XOR|k=4|alt": {
+            "n": 20,
+            "accepted": 20
+          },
+          "POS-ACCUM-XOR|k=4|noise": {
+            "n": 20,
+            "accepted": 20
+          },
+          "POS-ACCUM-ROT|k=1|alt": {
+            "n": 20,
+            "accepted": 20
+          },
+          "POS-ACCUM-ROT|k=1|noise": {
+            "n": 20,
+            "accepted": 20
+          },
+          "POS-ACCUM-ROT|k=2|alt": {
+            "n": 20,
+            "accepted": 20
+          },
+          "POS-ACCUM-ROT|k=2|noise": {
+            "n": 20,
+            "accepted": 20
+          },
+          "POS-ACCUM-ROT|k=4|alt": {
+            "n": 20,
+            "accepted": 20
+          },
+          "POS-ACCUM-ROT|k=4|noise": {
+            "n": 20,
+            "accepted": 20
+          },
+          "POS-ACCUM-CMP|k=1|alt": {
+            "n": 20,
+            "accepted": 20
+          },
+          "POS-ACCUM-CMP|k=1|noise": {
+            "n": 20,
+            "accepted": 20
+          },
+          "POS-ACCUM-CMP|k=2|alt": {
+            "n": 20,
+            "accepted": 20
+          },
+          "POS-ACCUM-CMP|k=2|noise": {
+            "n": 20,
+            "accepted": 20
+          },
+          "POS-ACCUM-CMP|k=4|alt": {
+            "n": 20,
+            "accepted": 20
+          },
+          "POS-ACCUM-CMP|k=4|noise": {
+            "n": 20,
+            "accepted": 20
+          }
+        },
+        "inflated_control_rates": {
+          "NEG-2CYC|k=1": {
+            "n": 40,
+            "accepted": 0
+          },
+          "NEG-2CYC|k=2": {
+            "n": 40,
+            "accepted": 0
+          },
+          "NEG-2CYC|k=4": {
+            "n": 40,
+            "accepted": 0
+          },
+          "NEG-DUP|k=1": {
+            "n": 40,
+            "accepted": 0
+          },
+          "NEG-DUP|k=2": {
+            "n": 40,
+            "accepted": 0
+          },
+          "NEG-DUP|k=4": {
+            "n": 40,
+            "accepted": 0
+          },
+          "NEG-NOISE|k=1": {
+            "n": 40,
+            "accepted": 0
+          },
+          "NEG-NOISE|k=2": {
+            "n": 40,
+            "accepted": 0
+          },
+          "NEG-NOISE|k=4": {
+            "n": 40,
+            "accepted": 1
+          },
+          "NEG-FSM|k=1": {
+            "n": 40,
+            "accepted": 3
+          },
+          "NEG-FSM|k=2": {
+            "n": 40,
+            "accepted": 3
+          },
+          "NEG-FSM|k=4": {
+            "n": 40,
+            "accepted": 3
+          },
+          "NEG-TOWER|k=1": {
+            "n": 40,
+            "accepted": 39
+          },
+          "NEG-TOWER|k=2": {
+            "n": 40,
+            "accepted": 39
+          },
+          "NEG-TOWER|k=4": {
+            "n": 40,
+            "accepted": 39
+          },
+          "NEG-REPAIR|k=1": {
+            "n": 40,
+            "accepted": 9
+          },
+          "NEG-REPAIR|k=2": {
+            "n": 40,
+            "accepted": 9
+          },
+          "NEG-REPAIR|k=4": {
+            "n": 40,
+            "accepted": 9
+          }
+        },
+        "axis_mean_deltas": {
+          "a1_new_late": {
+            "mean_delta": 0.125,
+            "max_record_delta": 0.125,
+            "min_record_delta": 0.125
+          },
+          "a2_incorporation": {
+            "mean_delta": -0.14861111111111108,
+            "max_record_delta": 0.0,
+            "min_record_delta": -0.16666666666666663
+          },
+          "a4_nonperiodic": {
+            "mean_delta": 0.0,
+            "max_record_delta": 0,
+            "min_record_delta": 0
+          },
+          "a5_G2": {
+            "mean_delta": -0.25,
+            "max_record_delta": 1,
+            "min_record_delta": -1
+          }
+        }
+      }
+    },
+    "misses": [
+      "B3_observer_relative_G2.learner_G2_ge_18_of_20_each_positive: FAILED; learner_G2={'POS-ACCUM-XOR': 13, 'POS-ACCUM-ROT': 13, 'POS-ACCUM-CMP': 17, 'NEG-2CYC': 0, 'NEG-DUP': 15, 'NEG-NOISE': 6, 'NEG-FSM': 0, 'NEG-TOWER': 20, 'NEG-REPAIR': 2}; ideal_G2={'POS-ACCUM-XOR': 0, 'POS-ACCUM-ROT': 0, 'POS-ACCUM-CMP': 0, 'NEG-2CYC': 0, 'NEG-DUP': 0, 'NEG-NOISE': 0, 'NEG-FSM': 0, 'NEG-TOWER': 0, 'NEG-REPAIR': 0}; disagreement={'POS-ACCUM-XOR': 13, 'POS-ACCUM-ROT': 13, 'POS-ACCUM-CMP': 17, 'NEG-2CYC': 0, 'NEG-DUP': 15, 'NEG-NOISE': 6, 'NEG-FSM': 0, 'NEG-TOWER': 20, 'NEG-REPAIR': 2}; state_growth=120/180",
+      "B3_observer_relative_G2.learner_G2_noise_fail_le_2_of_20: FAILED; learner_G2={'POS-ACCUM-XOR': 13, 'POS-ACCUM-ROT': 13, 'POS-ACCUM-CMP': 17, 'NEG-2CYC': 0, 'NEG-DUP': 15, 'NEG-NOISE': 6, 'NEG-FSM': 0, 'NEG-TOWER': 20, 'NEG-REPAIR': 2}; ideal_G2={'POS-ACCUM-XOR': 0, 'POS-ACCUM-ROT': 0, 'POS-ACCUM-CMP': 0, 'NEG-2CYC': 0, 'NEG-DUP': 0, 'NEG-NOISE': 0, 'NEG-FSM': 0, 'NEG-TOWER': 0, 'NEG-REPAIR': 0}; disagreement={'POS-ACCUM-XOR': 13, 'POS-ACCUM-ROT': 13, 'POS-ACCUM-CMP': 17, 'NEG-2CYC': 0, 'NEG-DUP': 15, 'NEG-NOISE': 6, 'NEG-FSM': 0, 'NEG-TOWER': 20, 'NEG-REPAIR': 2}; state_growth=120/180",
+      "B3_observer_relative_G2.disagreement_ge_18_each_positive: FAILED; learner_G2={'POS-ACCUM-XOR': 13, 'POS-ACCUM-ROT': 13, 'POS-ACCUM-CMP': 17, 'NEG-2CYC': 0, 'NEG-DUP': 15, 'NEG-NOISE': 6, 'NEG-FSM': 0, 'NEG-TOWER': 20, 'NEG-REPAIR': 2}; ideal_G2={'POS-ACCUM-XOR': 0, 'POS-ACCUM-ROT': 0, 'POS-ACCUM-CMP': 0, 'NEG-2CYC': 0, 'NEG-DUP': 0, 'NEG-NOISE': 0, 'NEG-FSM': 0, 'NEG-TOWER': 0, 'NEG-REPAIR': 0}; disagreement={'POS-ACCUM-XOR': 13, 'POS-ACCUM-ROT': 13, 'POS-ACCUM-CMP': 17, 'NEG-2CYC': 0, 'NEG-DUP': 15, 'NEG-NOISE': 6, 'NEG-FSM': 0, 'NEG-TOWER': 20, 'NEG-REPAIR': 2}; state_growth=120/180",
+      "B7_gadget_inflation.inflated_controls_le_2_of_40_each_family_k: FAILED; inflated_pos_rates={'POS-ACCUM-XOR|k=1|alt': 20, 'POS-ACCUM-XOR|k=1|noise': 20, 'POS-ACCUM-XOR|k=2|alt': 20, 'POS-ACCUM-XOR|k=2|noise': 20, 'POS-ACCUM-XOR|k=4|alt': 20, 'POS-ACCUM-XOR|k=4|noise': 20, 'POS-ACCUM-ROT|k=1|alt': 20, 'POS-ACCUM-ROT|k=1|noise': 20, 'POS-ACCUM-ROT|k=2|alt': 20, 'POS-ACCUM-ROT|k=2|noise': 20, 'POS-ACCUM-ROT|k=4|alt': 20, 'POS-ACCUM-ROT|k=4|noise': 20, 'POS-ACCUM-CMP|k=1|alt': 20, 'POS-ACCUM-CMP|k=1|noise': 20, 'POS-ACCUM-CMP|k=2|alt': 20, 'POS-ACCUM-CMP|k=2|noise': 20, 'POS-ACCUM-CMP|k=4|alt': 20, 'POS-ACCUM-CMP|k=4|noise': 20}; inflated_ctrl_rates={'NEG-2CYC|k=1': 0, 'NEG-2CYC|k=2': 0, 'NEG-2CYC|k=4': 0, 'NEG-DUP|k=1': 0, 'NEG-DUP|k=2': 0, 'NEG-DUP|k=4': 0, 'NEG-NOISE|k=1': 0, 'NEG-NOISE|k=2': 0, 'NEG-NOISE|k=4': 1, 'NEG-FSM|k=1': 3, 'NEG-FSM|k=2': 3, 'NEG-FSM|k=4': 3, 'NEG-TOWER|k=1': 39, 'NEG-TOWER|k=2': 39, 'NEG-TOWER|k=4': 39, 'NEG-REPAIR|k=1': 9, 'NEG-REPAIR|k=2': 9, 'NEG-REPAIR|k=4': 9}; axis_mean_deltas={'a1_new_late': 0.125, 'a2_incorporation': -0.1486, 'a4_nonperiodic': 0.0, 'a5_G2': -0.25}",
+      "B7_gadget_inflation.max_mean_axis_increase_le_0.05: FAILED; inflated_pos_rates={'POS-ACCUM-XOR|k=1|alt': 20, 'POS-ACCUM-XOR|k=1|noise': 20, 'POS-ACCUM-XOR|k=2|alt': 20, 'POS-ACCUM-XOR|k=2|noise': 20, 'POS-ACCUM-XOR|k=4|alt': 20, 'POS-ACCUM-XOR|k=4|noise': 20, 'POS-ACCUM-ROT|k=1|alt': 20, 'POS-ACCUM-ROT|k=1|noise': 20, 'POS-ACCUM-ROT|k=2|alt': 20, 'POS-ACCUM-ROT|k=2|noise': 20, 'POS-ACCUM-ROT|k=4|alt': 20, 'POS-ACCUM-ROT|k=4|noise': 20, 'POS-ACCUM-CMP|k=1|alt': 20, 'POS-ACCUM-CMP|k=1|noise': 20, 'POS-ACCUM-CMP|k=2|alt': 20, 'POS-ACCUM-CMP|k=2|noise': 20, 'POS-ACCUM-CMP|k=4|alt': 20, 'POS-ACCUM-CMP|k=4|noise': 20}; inflated_ctrl_rates={'NEG-2CYC|k=1': 0, 'NEG-2CYC|k=2': 0, 'NEG-2CYC|k=4': 0, 'NEG-DUP|k=1': 0, 'NEG-DUP|k=2': 0, 'NEG-DUP|k=4': 0, 'NEG-NOISE|k=1': 0, 'NEG-NOISE|k=2': 0, 'NEG-NOISE|k=4': 1, 'NEG-FSM|k=1': 3, 'NEG-FSM|k=2': 3, 'NEG-FSM|k=4': 3, 'NEG-TOWER|k=1': 39, 'NEG-TOWER|k=2': 39, 'NEG-TOWER|k=4': 39, 'NEG-REPAIR|k=1': 9, 'NEG-REPAIR|k=2': 9, 'NEG-REPAIR|k=4': 9}; axis_mean_deltas={'a1_new_late': 0.125, 'a2_incorporation': -0.1486, 'a4_nonperiodic': 0.0, 'a5_G2': -0.25}"
+    ],
+    "all_bands_passed": false
+  }
+}

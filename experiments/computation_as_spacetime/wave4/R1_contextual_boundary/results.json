@@ -1,0 +1,1215 @@
+{
+  "experiment": "R1_contextual_boundary",
+  "wave": 4,
+  "program": "computation_as_spacetime",
+  "evidence_note": "notes/computation_as_spacetime/wave4/R1_contextual_boundary.md",
+  "summary": {
+    "classical_global_section_counts": {
+      "definite_chain": 4,
+      "branching_conflict": 4,
+      "join_tree_acyclic_control": 24,
+      "parity_triangle": 0,
+      "mermin_square": 0
+    },
+    "contextual_empty_global_section_models": [
+      "parity_triangle",
+      "mermin_square"
+    ],
+    "pairwise_consistent_but_globally_empty": [
+      "parity_triangle",
+      "mermin_square"
+    ],
+    "minimal_obstruction_arities": {
+      "parity_triangle": 3,
+      "mermin_square": 6,
+      "join_tree_acyclic_control": null
+    },
+    "stochastic_parity_has_nonnegative_joint": false,
+    "ocb_p_succ": "sqrt(2)/4 + 1/2",
+    "ocb_violates_causal_inequality": true,
+    "pinched_p_succ": "sqrt(2)/8 + 1/2",
+    "pinched_is_causally_ordered": true,
+    "pinch_retraction_on_diagonal": true,
+    "pinch_non_injective": "W_OCB != Pi(W_OCB) but Pi(W_OCB)=Pi(Pi(W_OCB))",
+    "pinch_non_functorial": true
+  },
+  "classical_models": {
+    "definite_chain": {
+      "events": [
+        "a",
+        "b",
+        "c"
+      ],
+      "configurations": [
+        [],
+        [
+          "a"
+        ],
+        [
+          "a",
+          "b"
+        ],
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ],
+      "global_section_count": 4,
+      "maximal_configuration_count": 1,
+      "maximal_configurations": [
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ],
+      "unique_maximal": true,
+      "union_closed": true,
+      "intersection_closed": true,
+      "definite_causal_order": true,
+      "empty_global_section": false,
+      "all_events_cooccur": true,
+      "diagonal_embedding_image_size": 4
+    },
+    "branching_conflict": {
+      "events": [
+        "a",
+        "b",
+        "c"
+      ],
+      "configurations": [
+        [],
+        [
+          "a"
+        ],
+        [
+          "a",
+          "b"
+        ],
+        [
+          "a",
+          "c"
+        ]
+      ],
+      "global_section_count": 4,
+      "maximal_configuration_count": 2,
+      "maximal_configurations": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "a",
+          "c"
+        ]
+      ],
+      "unique_maximal": false,
+      "union_closed": false,
+      "intersection_closed": true,
+      "definite_causal_order": false,
+      "empty_global_section": false,
+      "all_events_cooccur": false,
+      "diagonal_embedding_image_size": 4
+    },
+    "join_tree_acyclic_control": {
+      "name": "join_tree_acyclic_control",
+      "variables": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "domains": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "n_contexts": 3,
+      "context_arities": [
+        3,
+        3,
+        3
+      ],
+      "local_section_counts": [
+        6,
+        12,
+        12
+      ],
+      "total_local_sections": 30,
+      "pairwise_projection_agreement": true,
+      "pair_checks": [
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "common": [
+            "B",
+            "C"
+          ],
+          "agree": true,
+          "projection_size": 6
+        },
+        {
+          "pair": [
+            0,
+            2
+          ],
+          "common": [
+            "C"
+          ],
+          "agree": true,
+          "projection_size": 3
+        },
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "common": [
+            "C",
+            "D"
+          ],
+          "agree": true,
+          "projection_size": 6
+        }
+      ],
+      "local_extension": [
+        {
+          "scope": [
+            "A",
+            "B",
+            "C"
+          ],
+          "n_local": 6,
+          "min_extensions": 4,
+          "max_extensions": 4,
+          "all_extend": true
+        },
+        {
+          "scope": [
+            "B",
+            "C",
+            "D"
+          ],
+          "n_local": 12,
+          "min_extensions": 2,
+          "max_extensions": 2,
+          "all_extend": true
+        },
+        {
+          "scope": [
+            "C",
+            "D",
+            "E"
+          ],
+          "n_local": 12,
+          "min_extensions": 2,
+          "max_extensions": 2,
+          "all_extend": true
+        }
+      ],
+      "every_local_section_extends": true,
+      "global_section_count": 24,
+      "global_sections": [
+        [
+          0,
+          1,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          2,
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          2,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          0,
+          2,
+          0
+        ],
+        [
+          1,
+          2,
+          0,
+          2,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          2,
+          0,
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          2,
+          1
+        ]
+      ],
+      "local_support_box_size": 243,
+      "local_support_box_loss": 219,
+      "minimal_unsatisfiable_context_subsets": [],
+      "minimal_obstruction_arity": null,
+      "alpha_acyclic": true,
+      "primal_cycle_rank": 3,
+      "closure_profile": {
+        "1": {
+          "closure_size": 243,
+          "projection_count": 15,
+          "loss": 219
+        },
+        "2": {
+          "closure_size": 24,
+          "projection_count": 75,
+          "loss": 0
+        },
+        "3": {
+          "closure_size": 24,
+          "projection_count": 144,
+          "loss": 0
+        },
+        "4": {
+          "closure_size": 24,
+          "projection_count": 102,
+          "loss": 0
+        },
+        "5": {
+          "closure_size": 24,
+          "projection_count": 24,
+          "loss": 0
+        }
+      },
+      "decomposable_level": 2,
+      "join_tree": {
+        "cliques": [
+          [
+            "A",
+            "B",
+            "C"
+          ],
+          [
+            "B",
+            "C",
+            "D"
+          ],
+          [
+            "C",
+            "D",
+            "E"
+          ]
+        ],
+        "separators": [
+          [
+            "B",
+            "C"
+          ],
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "running_intersection": {
+          "A": [
+            0
+          ],
+          "B": [
+            0,
+            1
+          ],
+          "C": [
+            0,
+            1,
+            2
+          ],
+          "D": [
+            1,
+            2
+          ],
+          "E": [
+            2
+          ]
+        }
+      }
+    },
+    "parity_triangle": {
+      "name": "parity_triangle",
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "n_contexts": 3,
+      "context_arities": [
+        2,
+        2,
+        2
+      ],
+      "local_section_counts": [
+        2,
+        2,
+        2
+      ],
+      "total_local_sections": 6,
+      "pairwise_projection_agreement": true,
+      "pair_checks": [
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "common": [
+            "y"
+          ],
+          "agree": true,
+          "projection_size": 2
+        },
+        {
+          "pair": [
+            0,
+            2
+          ],
+          "common": [
+            "x"
+          ],
+          "agree": true,
+          "projection_size": 2
+        },
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "common": [
+            "z"
+          ],
+          "agree": true,
+          "projection_size": 2
+        }
+      ],
+      "local_extension": [
+        {
+          "scope": [
+            "x",
+            "y"
+          ],
+          "n_local": 2,
+          "min_extensions": 0,
+          "max_extensions": 0,
+          "all_extend": false
+        },
+        {
+          "scope": [
+            "y",
+            "z"
+          ],
+          "n_local": 2,
+          "min_extensions": 0,
+          "max_extensions": 0,
+          "all_extend": false
+        },
+        {
+          "scope": [
+            "x",
+            "z"
+          ],
+          "n_local": 2,
+          "min_extensions": 0,
+          "max_extensions": 0,
+          "all_extend": false
+        }
+      ],
+      "every_local_section_extends": false,
+      "global_section_count": 0,
+      "global_sections": [],
+      "local_support_box_size": 8,
+      "local_support_box_loss": 8,
+      "minimal_unsatisfiable_context_subsets": [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "minimal_obstruction_arity": 3,
+      "alpha_acyclic": false,
+      "primal_cycle_rank": 1,
+      "gf2": {
+        "n_variables": 3,
+        "n_equations": 3,
+        "coefficient_rank": 2,
+        "augmented_rank": 3,
+        "consistent": false,
+        "solution_count": 0
+      },
+      "context_intersection_cycle_signs": [
+        1,
+        1,
+        -1
+      ],
+      "cycle_sign_product": -1
+    },
+    "mermin_square": {
+      "name": "mermin_square",
+      "variables": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "domains": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "n_contexts": 6,
+      "context_arities": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "local_section_counts": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "total_local_sections": 24,
+      "pairwise_projection_agreement": true,
+      "pair_checks": [
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "common": [],
+          "vacuous": true
+        },
+        {
+          "pair": [
+            0,
+            2
+          ],
+          "common": [],
+          "vacuous": true
+        },
+        {
+          "pair": [
+            0,
+            3
+          ],
+          "common": [
+            0
+          ],
+          "agree": true,
+          "projection_size": 2
+        },
+        {
+          "pair": [
+            0,
+            4
+          ],
+          "common": [
+            1
+          ],
+          "agree": true,
+          "projection_size": 2
+        },
+        {
+          "pair": [
+            0,
+            5
+          ],
+          "common": [
+            2
+          ],
+          "agree": true,
+          "projection_size": 2
+        },
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "common": [],
+          "vacuous": true
+        },
+        {
+          "pair": [
+            1,
+            3
+          ],
+          "common": [
+            3
+          ],
+          "agree": true,
+          "projection_size": 2
+        },
+        {
+          "pair": [
+            1,
+            4
+          ],
+          "common": [
+            4
+          ],
+          "agree": true,
+          "projection_size": 2
+        },
+        {
+          "pair": [
+            1,
+            5
+          ],
+          "common": [
+            5
+          ],
+          "agree": true,
+          "projection_size": 2
+        },
+        {
+          "pair": [
+            2,
+            3
+          ],
+          "common": [
+            6
+          ],
+          "agree": true,
+          "projection_size": 2
+        },
+        {
+          "pair": [
+            2,
+            4
+          ],
+          "common": [
+            7
+          ],
+          "agree": true,
+          "projection_size": 2
+        },
+        {
+          "pair": [
+            2,
+            5
+          ],
+          "common": [
+            8
+          ],
+          "agree": true,
+          "projection_size": 2
+        },
+        {
+          "pair": [
+            3,
+            4
+          ],
+          "common": [],
+          "vacuous": true
+        },
+        {
+          "pair": [
+            3,
+            5
+          ],
+          "common": [],
+          "vacuous": true
+        },
+        {
+          "pair": [
+            4,
+            5
+          ],
+          "common": [],
+          "vacuous": true
+        }
+      ],
+      "local_extension": [
+        {
+          "scope": [
+            0,
+            1,
+            2
+          ],
+          "n_local": 4,
+          "min_extensions": 0,
+          "max_extensions": 0,
+          "all_extend": false
+        },
+        {
+          "scope": [
+            3,
+            4,
+            5
+          ],
+          "n_local": 4,
+          "min_extensions": 0,
+          "max_extensions": 0,
+          "all_extend": false
+        },
+        {
+          "scope": [
+            6,
+            7,
+            8
+          ],
+          "n_local": 4,
+          "min_extensions": 0,
+          "max_extensions": 0,
+          "all_extend": false
+        },
+        {
+          "scope": [
+            0,
+            3,
+            6
+          ],
+          "n_local": 4,
+          "min_extensions": 0,
+          "max_extensions": 0,
+          "all_extend": false
+        },
+        {
+          "scope": [
+            1,
+            4,
+            7
+          ],
+          "n_local": 4,
+          "min_extensions": 0,
+          "max_extensions": 0,
+          "all_extend": false
+        },
+        {
+          "scope": [
+            2,
+            5,
+            8
+          ],
+          "n_local": 4,
+          "min_extensions": 0,
+          "max_extensions": 0,
+          "all_extend": false
+        }
+      ],
+      "every_local_section_extends": false,
+      "global_section_count": 0,
+      "global_sections": [],
+      "local_support_box_size": 512,
+      "local_support_box_loss": 512,
+      "minimal_unsatisfiable_context_subsets": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      "minimal_obstruction_arity": 6,
+      "alpha_acyclic": false,
+      "primal_cycle_rank": 10,
+      "gf2": {
+        "n_variables": 9,
+        "n_equations": 6,
+        "coefficient_rank": 5,
+        "augmented_rank": 6,
+        "consistent": false,
+        "solution_count": 0
+      },
+      "variable_context_occurrence": {
+        "0": 2,
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2,
+        "6": 2,
+        "7": 2,
+        "8": 2
+      },
+      "single_variable_marginals_full": true,
+      "contexts": [
+        {
+          "scope": [
+            0,
+            1,
+            2
+          ],
+          "target_product": 1
+        },
+        {
+          "scope": [
+            3,
+            4,
+            5
+          ],
+          "target_product": 1
+        },
+        {
+          "scope": [
+            6,
+            7,
+            8
+          ],
+          "target_product": 1
+        },
+        {
+          "scope": [
+            0,
+            3,
+            6
+          ],
+          "target_product": 1
+        },
+        {
+          "scope": [
+            1,
+            4,
+            7
+          ],
+          "target_product": 1
+        },
+        {
+          "scope": [
+            2,
+            5,
+            8
+          ],
+          "target_product": -1
+        }
+      ]
+    }
+  },
+  "parity_stochastic_diagonal_obstruction": {
+    "n_constraints": 13,
+    "coefficient_rank": 7,
+    "augmented_rank": 7,
+    "signed_system_consistent": true,
+    "linear_solution_free_dimension": 1,
+    "particular_and_direction": [
+      "1/2 - p7",
+      "p7",
+      "p7 - 1/2",
+      "1/2 - p7",
+      "p7",
+      "-p7",
+      "1/2 - p7",
+      "p7"
+    ],
+    "nonnegative_joint_exists": false,
+    "reason": "nonnegativity bounds on the one free parameter are incompatible",
+    "lower_bound_on_free_parameter": "1/2",
+    "upper_bound_on_free_parameter": "0",
+    "signed_realization_exists": true
+  },
+  "process_matrix": {
+    "ocb_process": {
+      "formula": "W = 1/4 [ I + (1/sqrt(2)) (Z^{A2} Z^{B1} + Z^{A1} X^{B1} Z^{B2}) ]",
+      "trace": {
+        "exact": "4",
+        "float": 4.0
+      },
+      "expected_trace_dA2_dB1": 4,
+      "psd_proof": {
+        "W_hermitian": true,
+        "T1_squared_identity": true,
+        "T2_squared_identity": true,
+        "T1_T2_anticommute": true,
+        "P_plus_projection": true,
+        "P_minus_projection": true,
+        "orthogonal_projections": true,
+        "sum_projections_identity": true,
+        "W_equals_half_P_plus": true,
+        "P_plus_trace": {
+          "exact": "8",
+          "float": 8.0
+        }
+      },
+      "pauli_expansion": {
+        "(0, 0, 0, 0)": "1/4",
+        "(0, 3, 3, 0)": "sqrt(2)/8",
+        "(3, 0, 1, 3)": "sqrt(2)/8"
+      },
+      "forbidden_pauli_terms_nonzero": [],
+      "allowed_term_labels_used": [
+        "A_preceq_B:A2B1",
+        "B_preceq_A:A1B1B2",
+        "identity"
+      ],
+      "non_diagonal_entry_count": 16,
+      "cptp_normalization_checks": {
+        "measure_and_prepare": {
+          "exact": "1",
+          "float": 1.0
+        },
+        "identity_channel": {
+          "exact": "1",
+          "float": 1.0
+        }
+      },
+      "game": {
+        "all_outcome_probabilities_normalized": true,
+        "P_x_eq_b_given_bprime0": {
+          "exact": "sqrt(2)/4 + 1/2",
+          "float": 0.8535533905932737
+        },
+        "P_y_eq_a_given_bprime1": {
+          "exact": "sqrt(2)/4 + 1/2",
+          "float": 0.8535533905932737
+        },
+        "p_succ": {
+          "exact": "sqrt(2)/4 + 1/2",
+          "float": 0.8535533905932737
+        },
+        "causal_bound": {
+          "exact": "3/4",
+          "float": 0.75
+        },
+        "violates_causal_inequality": true,
+        "violation_margin": {
+          "exact": "-1/4 + sqrt(2)/4",
+          "float": 0.10355339059327376
+        },
+        "n_outcomes_checked": 32
+      },
+      "causally_nonseparable_by_causal_inequality": true
+    },
+    "pinched_process": {
+      "formula": "Pi(W_OCB) = 1/4 [ I + (1/sqrt(2)) Z^{A2} Z^{B1} ]",
+      "trace": {
+        "exact": "4",
+        "float": 4.0
+      },
+      "equals_pinching_of_ocb": true,
+      "diagonal_in_computational_basis": true,
+      "non_diagonal_entry_count": 0,
+      "pinch_idempotent": true,
+      "pauli_expansion": {
+        "(0, 0, 0, 0)": "1/4",
+        "(0, 3, 3, 0)": "sqrt(2)/8"
+      },
+      "forbidden_pauli_terms_nonzero": [],
+      "allowed_term_labels_used": [
+        "A_preceq_B:A2B1",
+        "identity"
+      ],
+      "in_A_preceq_B_causal_order_cone": true,
+      "cptp_normalization_checks": {
+        "measure_and_prepare": {
+          "exact": "1",
+          "float": 1.0
+        },
+        "identity_channel": {
+          "exact": "1",
+          "float": 1.0
+        }
+      },
+      "game": {
+        "all_outcome_probabilities_normalized": true,
+        "P_x_eq_b_given_bprime0": {
+          "exact": "1/2",
+          "float": 0.5
+        },
+        "P_y_eq_a_given_bprime1": {
+          "exact": "sqrt(2)/4 + 1/2",
+          "float": 0.8535533905932737
+        },
+        "p_succ": {
+          "exact": "sqrt(2)/8 + 1/2",
+          "float": 0.6767766952966369
+        },
+        "causal_bound": {
+          "exact": "3/4",
+          "float": 0.75
+        },
+        "violates_causal_inequality": false,
+        "violation_margin": {
+          "exact": "-1/4 + sqrt(2)/8",
+          "float": -0.07322330470336312
+        },
+        "n_outcomes_checked": 32
+      },
+      "causally_separable": true
+    },
+    "diagonal_embedding_retraction": {
+      "Pi_after_E_on_probability_vector": true,
+      "Pi_after_E_on_deterministic_history": true,
+      "off_diagonal_coherence_lost": true,
+      "W_ocb_differs_from_pinching": true,
+      "non_injective_witness": "W_OCB != Pi(W_OCB) but Pi(W_OCB)=Pi(Pi(W_OCB))",
+      "non_functorial_witness": "H^2=I, rho=|0><0|: Pi(H H rho H H)=|0><0| but Pi(H Pi(H rho H) H)=I/2",
+      "non_functorial_under_channel_composition": true,
+      "full_composition_then_pinch_exact": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "pinching_between_composition_exact": [
+        [
+          "1/2",
+          "0"
+        ],
+        [
+          "0",
+          "1/2"
+        ]
+      ]
+    }
+  },
+  "diagonal_image_of_classical_models": {
+    "definite_chain": {
+      "global_section_count": 4,
+      "diagonal_image_size": 4,
+      "empty_image": false
+    },
+    "branching_conflict": {
+      "global_section_count": 4,
+      "diagonal_image_size": 4,
+      "empty_image": false
+    },
+    "join_tree_acyclic_control": {
+      "global_section_count": 24,
+      "diagonal_image_size": 24,
+      "empty_image": false
+    },
+    "parity_triangle": {
+      "global_section_count": 0,
+      "diagonal_image_size": 0,
+      "empty_image": true
+    },
+    "mermin_square": {
+      "global_section_count": 0,
+      "diagonal_image_size": 0,
+      "empty_image": true
+    }
+  },
+  "interpretation_boundaries": [
+    "Classical definite fabrics / acyclic join control have nonempty global sections; parity and Mermin have compatible local sections but zero global Boolean sections.",
+    "Pinching recovers a valid diagonal classical process from the OCB operator, but the diagonal shadow is causally ordered (A<=B) and no longer violates the causal inequality.",
+    "The diagonal embedding E is defined on nonempty global sections; contextual models lie outside its image. A stochastic diagonal realization of parity's local marginals also does not exist.",
+    "Axis A (empty Boolean global section) and Axis B (no definite-order decomposition of a global operator) are distinct; Pi forgets Axis B while preserving a causally ordered diagonal process."
+  ]
+}

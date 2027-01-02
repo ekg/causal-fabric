@@ -809,3 +809,31 @@ shared definitions and finite witnesses, not by mechanical proof extraction.**
   theorems pass the `#print axioms` probe. The finite witnesses in `Config`,
   `Compatibility`, `Observers`, `Generativity`, and `TimePresentation` are
   genuine in-Lean nonvacuity checks.
+
+## Wave-4 Lean integration note (2027-01-02T01:31:47Z)
+
+`FactorizationInvariants.lean` was compile-repaired and is now imported by
+`Integration.lean` together with the other Wave-4 modules
+(`ConflictStructures`, `DynamicObstruction`, `GenerativityBounds`,
+`QuantumObserverBoundary`, `RepairBounds`, `SustainedGeometry`) and all
+earlier modules. **No theorem scope was simplified or removed:** all original
+theorem statements in `FactorizationInvariants.lean` are retained. The repair
+changed the `cardSet` helper definition to `Fintype.card` on the subtype and
+added internal helper lemmas (`par_not`, `boxCoverNumber_spec`,
+`boxCoverNumber_le_of_cover`); it did not weaken or restate any public
+theorem.
+
+The verified finite core includes the parity interface invariant
+(`gluingOrder_evenRel`, `boxCoverNumber_evenRel`, `interfaceOrd_eq`,
+`interfaceBeta_eq`), the four-site collapse (`absolute_invariant_collapses`),
+an explicit in-Lean nonvacuity witness (`interface_2_2_nonvacuous`), the
+charted lossless-join support-overlap characterization
+(`lossless_iff_support_overlap`), and the E5 corner/marginal-blindness witness
+(`corner_marginals_blind`,
+`no_marginals_only_invariant_detects_losslessness`,
+`corner_support_witness`). Limits: this is the finite parity/lossless-join
+core only; no asymptotic or infinite minimal-resource lossless-premium family
+is formalized, and no mechanical extraction from the external T7/T9 lab
+artifacts is claimed. The Wave-4 verifier snapshot in `README.md` records
+`checked=1425` constants, `theorems=819`, `#print axioms` 625/625, and zero
+violations under standard axioms `{propext, Classical.choice, Quot.sound}`.

@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R9 — Causal Fabric Lab Explorer (Wave 4)</title>
+<style>
+:root{--ink:#17202a;--muted:#52606d;--paper:#f7f9fb;--card:#ffffff;--line:#cbd5e1;--accent:#0b5cad;--accent-soft:#e6f0fb;--warn:#8a4b00;--warn-bg:#fff6e5;--ok:#0b6b3a;--ok-bg:#e9f7ef;--bad:#9b1c1c;--bad-bg:#fdecec;--mono:"DejaVu Sans Mono",Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header,main,footer{max-width:1180px;margin:0 auto;padding:16px 20px}
+header h1{margin:.2em 0 .1em;font-size:1.65rem;line-height:1.25}
+header p{margin:.25em 0;color:var(--muted)}
+a.skip{position:absolute;left:-999px;top:0;background:#fff;padding:8px 12px;z-index:10}
+a.skip:focus{left:10px;top:10px}
+nav[role=tablist]{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px;border-bottom:2px solid var(--line);padding-bottom:8px}
+button{font:inherit;cursor:pointer;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 12px}
+button:hover{background:var(--accent-soft)}
+button:focus-visible,[tabindex]:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button[role=tab]{border-radius:999px;font-weight:600}
+button[role=tab][aria-selected=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+section[role=tabpanel]{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:12px}
+section[role=tabpanel][hidden]{display:none}
+h2{margin:.1em 0 .4em;font-size:1.35rem}
+h3{margin:1.1em 0 .3em;font-size:1.06rem}
+p.lead{color:var(--muted);margin:.2em 0 .8em}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:.92rem;margin:8px 0;padding:8px 10px;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+.swatch{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #334155;vertical-align:-2px;margin-right:5px}
+.swatch.one{background:#17202a}.swatch.zero{background:#fff}.swatch.defect{border-color:#b45309;box-shadow:0 0 0 2px #fde68a}
+.swatch.line{width:18px;height:0;border:0;border-top:2px solid #94a3b8;border-radius:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.card h4{margin:.1em 0 .3em;font-size:.98rem}
+.stat{font-size:1.28rem;font-weight:700;font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}.small{font-size:.88rem}.mono{font-family:var(--mono)}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.78rem;font-weight:700;border:1px solid var(--line);background:var(--paper)}
+.badge.ok{background:var(--ok-bg);color:var(--ok);border-color:#9bd5b4}
+.badge.bad{background:var(--bad-bg);color:var(--bad);border-color:#e8a7a7}
+.badge.warn{background:var(--warn-bg);color:var(--warn);border-color:#f0c98a}
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);padding:8px 12px;border-radius:6px;margin:10px 0}
+.callout.warn{border-color:#b45309;background:var(--warn-bg)}
+.callout.bad{border-color:#9b1c1c;background:var(--bad-bg)}
+.table-wrap{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+caption{text-align:left;font-weight:700;padding:4px 0;color:var(--muted)}
+th,td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+th{background:var(--paper);position:sticky;top:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.sel{background:var(--accent-soft)}
+svg{max-width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:8px}
+svg text{font-family:system-ui,sans-serif}
+svg .node:focus{outline:none}
+svg .node:focus-visible circle,svg .node:focus-visible rect{stroke:#0b5cad;stroke-width:4}
+.status{min-height:1.5em;background:var(--paper);border:1px dashed var(--line);border-radius:8px;padding:6px 10px;margin:8px 0;font-size:.92rem}
+.noscript{background:var(--warn-bg);border:1px solid #f0c98a;padding:10px 14px;border-radius:8px}
+footer{color:var(--muted);font-size:.86rem;padding-bottom:40px}
+summary{cursor:pointer;font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to explorer panels</a>
+<header>
+  <h1>R9 — Unified Causal-Fabric Lab Explorer</h1>
+  <p>Exact finite explorations across Waves 2–4 of the Computation as Spacetime program. Every number is embedded from committed stdlib results or recomputed independently below. Presentation coordinates, row grids, colors and drawings are not claims about intrinsic structure.</p>
+  <p class="small">No network, CDN, external script, font or image. Companion note: <span class="mono">notes/computation_as_spacetime/wave4/R9_lab_explorer.md</span>.</p>
+  <nav role="tablist" aria-label="Explorations">
+    <button role="tab" id="tab-ca" aria-controls="panel-ca" aria-selected="true" data-tab="ca">1 · CA spacetime</button>
+    <button role="tab" id="tab-fol" aria-controls="panel-fol" aria-selected="false" tabindex="-1" data-tab="fol">2 · Foliations</button>
+    <button role="tab" id="tab-gen" aria-controls="panel-gen" aria-selected="false" tabindex="-1" data-tab="gen">3 · Generativity &amp; controls</button>
+    <button role="tab" id="tab-con" aria-controls="panel-con" aria-selected="false" tabindex="-1" data-tab="con">4 · Conflict / contextuality</button>
+    <button role="tab" id="tab-obs" aria-controls="panel-obs" aria-selected="false" tabindex="-1" data-tab="obs">5 · Covering twins / observer</button>
+    <button role="tab" id="tab-note" aria-controls="panel-note" aria-selected="false" tabindex="-1" data-tab="note">6 · Evidence ledger</button>
+  </nav>
+</header>
+
+<main id="main">
+<section id="panel-ca" role="tabpanel" aria-labelledby="tab-ca" tabindex="0">
+  <h2>1 · Complete CA spacetime (Rule 80 glider) and Wave-2 CA families</h2>
+  <p class="lead">Wave-2 L7 fixture: open-boundary ECA Rule 80, width 13, 9 rows, seed cells x=2,3 at t=0. The causal order is the transitive closure of covers (x,t)→(x+dx,t+1), |dx|≤1; the defect rule uses only the event order and modal event label. Wave-2 L1 supplies the cross-family table (five anonymized finite fabrics).</p>
+  <div class="legend" aria-label="Legend for Rule 80 spacetime">
+    <span><span class="swatch zero"></span>label 0 (background, 99 events)</span>
+    <span><span class="swatch one"></span>label 1 (18 events)</span>
+    <span><span class="swatch defect"></span>defect support D (18 events, modal-label relative)</span>
+    <span><span class="swatch line"></span>causal cover (296 total)</span>
+  </div>
+  <div class="controls">
+    <button id="ca-covers" aria-pressed="true">Show causal covers</button>
+    <button id="ca-defect" aria-pressed="true">Highlight defect D</button>
+    <button id="ca-f1" aria-pressed="true">Slice color: F1 (t)</button>
+    <button id="ca-f2" aria-pressed="false">Slice color: F2 (2t+x)</button>
+  </div>
+  <div class="grid2">
+    <div>
+      <div id="ca-svg" role="img" aria-label="Rule 80 spacetime with 117 events; each event is a focusable circle labeled by x, t, label and slice."></div>
+      <div class="status" id="ca-status" aria-live="polite">Focus or activate an event to read its exact coordinates, label, slice and defect membership.</div>
+    </div>
+    <div>
+      <div class="grid3" id="ca-facts"></div>
+      <h3>Exact Rule-80 invariants</h3>
+      <div class="table-wrap"><table id="ca-invariants"><caption>Computed independently by the generator and asserted</caption></table></div>
+      <p class="small muted">Detected object is background-relative by construction: the modal label defines the vacuum. No background-free identity or physical geometry is claimed.</p>
+    </div>
+  </div>
+  <h3>Wave-2 L1: five anonymized CA fabrics</h3>
+  <div class="table-wrap"><table id="ca-families"><caption>Exact finite reconstruction outputs from wave2/L1_ca_spacetime/results.json</caption></table></div>
+  <div class="callout"><strong>Non-identifiability witnesses (L1):</strong> Rule 90 and Rule 110 have identical causal-template edge sets (<span id="ca-eq-edges"></span> covers each) and the same causal-only 1-WL hash, yet different state-colored hashes. A radius-4 1D template and 2D Life both have local in-degree 9, yet shell-growth dimension estimates differ (<span id="ca-deg9"></span>). Bounded diamonds of depth 6 are identical for Rule-90 tori of widths 101 vs 61.</div>
+  <div class="callout warn"><strong>Calibration:</strong> dimension estimates are finite-<em>H</em> shell-growth exponents; local in-degree is not dimension; symmetry/complement gauge can make rules non-identifiable. This figure is an exact finite fixture, not a theorem.</div>
+</section>
+
+<section id="panel-fol" role="tabpanel" aria-labelledby="tab-fol" tabindex="0" hidden>
+  <h2>2 · Foliations: one causal order, many presentations</h2>
+  <p class="lead">Wave-2 L2 exact finite posets plus the Rule-80 fabric under two linked antichain foliations. A foliation is a presentation of a causal order, not supplied time. Choices below switch the layering shown for the exact diamond and N-poset witnesses.</p>
+  <div class="grid2">
+    <div>
+      <h3>Diamond retiming: same order, different clocks</h3>
+      <div class="controls" id="fol-diamond-buttons">
+        <button data-diamond="sync" aria-pressed="true">Synchronous clock (3 slices)</button>
+        <button data-diamond="seq" aria-pressed="false">Sequential clock (4 slices)</button>
+      </div>
+      <div id="fol-diamond-svg" role="img" aria-label="Diamond poset a below b and c below d, colored by selected clock slices."></div>
+      <div class="status" id="fol-diamond-status" aria-live="polite"></div>
+      <div class="table-wrap"><table id="fol-diamond-table"><caption>Exact retiming data (L2)</caption></table></div>
+    </div>
+    <div>
+      <h3>N-poset: hidden extended link</h3>
+      <div class="controls" id="fol-n-buttons">
+        <button data-nposet="strict" aria-pressed="true">Strict layering [x]|[a,b]|[y]</button>
+        <button data-nposet="cover" aria-pressed="false">Cover-preserving [b,x]|[a,y]</button>
+      </div>
+      <div id="fol-n-svg" role="img" aria-label="N poset with x below a and y, b below y; colors show selected layering."></div>
+      <div class="status" id="fol-n-status" aria-live="polite"></div>
+      <p class="small">In the strict layering, <span class="mono">[a,b]</span> is a maximal antichain but not a cutset: the cover <span class="mono">x→y</span> jumps levels 0→2 and bypasses it. The only cover-preserving foliation is <span class="mono">[b,x]|[a,y]</span>.</p>
+    </div>
+  </div>
+  <h3>L2 example comparison</h3>
+  <div class="table-wrap"><table id="fol-examples"><caption>Exact finite poset invariants and foliation counts from wave2/L2_foliations/results.json</caption></table></div>
+  <h3>Spurious synchronous object (two chains)</h3>
+  <p class="small">Two causally unrelated chains <span class="mono">a0&lt;a1</span>, <span class="mono">b0&lt;b1</span>: the cover-preserving synchronous foliation <span class="mono">[a0,b0]|[a1,b1]</span> presents a paired object that vanishes in the sequential foliation <span class="mono">[a0]|[a1]|[b0]|[b1]</span>. Cross causal relations: none.</p>
+  <div class="callout"><strong>Linear-extension check:</strong> in all L2 examples the intersection of all linear extensions recovers exactly the causal order. In the Rule-80 fabric both F1 (9×13) and F2 (27 slices, sizes 2–7) are order-preserving, antichain-fibered, adjacent-linked and refine to linear extensions, though the partitions differ.</div>
+</section>
+
+<section id="panel-gen" role="tabpanel" aria-labelledby="tab-gen" tabindex="0" hidden>
+  <h2>3 · Generativity obstruction and finite controls (Wave-3 R1)</h2>
+  <p class="lead">Executed finite falsification suite: 480 fabrics (12 families × 40 held-out seeds), horizons H ∈ {4,6,8,10,12}. Composite certificate C = (slope≥0.9) ∧ (N_types(H)≥H) ∧ (I_inc≥0.9) ∧ (C_ess=1.0). All positive/negative/boundary results and honest misses below are preserved exactly.</p>
+  <div class="grid3" id="gen-verdicts"></div>
+  <div class="callout bad"><strong>Pre-registered blinding failure preserved:</strong> metadata-only nearest-centroid classifier balanced accuracy = <span id="gen-ba"></span> (threshold ≤0.60) on features <span class="mono" id="gen-ba-features"></span>. Module separation held, but record metadata leaks class; treat observer blindness as failed.</div>
+  <div class="controls" id="gen-filters" aria-label="Filter families by role">
+    <button data-role="all" aria-pressed="true">All 12</button>
+    <button data-role="positive" aria-pressed="false">Positive (3)</button>
+    <button data-role="sterile" aria-pressed="false">Sterile controls (8)</button>
+    <button data-role="boundary" aria-pressed="false">Boundary tower (1)</button>
+  </div>
+  <div class="table-wrap"><table id="gen-families"><caption>Per-family exact counts (n=40 each)</caption></table></div>
+  <div class="callout warn"><strong>Boundary NEG-TOWER:</strong> accepted <span id="gen-tower"></span>/40 by the composite certificate, exactly as pre-registered; finite horizons cannot separate a preprogrammed tower from open-ended generativity.</div>
+  <h3>Scalar refutation table (H-GEN-D)</h3>
+  <div class="table-wrap"><table id="gen-scalars"><caption>Scalars S1–S12: balanced accuracy, one-sided separation, max |ΔS| under disjoint-union gadget inflation, and survival</caption></table></div>
+  <div class="controls" id="gen-scalar-buttons" aria-label="Select scalar detail"></div>
+  <div class="status" id="gen-scalar-status" aria-live="polite"></div>
+  <p class="small">S8 is the only scalar surviving controls and gadget inflation (max |ΔS| = 0.0): total gate-table size along the deepest chain. It is a chain-complexity scalar, not a generativity certificate, and it accepts NEG-TOWER. Verdicts: H-GEN-D <span id="gen-hd"></span>; H-GEN-F <span id="gen-hf"></span>; H-GEN-O <span id="gen-ho"></span>.</p>
+  <h3>Honest misses and recorded limits</h3>
+  <ul id="gen-misses" class="small"></ul>
+</section>
+
+<section id="panel-con" role="tabpanel" aria-labelledby="tab-con" tabindex="0" hidden>
+  <h2>4 · Conflict / contextuality: local consistency without a global section</h2>
+  <p class="lead">Wave-2 L4 exact finite compatibility obstructions. The parity triangle is a frustrated 3-cycle: each of the 3 constraints holds on 4/8 assignments, each pair on 2/8, all three on 0/8. K4 proper 3-coloring is 4-critical: strong 3-consistent, no global section. Finite XOR/coloring relations only; no quantum-measurement or physical claim is made.</p>
+  <div class="grid2">
+    <div>
+      <h3>Parity triangle explorer</h3>
+      <div id="con-tri-svg" role="img" aria-label="Triangle with constraints x XOR y = 0, y XOR z = 0, x XOR z = 1."></div>
+      <div class="controls" aria-label="Set assignment bits">
+        <button id="con-x" aria-pressed="false">x = 0</button>
+        <button id="con-y" aria-pressed="false">y = 0</button>
+        <button id="con-z" aria-pressed="false">z = 0</button>
+        <button id="con-cycle">Cycle next assignment</button>
+      </div>
+      <div class="status" id="con-status" aria-live="polite"></div>
+      <div class="grid3" id="con-tri-counts"></div>
+    </div>
+    <div>
+      <h3>K4 proper 3-coloring</h3>
+      <div id="con-k4-svg" role="img" aria-label="Complete graph on four vertices with four selectable colors."></div>
+      <div class="controls" id="con-k4-controls" aria-label="Choose color for each K4 vertex"></div>
+      <div class="status" id="con-k4-status" aria-live="polite"></div>
+      <div class="table-wrap"><table id="con-k4-table"><caption>Exact K4 counts</caption></table></div>
+    </div>
+  </div>
+  <h3>All 8 triangle assignments (exact enumeration)</h3>
+  <div class="table-wrap"><table id="con-assignments"><caption>0 = satisfied, 1 = satisfied; first=True only for global section</caption></table></div>
+  <h3>Positive controls and exact rank obstructions</h3>
+  <div class="grid3" id="con-controls"></div>
+  <div class="callout"><strong>Why this is a conflict/contextuality structure:</strong> every proper factor has local sections and every pair agrees on overlaps, yet no global section exists. In the triangle, XORing the three equations gives 0 = 1 (cycle sign product −1, GF(2) coefficient rank 2 < augmented rank 3). K4 requires 4 colors; deleting any one edge admits exactly 6 proper 3-colorings.</div>
+</section>
+
+<section id="panel-obs" role="tabpanel" aria-labelledby="tab-obs" tabindex="0" hidden>
+  <h2>5 · Covering twins and embedded observers</h2>
+  <p class="lead">Wave-2 L6 C3/C6 observer views and Wave-3 R6 covering/fibration twins. Passive rooted views cannot separate C3 from C6 at any tested depth; an active marked-token return probe gives 3 vs 6. The conflict-fabric twins share every rooted past view while changing event and configuration counts.</p>
+  <div class="grid2">
+    <div>
+      <h3>C3 vs C6: passive observation and active intervention</h3>
+      <div id="obs-c3c6-svg" role="img" aria-label="Triangle C3 and hexagon C6 graphs with a marked root."></div>
+      <div class="controls">
+        <label for="obs-depth" class="small"><strong>Passive view depth h = <span id="obs-depth-val">2</span></strong></label>
+        <input id="obs-depth" type="range" min="0" max="14" value="2" step="1">
+        <button id="obs-probe" aria-pressed="false">Run active return probe</button>
+      </div>
+      <div class="status" id="obs-status" aria-live="polite"></div>
+      <div class="table-wrap"><table id="obs-c3c6-table"><caption>Exact C3/C6 observer comparisons (L6)</caption></table></div>
+    </div>
+    <div>
+      <h3>Intervention cuts: fibre-symmetric vs single-lift</h3>
+      <div class="table-wrap"><table id="obs-cut-table"><caption>Post-cut rooted views after deleting incident edge {0,1} at root</caption></table></div>
+      <p class="small">Single-lift cut distinguishes at minimum depth <strong id="obs-cut-min"></strong>. A fibre-symmetric cut (delete all covering edges over base edge {0,1}) descends to the base and preserves indistinguishability at all depths 0–8. Active return times are <strong id="obs-return"></strong>. Passive view at depth 2: <span class="mono" id="obs-view2"></span>.</p>
+      <h3>R6 conflict-fabric covering twins</h3>
+      <div class="controls" id="obs-sheet-buttons" aria-label="Select cover sheet count">
+        <button data-sheet="1" aria-pressed="false">Base diamond (1 sheet)</button>
+        <button data-sheet="2" aria-pressed="true">2-sheet cover</button>
+        <button data-sheet="3" aria-pressed="false">3-sheet cover</button>
+      </div>
+      <div id="obs-twins-svg" role="img" aria-label="Schematic of covering sheets over the base diamond."></div>
+      <div class="status" id="obs-twins-status" aria-live="polite"></div>
+      <div class="table-wrap"><table id="obs-twins-table"><caption>Exact cover-twin invariants (R6)</caption></table></div>
+      <p class="small">Base rooted past-view codes: <span class="mono" id="obs-past-codes"></span>. Both covers have the same rooted past view at every event and no single history containing all events. Caveat: stored conflict relation is oriented, so <span class="mono">conflict_hereditary=false</span> is preserved.</p>
+    </div>
+  </div>
+</section>
+
+<section id="panel-note" role="tabpanel" aria-labelledby="tab-note" tabindex="0" hidden>
+  <h2>6 · Evidence ledger and source integrity</h2>
+  <p class="lead">Every displayed value is tagged by evidence status. Finite exact computations are separated from symbolic claims, presentation choices, and things not claimed.</p>
+  <div class="table-wrap"><table id="note-ledger"><caption>Claim / status / exact detail</caption></table></div>
+  <h3>Embedded source files (SHA-256 computed at generation)</h3>
+  <div class="table-wrap"><table id="note-sources"><caption>Source JSON hashes; regeneration is deterministic</caption></table></div>
+  <div class="callout"><strong>Self-containment:</strong> single HTML file with inline CSS, JS and SVG. No external CDN, script, stylesheet, font, image or network access. Running the stdlib generator regenerates <span class="mono">index.html</span> from the committed source JSON and independent Rule-80/parity recomputations.</div>
+  <details><summary>Text summary for screen readers and no-JavaScript fallback</summary>
+    <p class="small">Rule-80 fabric: 117 events, 296 covers, 99 label-0 and 18 label-1 events, one defect component of 18 events with width 2 and height 9; F1 has 9 slices of 13, F2 has 27 slices of sizes 2–7. Generativity suite: 480 fabrics; positive 40/40 accepted, all 8 sterile controls 0/40, tower boundary 40/40; S8 survives gadget inflation but H-GEN-O is a finite-window artifact and metadata blinding failed at BA 0.9938. Parity triangle: 0/8 global sections while every pair is consistent; K4 has 0 proper 3-colorings but 6 after any edge deletion; positive controls: square 2/16 and join tree 24 sections. C3/C6: passive views equal at tested depths 0–14, active return probe 3 vs 6, single-lift cut distinguishes at depth 3; 2-/3-sheet conflict covers share past views with 8/12 events and 11/16 configurations.</p>
+  </details>
+</section>
+
+<noscript><div class="noscript"><strong>JavaScript is disabled.</strong> The static text summary is in the Evidence ledger panel. Exact key values: Rule 80 has 117 events, 296 covers, 99 label-0 and 18 label-1, defect D=18 with width 2 and height 9; F1=9×13, F2=27 slices (2–7). R1 has 480 fabrics, positives 40/40, sterile controls 0/40, tower boundary 40/40, metadata blinding BA=0.9938. Parity triangle 0/8 global vs each pair 2/8; K4 0 proper 3-colorings. C3/C6 active return 3 vs 6; 2-/3-sheet twins have 8/12 events and 11/16 configurations.</div></noscript>
+</main>
+
+<footer>
+  <p>R9 explorer · stdlib-only generator · exact finite laboratory data, no physical or novelty claim · sources hashed in the Evidence ledger panel.</p>
+</footer>
+
+<script id="lab-data" type="application/json">__LAB_DATA__</script>
+<script id="lab-core">
+(function (global) {
+  "use strict";
+  var R9Core = {
+    parseData: function (text) { return JSON.parse(text); },
+    caEventList: function (rule80) {
+      var out = [];
+      for (var t = 0; t < rule80.rows.length; t++) {
+        for (var x = 0; x < rule80.rows[t].length; x++) {
+          out.push({ x: x, t: t, label: rule80.rows[t][x], id: x + "," + t });
+        }
+      }
+      return out;
+    },
+    triangleVerdict: function (bits, data) {
+      var tri = data.conflict.parity_triangle;
+      var sat = tri.edges.map(function (e) {
+        return ((bits[e[0]] ^ bits[e[1]]) === e[2]) ? 1 : 0;
+      });
+      return { sat: sat, all: sat.every(function (v) { return v === 1; }) };
+    },
+    k4Proper: function (colors) {
+      var edges = [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+      return edges.every(function (e) { return colors[e[0]] !== colors[e[1]]; });
+    },
+    triangleCounts: function (data) {
+      var counts = { total: 0, perEdge: [0, 0, 0], perPair: { "0+1": 0, "0+2": 0, "1+2": 0 }, global: 0 };
+      for (var n = 0; n < 8; n++) {
+        var bits = [n & 1, (n >> 1) & 1, (n >> 2) & 1];
+        var v = R9Core.triangleVerdict(bits, data);
+        counts.total++;
+        v.sat.forEach(function (s, i) { counts.perEdge[i] += s; });
+        counts.perPair["0+1"] += v.sat[0] * v.sat[1];
+        counts.perPair["0+2"] += v.sat[0] * v.sat[2];
+        counts.perPair["1+2"] += v.sat[1] * v.sat[2];
+        counts.global += v.all ? 1 : 0;
+      }
+      return counts;
+    },
+    patternAtDepth: function (h) {
+      if (h <= 0) return "()";
+      return "(" + R9Core.patternAtDepth(h - 1) + ")";
+    }
+  };
+  global.R9Core = R9Core;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script id="lab-app">
+(function () {
+  "use strict";
+  var data = JSON.parse(document.getElementById("lab-data").textContent);
+  var core = window.R9Core;
+  function el(tag, attrs, text) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === "class") n.className = attrs[k]; else n.setAttribute(k, attrs[k]);
+    });
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    return n;
+  }
+  function svgEl(tag, attrs, text) {
+    var n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { n.setAttribute(k, String(attrs[k])); });
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    return n;
+  }
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+  function table(node, headers, rows, opts) {
+    clear(node);
+    var thead = el("thead"), tr = el("tr");
+    headers.forEach(function (h) { tr.appendChild(el("th", { scope: "col", class: h.numeric ? "num" : "" }, h.label || h)); });
+    thead.appendChild(tr); node.appendChild(thead);
+    var tbody = el("tbody");
+    rows.forEach(function (row) {
+      var r = el("tr");
+      if (opts && opts.rowClass) r.className = opts.rowClass(row) || "";
+      row.forEach(function (cell, i) {
+        var c = el("td", { class: headers[i].numeric ? "num" : "" });
+        if (cell && typeof cell === "object" && cell.node) c.appendChild(cell.node); else c.textContent = String(cell);
+        r.appendChild(c);
+      });
+      tbody.appendChild(r);
+    });
+    node.appendChild(tbody);
+  }
+  function badge(text, kind) { return el("span", { class: "badge " + (kind || "") }, text); }
+  function statCard(label, value, sub) {
+    var c = el("div", { class: "card" });
+    c.appendChild(el("h4", null, label));
+    c.appendChild(el("div", { class: "stat" }, value));
+    if (sub) c.appendChild(el("div", { class: "small muted" }, sub));
+    return c;
+  }
+
+  // ---------------- Tabs ----------------
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function activate(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { activate(t); });
+    t.addEventListener("keydown", function (ev) {
+      var j = null;
+      if (ev.key === "ArrowRight") j = (i + 1) % tabs.length;
+      if (ev.key === "ArrowLeft") j = (i - 1 + tabs.length) % tabs.length;
+      if (ev.key === "Home") j = 0;
+      if (ev.key === "End") j = tabs.length - 1;
+      if (j !== null) { ev.preventDefault(); activate(tabs[j]); }
+    });
+  });
+
+  // ---------------- Scene 1: CA spacetime ----------------
+  var ca = data.ca.rule80;
+  var caState = { covers: true, defect: true, fol: "F1", selected: null };
+  var defectSet = {};
+  ca.defect_support.forEach(function (e) { defectSet[e[0] + "," + e[1]] = true; });
+  var sliceOf = { "F1": ca.foliations.F1.slice_index, "F2": ca.foliations.F2.slice_index };
+  var sliceCounts = { "F1": 9, "F2": 27 };
+  function sliceFill(idx, n) {
+    var hue = Math.round((idx * 300 / Math.max(1, n)) % 360);
+    return "hsl(" + hue + ",55%,84%)";
+  }
+  function renderCA() {
+    var host = document.getElementById("ca-svg"); clear(host);
+    var NS = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 520 430");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "Rule 80 spacetime, width 13, 9 time rows, 117 events");
+    var title = svgEl("title", null, "Rule 80 finite spacetime");
+    var desc = svgEl("desc", null, "Grid of 117 events; rows are presentation time t=0..8, columns x=0..12. Labels 0 are hollow, labels 1 are filled dark, defect support has amber ring.");
+    svg.appendChild(title); svg.appendChild(desc);
+    function X(x) { return 42 + x * 34; }
+    function Y(t) { return 34 + t * 43; }
+    if (caState.covers) {
+      ca.covers.forEach(function (c) {
+        svg.appendChild(svgEl("line", { x1: X(c[0]), y1: Y(c[1]), x2: X(c[2]), y2: Y(c[3]), stroke: "#94a3b8", "stroke-width": 1, opacity: 0.55 }));
+      });
+    }
+    if (caState.fol) {
+      var idxMap = sliceOf[caState.fol];
+      core.caEventList(ca).forEach(function (e) {
+        var s = idxMap[e.id];
+        svg.appendChild(svgEl("rect", { x: X(e.x) - 13, y: Y(e.t) - 13, width: 26, height: 26, rx: 5, fill: sliceFill(s, sliceCounts[caState.fol]), opacity: 0.55 }));
+      });
+    }
+    core.caEventList(ca).forEach(function (e) {
+      var g = svgEl("g", { class: "node", tabindex: "0", role: "button" });
+      var isDef = !!defectSet[e.id];
+      var s = sliceOf[caState.fol][e.id];
+      var aria = "event x=" + e.x + ", t=" + e.t + ", label=" + e.label + ", " + caState.fol + " slice=" + s + (isDef ? ", in defect support" : "");
+      g.setAttribute("aria-label", aria);
+      var c = svgEl("circle", {
+        cx: X(e.x), cy: Y(e.t), r: 9,
+        fill: e.label === 1 ? "#17202a" : "#ffffff",
+        stroke: isDef && caState.defect ? "#b45309" : "#334155",
+        "stroke-width": isDef && caState.defect ? 4 : 1.6
+      });
+      g.appendChild(svgEl("title", null, aria));
+      g.appendChild(c);
+      g.addEventListener("focus", function () { caStatus(e, s, isDef); });
+      g.addEventListener("mouseenter", function () { caStatus(e, s, isDef); });
+      g.addEventListener("click", function () { caStatus(e, s, isDef); });
+      g.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); caStatus(e, s, isDef); }
+      });
+      svg.appendChild(g);
+    });
+    [0, 4, 8].forEach(function (t) { svg.appendChild(svgEl("text", { x: 4, y: Y(t) + 4, "font-size": 12, fill: "#52606d" }, "t" + t)); });
+    host.appendChild(svg);
+  }
+  function caStatus(e, s, isDef) {
+    document.getElementById("ca-status").textContent =
+      "event (x=" + e.x + ", t=" + e.t + "): label " + e.label + "; F1 slice " + ca.foliations.F1.slice_index[e.id] +
+      "; F2 slice " + ca.foliations.F2.slice_index[e.id] + "; " + (isDef ? "in defect D" : "background") + "; causal order is light-cone closure.";
+  }
+  function buildCA() {
+    renderCA();
+    var facts = document.getElementById("ca-facts"); clear(facts);
+    facts.appendChild(statCard("Events / covers", ca.event_count + " / " + ca.cover_count, "complete finite box; every event retained"));
+    facts.appendChild(statCard("Defect D", ca.defect_count, "one comparability component; width " + ca.defect_width + ", height " + ca.defect_height));
+    facts.appendChild(statCard("Background label", ca.background_label, "counts 0:" + ca.label_counts["0"] + ", 1:" + ca.label_counts["1"]));
+    var invRows = [
+      ["Fabric", "E = {(x,t): 0≤x<" + ca.width + ", 0≤t<" + ca.steps + "}", "size " + ca.event_count + ", covers " + ca.cover_count],
+      ["Causal order", "(x,t) ≺ (x',t') iff t' > t and |x'−x| ≤ t'−t", "checked exhaustively"],
+      ["Rule", "ECA " + ca.rule + " (110,100→1; else 0), open boundary", "seed x ∈ {" + ca.seed.join(",") + "} at t=0"],
+      ["Defect object", "modal label; maximal comparability component of D", "|D|=" + ca.defect_count + ", width=" + ca.defect_width + ", height=" + ca.defect_height + ", components=" + ca.defect_components],
+      ["F1 foliation", "T_h(x,t) = t", ca.foliations.F1.slice_count + " slices × 13; linked=" + ca.foliations.F1.linked_foliation + "; linear=" + ca.foliations.F1.linear_extension],
+      ["F2 foliation", "S(x,t) = 2t+x, endpoint keys merged", ca.foliations.F2.slice_count + " slices, sizes " + Math.min.apply(null, ca.foliations.F2.fiber_sizes) + "–" + Math.max.apply(null, ca.foliations.F2.fiber_sizes) + "; linked=" + ca.foliations.F2.linked_foliation + "; linear=" + ca.foliations.F2.linear_extension]
+    ];
+    table(document.getElementById("ca-invariants"), ["Quantity", "Rule", "Exact value"], invRows);
+    var famHeaders = [{ label: "Family" }, { label: "Events", numeric: true }, { label: "Height", numeric: true }, { label: "Rank levels", numeric: true }, { label: "Dim. estimate", numeric: true }, { label: "Shell counts (h=1..)" }, { label: "Overlap cycle reconstructed" }, { label: "Local temporal arrow" }];
+    var famRows = data.ca.l1.families.map(function (f) {
+      return [f.name, f.n_events, f.height, f.rank_levels, f.dimension_estimate.toFixed(4), "[" + f.shell_counts.join(", ") + "]", String(f.overlap_cycle_reconstruction), f.temporal_arrow];
+    });
+    table(document.getElementById("ca-families"), famHeaders, famRows);
+    document.getElementById("ca-eq-edges").textContent = data.ca.l1.rule90_rule110.template_edges_each;
+    document.getElementById("ca-deg9").textContent = "Life " + data.ca.l1.local_degree_9.life_dim + " vs radius-4 1D " + data.ca.l1.local_degree_9.radius4_dim;
+    var b1 = document.getElementById("ca-covers"), b2 = document.getElementById("ca-defect"), b3 = document.getElementById("ca-f1"), b4 = document.getElementById("ca-f2");
+    b1.addEventListener("click", function () { caState.covers = !caState.covers; b1.setAttribute("aria-pressed", String(caState.covers)); renderCA(); });
+    b2.addEventListener("click", function () { caState.defect = !caState.defect; b2.setAttribute("aria-pressed", String(caState.defect)); renderCA(); });
+    b3.addEventListener("click", function () { caState.fol = "F1"; b3.setAttribute("aria-pressed", "true"); b4.setAttribute("aria-pressed", "false"); renderCA(); });
+    b4.addEventListener("click", function () { caState.fol = "F2"; b3.setAttribute("aria-pressed", "false"); b4.setAttribute("aria-pressed", "true"); renderCA(); });
+  }
+
+  // ---------------- Scene 2: Foliations ----------------
+  var folData = data.foliations;
+  var diamond = folData.examples.filter(function (e) { return e.name === "diamond"; })[0];
+  var nposet = folData.examples.filter(function (e) { return e.name === "n_poset"; })[0];
+  var diaState = { mode: "sync" }, nState = { mode: "strict" };
+  var diaPos = { a: [60, 30], b: [150, 100], c: [60, 170], d: [150, 240] };
+  var nPos = { x: [50, 190], b: [30, 110], a: [130, 100], y: [150, 30] };
+  function drawPoset(hostId, elements, covers, layers, pos, label) {
+    var host = document.getElementById(hostId); clear(host);
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 230 280");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", label);
+    var layerOf = {};
+    layers.forEach(function (slice, i) { slice.forEach(function (e) { layerOf[e] = i; }); });
+    covers.forEach(function (c) {
+      svg.appendChild(svgEl("line", { x1: pos[c[0]][0], y1: pos[c[0]][1], x2: pos[c[1]][0], y2: pos[c[1]][1], stroke: "#475569", "stroke-width": 2.5 }));
+    });
+    elements.forEach(function (e) {
+      var li = layerOf[e];
+      svg.appendChild(svgEl("circle", { cx: pos[e][0], cy: pos[e][1], r: 22, fill: sliceFill(li, layers.length), stroke: "#334155", "stroke-width": 2 }));
+      svg.appendChild(svgEl("text", { x: pos[e][0], y: pos[e][1] + 5, "text-anchor": "middle", "font-size": 15, "font-weight": 700 }, e));
+    });
+    svg.appendChild(svgEl("text", { x: 10, y: 270, "font-size": 12, fill: "#52606d" }, "slice colors: " + layers.length + " layer(s); labels are presentation"));
+    host.appendChild(svg);
+  }
+  function buildFol() {
+    function renderDiamond() {
+      var rt = folData.diamond_retiming;
+      var layers = diaState.mode === "sync" ? rt.foliation_sync : rt.foliation_seq;
+      drawPoset("fol-diamond-svg", diamond.elements, diamond.covers, layers, diaPos, "Diamond poset under " + diaState.mode + " clock");
+      document.getElementById("fol-diamond-status").textContent =
+        (diaState.mode === "sync" ? "Synchronous clock: slices " + JSON.stringify(layers) + "; 3 slices, 1 simultaneous pair {b,c}; both b and c share clock value 1." :
+          "Sequential clock: slices " + JSON.stringify(layers) + "; 4 slices, 0 simultaneous pairs; same causal order and same 2 linear extensions.");
+      table(document.getElementById("fol-diamond-table"), ["Invariant", "Sync clock", "Sequential clock", "Same?"], [
+        ["Slices", rt.num_slices_sync, rt.num_slices_seq, String(rt.num_slices_sync === rt.num_slices_seq)],
+        ["Simultaneous pairs", rt.simultaneous_pairs_sync, rt.simultaneous_pairs_seq, String(rt.simultaneous_pairs_sync === rt.simultaneous_pairs_seq)],
+        ["Linear extensions", rt.linear_extensions_count_unchanged, rt.linear_extensions_count_unchanged, "true"],
+        ["Same causal order", String(rt.same_causal_order), String(rt.same_causal_order), "true"],
+        ["Foliation equality", String(rt.sync_and_seq_induce_same_foliation), "", "false"],
+        ["Re-timed sync same foliation", String(rt.sync_and_reparameterised_induce_same_foliation), "", "true"]
+      ]);
+    }
+    function renderN() {
+      var h = folData.n_poset_hidden;
+      var layers = nState.mode === "strict" ? [["x"], ["a", "b"], ["y"]] : h.cover_preserving_foliations[0].layers;
+      drawPoset("fol-n-svg", nposet.elements, nposet.covers, layers, nPos, "N poset under " + nState.mode + " layering");
+      document.getElementById("fol-n-status").textContent = nState.mode === "strict"
+        ? "Strict layering " + JSON.stringify(layers) + ": {a,b} is a maximal antichain and strict slice, but cover x→y (and maximal chain [x,y]) bypasses it; not cover-preserving (level gap 2)."
+        : "Cover-preserving foliation " + JSON.stringify(layers) + ": every cover goes between consecutive layers; 2 slices, 2 simultaneous pairs {a,y} and {b,x}.";
+    }
+    document.querySelectorAll("#fol-diamond-buttons button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        diaState.mode = b.getAttribute("data-diamond");
+        document.querySelectorAll("#fol-diamond-buttons button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        renderDiamond();
+      });
+    });
+    document.querySelectorAll("#fol-n-buttons button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        nState.mode = b.getAttribute("data-nposet");
+        document.querySelectorAll("#fol-n-buttons button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        renderN();
+      });
+    });
+    renderDiamond(); renderN();
+    table(document.getElementById("fol-examples"),
+      [{ label: "Poset" }, { label: "Events", numeric: true }, { label: "Height", numeric: true }, { label: "Width", numeric: true }, { label: "Order ideals", numeric: true }, { label: "Linear extensions", numeric: true }, { label: "Strict foliations", numeric: true }, { label: "Cover-preserving foliations", numeric: true }, { label: "Maximal antichains not cutset" }],
+      folData.examples.map(function (e) {
+        return [e.name, e.height !== undefined ? e.elements.length : "", e.height, e.width, e.num_order_ideals, e.num_linear_extensions, e.strict_foliations, e.cover_preserving_foliations, JSON.stringify(e.maximal_antichains_not_cutset)];
+      }));
+  }
+
+  // ---------------- Scene 3: Generativity ----------------
+  var genState = { role: "all", scalar: "S8" };
+  function buildGen() {
+    var g = data.generativity, m = g.composite;
+    var vhost = document.getElementById("gen-verdicts"); clear(vhost);
+    vhost.appendChild(statCard("H-GEN-F (finite-resource obstruction)", g.verdicts["H-GEN-F"], "positives 40/40 each; sterile controls 0/40 accepted; h≤N_types+1 40/40"));
+    vhost.appendChild(statCard("H-GEN-D (no-scalar)", g.verdicts["H-GEN-D"], "refuted by scalar S8; survives controls and gadget inflation Δ=0.0"));
+    vhost.appendChild(statCard("H-GEN-O (observer)", g.verdicts["H-GEN-O"], "finite-window adaptation artifact; learnability pass 0/40 on saturated predictors"));
+    vhost.appendChild(statCard("Composite certificate", "BA " + m.ba, "TPR " + m.tpr + ", TNR " + m.tnr + ", Wilson lower " + m.ba_ci_low + "; tower " + m.boundary_tower_accepts + "/40"));
+    document.getElementById("gen-ba").textContent = g.blinding.balanced_accuracy;
+    document.getElementById("gen-ba-features").textContent = g.blinding.features.join(", ");
+    document.getElementById("gen-tower").textContent = m.boundary_tower_accepts;
+    document.getElementById("gen-hd").textContent = g.verdicts["H-GEN-D"];
+    document.getElementById("gen-hf").textContent = g.verdicts["H-GEN-F"];
+    document.getElementById("gen-ho").textContent = g.verdicts["H-GEN-O"];
+    var missList = document.getElementById("gen-misses"); clear(missList);
+    g.honest_misses.forEach(function (s) { missList.appendChild(el("li", null, s)); });
+    missList.appendChild(el("li", null, "H-GEN-O support counts: C8 bounded novelty 17/40, noise novelty 16/40, all bounded learnability/G2 pass 0/40; tower and C8 same verdict pair 40/40."));
+    function renderGenTable() {
+      var rows = g.families.filter(function (f) { return genState.role === "all" || f.role === genState.role; });
+      table(document.getElementById("gen-families"),
+        [{ label: "Family" }, { label: "Role" }, { label: "n", numeric: true }, { label: "Composite accepts", numeric: true }, { label: "Slope mean", numeric: true }, { label: "h12 mean", numeric: true }, { label: "I_inc mean", numeric: true }, { label: "C_ess mean", numeric: true }, { label: "Bounded novelty pass", numeric: true }, { label: "Bounded learnability pass", numeric: true }],
+        rows.map(function (f) { return [f.name, f.role, f.n, f.composite_accepts, f.slope_mean, f.h12_mean, f.I_inc_mean, f.C_ess_mean, f.bounded_novelty_pass, f.bounded_learnability_pass]; }));
+    }
+    document.querySelectorAll("#gen-filters button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        genState.role = b.getAttribute("data-role");
+        document.querySelectorAll("#gen-filters button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        renderGenTable();
+      });
+    });
+    renderGenTable();
+    table(document.getElementById("gen-scalars"),
+      [{ label: "Scalar" }, { label: "Direction", numeric: true }, { label: "BA dev", numeric: true }, { label: "BA confirm", numeric: true }, { label: "One-sided separator" }, { label: "Gadget max |ΔS|", numeric: true }, { label: "Survives controls + gadget" }],
+      g.scalars.map(function (s) {
+        return [s.id + (s.survives_controls_and_gadget ? "  ← refutation" : ""), s.direction, s.ba_dev, s.ba_confirm, String(s.one_sided_separator), s.gadget_max_abs_delta, String(s.survives_controls_and_gadget)];
+      }), { rowClass: function (row) { return String(row[6]) === "true" ? "sel" : ""; } });
+    var sb = document.getElementById("gen-scalar-buttons"); clear(sb);
+    g.scalars.forEach(function (s) {
+      var b = el("button", { "aria-pressed": String(s.id === genState.scalar) }, s.id);
+      b.addEventListener("click", function () {
+        genState.scalar = s.id;
+        document.querySelectorAll("#gen-scalar-buttons button").forEach(function (x) { x.setAttribute("aria-pressed", String(x.textContent === s.id)); });
+        showScalar();
+      });
+      sb.appendChild(b);
+    });
+    function showScalar() {
+      var s = g.scalars.filter(function (x) { return x.id === genState.scalar; })[0];
+      document.getElementById("gen-scalar-status").textContent =
+        s.id + ": direction " + s.direction + ", BA dev " + s.ba_dev + ", BA confirm " + s.ba_confirm +
+        ", one-sided separator " + s.one_sided_separator + ", max gadget |ΔS| " + s.gadget_max_abs_delta +
+        ", survives controls+gadget " + s.survives_controls_and_gadget +
+        (s.survives_controls_and_gadget ? ". Refutes H-GEN-D on this finite construction, but is a longest-chain proxy and accepts NEG-TOWER." :
+          ". Fails control separation or gadget inflation.");
+    }
+    showScalar();
+  }
+
+  // ---------------- Scene 4: Conflict / contextuality ----------------
+  var conState = { bits: [0, 0, 0], k4: [0, 1, 2, 0] };
+  function drawTriangle() {
+    var host = document.getElementById("con-tri-svg"); clear(host);
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 300 240"); svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "Parity triangle with vertices x, y, z and three XOR constraints");
+    var pos = { x: [150, 35], y: [50, 195], z: [250, 195] };
+    var edges = [["x", "y", "x⊕y=0"], ["y", "z", "y⊕z=0"], ["x", "z", "x⊕z=1"]];
+    edges.forEach(function (e) {
+      var a = pos[e[0]], b = pos[e[1]];
+      svg.appendChild(svgEl("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: "#475569", "stroke-width": 3 }));
+      svg.appendChild(svgEl("text", { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 - 8, "text-anchor": "middle", "font-size": 13, fill: "#17202a" }, e[2]));
+    });
+    ["x", "y", "z"].forEach(function (v, i) {
+      var p = pos[v], bit = conState.bits[i];
+      svg.appendChild(svgEl("circle", { cx: p[0], cy: p[1], r: 26, fill: bit ? "#17202a" : "#ffffff", stroke: "#0b5cad", "stroke-width": 3 }));
+      svg.appendChild(svgEl("text", { x: p[0], y: p[1] + 5, "text-anchor": "middle", "font-size": 15, "font-weight": 700, fill: bit ? "#ffffff" : "#17202a" }, v + "=" + bit));
+    });
+    svg.appendChild(svgEl("text", { x: 150, y: 230, "text-anchor": "middle", "font-size": 12, fill: "#52606d" }, "filled = 1, hollow = 0 (presentation)"));
+    host.appendChild(svg);
+  }
+  function trVerdict() { return core.triangleVerdict(conState.bits, data); }
+  function renderTri() {
+    var v = trVerdict(), tri = data.conflict.parity_triangle;
+    ["x", "y", "z"].forEach(function (name, i) {
+      var b = document.getElementById("con-" + name);
+      b.textContent = name + " = " + conState.bits[i];
+      b.setAttribute("aria-pressed", String(conState.bits[i] === 1));
+    });
+    drawTriangle();
+    var labels = ["x⊕y=0", "y⊕z=0", "x⊕z=1"];
+    document.getElementById("con-status").textContent =
+      "Assignment (x,y,z)=(" + conState.bits.join(",") + "): " + labels.map(function (l, i) { return l + " " + (v.sat[i] ? "satisfied" : "violated"); }).join("; ") +
+      ". Global section: " + (v.all ? "YES" : "no") + ".";
+    var counts = core.triangleCounts(data);
+    var host = document.getElementById("con-tri-counts"); clear(host);
+    host.appendChild(statCard("Global sections", tri.global_count + "/" + counts.total, "exhaustive over 8 assignments"));
+    host.appendChild(statCard("Per single constraint", counts.perEdge.join(", "), "each holds on 4/8"));
+    host.appendChild(statCard("Per pair", "0+1:" + counts.perPair["0+1"] + ", 0+2:" + counts.perPair["0+2"] + ", 1+2:" + counts.perPair["1+2"], "each pair holds on 2/8"));
+  }
+  function drawK4() {
+    var host = document.getElementById("con-k4-svg"); clear(host);
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 300 240"); svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "K4 complete graph with current color choices");
+    var pos = [[150, 35], [55, 190], [245, 190], [150, 115]];
+    var colors = ["#e8f1fb", "#fde68a", "#fbcfe8"];
+    var names = ["A", "B", "C"];
+    for (var i = 0; i < 4; i++) for (var j = i + 1; j < 4; j++) {
+      svg.appendChild(svgEl("line", { x1: pos[i][0], y1: pos[i][1], x2: pos[j][0], y2: pos[j][1], stroke: "#64748b", "stroke-width": 2 }));
+    }
+    pos.forEach(function (p, i) {
+      svg.appendChild(svgEl("circle", { cx: p[0], cy: p[1], r: 24, fill: colors[conState.k4[i]], stroke: "#334155", "stroke-width": 2.5 }));
+      svg.appendChild(svgEl("text", { x: p[0], y: p[1] + 5, "text-anchor": "middle", "font-size": 14, "font-weight": 700 }, "v" + i + ":" + names[conState.k4[i]]));
+    });
+    svg.appendChild(svgEl("text", { x: 150, y: 232, "text-anchor": "middle", "font-size": 12, fill: "#52606d" }, "3 colors A/B/C; proper iff all 6 edges differ"));
+    host.appendChild(svg);
+  }
+  function renderK4() {
+    drawK4();
+    var proper = core.k4Proper(conState.k4);
+    var violations = 0;
+    [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]].forEach(function (e) { if (conState.k4[e[0]] === conState.k4[e[1]]) violations++; });
+    document.getElementById("con-k4-status").textContent =
+      "Colors (" + conState.k4.join(",") + "): " + violations + " monochromatic edge(s); proper 3-coloring: " + (proper ? "YES" : "no") +
+      ". Exhaustive: 0 of 81 assignments are proper 3-colorings (chromatic number 4).";
+    var k4 = data.conflict.k4;
+    document.querySelectorAll("#con-k4-controls select").forEach(function (s, i) { s.value = String(conState.k4[i]); });
+    table(document.getElementById("con-k4-table"), ["Exact K4 quantity", "Value"], [
+      ["Total 3-color assignments", k4.total_assignments],
+      ["Proper 3-colorings", k4.proper_count],
+      ["Chromatic number / clique number", k4.chromatic_number + " / " + k4.clique_number],
+      ["Edges / triangles", k4.cut_counts.num_edges + " / " + k4.cut_counts.num_triangles],
+      ["Strong 2-consistent / 3-consistent / 4-consistent", "true / true / false"],
+      ["Proper 3-colorings after deleting any one edge", "6 (all 6 edges)"]
+    ]);
+  }
+  function buildConflict() {
+    ["x", "y", "z"].forEach(function (name, i) {
+      document.getElementById("con-" + name).addEventListener("click", function () {
+        conState.bits[i] = 1 - conState.bits[i]; renderTri();
+      });
+    });
+    document.getElementById("con-cycle").addEventListener("click", function () {
+      var n = conState.bits[0] + 2 * conState.bits[1] + 4 * conState.bits[2];
+      n = (n + 1) % 8;
+      conState.bits = [n & 1, (n >> 1) & 1, (n >> 2) & 1];
+      renderTri();
+    });
+    var kc = document.getElementById("con-k4-controls"); clear(kc);
+    for (var i = 0; i < 4; i++) {
+      (function (idx) {
+        var lab = el("label", { class: "small" }, "v" + idx + " ");
+        var sel = el("select", { "aria-label": "Color for vertex " + idx });
+        ["A (0)", "B (1)", "C (2)"].forEach(function (t, v) { sel.appendChild(el("option", { value: String(v) }, t)); });
+        sel.value = String(conState.k4[idx]);
+        sel.addEventListener("change", function () { conState.k4[idx] = Number(sel.value); renderK4(); });
+        lab.appendChild(sel); kc.appendChild(lab);
+      })(i);
+    }
+    renderTri(); renderK4();
+    table(document.getElementById("con-assignments"),
+      [{ label: "x", numeric: true }, { label: "y", numeric: true }, { label: "z", numeric: true }, { label: "x⊕y=0", numeric: true }, { label: "y⊕z=0", numeric: true }, { label: "x⊕z=1", numeric: true }, { label: "Global section" }],
+      data.conflict.parity_triangle.assignments.map(function (a) {
+        return [a.bits[0], a.bits[1], a.bits[2], a.sat[0], a.sat[1], a.sat[2], a.all ? "YES" : "no"];
+      }), { rowClass: function (r) { return r[6] === "YES" ? "sel" : ""; } });
+    var ch = document.getElementById("con-controls"); clear(ch);
+    ch.appendChild(statCard("Square XOR control", data.conflict.parity_square.global_count + "/16", "x⊕y=1,y⊕z=1,z⊕w=1,w⊕x=1; solutions 0101, 1010; each edge 8/16, each pair 4/16"));
+    ch.appendChild(statCard("Join-tree positive control", data.conflict.join_tree.global_section_count + " global sections", "acyclic hypergraph; DP count equals brute force; max separator " + data.conflict.join_tree.max_separator_size));
+    ch.appendChild(statCard("Even-parity tensor rank gap", "real " + data.conflict.parity_tensor.real_rank + " vs Boolean " + data.conflict.parity_tensor.boolean_rank, "E={000,011,101,110}; closure loss 4 at levels 1–2; decomposable at level 3"));
+    ch.appendChild(statCard("Triangle consistency", "strong 2-consistent, not 3", "first failing k=3; pairwise all consistent; path-consistent false; cycle sign −1"));
+    ch.appendChild(statCard("K4 consistency", "strong 3-consistent, not 4", "first failing k=4; 4-critical; all proper induced subgraphs 3-colorable"));
+    ch.appendChild(statCard("Tower / boundary challenge", "0/81 proper", "Every one-edge-deleted K4 has 6 proper 3-colorings; every pair consistent yet global section absent"));
+  }
+
+  // ---------------- Scene 5: Observer / covering twins ----------------
+  var obsState = { depth: 2, sheet: 2, probed: false };
+  function drawC3C6() {
+    var host = document.getElementById("obs-c3c6-svg"); clear(host);
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 480 230"); svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "C3 triangle and C6 hexagon, each with marked root vertex 0");
+    function cycle(cx, cy, n, r) {
+      var pts = [];
+      for (var i = 0; i < n; i++) {
+        var ang = -Math.PI / 2 + 2 * Math.PI * i / n;
+        pts.push([cx + r * Math.cos(ang), cy + r * Math.sin(ang)]);
+      }
+      for (var i = 0; i < n; i++) {
+        var a = pts[i], b = pts[(i + 1) % n];
+        svg.appendChild(svgEl("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: "#475569", "stroke-width": 2.5 }));
+      }
+      pts.forEach(function (p, i) {
+        svg.appendChild(svgEl("circle", { cx: p[0], cy: p[1], r: 13, fill: i === 0 ? "#0b5cad" : "#ffffff", stroke: "#334155", "stroke-width": 2 }));
+        svg.appendChild(svgEl("text", { x: p[0], y: p[1] + 4, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: i === 0 ? "#fff" : "#17202a" }, String(i)));
+      });
+    }
+    cycle(120, 115, 3, 62); cycle(355, 115, 6, 78);
+    svg.appendChild(svgEl("text", { x: 120, y: 215, "text-anchor": "middle", "font-size": 13 }, "C3: active return = 3"));
+    svg.appendChild(svgEl("text", { x: 355, y: 215, "text-anchor": "middle", "font-size": 13 }, "C6: active return = 6"));
+    svg.appendChild(svgEl("text", { x: 10, y: 20, "font-size": 12, fill: "#52606d" }, "Marked root 0 (filled); all edges undirected local ports (presentation)"));
+    host.appendChild(svg);
+  }
+  function renderObs() {
+    var o = data.observer, c = o.c3c6;
+    drawC3C6();
+    document.getElementById("obs-depth-val").textContent = obsState.depth;
+    var viewNote = obsState.depth === 2
+      ? "Exact recorded depth-2 nested code: " + c.view_depth_2 + "."
+      : "The committed L6 results store only the exact depth-2 code (" + c.view_depth_2 + ") and record equality of C3/C6 passive views at every tested depth 0–14; no separate code for this depth is asserted here.";
+    document.getElementById("obs-status").textContent =
+      "Passive rooted view at depth " + obsState.depth + ": " + viewNote + " C3 and C6 passive views are equal at every tested depth 0–14" +
+      (obsState.probed ? ". Active return probe outcome: C3 = " + c.C3_active_return_time + ", C6 = " + c.C6_active_return_time + " (distinguishes)." :
+        ". Press the active return probe to inject a marked token and observe first return.");
+    document.getElementById("obs-view2").textContent = c.view_depth_2;
+    document.getElementById("obs-return").textContent = c.C3_active_return_time + " vs " + c.C6_active_return_time;
+    document.getElementById("obs-cut-min").textContent = c.single_lift_cut.min_depth_that_distinguishes;
+    table(document.getElementById("obs-c3c6-table"), ["Exact comparison", "C3", "C6", "Result"], [
+      ["Passive rooted view depths 0–14", "equal", "equal", "indistinguishable"],
+      ["Passive depth-2 nested code", c.view_depth_2, c.view_depth_2, "equal"],
+      ["Active marked-token return time", c.C3_active_return_time, c.C6_active_return_time, "distinguishes"],
+      ["Single-lift cut: C3 post-cut views h0..3", c.single_lift_cut.C3_post_cut_view_depths_0_to_3.join(" "), c.single_lift_cut.C6_post_cut_view_depths_0_to_3.join(" "), "distinguishes at depth " + c.single_lift_cut.min_depth_that_distinguishes],
+      ["Fibre-symmetric cut equal depths 0–8", String(c.fibre_symmetric_cut.views_equal_all_depths_0_to_8), String(c.fibre_symmetric_cut.views_equal_all_depths_0_to_8), "stays indistinguishable"],
+      ["Pairs never separated", c.passive_pairs_never_separated_count, c.passive_pairs_never_separated_count, "C3/C6 included"]
+    ]);
+    table(document.getElementById("obs-cut-table"), ["Depth h", "C3 post-cut view", "C6 post-cut view", "Equal?"], [0, 1, 2, 3].map(function (h) {
+      var a = c.single_lift_cut.C3_post_cut_view_depths_0_to_3[h], b = c.single_lift_cut.C6_post_cut_view_depths_0_to_3[h];
+      return [h, a, b, String(a === b)];
+    }));
+    var tw = o.twins;
+    var cur = obsState.sheet === 1 ? null : (obsState.sheet === 2 ? tw.sheet2 : tw.sheet3);
+    var label = obsState.sheet === 1 ? "Base diamond" : obsState.sheet + "-sheet cover";
+    var rows = obsState.sheet === 1
+      ? [["Events", tw.base.num_events], ["Configurations", tw.base.num_configurations], ["Maximal events", "1"], ["Causal relations", "5"], ["Conflict pairs", "0"], ["Fibres per base event", "1"]]
+      : [["Events", cur.num_events], ["Configurations", cur.num_configurations], ["Maximal events", cur.num_maximal_events], ["Causal relations", cur.num_causal_relations], ["Conflict pairs", cur.num_conflict_pairs], ["Fibres per base event", JSON.stringify(obsState.sheet === 2 ? tw.fibres_2 : tw.fibres_3)]];
+    document.getElementById("obs-twins-status").textContent =
+      label + ": " + rows.map(function (r) { return r[0] + " " + r[1]; }).join("; ") +
+      ". Every event's rooted past view (poset+conflict) equals the base diamond view; twisted-control match = " + tw.twisted_control + "; no single history containing all events = " + !tw.no_single_history.has_global_configuration_of_all_events + ".";
+    table(document.getElementById("obs-twins-table"), ["Invariant", label], rows);
+    var host = document.getElementById("obs-twins-svg"); clear(host);
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 480 190"); svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "Schematic of " + label + " over base diamond vertices a,b,c,d");
+    var sheets = obsState.sheet, basePos = { a: [40, 20], b: [120, 95], c: [40, 150], d: [120, 170] };
+    for (var s = 0; s < sheets; s++) {
+      var ox = 30 + s * 140;
+      [["a", "b"], ["a", "c"], ["b", "d"], ["c", "d"]].forEach(function (e) {
+        var p = basePos[e[0]], q = basePos[e[1]];
+        svg.appendChild(svgEl("line", { x1: ox + p[0], y1: p[1], x2: ox + q[0], y2: q[1], stroke: "#475569", "stroke-width": 2 }));
+      });
+      Object.keys(basePos).forEach(function (k) {
+        var p = basePos[k];
+        svg.appendChild(svgEl("circle", { cx: ox + p[0], cy: p[1], r: 13, fill: s === 0 ? "#0b5cad" : "#e6f0fb", stroke: "#334155", "stroke-width": 2 }));
+        svg.appendChild(svgEl("text", { x: ox + p[0], y: p[1] + 4, "text-anchor": "middle", "font-size": 10, "font-weight": 700, fill: s === 0 ? "#fff" : "#17202a" }, k + (s + 1)));
+      });
+      svg.appendChild(svgEl("text", { x: ox + 80, y: 186, "text-anchor": "middle", "font-size": 11, fill: "#52606d" }, "sheet " + (s + 1)));
+    }
+    host.appendChild(svg);
+    document.getElementById("obs-past-codes").textContent =
+      Object.keys(tw.base.past_view_codes_by_event).map(function (k) { return k + ":" + tw.base.past_view_codes_by_event[k]; }).join(" · ");
+  }
+  function buildObs() {
+    document.getElementById("obs-depth").addEventListener("input", function (ev) {
+      obsState.depth = Number(ev.target.value); renderObs();
+    });
+    document.getElementById("obs-probe").addEventListener("click", function (ev) {
+      obsState.probed = !obsState.probed; ev.target.setAttribute("aria-pressed", String(obsState.probed)); renderObs();
+    });
+    document.querySelectorAll("#obs-sheet-buttons button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        obsState.sheet = Number(b.getAttribute("data-sheet"));
+        document.querySelectorAll("#obs-sheet-buttons button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        renderObs();
+      });
+    });
+    renderObs();
+  }
+
+  // ---------------- Scene 6: ledger ----------------
+  function buildNote() {
+    table(document.getElementById("note-ledger"), ["Claim", "Evidence status", "Exact detail"],
+      data.ledger.map(function (r) { return [r.claim, r.status, r.detail]; }));
+    table(document.getElementById("note-sources"), ["Key", "Path", "SHA-256"],
+      Object.keys(data.sources).sort().map(function (k) {
+        var s = data.sources[k]; return [k, s.path, s.sha256];
+      }));
+  }
+
+  buildCA(); buildFol(); buildGen(); buildConflict(); buildObs(); buildNote();
+})();
+</script>
+</body>
+</html>

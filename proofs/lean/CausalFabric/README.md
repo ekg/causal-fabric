@@ -1,19 +1,19 @@
-# CausalFabric — Lean core through Wave 8
+# CausalFabric — Lean core through Wave 9
 
-This directory contains **22 verified modules**, including the aggregate
+This directory contains **23 verified modules**, including the aggregate
 `Integration.lean`. It specializes the question in [DIRECTION.md](../../../DIRECTION.md)
 to explicit causal, configuration, constraint, observer, and resource models,
 chiefly finite with declared infinite boundary cases. Theorems and audit counts are evidence about those stated models;
 they are not by themselves a theory of sustained generative organization.
 
-At `2027-01-02T06:14:44Z`: **PASS**, exit 0; 22/22 modules compile, 2027 constants audited (1189 theorem constants), 932/932 public-theorem axiom probes. Zero forbidden/advisory token hits, compile errors, proof-hole warnings, missing imports, dependency cycles, or axiom violations. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+At `2027-01-02T07:36:13Z`: **PASS**, exit 0; 23/23 modules compile, 2146 constants audited (1251 theorem constants), 984/984 public-theorem axiom probes. Zero forbidden/advisory token hits, compile errors, proof-hole warnings, missing imports, dependency cycles, or axiom violations. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Verify the complete current source set
 
 From the repository root:
 
 ```bash
-python3 proofs/lean/CausalFabric/verify_causal_fabric_lean.py --json-out /tmp/cf_verify_w8.json
+python3 proofs/lean/CausalFabric/verify_causal_fabric_lean.py --json-out /tmp/cf_verify_w9.json
 ```
 
 Use the Mathlib-enabled `proofs/lean_mathlib` project, toolchain
@@ -25,16 +25,47 @@ runs both integration and independent environment axiom audits, and probes
 all discovered public theorems with `#print axioms`. It does not edit Lean
 sources or run/extract laboratory JSON. Exit code 0 requires every gate to pass.
 
-For a targeted module check, after building its local dependencies:
+For a targeted check of the new module (which imports only Mathlib):
 
 ```bash
 cd proofs/lean_mathlib
-LEAN_PATH=/tmp/cf_w6_build lake env lean --root=../lean \
-  -o /tmp/cf_w6_build/CausalFabric/Bridge.olean ../lean/CausalFabric/Bridge.lean
+lake env lean --root=../lean ../lean/CausalFabric/Wave9Formal.lean
 ```
 
 The full verifier handles dependency builds automatically. Do not reuse the
 old seven-module compile loop: it misses later modules and their imports.
+
+## Wave-9: intervention dependence and monotone production
+
+`Wave9Formal.lean` formalizes W8-A and W8-K cores on two explicit carriers:
+
+- **W8-A, repair dependence.** A deterministic repair receives only surviving
+  block values and erasure positions. Coordinate-injective valid words have
+  no repair-dependence edges when every allowed damage set leaves another
+  agreeing coordinate; in particular, single erasures on at least three blocks
+  give no edges. The exact binary three-replica witness restores every erasure
+  of at most two blocks, yet its dependence relation changes from empty under
+  single erasures to every off-diagonal pair under double erasures. The damage
+  cardinality bounds and nonvacuity are checked inside Lean.
+- **W8-K, production closure.** Finite derivation trees give exactly the
+  intersection of closed supersets. Closure is extensive, monotone and
+  idempotent. Closed organizations cannot strictly expand. Source-free
+  production closes any nonempty self-producing seed to an organization;
+  finite type universes reach closure within `|X|` parallel rounds. Nonempty
+  self-production forces a nonempty closed dependency walk in a finite
+  universe, with an explicit cycle that is insufficient for organization.
+  Adding self-loops preserves all closure observations but can create an
+  organization. A two-type seed expands once and reaches an absorbing
+  organization.
+
+These boundaries concern supplied interventions and non-consuming rules.
+They do not solve the anti-spectator or semantic joint-construction problem.
+The repair witness uses exact restoration (the injective-observation case);
+no parity-code classification, task-implementation theorem, asynchronous
+fairness theorem, or infinite acyclic CPF example is included. There is no
+automatic conversion to lab JSON or existing event/Boolean carriers. See
+[CORRESPONDENCE.md §14](CORRESPONDENCE.md#14-wave-9-finite-core-of-wave-8-repair-and-production)
+and [W9-I_lean_wave8.md](../../../notes/computation_as_spacetime/wave9/W9-I_lean_wave8.md).
 
 ## Wave-8: strict composition and observation fibers
 
@@ -171,6 +202,7 @@ non-heredity, four global sections, and shared parents on the same system.
 | [TimePresentation.lean](TimePresentation.lean) | Linear extensions and retiming of a supplied poset; diamond/antichain witnesses |
 | [Wave7Formal.lean](Wave7Formal.lean) | Anchored restriction bijections and prefix boundary; finite cofinal witness and positive-data obstructions |
 | [Wave8Formal.lean](Wave8Formal.lean) | Strict full-mask tensor obstruction and synchronized products; observation factorization, selection boundary, all-depth C3/C6 views |
+| [Wave9Formal.lean](Wave9Formal.lean) | Single/double-erasure repair boundary; production closure, finite saturation/cycles, renewal non-identifiability and absorption |
 
 Detailed definitions, assumptions, witness mappings, and the inherited external
 lab index are in [CORRESPONDENCE.md](CORRESPONDENCE.md). The Wave-6 research
@@ -179,15 +211,15 @@ the Wave-7 record is [W7-I_lean_wave6.md](../../../notes/computation_as_spacetim
 
 ## Current machine-readable summary
 
-This is a compact projection of `/tmp/cf_verify_w8.json`, not a replacement for
+This is a compact projection of `/tmp/cf_verify_w9.json`, not a replacement for
 rerunning the verifier after source changes. The theorem-constant count includes
 generated/private helpers; the public probe count is a distinct measure.
 
 ```json
 {
   "schema": "causal-fabric-lean-verification-v1",
-  "generated_utc": "2027-01-02T06:14:44Z",
-  "module_count": 22,
+  "generated_utc": "2027-01-02T07:36:13Z",
+  "module_count": 23,
   "modules": [
     "CausalFabric.Bridge",
     "CausalFabric.Compatibility",
@@ -210,17 +242,18 @@ generated/private helpers; the public probe count is a distinct measure.
     "CausalFabric.TimeAlgebra",
     "CausalFabric.TimePresentation",
     "CausalFabric.Wave7Formal",
-    "CausalFabric.Wave8Formal"
+    "CausalFabric.Wave8Formal",
+    "CausalFabric.Wave9Formal"
   ],
   "static_scan": {
-    "files_scanned": 22,
+    "files_scanned": 23,
     "forbidden_hits": [],
     "advisory_hits": [],
     "status": "pass"
   },
   "compile": {
     "all_ok": true,
-    "modules_passed": 22,
+    "modules_passed": 23,
     "error_count": 0,
     "sorry_warnings": 0
   },
@@ -230,12 +263,12 @@ generated/private helpers; the public probe count is a distinct measure.
   },
   "integration": {
     "status": "pass",
-    "import_count": 21,
+    "import_count": 22,
     "missing_imports": []
   },
   "axiom_audit": {
-    "checked_constants": 2027,
-    "theorems": 1189,
+    "checked_constants": 2146,
+    "theorems": 1251,
     "violation_count": 0,
     "allowed": [
       "propext",
@@ -245,8 +278,8 @@ generated/private helpers; the public probe count is a distinct measure.
     "status": "pass"
   },
   "print_axioms": {
-    "requested": 932,
-    "observed": 932,
+    "requested": 984,
+    "observed": 984,
     "missing": [],
     "violations": [],
     "status": "pass"
@@ -266,7 +299,7 @@ sustained-organization theorem. `TimePresentation` continues to start from a
 signature. No lab JSON extraction or automatic lab-to-Lean correspondence
 exists; the full gate checks proof artifacts, not external experimental claims.
 
-`Bridge.lean`, `Wave7Formal.lean`, and `Wave8Formal.lean` compile without warnings. Existing modules still emit linter
+`Bridge.lean`, `Wave7Formal.lean`, `Wave8Formal.lean`, and `Wave9Formal.lean` compile without warnings. Existing modules still emit linter
 warnings (unused variables/simp arguments and deprecated tactics/names);
 `Resources.boundary_separates`
 retains its pre-existing unused `hA` warning. There are no proof-hole warnings.
@@ -288,11 +321,13 @@ These counts are retained as history and do not describe current coverage.
 | Wave 5, 2027-01-02T01:56:32Z | 19 | 1725 | 1012 | 781/781 | PASS |
 | Wave 6, 2027-01-02T02:48:18Z | 20 | 1795 | 1069 | 826/826 | PASS |
 | Wave 7, 2027-01-02T04:46:20Z | 21 | 1871 | 1116 | 861/861 | PASS |
+| Wave 8, 2027-01-02T06:14:44Z | 22 | 2027 | 1189 | 932/932 | PASS |
 
 Wave 4 repaired `FactorizationInvariants` without weakening theorem statements;
 its historical JSON SHA-256 was
 `031494941563b9e052a568f7b4c9d52f39bf3ad0781a0bb187ac31db9e1b8c9e`.
 Wave 5 added `GenerativitySemantics` and `OperationalFactorization`. Wave 6
 added the carrier bridge and corrected the frontier's old vacuity limitation.
-Wave 7 added `Wave7Formal`; Wave 8 adds `Wave8Formal`. Prior mathematical
-modules and the verifier are unchanged by Wave 8.
+Wave 7 added `Wave7Formal`; Wave 8 added `Wave8Formal`; Wave 9 adds
+`Wave9Formal`. Prior mathematical modules and the verifier are unchanged by
+Wave 9; only the aggregate imports/anchors and these documentation files change.

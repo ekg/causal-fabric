@@ -19,11 +19,12 @@ import CausalFabric.TimeAlgebra
 import CausalFabric.TimePresentation
 import CausalFabric.Wave7Formal
 import CausalFabric.Wave8Formal
+import CausalFabric.Wave9Formal
 
 /-!
-# CausalFabric integration root and axiom audit (Waves 2–8)
+# CausalFabric integration root and axiom audit (Waves 2–9)
 
-Aggregate entry point for the Wave-2 through Wave-8 *Computation as Spacetime*
+Aggregate entry point for the Wave-2 through Wave-9 *Computation as Spacetime*
 Lean formal core (`proofs/lean/CausalFabric/`).  It imports every CausalFabric
 module present when this file was generated, then runs an exhaustive environment
 audit over all constants declared in `CausalFabric.*` modules:
@@ -209,3 +210,19 @@ run_cmd do
 #print axioms CausalFabric.Wave8Formal.Fibers.Views.cycle_simple_symmetric
 #print axioms CausalFabric.Wave8Formal.Fibers.Views.cycle_task_nonforcing
 #print axioms CausalFabric.Wave8Formal.Fibers.Views.view_local_witness
+-- Wave-9: repair intervention boundary and monotone production obstruction.
+#print axioms CausalFabric.Wave9Formal.Repair.no_dep_of_spare
+#print axioms CausalFabric.Wave9Formal.Repair.no_dep_of_damage_card
+#print axioms CausalFabric.Wave9Formal.Repair.single_erasure_no_dep
+#print axioms CausalFabric.Wave9Formal.Repair.replica_boundary_witness
+#print axioms CausalFabric.Wave9Formal.Repair.replica_double_dep_iff
+#print axioms CausalFabric.Wave9Formal.Production.closure_eq_intersection
+#print axioms CausalFabric.Wave9Formal.Production.absorption
+#print axioms CausalFabric.Wave9Formal.Production.organization_no_strict_expansion
+#print axioms CausalFabric.Wave9Formal.Production.closure_organization
+#print axioms CausalFabric.Wave9Formal.Production.finite_closure_reached
+#print axioms CausalFabric.Wave9Formal.Production.finite_selfProducing_cycle
+#print axioms CausalFabric.Wave9Formal.Production.cycle_not_sufficient_witness
+#print axioms CausalFabric.Wave9Formal.Production.closure_withLoops
+#print axioms CausalFabric.Wave9Formal.Production.renewal_not_determined_by_closure
+#print axioms CausalFabric.Wave9Formal.Production.expansion_witness

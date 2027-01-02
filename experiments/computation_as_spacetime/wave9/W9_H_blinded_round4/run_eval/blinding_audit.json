@@ -1,0 +1,54 @@
+{
+  "artifact_hashes": {
+    "predictions_sha256": "d84f6fed8d2907776684ba7e4ed3f541f39e7f180a6fe75515c5c2a400adb89a",
+    "public_sha256": "cc4afbe715dad562e1bcc16fe2836fa1787924c71bfa3aac13fcc1450469bdcf",
+    "salt_reveal_sha256": "8eefe6683a2ccfd285bb2292c3fe8ef73e44dd71b30d5e2cc65c5aac3f7c9a45",
+    "truth_sha256": "5441f0d16fe0091c74899da42e59bbc27cffc4ed8dbb9b2c890a387a1699aa00"
+  },
+  "checks": {
+    "canonical_order_near_chance": true,
+    "legacy_public_id_zero_matches": true,
+    "permutation_invariance": true,
+    "relabel_invariance": true,
+    "salt_absent_from_observer_surfaces": true,
+    "salt_absent_from_public": true,
+    "salt_reconstruct_public_ids": true,
+    "salt_reconstruct_truth_specs": true,
+    "sandbox_files_exact_and_no_private": true,
+    "schema_leak_scan_clean": true
+  },
+  "format": "w9h_blinding_audit_v1",
+  "n_examples": 160,
+  "ok": true,
+  "permutation": {
+    "n": 160,
+    "ok": true,
+    "same": 160
+  },
+  "relabel": {
+    "n": 160,
+    "ok": true,
+    "same": 160
+  },
+  "salt_in_observer_surfaces": false,
+  "salt_reconstruction": {
+    "n": 160,
+    "public_ids_reconstructed": 160,
+    "truth_specs_reconstructed": 160
+  },
+  "schema_scan": {
+    "leak_tokens_found": [],
+    "leaked_keys": [],
+    "n": 160,
+    "salt_in_public": false,
+    "valid_id_permutations": 160
+  },
+  "without_secret": {
+    "canonical_order_class_agreement": 0.21875,
+    "canonical_order_class_matches": 35,
+    "canonical_order_exact_spec_matches": 1,
+    "chance_class_agreement": 0.25,
+    "legacy_domain": "W9H_PUBLIC_TOKEN_V1_LEGACY",
+    "legacy_public_id_matches": 0
+  }
+}

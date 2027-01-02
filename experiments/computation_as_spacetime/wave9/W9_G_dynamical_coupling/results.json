@@ -1,0 +1,489 @@
+{
+  "all_checks_pass": true,
+  "axiom_witnesses": {
+    "A7_same_profile_same_response_matrix": true,
+    "coupling_maps": {
+      "availability_reachable": false,
+      "availability_removed_d": null,
+      "cost_kappa0_d": 1,
+      "cost_kappa1_d": 2
+    },
+    "coupling_maps_ok": true,
+    "dynamics": {
+      "decay_next_d": 1,
+      "persist_next_d": 2,
+      "snapshot_d_both": 2
+    },
+    "dynamics_ok": true,
+    "repair": {
+      "diameter_after": 5,
+      "diameter_before": 5,
+      "graph_restored": true,
+      "history_comparabilities": [
+        0,
+        3
+      ],
+      "history_events": [
+        1,
+        3
+      ],
+      "history_height": [
+        1,
+        3
+      ],
+      "state_equal": true
+    },
+    "repair_ok": true,
+    "subdivision": {
+      "k=1": {
+        "d_active": 10,
+        "d_base": 5,
+        "m": 5,
+        "n": 6,
+        "response": 5
+      },
+      "k=2": {
+        "d_active": 20,
+        "d_base": 10,
+        "m": 10,
+        "n": 11,
+        "response": 10
+      },
+      "k=3": {
+        "d_active": 30,
+        "d_base": 15,
+        "m": 15,
+        "n": 16,
+        "response": 15
+      }
+    },
+    "subdivision_ok": true
+  },
+  "checks": {
+    "axiom_witnesses": true,
+    "conservation_gradient_equivalence": true,
+    "metric_proxy_response": true,
+    "non_additivity_and_gradient_additivity": true,
+    "observer_horizon": true,
+    "order_dimension_response": true,
+    "structure_profile_context": true
+  },
+  "conservation": {
+    "C3_gradient_all_ok": true,
+    "C3_gradient_responses": {
+      "0->1@a=0": {
+        "actual": 0,
+        "ok": true,
+        "pred": 0
+      },
+      "0->1@a=1": {
+        "actual": 1,
+        "ok": true,
+        "pred": 1
+      },
+      "0->2@a=0": {
+        "actual": 0,
+        "ok": true,
+        "pred": 0
+      },
+      "0->2@a=1": {
+        "actual": 2,
+        "ok": true,
+        "pred": 2
+      },
+      "1->0@a=0": {
+        "actual": 0,
+        "ok": true,
+        "pred": 0
+      },
+      "1->0@a=1": {
+        "actual": -1,
+        "ok": true,
+        "pred": -1
+      },
+      "1->2@a=0": {
+        "actual": 0,
+        "ok": true,
+        "pred": 0
+      },
+      "1->2@a=1": {
+        "actual": 1,
+        "ok": true,
+        "pred": 1
+      },
+      "2->0@a=0": {
+        "actual": 0,
+        "ok": true,
+        "pred": 0
+      },
+      "2->0@a=1": {
+        "actual": -2,
+        "ok": true,
+        "pred": -2
+      },
+      "2->1@a=0": {
+        "actual": 0,
+        "ok": true,
+        "pred": 0
+      },
+      "2->1@a=1": {
+        "actual": -1,
+        "ok": true,
+        "pred": -1
+      }
+    },
+    "bidirected_square_gradient_endpoint_law": true,
+    "bidirected_square_optimal_paths_unchanged": true,
+    "cycle_rank_ok": true,
+    "cycle_ranks": {
+      "C4": {
+        "circulation_dim": 1,
+        "cycle_rank_formula": 1,
+        "gradient_dim": 3,
+        "incidence_rank": 3,
+        "m": 4,
+        "n": 4
+      },
+      "K33": {
+        "circulation_dim": 4,
+        "cycle_rank_formula": 4,
+        "gradient_dim": 5,
+        "incidence_rank": 5,
+        "m": 9,
+        "n": 6
+      },
+      "K4": {
+        "circulation_dim": 3,
+        "cycle_rank_formula": 3,
+        "gradient_dim": 3,
+        "incidence_rank": 3,
+        "m": 6,
+        "n": 4
+      },
+      "P5": {
+        "circulation_dim": 0,
+        "cycle_rank_formula": 0,
+        "gradient_dim": 4,
+        "incidence_rank": 4,
+        "m": 4,
+        "n": 5
+      }
+    },
+    "dag_diamond": {
+      "gradient": {
+        "path_sums_0_to_3": [
+          "3"
+        ],
+        "underlying_cycle_circulation": 0
+      },
+      "non_gradient": {
+        "path_sums_0_to_3": [
+          "3",
+          "4"
+        ],
+        "underlying_cycle_circulation": -1
+      }
+    },
+    "dag_diamond_ok": true,
+    "gradient_iff_cycle_zero_all": true,
+    "non_gradient_vectors": 2838,
+    "sc3_graph_count": 18,
+    "symmetric_edge_2_cycle_sums": {
+      "0<->1": 2,
+      "0<->3": 2,
+      "1<->2": 2,
+      "2<->3": 2
+    },
+    "symmetric_nonzero_not_gradient": true,
+    "w_vectors_tested": 2970
+  },
+  "envelope": {
+    "P5_bridge_law_ok": true,
+    "P5_middle_edge_responses": {
+      "0->1": 0,
+      "0->2": 1,
+      "0->3": 1,
+      "0->4": 1,
+      "1->0": 0,
+      "1->2": 1,
+      "1->3": 1,
+      "1->4": 1,
+      "2->0": 1,
+      "2->1": 1,
+      "2->3": 0,
+      "2->4": 0,
+      "3->0": 1,
+      "3->1": 1,
+      "3->2": 0,
+      "3->4": 0,
+      "4->0": 1,
+      "4->1": 1,
+      "4->2": 0,
+      "4->3": 0
+    },
+    "parallel2_clamp_ok": true,
+    "parallel2_d03": {
+      "(0, 0)": 2,
+      "(0, 1)": 2,
+      "(1, 0)": 2,
+      "(1, 1)": 3
+    },
+    "triangle_clamp_ok": true,
+    "triangle_clamp_three_halves": {
+      "clamp": "1/2",
+      "direct": "1/2",
+      "gap": "1/2"
+    },
+    "triangle_concave": true,
+    "triangle_d02_of_a": {
+      "0": "3/2",
+      "1": 2,
+      "1/2": 2,
+      "1/4": "7/4",
+      "2": 2,
+      "3/2": 2,
+      "3/4": 2
+    },
+    "triangle_derivative": {
+      "left_at_1": 0,
+      "right_at_0": 1
+    },
+    "triangle_derivative_ok": true
+  },
+  "lab": "W9-G dynamical coupling",
+  "non_additivity": {
+    "gradient_two_structure_additivity": true,
+    "parallel2": {
+      "(0, 0)": 2,
+      "(0, 1)": 2,
+      "(1, 0)": 2,
+      "(1, 1)": 3
+    },
+    "saturation_d03": {
+      "(0,0)": 1,
+      "(0,2)": 3,
+      "(2,0)": 3,
+      "(2,2)": 3
+    },
+    "saturation_subadditive": true,
+    "synergy_joint_gt_sum": true
+  },
+  "observer": {
+    "P8_far_chord": {
+      "d_0_2_after_in_cone": 1,
+      "d_0_2_before": 2,
+      "d_0_7_after": 5,
+      "d_0_7_before": 7,
+      "diam_after": 6,
+      "diam_before": 7,
+      "in_cone_view_changed": true,
+      "view_unchanged": true
+    },
+    "P8_far_chord_ok": true,
+    "order_internal_witness": {
+      "dim_chain3": 1,
+      "dim_chain3_plus_isolated": 2,
+      "extension_counts": [
+        1,
+        4
+      ],
+      "internal_view_equal": true,
+      "realizer_ok": true,
+      "view3": [
+        [
+          0,
+          1
+        ],
+        [
+          [
+            0,
+            1
+          ]
+        ]
+      ]
+    },
+    "order_internal_witness_ok": true,
+    "radius_exactness": {
+      "C6_implication_ok": true,
+      "C6_strict_witness": {
+        "R": 2,
+        "ball": 4,
+        "full": 2,
+        "x": 2,
+        "y": 4
+      },
+      "P6_implication_ok": true
+    },
+    "radius_exactness_ok": true,
+    "visibility_criterion_P6_R2": {
+      "ball": [
+        0,
+        1,
+        2
+      ],
+      "edge_changes": {
+        "0-1": {
+          "changed": true,
+          "expected": true
+        },
+        "1-2": {
+          "changed": true,
+          "expected": true
+        },
+        "2-3": {
+          "changed": false,
+          "expected": false
+        },
+        "3-4": {
+          "changed": false,
+          "expected": false
+        },
+        "4-5": {
+          "changed": false,
+          "expected": false
+        }
+      },
+      "vertex_changes": {
+        "0": {
+          "changed": true,
+          "expected": true
+        },
+        "1": {
+          "changed": true,
+          "expected": true
+        },
+        "2": {
+          "changed": true,
+          "expected": true
+        },
+        "3": {
+          "changed": false,
+          "expected": false
+        },
+        "4": {
+          "changed": false,
+          "expected": false
+        },
+        "5": {
+          "changed": false,
+          "expected": false
+        }
+      }
+    },
+    "visibility_criterion_ok": true
+  },
+  "order_metric_response": {
+    "edge_add_metric": {
+      "K4_diam": 1,
+      "K4_half_cover": 4,
+      "K6_diam": 1,
+      "K6_half_cover": 6,
+      "P4_diam": 3,
+      "P4_half_cover": 3,
+      "P6_diam": 5,
+      "P6_half_cover": 3
+    },
+    "edge_add_metric_ok": true,
+    "labeled_dim_hist": {
+      "1": 24,
+      "2": 195
+    },
+    "labeled_event_lipschitz_ok": true,
+    "labeled_posets_on_4": 219,
+    "labeled_width_bound_ok": true,
+    "matched_N6_Delta5": {
+      "K6_d_0_1_after_del": 1,
+      "K6_diam": 1,
+      "half_cover": [
+        6,
+        6
+      ],
+      "star6_d_1_2_after_del_center": null,
+      "star6_diam": 2
+    },
+    "matched_P6_C6": {
+      "C6_d_0_3_after_del1": 3,
+      "P6_d_0_5_after_del1": null
+    },
+    "matched_P6_C6_ok": true,
+    "matched_pair_ok": true,
+    "order_dim_nonsequence": {
+      "A6_2_realizer_ok": true,
+      "C3_2_realizer_ok": true,
+      "C3_extensions": 36,
+      "C3_invariants": {
+        "comparabilities": 9,
+        "height": 2,
+        "n": 6,
+        "pairs_total": 15,
+        "width": 3
+      },
+      "S3_3_realizer_ok": true,
+      "S3_extensions": 48,
+      "S3_invariants": {
+        "comparabilities": 6,
+        "height": 2,
+        "n": 6,
+        "pairs_total": 15,
+        "width": 3
+      },
+      "S3_no_pair_realizer": true,
+      "dims": {
+        "A6": 2,
+        "C3": 2,
+        "S3": 3
+      }
+    },
+    "order_dim_nonsequence_ok": true,
+    "sign_chain_event_add": {
+      "T_0_3_after": 3,
+      "T_0_3_before": null,
+      "comparability_after": 6,
+      "comparability_before": 3,
+      "height_after": 4,
+      "height_before": 3,
+      "reach_0_3_after": 3,
+      "reach_0_3_before": null
+    },
+    "sign_chain_event_ok": true,
+    "sign_redundant_link": {
+      "T_0_2_after": 2,
+      "T_0_2_before": 2,
+      "comparability_after": 3,
+      "comparability_before": 3,
+      "d_0_2_after": 1,
+      "d_0_2_before": 2,
+      "reachability_equal": true
+    },
+    "sign_redundant_ok": true
+  },
+  "purpose": "exact witnesses for structure-to-carrier response functionals",
+  "scope": "finite exact graphs/carriers/posets; no asymptotic or physical claim",
+  "structure_profiles": {
+    "context_dependence_ok": true,
+    "context_responses": {
+      "bridge_P3": 1,
+      "triangle_off_shortest": 0,
+      "triangle_on_shortest": "1/2"
+    },
+    "same_kappa_same_weights": true,
+    "single_edge_profile_responses": {
+      "0": {
+        "0": 1,
+        "1": 1,
+        "2": 1
+      },
+      "1": {
+        "0": 1,
+        "1": 2,
+        "2": 3
+      },
+      "2": {
+        "0": 1,
+        "1": 3,
+        "2": 5
+      }
+    },
+    "single_edge_separates_profiles": true
+  }
+}

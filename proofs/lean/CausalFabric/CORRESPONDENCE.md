@@ -1,6 +1,6 @@
 # CausalFabric — Operational Correspondence Record
 
-*Current scope: all 22 modules through Wave 8, including `Bridge.lean`, `Wave7Formal.lean`, and `Wave8Formal.lean`.*
+*Current scope: all 23 modules through Wave 9, including `Bridge.lean`, `Wave7Formal.lean`, `Wave8Formal.lean`, and `Wave9Formal.lean`.*
 
 The Wave-6 update read `DIRECTION.md`, the program charter and orientation,
 `wave6/WAVE6_BRIEF.md`, every current Lean module, the verifier, and these
@@ -23,9 +23,9 @@ shorthand, not Lean namespaces.
   cited for operational correspondence, not mechanically extracted from Lean.
 - **[N]** Informal note/prose statement only; not formalized.
 
-**Current verification.** `python3 proofs/lean/CausalFabric/verify_causal_fabric_lean.py --json-out /tmp/cf_verify_w8.json`.
+**Current verification.** `python3 proofs/lean/CausalFabric/verify_causal_fabric_lean.py --json-out /tmp/cf_verify_w9.json`.
 
-At `2027-01-02T06:14:44Z`: **PASS**, exit 0; 22/22 modules compile, 2027 constants audited (1189 theorem constants), 932/932 public-theorem axiom probes. Zero forbidden/advisory token hits, compile errors, proof-hole warnings, missing imports, dependency cycles, or axiom violations. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+At `2027-01-02T07:36:13Z`: **PASS**, exit 0; 23/23 modules compile, 2146 constants audited (1251 theorem constants), 984/984 public-theorem axiom probes. Zero forbidden/advisory token hits, compile errors, proof-hole warnings, missing imports, dependency cycles, or axiom violations. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Historical Wave-2 gate: 7 modules, 557 constants, 316 theorems, 218/218 probes,
 zero violations (2027-01-01T23:32:57Z). That snapshot is superseded for current
@@ -860,6 +860,7 @@ experiments or infer the same semantics across independent carriers.
 | `Bridge` | Maps and preservation/obstruction theorems below | Graded Boolean LocalSystem specialization |
 | `Wave7Formal` | Anchored fibre invariance and missing-prefix witness; finite cofinal and positive-data obstructions (§12) | Declared finite set/path specialization; no labelled-poset bridge or topological closedness proof |
 | `Wave8Formal` | Strict full-mask composition and observation-fiber boundaries (§13) | No partial masks, optimum costs, lab extraction, or general task-language classification |
+| `Wave9Formal` | Repair-damage boundary and catalytic production closure/absorption (§14) | Exact restoration; non-consuming fixed-type rules; no general generativity or lab extraction |
 
 ### 11.1 Exact Bridge mappings
 
@@ -1038,3 +1039,89 @@ All public theorems are additionally discovered/probed by the unchanged
 verifier. Its coverage counts appear at the top of this record; they attest
 the proof artifacts, not correspondence to laboratory JSON, geometry,
 constructional dependence, or organized generativity.
+
+## 14. Wave-9 finite core of Wave-8 repair and production
+
+All declarations below belong to `CausalFabric.Wave9Formal` in
+`Wave9Formal.lean`. The governing [DIRECTION.md](../../../DIRECTION.md)
+question is which operational features support maintenance and construction,
+and which are supplied by the observation/intervention model. The two carriers
+remain distinct. Their common contribution is a boundary on inferring
+organization from repair or closure alone. The full orientation, commands,
+validation and residual gaps are in
+[W9-I_lean_wave8.md](../../../notes/computation_as_spacetime/wave9/W9-I_lean_wave8.md).
+
+### 14.1 W8-A Definition 2.5, corrected Lemma 2.6(b) and multi-block witness
+
+**Carrier.** `Repair.erase D w` returns `none` on erased blocks and `some (w i)`
+elsewhere. The supplied deterministic channel `ρ : (S → Option Q) → S → Q`
+receives only this survivor. `Restores` requires `ρ (erase D w) = w` for every
+valid word and admitted damage. This specializes W8-A to an injective observed
+type, represented by the entire valid word; it is stronger than restoration
+of an arbitrary many-to-one observation. `Dep W damage ρ i j` is exactly
+survivor variation: `i` erased, `j` surviving, two valid words agreeing at
+all other surviving coordinates, but different repaired values at `i`.
+`CoordinateInjective` means each single-coordinate projection is injective
+on the valid words. [L]
+
+| Declarations | Kernel-checked content | Correspondence / limits |
+|---|---|---|
+| `Repair.no_dep_of_spare`, `no_dep_of_damage_card` | Another agreeing coordinate forbids dependence; sufficient bound `card(D)+1 < card(S)` | Mechanism of corrected W8-A Lemma 2.6(b); works for any deterministic channel, without needing restoration |
+| `Repair.single_erasure_no_dep` | Coordinate injectivity, `card(S)≥3`, all `card(D)≤1` imply no edges | W8-A audit correction E1; does not extend to arbitrary multi-block damage |
+| `Repair.singleDamage_iff_card`, `doubleDamage_iff_card` | Explicit damage lists equal all erasures of size at most one/two on `Fin 3` | The empty damage is present in both families [W] |
+| `Repair.replica_coordinate_injective`, `replica_restores`, `replica_single_restores` | `000,111` are coordinate-injective and exactly repairable for both damage families | First available survivor is copied; no target input or hidden oracle [W] |
+| `Repair.replica_single_no_dep`, `replica_multiblock_dep`, `replica_double_dep_iff`, `replica_boundary_witness` | Single erasures give no edges; double erasures give precisely `i≠j`, including `0` depending on `2`; valid words and damaging interventions are nonempty | Exact W8-A Lemma 2.6(b) counterexample / lab Part A [W] |
+
+**Manual lab mapping.** `w8a_lab.py::audit_code` groups survivors by their
+coordinates outside `D ∪ {j}` and tests the repaired `i` values; this is the
+same quantification as `Dep`. Its two binary constant words correspond to
+Lean's Boolean functions on `Fin 3`. On admitted survivors the explicit Lean
+repair is the unique replica completion. Off-domain default behavior is
+irrelevant. No Python-to-Lean extraction or equivalence theorem is asserted.
+
+**Gaps.** The parity/replica four-type comparison, binary four-word parity-coset
+rigidity, task-refinement and implementation preorders, staged tree/novelty
+semantics, checksum padding and spectator no-go are not formalized. Dependence
+remains relative to the declared block presentation and damage family.
+
+### 14.2 W8-K Proposition 1 and Theorems 1–3
+
+**Carrier.** A `Production.Reaction X` has finite `input` and `output` sets;
+`Fabric X` is a set of reactions. `Closed`, `SelfProducing`, `SourceFree` and
+`Organization` match W8-K §1.2. In particular, self-production requires a
+nonempty reactant set contained in the candidate set. `Generated` is a finite
+derivation tree. `closure_eq_intersection` proves that its carrier is exactly
+the note's intersection of closed supersets, rather than assuming this bridge.
+Rules add products and do not consume inputs; empty-output rules cause no
+deletion. Generic closure lemmas allow arbitrary type universes and reaction
+sets; saturation and cycle necessity explicitly require a finite universe. [L]
+
+| Declarations | Kernel-checked content | Correspondence / limits |
+|---|---|---|
+| `Production.closure_eq_intersection`, `subset_closure`, `closure_mono`, `closure_idempotent`, `closed_iff_closure_eq` | Least-closed-superset semantics; extensive, monotone, idempotent closure | W8-K Proposition 1(1) [L] |
+| `Production.absorption`, `organization_no_strict_expansion` | Every generated subset of a closed set is contained in it; no strict expansion of a closed organization | W8-K Theorem 3(1); valid even for infinite type universes [L] |
+| `Production.closure_selfProducing`, `closure_organization` | Source-free closure preserves self-production and makes a nonempty seed an organization | W8-K Theorem 3(2); no claim for source-created types [L] |
+| `Production.finite_stationary_round`, `finite_closure_reached` | A stationary round and exact closure occur by `Nat.card X` parallel expansions | W8-K Proposition 1(3)/Theorem 3(3); proof by cardinality growth, not an enumerated cap [L] |
+| `Production.finite_selfProducing_cycle` | A nonempty self-producing set in a finite universe forces a nonempty closed dependency walk | W8-K Theorem 2(1). Acyclicity is irreflexivity of transitive closure; no separate simple-cycle extraction. Source-freeness of unused rules is unnecessary because self-production already excludes source producers [L] |
+| `Production.cycle_not_sufficient_witness` | `a+b→a, b→∅` has a dependency self-loop and no organization | Exact W8-K Theorem 2(2) counterexample, with source-freeness checked [W] |
+| `Production.closed_withLoops_iff`, `closure_withLoops`, `renewal_not_determined_by_closure` | Self-loop decoration preserves all closure observations; `a→∅` has no organization while adding `a→a` gives one | W8-K Theorem 1, exact one-type nonvacuity [L, W] |
+| `Production.expansion_witness` | `a→a, a→b`: `{a}` self-produces and strictly expands to closed self-producing `{a,b}`, which is absorbing | W8-K Theorem 3(4); no uniqueness claim for organizations in this formal statement [W] |
+
+**Manual lab mapping.** `cpf_lab.py` uses finite sets, subset enabling, union
+of products, the same non-source self-production condition, and reactant-to-
+product dependency edges. Its `closure_rounds` parallel update corresponds to
+`expand`/`rounds`. `closure_eq_intersection` and `finite_closure_reached` supply
+the mathematical bridge between the two closure definitions; there is no
+mechanically checked link to the Python implementation or result tables.
+
+**Gaps.** Arbitrary fair asynchronous schedules, the infinite acyclic
+descending-producer example, interactive closure with sources, source masking,
+spectator invariance, minimum construction bases and the bounded enumerations
+remain external. No rule consumption, turnover, stoichiometry, conflict,
+rate, new-type generation, semantic joint-construction operation or physical
+interpretation is present. The parallel-round index is a proof device.
+
+`Integration.lean` adds the import and 15 explicit axiom anchors. The unchanged
+verifier additionally discovers and probes every public theorem. Older
+mathematical modules, prior-wave research files, laboratory results and the
+verifier are preserved. Verification counts attest these formal claims only.

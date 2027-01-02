@@ -1,0 +1,167 @@
+{
+  "artifact_hashes": {
+    "calibration_sha256": "304f6e0280d6f613af0cb481c9dafe5c458120639a675e150f71567233928544",
+    "evaluation_sha256": "64d34e46ad42456290184b44d1db32920b0dbe3a99babaa19dbbb1564c13ec6a",
+    "generator_sha256": "c90b493639e90a62c1906b05b7124280112a0b148c54acb6faa01b66b405d5e4",
+    "observer_sha256": "a1ce53edab82d181839b7f1b95745011ca3cb74143cd04d1941799ff4f5eab71",
+    "predictions_sha256": "d84f6fed8d2907776684ba7e4ed3f541f39e7f180a6fe75515c5c2a400adb89a",
+    "prereg_sha256": "f5887018f33ee3645c8182e848ac22271dc4b54fe0b7ef7f555bb8d56d23cbb6",
+    "public_sha256": "cc4afbe715dad562e1bcc16fe2836fa1787924c71bfa3aac13fcc1450469bdcf",
+    "truth_sha256": "5441f0d16fe0091c74899da42e59bbc27cffc4ed8dbb9b2c890a387a1699aa00",
+    "verifier_sha256": "8b7b0d84245d376d14900a4151823379cd89fda008b6dc7a966bed590ba60a68"
+  },
+  "checks": {
+    "blinding_audit_ok": true,
+    "commitment_ordering": true,
+    "deterministic_replay": true,
+    "fresh_permutation_invariance": true,
+    "fresh_permutation_probe_blocked": true,
+    "fresh_relabel_invariance": true,
+    "fresh_relabel_probe_blocked": true,
+    "frozen_hashes_match_prereg": true,
+    "hashes_calibration": true,
+    "hashes_generator": true,
+    "hashes_predictions": true,
+    "hashes_prereg": true,
+    "hashes_public": true,
+    "hashes_truth": true,
+    "independent_C1_features_match": true,
+    "independent_diagnostics_match": true,
+    "legacy_id_zero_matches": true,
+    "observer_audit_hook_present": true,
+    "observer_imports_allowed": true,
+    "observer_no_forbidden_strings": true,
+    "observer_self_probe_blocked": true,
+    "orchestrator_probe_blocked": true,
+    "prereg_all_checked_pass_matches": true,
+    "prereg_check_statuses_match": true,
+    "private_mode_during_observers": true,
+    "private_not_in_sandbox": true,
+    "public_ids_are_valid_permutations": true,
+    "salt_absent_from_observer_surfaces": true,
+    "salt_absent_from_public": true,
+    "salt_hash_commit": true,
+    "salt_reconstruct_ids": true,
+    "salt_reconstruct_specs": true,
+    "salt_reveal_hash": true,
+    "sandbox_files_exact": true,
+    "sandbox_outside_run_eval": true,
+    "schema_leak_scan_clean": true,
+    "verifier_hash_matches_eval_protocol": true,
+    "verifier_self_hash_matches_prereg": true
+  },
+  "failures": [],
+  "format": "w9h_verification_v1",
+  "fresh_permutation_identical": "160/160",
+  "fresh_relabel_identical": "160/160",
+  "frozen_hashes_ok": true,
+  "independent_metric_summary": {
+    "anchor2": {
+      "paired_auc": {
+        "I": 0.5,
+        "Q": 0.5,
+        "S": 0.5
+      },
+      "three_way_ba": 0.475,
+      "two_class_ba": {
+        "I": 0.9,
+        "Q": 0.5,
+        "S": 0.7125
+      }
+    },
+    "anchor4": {
+      "paired_auc": {
+        "I": 0.5125,
+        "Q": 0.8375,
+        "S": 0.6625
+      },
+      "three_way_ba": 0.783333,
+      "two_class_ba": {
+        "I": 0.8375,
+        "Q": 0.8375,
+        "S": 0.775
+      }
+    },
+    "census1": {
+      "paired_auc": {
+        "I": 0.5,
+        "Q": 0.5,
+        "S": 0.5
+      },
+      "three_way_ba": 0.433333,
+      "two_class_ba": {
+        "I": 0.5,
+        "Q": 0.5,
+        "S": 0.65
+      }
+    },
+    "flow": {
+      "paired_auc": {
+        "I": 0.5,
+        "Q": 0.5,
+        "S": 0.5
+      },
+      "three_way_ba": 0.491667,
+      "two_class_ba": {
+        "I": 0.5,
+        "Q": 0.5,
+        "S": 0.7375
+      }
+    },
+    "motif2": {
+      "paired_auc": {
+        "I": 0.5,
+        "Q": 0.5,
+        "S": 0.5
+      },
+      "three_way_ba": 0.566667,
+      "two_class_ba": {
+        "I": 0.5,
+        "Q": 0.5,
+        "S": 0.85
+      }
+    },
+    "prov": {
+      "paired_auc": {
+        "I": 0.45,
+        "Q": 1.0,
+        "S": 0.7
+      },
+      "three_way_ba": 0.766667,
+      "two_class_ba": {
+        "I": 0.8625,
+        "Q": 1.0,
+        "S": 0.7875
+      }
+    },
+    "untyped": {
+      "paired_auc": {
+        "I": 0.5,
+        "Q": 0.5,
+        "S": 0.5
+      },
+      "three_way_ba": 0.333333,
+      "two_class_ba": {
+        "I": 0.5,
+        "Q": 0.5,
+        "S": 0.5
+      }
+    }
+  },
+  "metric_mismatches": [],
+  "n_checks": 38,
+  "n_examples": 160,
+  "n_failed_checks": 0,
+  "n_pairs": 40,
+  "notes": [
+    "deterministic replay reuses generator.py; it audits determinism/protocol, not an independent generator",
+    "isolation is local cooperative code hygiene only (not OS confinement)",
+    "timestamps are local wall-clock/filesystem only",
+    "fresh observer runs use observer.py in fresh temp sandboxes with private dir 0o0",
+    "independent feature/metric recomputation is separate code from evaluator"
+  ],
+  "ok": true,
+  "prereg_status_mismatches": [],
+  "verifier_prereg_hash": "8b7b0d84245d376d14900a4151823379cd89fda008b6dc7a966bed590ba60a68",
+  "verifier_self_hash": "8b7b0d84245d376d14900a4151823379cd89fda008b6dc7a966bed590ba60a68"
+}

@@ -4,6 +4,8 @@
 
 **Labels.** **[D]** definition/derivation/proof in this note; **[R34]** inherited from the committed Round-34 lab (`results.json`); **[W4]** inherited from Wave-4 T8/R8; **[O]** unresolved.
 
+> **Wave-6 correction/addendum (W6-A, dated 2027-01-02).** The Wave-5 text in §§0–7 is preserved as the historical record. Corrections and new results are in §8: the `2⌈√R⌉` total-premium formulas are arithmetically wrong; Lemma 1's equality fails (only `σ_a(X_s) ⊆ X_{δ_i(s,a)}`); Theorem A is infeasible for `R>1`; and W6-A constructs an unbounded strict operational family `S_m`. Cite the strict functional-chart semantics of §1; do not use the old total formulas or the unrestricted Theorem A claim without §8.
+
 ---
 
 ## 0. Orientation record (AGENTS.md / DIRECTION.md)
@@ -119,3 +121,50 @@ chart map `RHO = ((0,3,4),(2,5,5),(1,5,6))`. So 9 reachable pairs into 7 residua
 - **Verified in this pass [D]:** Lemma 1–4, Theorems A–B and the Corollary are proved here (short arguments, no computation needed). The Round-34 numbers and the witness supports/chart map are read from the committed `data/results.json` and `counterexample.py` (not re-derived here).
 - **Not recomputed:** no new search was run in this timebox; the `C_m` forced-profile claim is by hand, and the `(6,3)` lossless minimality of Round-34 is inherited [R34].
 - **Residual risks.** (1) Lemma 2's converse is stated for a *support-system* presentation; the coding-level equivalence to (r-*) conditions is argued informally and should be checked against `necessary_lossless_filter` in a later pass. (2) The choice of `Q` and outputs is not constrained across specs; a family construction may need to grow the output alphabet or `|A|` without bound — the model allows this and no cost is counted for `A` or `|O_i|`, which a different cost model could change. (3) All results are for `k=2` components and all-shared actions; proper-subset actions or `k ≥ 3` can change every profile (Round-33 negative test retained). (4) No unbounded operational family is claimed; §5 is a route map, not a theorem.
+
+---
+
+## 8. Wave-6 correction/addendum (W6-A, dated 2027-01-02)
+
+*Preservation note.* All Wave-5 text in §§0–7 is preserved unchanged as the historical record. This section supersedes the specific statements listed below; detailed proofs, exact checks and witness data are in `W6-A_operational_premium.md` and `W6_CORRECTIONS_T11_T13.md`. Every corrected/addended statement here uses the **strict functional-chart semantics** of §1: `ρ : R_ρ → Q` is a *function* on reachable pairs (one residual per pair), supports are exact projections `(r-exact)`, and every residual in `Q` is reachable from `q0`.
+
+### 8.1 Strict semantics and R12 verifier gap
+
+- T11 §1 already defines the strict semantics; Round-34 `core.py` enforces pair-functionality.
+- Wave-5 R12 `experiment.py` `verify` stored triples `(q,s,t)` and did **not** require a state pair `(s,t)` to receive a single residual; it allowed the same pair at several residuals. Concretely, for `R=2, A=1`, full mask, swap step, constant outputs, R12's permissive loop accepts `(1,1)` with pair `(0,0)` at residuals `0` and `1`, while the strict verifier rejects it; the strict optimum is lossless `(1,2)`.
+- Re-running R12's two exhaustive boxes under the strict verifier reproduces their reported premium-zero results exactly: `R=3, A=1`: 576 specs, 72 feasible, premium 0; `R=4` grid: 256 specs, 24 feasible, premium 0 (W6-A `r12_strict_recheck.py`, `matches_R12_committed: true`). R12's general profile claims are not inherited here; all W6-A witnesses and lab checks use the strict verifier.
+
+### 8.2 Arithmetic erratum: total-premium formulas
+
+- **Old (preserved above; wrong):** Lemma 3 states `T_u ≥ 2⌈√R⌉` and `T(S) ≤ 2R − 2⌈√R⌉`; Theorem A states `min{p+q : pq ≥ R} = 2⌈√R⌉`.
+- **Correct:** `min{p+q : pq ≥ R} = ⌈2√R⌉`; consequently `T_u ≥ ⌈2√R⌉` and `T(S) ≤ 2R − ⌈2√R⌉`. The **peak** bound `Δ(S) ≤ R − ⌈√R⌉` stands (it uses only `P_u ≥ ⌈√R⌉` and `P_l ≤ R`).
+- **Why:** minimizing integer `p+q` subject to `pq ≥ R` gives `⌈2√R⌉`, not `2⌈√R⌉` (`R=2`: `3<4`; `R=5`: `5<6`; `R=10`: `7<8`; `R=17`: `9<10`; exact check `R=1..30` in `W6_CORRECTIONS_T11_T13.md`). The old total formulas were arithmetic errors, not alternative bounds.
+- **R34 consistency:** `⌈2√7⌉ = 6 = T_u`, `T_l = 9`, so `T(S) = 3 ≤ 2·7 − 6 = 8`; the peak bound gives `Δ ≤ 7 − 3 = 4 ≥ 3`.
+
+### 8.3 Lemma 1 equality is false; containment closure only
+
+- **Old:** `X_{δ_i(s,a)} = σ_a(X_s)` whenever `a ∈ R_s`.
+- **Correct:** only `σ_a(X_s) ⊆ X_{δ_i(s,a)}` holds. A target support may contain residuals not reached by action `a` from the source support; local transition targets are therefore not determined by supports, and support-family closure is **containment closure** (`σ_a(X_s)` is contained in some target support), not equality closure.
+- **R34 witnesses (W6-A strict recheck):** in the unrestricted `(3,3)` witness, support `{0,3,4}` under action 3 has `σ_3 = {3,4} ⊊ {0,3,4}`; in the lossless `(6,3)` witness, support `{2,5}` under action 3 has `σ_3 = {5} ⊊ {2,5}`.
+- **Consequence for Lemma 2:** its lossless fibre/guard characterisation (L1)–(L4) is retained, but the converse's (L3) must be read as containment closure with local transitions chosen into a containing target support, not as exact `σ_a` images. Theorem B was not re-audited by W6-A and its Wave-5 proof invoked the equality line; no counterexample is asserted here, but the proof requires a recheck under containment semantics before further use.
+
+### 8.4 Theorem A is infeasible for `R>1`; replacing zero-premium class
+
+- **Old:** the trivial-transition/full-mask class (`step(q,a)=q`, `m(q)=A` for all `q,a`) is claimed to have `P_u(S)=P_l(S)=min{p+q:pq≥R}=2⌈√R⌉` and hence `Δ(S)=T(S)=0` for every `R`.
+- **Correct:** under the standing hypothesis that every residual is reachable from `q0`, trivial `step = id` with full mask and `R>1` is **infeasible**: from `q0` only `q0` is residually reachable, whereas exact support projection forces every residual to be realized. Thus the class is empty for `R>1` (only `R=1` exists), and the claimed optimum does not apply; the displayed `min{p+q:pq≥R}` was also a total, not peak, expression, so `P_u`/`T_u` must not be conflated.
+- **Replacement (W6-A Theorem 4):** the exact large zero-premium class is the full-mask constant-output spec on `R` residuals whose actions contain the constant maps `a_j : q ↦ j` for every `j ∈ Q` (in particular the literal star lift `S_m^{star}`). Then `P_u^{peak}=P_l^{peak}=⌈√R⌉`, `Δ_peak=0`, and total premium is 0; strict grid witnesses are verified for `R=1..10`. The old `counterexample reading` should be attached to this constant-map class, not to the infeasible trivial-step class.
+
+### 8.5 Unbounded strict operational family (W6-A Theorem 3)
+
+- **Construction `S_m`:** take `m` disjoint copies of the R34 spec; vertices `Q={7b+ℓ : b=0..m−1, ℓ=0..6}`; actions `A=A_int ∪ {c_0,…,c_{m−2}}` with `|A_int|=7m` (seven internal R34 actions per block) plus `m−1` one-way connector actions `c_b`; outputs `o_i(7b+ℓ)=(b, o_i^{R34}(ℓ))` so output-constant supports are block-local; masks are the shifted R34 masks plus `c_b` at local 0 of block `b` (`b<m−1`); steps follow R34 internally and `step(7b,c_b)=7(b+1)`; disabled actions stutter; `q0=0`. All actions are shared by both components, all residuals are reachable, and `R=7m`, `A=8m−1`.
+- **Exact profiles and matching bounds:** for every `m ≥ 1`,
+  `P_u^{peak}(S_m)=3m`, `T_u(S_m)=6m`, `P_l^{peak}(S_m)=3m+3⌈m/2⌉`, `T_l(S_m)=9m`;
+  hence `Δ_peak(S_m)=3⌈m/2⌉ → ∞` and `Δ_total(S_m)=3m → ∞`.
+  Lower bounds come from the block-restriction lemma plus exact R34 facts (B1: every realization has `n0,n1 ≥ 3` per block; B2: every lossless realization has `max(n0,n1) ≥ 6` per block); upper bounds are attained by explicit strict witnesses (`(3,3)` unrestricted in each block; `⌊m/2⌋` blocks in `(6,3)` orientation and `m−⌊m/2⌋` in `(3,6)` for lossless). Exact checks for `m=1..10` and an independent 174-check verifier pass with 0 failures.
+- **Scale:** in terms of `R`, `Δ_peak ≈ (3/14)R` and `Δ_total ≈ (3/7)R`, both linear and unbounded. This supersedes the Wave-5 statements that no unbounded operational family is constructed and that R34 is the sole positive instance. The cost model counts only local states (`|A|` and output alphabet are free), and the construction is `k=2`, all-shared actions.
+- **Obstructed/limited routes (W6-A §4–5):** tensor powers give valid upper bounds under strict semantics but no multiplicative lower bound is proved; the literal star-of-corners lift lies in the constant-map class (`Δ=0`); compressed group-orbit surjections remain open; exact optimal asymptotic ratio and `k≥3`/proper-subset action participation remain `[O]`.
+
+### 8.6 Status of Wave-5 open statements
+
+- T11 §0/§3/§5/§7 statements `no unbounded operational family constructed` and `Theorem A is an exact zero-premium class` are superseded by §§8.4–8.5 above. Lemma 3's peak conclusion (`no fixed-R divergence`) and the containment/guard parts of Lemmas 2 and 4 stand.
+- `W6-A_operational_premium.md` is the detailed evidence. At the time of the prose-correction pass its lab `results.json`/`experiment.py` still carried the old `2R−2⌈√R⌉` bound-string metadata; the subsequent Wave-6 lab-robustness pass replaced it with `2R−ceil(2*sqrt R)` and regenerated `results.json` (`098ac7d4…`, 184-check verifier, 8 pytest tests). The W6-A checks use exact profiles, not that string.

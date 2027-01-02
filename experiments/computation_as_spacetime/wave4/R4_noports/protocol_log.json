@@ -1,0 +1,1049 @@
+{
+  "log_format": "R4_protocol_log_v1",
+  "experiment": "R4_wave4_blinded_reconstruction_noports",
+  "protocol_summary": "Separate fresh Python subprocesses: generator -> isolated observers -> orchestrator pre-reveal SHA-256 commitment -> truth-reveal evaluator with hash verification.",
+  "order": [
+    "generate",
+    "predict",
+    "commit",
+    "reveal",
+    "evaluate"
+  ],
+  "orchestrator": {
+    "pid": 710453,
+    "argv": [
+      "experiments/computation_as_spacetime/wave4/R4_noports/run_experiment.py"
+    ],
+    "script": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/run_experiment.py",
+    "started_at_utc": "2027-01-02T03:19:03.586644Z",
+    "started_epoch": 1798859943.5866442,
+    "finished_at_utc": "2027-01-02T03:19:20.689279Z",
+    "finished_epoch": 1798859960.6892786
+  },
+  "ephemeral_run_dir": "/tmp/r4_protocol_run_idq4hgsl",
+  "stages": [
+    {
+      "stage": "generate",
+      "subprocess": true,
+      "argv": [
+        "/bin/python3",
+        "-I",
+        "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/stage_generate.py",
+        "--run-dir",
+        "/tmp/r4_protocol_run_idq4hgsl",
+        "--report",
+        "/tmp/r4_protocol_run_idq4hgsl/reports/generation_report.json"
+      ],
+      "command": "/bin/python3 -I /home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/stage_generate.py --run-dir /tmp/r4_protocol_run_idq4hgsl --report /tmp/r4_protocol_run_idq4hgsl/reports/generation_report.json",
+      "cwd": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports",
+      "env": {
+        "PATH": "/home/erikg/.pi/agent/bin:/home/erikg/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/home/erikg/.elan/bin:/home/erikg/.cargo/bin:/home/erikg/.local/bin:/home/erikg/bin:/home/erikg/.nvm/versions/node/v26.13.1/bin::/bin:/home/erikg/.fzf/bin",
+        "PYTHONHASHSEED": "0",
+        "LC_ALL": "C.UTF-8",
+        "LANG": "C.UTF-8"
+      },
+      "pid": 710456,
+      "reported_pid": 710456,
+      "returncode": 0,
+      "started_at_utc": "2027-01-02T03:19:03.587273Z",
+      "ended_at_utc": "2027-01-02T03:19:06.349274Z",
+      "started_epoch": 1798859943.5872734,
+      "ended_epoch": 1798859946.3492737,
+      "duration_seconds": 2.762,
+      "stdout": "{\"stage\": \"generate\", \"pid\": 710456, \"n_main\": 526, \"n_ordered\": 504}\n",
+      "stderr": "",
+      "artifacts": [
+        {
+          "path": "/tmp/r4_protocol_run_idq4hgsl/reports/generation_report.json",
+          "sha256": "fdfd13ba2251b858f587fa043f6f53d3a30b9a07d59d5fba1cc348a50c563947",
+          "size_bytes": 2699
+        }
+      ],
+      "generation": {
+        "n_main": 526,
+        "n_ordered": 504,
+        "public_format_counts": {
+          "unlabelled_local_fabric_v2_anonymous": 526
+        },
+        "forbidden_metadata_violations": [],
+        "forbidden_text_leaks": [],
+        "forbidden_text_tokens_scanned": [
+          "arrow",
+          "arrow_ordered",
+          "async_and_pair",
+          "async_maj3",
+          "async_set1",
+          "async_swap_pairs",
+          "async_toggle",
+          "async_xor3",
+          "async_xor_pair",
+          "consistency",
+          "consistent_rule_arities",
+          "consistent_symmetric_arities",
+          "constraint_and_sides",
+          "constraint_copy_left",
+          "constraint_majority",
+          "constraint_set1",
+          "constraint_xor_all",
+          "constraint_xor_sides",
+          "coordinate",
+          "copy_tree",
+          "dimension",
+          "effective_arity",
+          "family",
+          "ground_truth",
+          "identifiable",
+          "iid_noise",
+          "object_present",
+          "orbit",
+          "period2_toggle",
+          "port",
+          "ports",
+          "positional_rule",
+          "rank",
+          "rule",
+          "rule_0_constant",
+          "rule_110",
+          "rule_150_xor_all",
+          "rule_170_right_shift",
+          "rule_204_identity",
+          "rule_60_xor_left_center",
+          "rule_90_xor_sides",
+          "seed",
+          "slot",
+          "swap_pairs",
+          "symmetric_consistent",
+          "symmetric_identifiable",
+          "timestamp",
+          "truth"
+        ],
+        "public_file_counts": {
+          "main": 2630,
+          "ordered": 1512
+        },
+        "public_digest_sha256": {
+          "main": "26a72ce30a85dc3002ac4e287610433fe437b2ddd575fd9ca911e295c8672f98",
+          "ordered": "d5944351c8064fda31d971704e5743269a95105ca87b914492306ba1161adfdc"
+        },
+        "private_files": {
+          "truth": {
+            "path": "/tmp/r4_protocol_run_idq4hgsl/PRIVATE/truth.json",
+            "sha256": "06be58108b51848eba86210a4a40d7f2b6ae05dd47a6ebdbdd29e4aa7333c395",
+            "size_bytes": 1281655,
+            "n_records": 1030
+          },
+          "map": {
+            "path": "/tmp/r4_protocol_run_idq4hgsl/PRIVATE/map.json",
+            "sha256": "87aa372531d0c51f6dfcd122ed3aca30a5fbb75509d23870fc3673428ce4d629",
+            "size_bytes": 51603
+          }
+        },
+        "public_dir_main": "/tmp/r4_protocol_run_idq4hgsl/PUBLIC/main",
+        "public_dir_ordered": "/tmp/r4_protocol_run_idq4hgsl/PUBLIC/ordered",
+        "private_dir": "/tmp/r4_protocol_run_idq4hgsl/PRIVATE"
+      }
+    },
+    {
+      "stage": "predict",
+      "sub_stage": "main_noports",
+      "subprocess": true,
+      "argv": [
+        "/bin/python3",
+        "-I",
+        "/tmp/r4_protocol_run_idq4hgsl/observer_harness/observer_sandbox_runner.py",
+        "--sandbox-dir",
+        "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_main_noports",
+        "--module",
+        "observer",
+        "--mode",
+        "main",
+        "--public-dir",
+        "public_inputs",
+        "--out",
+        "predictions.json"
+      ],
+      "command": "/bin/python3 -I /tmp/r4_protocol_run_idq4hgsl/observer_harness/observer_sandbox_runner.py --sandbox-dir /tmp/r4_protocol_run_idq4hgsl/observer_sandbox_main_noports --module observer --mode main --public-dir public_inputs --out predictions.json",
+      "cwd": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_main_noports",
+      "env": {
+        "PATH": "/home/erikg/.pi/agent/bin:/home/erikg/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/home/erikg/.elan/bin:/home/erikg/.cargo/bin:/home/erikg/.local/bin:/home/erikg/bin:/home/erikg/.nvm/versions/node/v26.13.1/bin::/bin:/home/erikg/.fzf/bin",
+        "PYTHONHASHSEED": "0",
+        "LC_ALL": "C.UTF-8",
+        "LANG": "C.UTF-8"
+      },
+      "pid": 710521,
+      "reported_pid": 710521,
+      "returncode": 0,
+      "started_at_utc": "2027-01-02T03:19:07.498601Z",
+      "ended_at_utc": "2027-01-02T03:19:10.469537Z",
+      "started_epoch": 1798859947.498601,
+      "ended_epoch": 1798859950.4695373,
+      "duration_seconds": 2.970936,
+      "stdout": "{\"stage\": \"predict\", \"mode\": \"main\", \"pid\": 710521, \"n_examples\": 526, \"output\": \"/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_main_noports/predictions.json\"}\n",
+      "stderr": "",
+      "artifacts": [
+        {
+          "path": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_main_noports/predictions.json",
+          "sha256": "6912ee8dbb96ae5594f02be88b740581856f73bb2b59b066db3693bd30644fd5",
+          "size_bytes": 444593
+        }
+      ],
+      "observer_output_summary": {
+        "mode": "main",
+        "module": "observer",
+        "n_predictions": 526,
+        "n_label_shuffle_predictions": 526,
+        "invariance": {
+          "n_examples_checked": 526,
+          "id_permutation_mismatch_tokens": [],
+          "event_order_mismatch_tokens": [],
+          "preds_order_mismatch_tokens": [],
+          "preds_order_checked": true,
+          "labelshuffle_checked": true
+        }
+      },
+      "isolation": {
+        "sandbox_dir": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_main_noports",
+        "observer_source": {
+          "path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/observer.py",
+          "sha256": "af7f626cb48d71cb73bd4be0ced3ec91b354f6b79cc1992b0adea8a93eecbc56"
+        },
+        "observer_copy": {
+          "path": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_main_noports/observer.py",
+          "sha256": "af7f626cb48d71cb73bd4be0ced3ec91b354f6b79cc1992b0adea8a93eecbc56",
+          "matches_source": true
+        },
+        "runner_source": {
+          "path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/observer_sandbox_runner.py",
+          "sha256": "4290dfd4bf26c3b429294f1b632d771b1c95fabc7ea3b1d8e534a86aaeeaae97"
+        },
+        "runner_copy": {
+          "path": "/tmp/r4_protocol_run_idq4hgsl/observer_harness/observer_sandbox_runner.py",
+          "sha256": "4290dfd4bf26c3b429294f1b632d771b1c95fabc7ea3b1d8e534a86aaeeaae97",
+          "matches_source": true,
+          "inside_sandbox": false
+        },
+        "files_before_run": {
+          "file_count": 2631,
+          "top_level_entries": [
+            "observer.py",
+            "public_inputs"
+          ],
+          "top_level_files": [
+            "observer.py"
+          ],
+          "non_input_files": [
+            {
+              "relative_path": "observer.py",
+              "size_bytes": 9576,
+              "sha256": "af7f626cb48d71cb73bd4be0ced3ec91b354f6b79cc1992b0adea8a93eecbc56"
+            }
+          ],
+          "public_input_count": 2630,
+          "public_input_digest_sha256": "26a72ce30a85dc3002ac4e287610433fe437b2ddd575fd9ca911e295c8672f98",
+          "public_input_schema_violations": [],
+          "forbidden_name_matches": []
+        },
+        "private_dir": "/tmp/r4_protocol_run_idq4hgsl/PRIVATE",
+        "private_dir_inside_sandbox": false,
+        "private_path_in_argv": false,
+        "private_path_in_env": false,
+        "private_path_in_cwd": false,
+        "observer_runtime_audit": {
+          "cwd": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_main_noports",
+          "cwd_is_sandbox": true,
+          "python_isolated_flag": true,
+          "sys_path": [
+            "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_main_noports",
+            "/usr/lib/python312.zip",
+            "/usr/lib/python3.12",
+            "/usr/lib/python3.12/lib-dynload",
+            "/usr/local/lib/python3.12/dist-packages",
+            "/usr/lib/python3/dist-packages"
+          ],
+          "sys_path_suspicious_tokens": [],
+          "argv_suspicious_tokens": [],
+          "env_suspicious_tokens": [],
+          "sandbox_audit": {
+            "inventory_at_start": {
+              "all_files_count": 2631,
+              "top_level_entries": [
+                "observer.py",
+                "public_inputs"
+              ],
+              "top_level_files": [
+                "observer.py"
+              ],
+              "forbidden_name_matches": [],
+              "contains_truth_or_private": false
+            },
+            "public_input_dir": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_main_noports/public_inputs",
+            "public_input_count": 2630,
+            "public_input_schema_violations": [],
+            "public_input_digest_sha256": "26a72ce30a85dc3002ac4e287610433fe437b2ddd575fd9ca911e295c8672f98",
+            "module_file": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_main_noports/observer.py",
+            "module_file_sha256": "af7f626cb48d71cb73bd4be0ced3ec91b354f6b79cc1992b0adea8a93eecbc56",
+            "module_file_inside_sandbox": true,
+            "harness_file": "/tmp/r4_protocol_run_idq4hgsl/observer_harness/observer_sandbox_runner.py",
+            "harness_file_sha256": "4290dfd4bf26c3b429294f1b632d771b1c95fabc7ea3b1d8e534a86aaeeaae97",
+            "harness_file_inside_sandbox": false,
+            "output_path": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_main_noports/predictions.json",
+            "output_filename": "predictions.json"
+          },
+          "observed_inputs_match_pre_run_orchestrator": true
+        },
+        "isolation_checks_passed": true
+      }
+    },
+    {
+      "stage": "predict",
+      "sub_stage": "ordered_reference",
+      "subprocess": true,
+      "argv": [
+        "/bin/python3",
+        "-I",
+        "/tmp/r4_protocol_run_idq4hgsl/observer_harness/observer_sandbox_runner.py",
+        "--sandbox-dir",
+        "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_ordered_reference",
+        "--module",
+        "observer_ordered",
+        "--mode",
+        "ordered",
+        "--public-dir",
+        "public_inputs",
+        "--out",
+        "predictions.json"
+      ],
+      "command": "/bin/python3 -I /tmp/r4_protocol_run_idq4hgsl/observer_harness/observer_sandbox_runner.py --sandbox-dir /tmp/r4_protocol_run_idq4hgsl/observer_sandbox_ordered_reference --module observer_ordered --mode ordered --public-dir public_inputs --out predictions.json",
+      "cwd": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_ordered_reference",
+      "env": {
+        "PATH": "/home/erikg/.pi/agent/bin:/home/erikg/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/home/erikg/.elan/bin:/home/erikg/.cargo/bin:/home/erikg/.local/bin:/home/erikg/bin:/home/erikg/.nvm/versions/node/v26.13.1/bin::/bin:/home/erikg/.fzf/bin",
+        "PYTHONHASHSEED": "0",
+        "LC_ALL": "C.UTF-8",
+        "LANG": "C.UTF-8"
+      },
+      "pid": 710583,
+      "reported_pid": 710583,
+      "returncode": 0,
+      "started_at_utc": "2027-01-02T03:19:11.120829Z",
+      "ended_at_utc": "2027-01-02T03:19:15.823430Z",
+      "started_epoch": 1798859951.120829,
+      "ended_epoch": 1798859955.8234298,
+      "duration_seconds": 4.702601,
+      "stdout": "{\"stage\": \"predict\", \"mode\": \"ordered\", \"pid\": 710583, \"n_examples\": 504, \"output\": \"/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_ordered_reference/predictions.json\"}\n",
+      "stderr": "",
+      "artifacts": [
+        {
+          "path": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_ordered_reference/predictions.json",
+          "sha256": "8e35e6db2b9c2b2fadee0df1dced4437f04dc938d9a49f692fe58fc4c69ff973",
+          "size_bytes": 324757
+        }
+      ],
+      "observer_output_summary": {
+        "mode": "ordered",
+        "module": "observer_ordered",
+        "n_predictions": 504,
+        "n_label_shuffle_predictions": 0,
+        "invariance": {
+          "n_examples_checked": 504,
+          "id_permutation_mismatch_tokens": [],
+          "event_order_mismatch_tokens": [],
+          "preds_order_mismatch_tokens": [],
+          "preds_order_checked": false,
+          "labelshuffle_checked": false
+        }
+      },
+      "isolation": {
+        "sandbox_dir": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_ordered_reference",
+        "observer_source": {
+          "path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/observer_ordered.py",
+          "sha256": "d5e46f7e312e83ffba3287031ee88c2c510e46c9c60dc17888c39fff4c11fe67"
+        },
+        "observer_copy": {
+          "path": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_ordered_reference/observer_ordered.py",
+          "sha256": "d5e46f7e312e83ffba3287031ee88c2c510e46c9c60dc17888c39fff4c11fe67",
+          "matches_source": true
+        },
+        "runner_source": {
+          "path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/observer_sandbox_runner.py",
+          "sha256": "4290dfd4bf26c3b429294f1b632d771b1c95fabc7ea3b1d8e534a86aaeeaae97"
+        },
+        "runner_copy": {
+          "path": "/tmp/r4_protocol_run_idq4hgsl/observer_harness/observer_sandbox_runner.py",
+          "sha256": "4290dfd4bf26c3b429294f1b632d771b1c95fabc7ea3b1d8e534a86aaeeaae97",
+          "matches_source": true,
+          "inside_sandbox": false
+        },
+        "files_before_run": {
+          "file_count": 1513,
+          "top_level_entries": [
+            "observer_ordered.py",
+            "public_inputs"
+          ],
+          "top_level_files": [
+            "observer_ordered.py"
+          ],
+          "non_input_files": [
+            {
+              "relative_path": "observer_ordered.py",
+              "size_bytes": 9870,
+              "sha256": "d5e46f7e312e83ffba3287031ee88c2c510e46c9c60dc17888c39fff4c11fe67"
+            }
+          ],
+          "public_input_count": 1512,
+          "public_input_digest_sha256": "d5944351c8064fda31d971704e5743269a95105ca87b914492306ba1161adfdc",
+          "public_input_schema_violations": [],
+          "forbidden_name_matches": []
+        },
+        "private_dir": "/tmp/r4_protocol_run_idq4hgsl/PRIVATE",
+        "private_dir_inside_sandbox": false,
+        "private_path_in_argv": false,
+        "private_path_in_env": false,
+        "private_path_in_cwd": false,
+        "observer_runtime_audit": {
+          "cwd": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_ordered_reference",
+          "cwd_is_sandbox": true,
+          "python_isolated_flag": true,
+          "sys_path": [
+            "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_ordered_reference",
+            "/usr/lib/python312.zip",
+            "/usr/lib/python3.12",
+            "/usr/lib/python3.12/lib-dynload",
+            "/usr/local/lib/python3.12/dist-packages",
+            "/usr/lib/python3/dist-packages"
+          ],
+          "sys_path_suspicious_tokens": [],
+          "argv_suspicious_tokens": [],
+          "env_suspicious_tokens": [],
+          "sandbox_audit": {
+            "inventory_at_start": {
+              "all_files_count": 1513,
+              "top_level_entries": [
+                "observer_ordered.py",
+                "public_inputs"
+              ],
+              "top_level_files": [
+                "observer_ordered.py"
+              ],
+              "forbidden_name_matches": [],
+              "contains_truth_or_private": false
+            },
+            "public_input_dir": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_ordered_reference/public_inputs",
+            "public_input_count": 1512,
+            "public_input_schema_violations": [],
+            "public_input_digest_sha256": "d5944351c8064fda31d971704e5743269a95105ca87b914492306ba1161adfdc",
+            "module_file": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_ordered_reference/observer_ordered.py",
+            "module_file_sha256": "d5e46f7e312e83ffba3287031ee88c2c510e46c9c60dc17888c39fff4c11fe67",
+            "module_file_inside_sandbox": true,
+            "harness_file": "/tmp/r4_protocol_run_idq4hgsl/observer_harness/observer_sandbox_runner.py",
+            "harness_file_sha256": "4290dfd4bf26c3b429294f1b632d771b1c95fabc7ea3b1d8e534a86aaeeaae97",
+            "harness_file_inside_sandbox": false,
+            "output_path": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_ordered_reference/predictions.json",
+            "output_filename": "predictions.json"
+          },
+          "observed_inputs_match_pre_run_orchestrator": true
+        },
+        "isolation_checks_passed": true
+      }
+    },
+    {
+      "stage": "commit",
+      "subprocess": false,
+      "actor": "orchestrator",
+      "pid": 710453,
+      "returncode": 0,
+      "started_at_utc": "2027-01-02T03:19:15.828990Z",
+      "ended_at_utc": "2027-01-02T03:19:15.837511Z",
+      "started_epoch": 1798859955.8289895,
+      "ended_epoch": 1798859955.8375106,
+      "duration_seconds": 0.008521,
+      "inputs": [
+        {
+          "path": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_main_noports/predictions.json",
+          "sha256": "6912ee8dbb96ae5594f02be88b740581856f73bb2b59b066db3693bd30644fd5"
+        },
+        {
+          "path": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_ordered_reference/predictions.json",
+          "sha256": "8e35e6db2b9c2b2fadee0df1dced4437f04dc938d9a49f692fe58fc4c69ff973"
+        },
+        {
+          "path": "/tmp/r4_protocol_run_idq4hgsl/PRIVATE/map.json",
+          "sha256": "87aa372531d0c51f6dfcd122ed3aca30a5fbb75509d23870fc3673428ce4d629"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/protocol_artifacts/predictions.json",
+          "sha256": "f51f0650db0bda9df5a32e69de2ad9a21c64da49e9937043c28c01caf5763efd",
+          "size_bytes": 515384
+        },
+        {
+          "path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/protocol_artifacts/commitment.json",
+          "sha256": "ed7bc2585f09509af58fa098efd0c67f4492e97058d6cdc3f7866454259e84e1",
+          "size_bytes": 705
+        }
+      ],
+      "commitment": {
+        "path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/protocol_artifacts/commitment.json",
+        "sha256": "ed7bc2585f09509af58fa098efd0c67f4492e97058d6cdc3f7866454259e84e1",
+        "predictions_sha256": "f51f0650db0bda9df5a32e69de2ad9a21c64da49e9937043c28c01caf5763efd",
+        "predictions_size_bytes": 515384,
+        "committed_at_utc": "2027-01-02T03:19:15.837190Z",
+        "committed_at_epoch": 1798859955.83719,
+        "predictions_written_at_epoch": 1798859955.8371897,
+        "commitment_file_mtime_ns": 1798859955835962535,
+        "commitment_file_mtime_epoch": 1798859955.8359625,
+        "commitment_file_mtime_utc": "2027-01-02T03:19:15.835963Z",
+        "readback_matches": true
+      }
+    },
+    {
+      "stage": "reveal",
+      "subprocess": false,
+      "actor": "orchestrator",
+      "pid": 710453,
+      "returncode": 0,
+      "started_at_utc": "2027-01-02T03:19:15.837547Z",
+      "ended_at_utc": "2027-01-02T03:19:15.840548Z",
+      "started_epoch": 1798859955.8375468,
+      "ended_epoch": 1798859955.8405478,
+      "duration_seconds": 0.003001,
+      "truth_path_handed_to_evaluator": "/tmp/r4_protocol_run_idq4hgsl/PRIVATE/truth.json",
+      "truth_sha256": "06be58108b51848eba86210a4a40d7f2b6ae05dd47a6ebdbdd29e4aa7333c395",
+      "truth_size_bytes": 1281655,
+      "commitment_exists_before_reveal": true,
+      "commitment_sha256_before_reveal": "ed7bc2585f09509af58fa098efd0c67f4492e97058d6cdc3f7866454259e84e1",
+      "commitment_predictions_sha256": "f51f0650db0bda9df5a32e69de2ad9a21c64da49e9937043c28c01caf5763efd",
+      "note": "The private truth path is passed only to the evaluator subprocess launched after the commitment was persisted and read back."
+    },
+    {
+      "stage": "evaluate",
+      "subprocess": true,
+      "argv": [
+        "/bin/python3",
+        "-I",
+        "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/stage_evaluate.py",
+        "--truth",
+        "/tmp/r4_protocol_run_idq4hgsl/PRIVATE/truth.json",
+        "--predictions",
+        "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/protocol_artifacts/predictions.json",
+        "--commitment",
+        "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/protocol_artifacts/commitment.json",
+        "--out",
+        "/tmp/r4_protocol_run_idq4hgsl/evaluation/evaluation.json"
+      ],
+      "command": "/bin/python3 -I /home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/stage_evaluate.py --truth /tmp/r4_protocol_run_idq4hgsl/PRIVATE/truth.json --predictions /home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/protocol_artifacts/predictions.json --commitment /home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/protocol_artifacts/commitment.json --out /tmp/r4_protocol_run_idq4hgsl/evaluation/evaluation.json",
+      "cwd": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports",
+      "env": {
+        "PATH": "/home/erikg/.pi/agent/bin:/home/erikg/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/home/erikg/.elan/bin:/home/erikg/.cargo/bin:/home/erikg/.local/bin:/home/erikg/bin:/home/erikg/.nvm/versions/node/v26.13.1/bin::/bin:/home/erikg/.fzf/bin",
+        "PYTHONHASHSEED": "0",
+        "LC_ALL": "C.UTF-8",
+        "LANG": "C.UTF-8"
+      },
+      "pid": 710653,
+      "reported_pid": 710653,
+      "returncode": 0,
+      "started_at_utc": "2027-01-02T03:19:15.840607Z",
+      "ended_at_utc": "2027-01-02T03:19:20.629865Z",
+      "started_epoch": 1798859955.840607,
+      "ended_epoch": 1798859960.6298647,
+      "duration_seconds": 4.789258,
+      "stdout": "{\"stage\": \"evaluate\", \"pid\": 710653, \"commitment_verified\": true, \"hash\": \"f51f0650db0bda9d\"}\n",
+      "stderr": "",
+      "reported_process_started_at_utc": "2027-01-02T03:19:15.882649Z",
+      "reported_process_started_epoch": 1798859955.8826392,
+      "reported_process_finished_at_utc": "2027-01-02T03:19:20.572825Z",
+      "reported_process_finished_epoch": 1798859960.5728247,
+      "artifacts": [
+        {
+          "path": "/tmp/r4_protocol_run_idq4hgsl/evaluation/evaluation.json",
+          "sha256": "339b32e254112130906db15c5d684214cb365bc675964f9962ceddded13d31e7",
+          "size_bytes": 1467189
+        },
+        {
+          "path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/protocol_artifacts/evaluation_attestation.json",
+          "sha256": "5fd7c4eddcc2dc3f912d0def8d879c25fcb6e535d42b4c1d5fd58314023a4946",
+          "size_bytes": 3966
+        }
+      ],
+      "commitment_verification": {
+        "commitment_path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/protocol_artifacts/commitment.json",
+        "predictions_path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/protocol_artifacts/predictions.json",
+        "expected_sha256": "f51f0650db0bda9df5a32e69de2ad9a21c64da49e9937043c28c01caf5763efd",
+        "actual_sha256": "f51f0650db0bda9df5a32e69de2ad9a21c64da49e9937043c28c01caf5763efd",
+        "hash_match": true,
+        "expected_size_bytes": 515384,
+        "actual_size_bytes": 515384,
+        "size_match": true,
+        "predictions_filename_matches_commitment": true,
+        "committed_at_utc": "2027-01-02T03:19:15.837190Z",
+        "committed_at_epoch": 1798859955.83719,
+        "commitment_sha256": "ed7bc2585f09509af58fa098efd0c67f4492e97058d6cdc3f7866454259e84e1",
+        "commitment_file_mtime_ns": 1798859955835962535,
+        "commitment_file_mtime_utc": "2027-01-02T03:19:15.835963Z",
+        "commitment_file_mtime_epoch": 1798859955.8359625,
+        "process_started_at_utc": "2027-01-02T03:19:15.882649Z",
+        "process_started_at_epoch": 1798859955.8826392,
+        "process_started_epoch_ns": 1798859955882639644,
+        "commitment_mtime_before_process_start": true,
+        "verified": true,
+        "verified_and_committed_before_start": true,
+        "verification_completed_at_utc": "2027-01-02T03:19:15.888477Z",
+        "verification_completed_epoch": 1798859955.8884768,
+        "truth_read_started_at_utc": "2027-01-02T03:19:15.888477Z",
+        "truth_read_started_epoch": 1798859955.888477,
+        "truth_read_completed_at_utc": "2027-01-02T03:19:15.900632Z",
+        "verification_completed_before_truth_read": true
+      },
+      "timing": {
+        "generate_completed_before_predict_started": true,
+        "predict_main_completed_before_ordered_started": true,
+        "predict_completed_before_commit_started": true,
+        "commitment_written_before_commit_ended": true,
+        "commitment_persisted_before_reveal_started": true,
+        "commit_completed_before_reveal_started": true,
+        "reveal_completed_before_evaluator_started": true,
+        "commitment_mtime_before_evaluator_launch": true,
+        "commitment_mtime_before_evaluator_reported_start": true,
+        "evaluator_launch_before_reported_start": true,
+        "evaluator_reported_start_before_finish": true,
+        "verification_completed_before_truth_read": true,
+        "all_order_checks_passed": true
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "event": "generate_start",
+      "stage": "generate",
+      "pid": 710456,
+      "epoch": 1798859943.5872734,
+      "utc": "2027-01-02T03:19:03.587273Z"
+    },
+    {
+      "event": "generate_end",
+      "stage": "generate",
+      "pid": 710456,
+      "epoch": 1798859946.3492737,
+      "utc": "2027-01-02T03:19:06.349274Z"
+    },
+    {
+      "event": "predict_main_start",
+      "stage": "predict",
+      "pid": 710521,
+      "epoch": 1798859947.498601,
+      "utc": "2027-01-02T03:19:07.498601Z"
+    },
+    {
+      "event": "predict_main_end",
+      "stage": "predict",
+      "pid": 710521,
+      "epoch": 1798859950.4695373,
+      "utc": "2027-01-02T03:19:10.469537Z"
+    },
+    {
+      "event": "predict_ordered_start",
+      "stage": "predict",
+      "pid": 710583,
+      "epoch": 1798859951.120829,
+      "utc": "2027-01-02T03:19:11.120829Z"
+    },
+    {
+      "event": "predict_ordered_end",
+      "stage": "predict",
+      "pid": 710583,
+      "epoch": 1798859955.8234298,
+      "utc": "2027-01-02T03:19:15.823430Z"
+    },
+    {
+      "event": "commit_start",
+      "stage": "commit",
+      "pid": 710453,
+      "epoch": 1798859955.8289895,
+      "utc": "2027-01-02T03:19:15.828990Z"
+    },
+    {
+      "event": "commit_end",
+      "stage": "commit",
+      "pid": 710453,
+      "epoch": 1798859955.8375106,
+      "utc": "2027-01-02T03:19:15.837511Z"
+    },
+    {
+      "event": "reveal_start",
+      "stage": "reveal",
+      "pid": 710453,
+      "epoch": 1798859955.8375468,
+      "utc": "2027-01-02T03:19:15.837547Z"
+    },
+    {
+      "event": "reveal_end",
+      "stage": "reveal",
+      "pid": 710453,
+      "epoch": 1798859955.8405478,
+      "utc": "2027-01-02T03:19:15.840548Z"
+    },
+    {
+      "event": "evaluate_start",
+      "stage": "evaluate",
+      "pid": 710653,
+      "epoch": 1798859955.840607,
+      "utc": "2027-01-02T03:19:15.840607Z"
+    },
+    {
+      "event": "evaluate_end",
+      "stage": "evaluate",
+      "pid": 710653,
+      "epoch": 1798859960.6298647,
+      "utc": "2027-01-02T03:19:20.629865Z"
+    },
+    {
+      "event": "results_written",
+      "stage": "results",
+      "pid": 710453,
+      "epoch": 1798859960.6892786,
+      "utc": "2027-01-02T03:19:20.689279Z"
+    }
+  ],
+  "subprocess_pids": {
+    "generate": 710456,
+    "predict_main_noports": 710521,
+    "predict_ordered_reference": 710583,
+    "evaluate": 710653,
+    "distinct_count": 4,
+    "all_distinct": true
+  },
+  "order_checks": {
+    "sequence": [
+      "generate",
+      "predict",
+      "commit",
+      "reveal",
+      "evaluate"
+    ],
+    "generate_completed_before_predict_started": true,
+    "predict_main_completed_before_ordered_started": true,
+    "predict_completed_before_commit_started": true,
+    "commitment_written_before_commit_ended": true,
+    "commitment_persisted_before_reveal_started": true,
+    "commit_completed_before_reveal_started": true,
+    "reveal_completed_before_evaluator_started": true,
+    "commitment_mtime_before_evaluator_launch": true,
+    "commitment_mtime_before_evaluator_reported_start": true,
+    "evaluator_launch_before_reported_start": true,
+    "evaluator_reported_start_before_finish": true,
+    "verification_completed_before_truth_read": true,
+    "all_order_checks_passed": true,
+    "all_distinct_subprocess_pids": true,
+    "commitment_persisted_before_evaluator_started": true
+  },
+  "commitment": {
+    "path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/protocol_artifacts/commitment.json",
+    "sha256": "ed7bc2585f09509af58fa098efd0c67f4492e97058d6cdc3f7866454259e84e1",
+    "predictions_sha256": "f51f0650db0bda9df5a32e69de2ad9a21c64da49e9937043c28c01caf5763efd",
+    "predictions_size_bytes": 515384,
+    "committed_at_utc": "2027-01-02T03:19:15.837190Z",
+    "committed_at_epoch": 1798859955.83719,
+    "predictions_written_at_epoch": 1798859955.8371897,
+    "commitment_file_mtime_ns": 1798859955835962535,
+    "commitment_file_mtime_epoch": 1798859955.8359625,
+    "commitment_file_mtime_utc": "2027-01-02T03:19:15.835963Z",
+    "readback_matches": true
+  },
+  "isolation_checks": {
+    "observer_main_noports": {
+      "sandbox_dir": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_main_noports",
+      "observer_source": {
+        "path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/observer.py",
+        "sha256": "af7f626cb48d71cb73bd4be0ced3ec91b354f6b79cc1992b0adea8a93eecbc56"
+      },
+      "observer_copy": {
+        "path": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_main_noports/observer.py",
+        "sha256": "af7f626cb48d71cb73bd4be0ced3ec91b354f6b79cc1992b0adea8a93eecbc56",
+        "matches_source": true
+      },
+      "runner_source": {
+        "path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/observer_sandbox_runner.py",
+        "sha256": "4290dfd4bf26c3b429294f1b632d771b1c95fabc7ea3b1d8e534a86aaeeaae97"
+      },
+      "runner_copy": {
+        "path": "/tmp/r4_protocol_run_idq4hgsl/observer_harness/observer_sandbox_runner.py",
+        "sha256": "4290dfd4bf26c3b429294f1b632d771b1c95fabc7ea3b1d8e534a86aaeeaae97",
+        "matches_source": true,
+        "inside_sandbox": false
+      },
+      "files_before_run": {
+        "file_count": 2631,
+        "top_level_entries": [
+          "observer.py",
+          "public_inputs"
+        ],
+        "top_level_files": [
+          "observer.py"
+        ],
+        "non_input_files": [
+          {
+            "relative_path": "observer.py",
+            "size_bytes": 9576,
+            "sha256": "af7f626cb48d71cb73bd4be0ced3ec91b354f6b79cc1992b0adea8a93eecbc56"
+          }
+        ],
+        "public_input_count": 2630,
+        "public_input_digest_sha256": "26a72ce30a85dc3002ac4e287610433fe437b2ddd575fd9ca911e295c8672f98",
+        "public_input_schema_violations": [],
+        "forbidden_name_matches": []
+      },
+      "private_dir": "/tmp/r4_protocol_run_idq4hgsl/PRIVATE",
+      "private_dir_inside_sandbox": false,
+      "private_path_in_argv": false,
+      "private_path_in_env": false,
+      "private_path_in_cwd": false,
+      "observer_runtime_audit": {
+        "cwd": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_main_noports",
+        "cwd_is_sandbox": true,
+        "python_isolated_flag": true,
+        "sys_path": [
+          "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_main_noports",
+          "/usr/lib/python312.zip",
+          "/usr/lib/python3.12",
+          "/usr/lib/python3.12/lib-dynload",
+          "/usr/local/lib/python3.12/dist-packages",
+          "/usr/lib/python3/dist-packages"
+        ],
+        "sys_path_suspicious_tokens": [],
+        "argv_suspicious_tokens": [],
+        "env_suspicious_tokens": [],
+        "sandbox_audit": {
+          "inventory_at_start": {
+            "all_files_count": 2631,
+            "top_level_entries": [
+              "observer.py",
+              "public_inputs"
+            ],
+            "top_level_files": [
+              "observer.py"
+            ],
+            "forbidden_name_matches": [],
+            "contains_truth_or_private": false
+          },
+          "public_input_dir": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_main_noports/public_inputs",
+          "public_input_count": 2630,
+          "public_input_schema_violations": [],
+          "public_input_digest_sha256": "26a72ce30a85dc3002ac4e287610433fe437b2ddd575fd9ca911e295c8672f98",
+          "module_file": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_main_noports/observer.py",
+          "module_file_sha256": "af7f626cb48d71cb73bd4be0ced3ec91b354f6b79cc1992b0adea8a93eecbc56",
+          "module_file_inside_sandbox": true,
+          "harness_file": "/tmp/r4_protocol_run_idq4hgsl/observer_harness/observer_sandbox_runner.py",
+          "harness_file_sha256": "4290dfd4bf26c3b429294f1b632d771b1c95fabc7ea3b1d8e534a86aaeeaae97",
+          "harness_file_inside_sandbox": false,
+          "output_path": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_main_noports/predictions.json",
+          "output_filename": "predictions.json"
+        },
+        "observed_inputs_match_pre_run_orchestrator": true
+      },
+      "isolation_checks_passed": true
+    },
+    "observer_ordered_reference": {
+      "sandbox_dir": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_ordered_reference",
+      "observer_source": {
+        "path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/observer_ordered.py",
+        "sha256": "d5e46f7e312e83ffba3287031ee88c2c510e46c9c60dc17888c39fff4c11fe67"
+      },
+      "observer_copy": {
+        "path": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_ordered_reference/observer_ordered.py",
+        "sha256": "d5e46f7e312e83ffba3287031ee88c2c510e46c9c60dc17888c39fff4c11fe67",
+        "matches_source": true
+      },
+      "runner_source": {
+        "path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/observer_sandbox_runner.py",
+        "sha256": "4290dfd4bf26c3b429294f1b632d771b1c95fabc7ea3b1d8e534a86aaeeaae97"
+      },
+      "runner_copy": {
+        "path": "/tmp/r4_protocol_run_idq4hgsl/observer_harness/observer_sandbox_runner.py",
+        "sha256": "4290dfd4bf26c3b429294f1b632d771b1c95fabc7ea3b1d8e534a86aaeeaae97",
+        "matches_source": true,
+        "inside_sandbox": false
+      },
+      "files_before_run": {
+        "file_count": 1513,
+        "top_level_entries": [
+          "observer_ordered.py",
+          "public_inputs"
+        ],
+        "top_level_files": [
+          "observer_ordered.py"
+        ],
+        "non_input_files": [
+          {
+            "relative_path": "observer_ordered.py",
+            "size_bytes": 9870,
+            "sha256": "d5e46f7e312e83ffba3287031ee88c2c510e46c9c60dc17888c39fff4c11fe67"
+          }
+        ],
+        "public_input_count": 1512,
+        "public_input_digest_sha256": "d5944351c8064fda31d971704e5743269a95105ca87b914492306ba1161adfdc",
+        "public_input_schema_violations": [],
+        "forbidden_name_matches": []
+      },
+      "private_dir": "/tmp/r4_protocol_run_idq4hgsl/PRIVATE",
+      "private_dir_inside_sandbox": false,
+      "private_path_in_argv": false,
+      "private_path_in_env": false,
+      "private_path_in_cwd": false,
+      "observer_runtime_audit": {
+        "cwd": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_ordered_reference",
+        "cwd_is_sandbox": true,
+        "python_isolated_flag": true,
+        "sys_path": [
+          "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_ordered_reference",
+          "/usr/lib/python312.zip",
+          "/usr/lib/python3.12",
+          "/usr/lib/python3.12/lib-dynload",
+          "/usr/local/lib/python3.12/dist-packages",
+          "/usr/lib/python3/dist-packages"
+        ],
+        "sys_path_suspicious_tokens": [],
+        "argv_suspicious_tokens": [],
+        "env_suspicious_tokens": [],
+        "sandbox_audit": {
+          "inventory_at_start": {
+            "all_files_count": 1513,
+            "top_level_entries": [
+              "observer_ordered.py",
+              "public_inputs"
+            ],
+            "top_level_files": [
+              "observer_ordered.py"
+            ],
+            "forbidden_name_matches": [],
+            "contains_truth_or_private": false
+          },
+          "public_input_dir": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_ordered_reference/public_inputs",
+          "public_input_count": 1512,
+          "public_input_schema_violations": [],
+          "public_input_digest_sha256": "d5944351c8064fda31d971704e5743269a95105ca87b914492306ba1161adfdc",
+          "module_file": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_ordered_reference/observer_ordered.py",
+          "module_file_sha256": "d5e46f7e312e83ffba3287031ee88c2c510e46c9c60dc17888c39fff4c11fe67",
+          "module_file_inside_sandbox": true,
+          "harness_file": "/tmp/r4_protocol_run_idq4hgsl/observer_harness/observer_sandbox_runner.py",
+          "harness_file_sha256": "4290dfd4bf26c3b429294f1b632d771b1c95fabc7ea3b1d8e534a86aaeeaae97",
+          "harness_file_inside_sandbox": false,
+          "output_path": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_ordered_reference/predictions.json",
+          "output_filename": "predictions.json"
+        },
+        "observed_inputs_match_pre_run_orchestrator": true
+      },
+      "isolation_checks_passed": true
+    },
+    "observer_received_no_truth_or_private_path": true,
+    "evaluator_verified_commitment_before_reading_truth": true,
+    "evaluator_received_truth_after_commit": true,
+    "evaluator_inputs": {
+      "truth_path": "/tmp/r4_protocol_run_idq4hgsl/PRIVATE/truth.json",
+      "predictions_path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/protocol_artifacts/predictions.json",
+      "commitment_path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/protocol_artifacts/commitment.json"
+    }
+  },
+  "file_hashes": {
+    "preregistration": {
+      "path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/PREREGISTRATION.md",
+      "sha256": "8db1118cf473ab21878d45096d2da8d35fb5679745a5faa091e1912cbffd8ddd"
+    },
+    "results": {
+      "path": "results.json",
+      "sha256": "61b20f05bb0c339cca2b802cb20ab6d54ded29191098d3b003a3924071750d59",
+      "size_bytes": 1470107
+    },
+    "protocol_artifacts/predictions.json": {
+      "path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/protocol_artifacts/predictions.json",
+      "sha256": "f51f0650db0bda9df5a32e69de2ad9a21c64da49e9937043c28c01caf5763efd",
+      "size_bytes": 515384
+    },
+    "protocol_artifacts/commitment.json": {
+      "path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/protocol_artifacts/commitment.json",
+      "sha256": "ed7bc2585f09509af58fa098efd0c67f4492e97058d6cdc3f7866454259e84e1",
+      "size_bytes": 705
+    },
+    "protocol_artifacts/evaluation_attestation.json": {
+      "path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/protocol_artifacts/evaluation_attestation.json",
+      "sha256": "5fd7c4eddcc2dc3f912d0def8d879c25fcb6e535d42b4c1d5fd58314023a4946",
+      "size_bytes": 3966
+    },
+    "generator_report": {
+      "path": "/tmp/r4_protocol_run_idq4hgsl/reports/generation_report.json",
+      "sha256": "fdfd13ba2251b858f587fa043f6f53d3a30b9a07d59d5fba1cc348a50c563947"
+    },
+    "private_truth": {
+      "path": "/tmp/r4_protocol_run_idq4hgsl/PRIVATE/truth.json",
+      "sha256": "06be58108b51848eba86210a4a40d7f2b6ae05dd47a6ebdbdd29e4aa7333c395"
+    },
+    "private_map": {
+      "path": "/tmp/r4_protocol_run_idq4hgsl/PRIVATE/map.json",
+      "sha256": "87aa372531d0c51f6dfcd122ed3aca30a5fbb75509d23870fc3673428ce4d629"
+    },
+    "observer_main_output": {
+      "path": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_main_noports/predictions.json",
+      "sha256": "6912ee8dbb96ae5594f02be88b740581856f73bb2b59b066db3693bd30644fd5"
+    },
+    "observer_ordered_output": {
+      "path": "/tmp/r4_protocol_run_idq4hgsl/observer_sandbox_ordered_reference/predictions.json",
+      "sha256": "8e35e6db2b9c2b2fadee0df1dced4437f04dc938d9a49f692fe58fc4c69ff973"
+    },
+    "evaluator_output": {
+      "path": "/tmp/r4_protocol_run_idq4hgsl/evaluation/evaluation.json",
+      "sha256": "339b32e254112130906db15c5d684214cb365bc675964f9962ceddded13d31e7",
+      "size_bytes": 1467189
+    },
+    "source_files": {
+      "run_experiment.py": {
+        "path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/run_experiment.py",
+        "sha256": "57bb5ed70411aae917d76d8b5e02728eda12770d7774028352fec6711c8b5f7a"
+      },
+      "dataset_spec.py": {
+        "path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/dataset_spec.py",
+        "sha256": "6c964e116452f654471ff9224c5e674b374e057aeaaa20c836bf0ef9cbc56566"
+      },
+      "stage_generate.py": {
+        "path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/stage_generate.py",
+        "sha256": "0034348ade352a265ec9b4a264c0218379af48787694b4c8e3f27cebdabd8878"
+      },
+      "observer_sandbox_runner.py": {
+        "path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/observer_sandbox_runner.py",
+        "sha256": "4290dfd4bf26c3b429294f1b632d771b1c95fabc7ea3b1d8e534a86aaeeaae97"
+      },
+      "stage_evaluate.py": {
+        "path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/stage_evaluate.py",
+        "sha256": "4e72531ac9ec2a7cc62bbd8bba493809b9d8c919588a68cd4a2a6e75e1a42280"
+      },
+      "generator.py": {
+        "path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/generator.py",
+        "sha256": "92fab92c4b15068257933bf11336c0381b59d19e33daf9456f4b142e49fe710c"
+      },
+      "observer.py": {
+        "path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/observer.py",
+        "sha256": "af7f626cb48d71cb73bd4be0ced3ec91b354f6b79cc1992b0adea8a93eecbc56"
+      },
+      "observer_ordered.py": {
+        "path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/observer_ordered.py",
+        "sha256": "d5e46f7e312e83ffba3287031ee88c2c510e46c9c60dc17888c39fff4c11fe67"
+      },
+      "evaluator.py": {
+        "path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/evaluator.py",
+        "sha256": "65a6b854e1e526d8d27ecff511b5f0340f0d288d9cf8e740317e14d9ca28de5a"
+      },
+      "PREREGISTRATION.md": {
+        "path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/PREREGISTRATION.md",
+        "sha256": "8db1118cf473ab21878d45096d2da8d35fb5679745a5faa091e1912cbffd8ddd"
+      }
+    }
+  },
+  "environment": {
+    "python": "3.12.3",
+    "platform": "posix",
+    "stage_env": {
+      "PATH": "/home/erikg/.pi/agent/bin:/home/erikg/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/home/erikg/.elan/bin:/home/erikg/.cargo/bin:/home/erikg/.local/bin:/home/erikg/bin:/home/erikg/.nvm/versions/node/v26.13.1/bin::/bin:/home/erikg/.fzf/bin",
+      "PYTHONHASHSEED": "0",
+      "LC_ALL": "C.UTF-8",
+      "LANG": "C.UTF-8"
+    }
+  }
+}

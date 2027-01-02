@@ -29,8 +29,8 @@ stable digests, and key exact invariants, and explicitly runs
 transcript tail, expected and actual hash metadata) and exits `0` iff all checks
 and commands pass. A full run takes about 13 seconds here.
 
-The verifier's own imports are stdlib-only. The three pytest-style suites
-(core, L2, L5) are run with `python3 -m pytest` when pytest is available;
+The verifier's own imports are stdlib-only. The four pytest-style suites
+(core, L1, L2, L5) are run with `python3 -m pytest` when pytest is available;
 otherwise a built-in stdlib runner executes their plain `test_*` functions.
 L6 and L7 use the standard-library `unittest` runner. Proxies are cleared and
 `PYTHONHASHSEED=0` is set for every child process. No network client imports are
@@ -41,7 +41,7 @@ allowed in lab Python files (checked by `verify_all.py`).
 | Unit | Directory | Question / exact finite content | Entry point and tests | Primary outputs |
 |---|---|---|---|---|
 | Core | `.` | Finite **possibility fabrics** `(events, interfaces, rooted configuration family)`; forcing preorder/quotient, conflict, disjunctive necessity clauses, configuration-local order, linear extensions, observer views, canonical JSON/digest. | `lab_core.py`; `test_lab_core.py` (15 pytest tests, including exhaustive 3-token enumeration). | No JSON artifact; tests and canonical witness digests. |
-| L1 | `L1_ca_spacetime/` | Complete finite CA spacetimes anonymized to event/state/edge fabrics (Rule 90, Rule 110, Life, block CNOT, radius-4 template); reconstruction of rank/cycle/dimension/arrow; syntactic vs realized effective dependence; explicit non-identifiability witnesses. | `run_experiment.py` (internal exact checks; ~7 s). | `results.json`; `fabrics/*.json` (5 anonymized fabrics). |
+| L1 | `L1_ca_spacetime/` | Complete finite CA spacetimes anonymized to event/state/edge fabrics (Rule 90, Rule 110, Life, block CNOT, radius-4 template); name-free structural reconstruction of rank/cycle/dimension/arrow (threshold-free overlap profile, ring/block/generic detector); syntactic vs realized effective dependence; explicit non-identifiability witnesses. | `run_experiment.py` (internal exact checks; ~7 s); `tests/test_name_free.py` (3 pytest-style name-free/renaming checks). | `results.json`; `fabrics/*.json` (5 anonymized fabrics). |
 | L2 | `L2_foliations/` | Linear extensions, strict/cover-preserving antichain layerings, retiming, hidden extended links, spurious simultaneous objects, conflict-boundary state, bounded subdivision, exact order-complex Betti numbers. | `l2_foliations.py`; `tests/test_l2_foliations.py` (8 pytest tests). | `results.json`. |
 | L3 | `L3_objects_gliders/` | Rule-110 complete finite spacetime with glider/collision/controls; five candidate object criteria compared; temporal-window, depth and background-reference dependence; scalar-proxy failure table; annihilation witness. | `l3_objects_gliders.py` (~4 s; no separate test file — `verify_all.py` checks exact invariants). | `results.json`. |
 | L4 | `L4_compatibility/` | Local-to-global compatibility obstructions: parity triangle, K4 3-coloring, acyclic join-tree positive control, Round-32 corner witness, parity-fiber tensor/Boolean ranks. | `experiment.py`; `independent_check.py` (65 from-scratch checks). | `results.json`. |
@@ -161,6 +161,7 @@ commands use only the Python standard library except the `pytest` test runner.
 
 ```bash
 python3 experiments/computation_as_spacetime/wave2/L1_ca_spacetime/run_experiment.py
+python3 experiments/computation_as_spacetime/wave2/L1_ca_spacetime/tests/test_name_free.py
 python3 experiments/computation_as_spacetime/wave2/L2_foliations/l2_foliations.py
 python3 -m pytest -q experiments/computation_as_spacetime/wave2/L2_foliations/tests
 python3 experiments/computation_as_spacetime/wave2/L3_objects_gliders/l3_objects_gliders.py

@@ -1,0 +1,27 @@
+{
+  "audited_utc": "2027-01-02T04:17:55.715982Z",
+  "format": "w6g_blinding_audit_v1",
+  "n_examples": 144,
+  "salt_commitment_sha256": "2f5f4c0d058cf88cff0ebd12fc27d2a01f0934f3c5aa623d3d42f9839549a3b8",
+  "salt_commitment_verified": true,
+  "salt_entropy_bits": 128,
+  "split": "eval",
+  "with_revealed_salt": {
+    "class_matches": 144,
+    "fraction_truth_records_exact": 1.0,
+    "public_id_matches": 144,
+    "truth_records_exact_matches": 144
+  },
+  "without_secret": {
+    "canonical_unshuffled_order_exact_spec_matches": 1,
+    "canonical_unshuffled_order_family_matches": 48,
+    "chance_class_agreement_fraction": 0.3333333333333333,
+    "legacy_class_agreement_fraction": 0.3263888888888889,
+    "legacy_public_id_formula_matches": 0,
+    "legacy_public_order_class_agreement": 47,
+    "legacy_public_order_exact_spec_matches": 1,
+    "legacy_public_order_family_matches": 47,
+    "mapping_unknown_without_secret": true,
+    "note": "public_id is SHA-256(domain|salt_hex|split|index)[:16] and bundle order is Fisher-Yates shuffled by a SHA-256(salt)-seeded RNG; without the 128-bit salt the position->spec mapping is not derivable from the public bundle or public protocol constants."
+  }
+}

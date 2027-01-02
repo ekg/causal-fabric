@@ -1,17 +1,18 @@
 # CausalFabric — Operational Correspondence Record
 
-*Wave-2 Computation-as-Spacetime Lean formal core, `proofs/lean/CausalFabric/`.*
+*Current scope: all 20 modules through Wave 6, including `Bridge.lean`.*
 
-**Governing documents read in full:** `DIRECTION.md`,
-`COMPUTATION_AS_SPACETIME_PROGRAM.md`,
-`notes/computation_as_spacetime/wave2/WAVE2_BRIEF.md`, and every file in
-`proofs/lean/CausalFabric/`. Representative Wave-2 theory notes and laboratory
-artifacts consulted: `T1_generativity_predicate.md`,
-`T2_resource_forcing_geometry.md`, `T5_observer_bootstrapping.md`,
-`T6_effective_dependence_intervention.md`, `T7_infinite_locally_finite.md`,
-`T10_composition_first_axioms.md`, `ALT_FRAMEWORK_B.md`;
-`experiments/computation_as_spacetime/wave2/{lab_core.py,test_lab_core.py}` and
-the `L1`–`L8` directories (READMEs, scripts, and `results.json` summaries).
+The Wave-6 update read `DIRECTION.md`, the program charter and orientation,
+`wave6/WAVE6_BRIEF.md`, every current Lean module, the verifier, and these
+records. The detailed Wave-2 lab mappings below are retained from the original
+correspondence review; no lab was rerun or JSON extracted in this stage.
+See `notes/computation_as_spacetime/wave6/W6-I_formal_bridge.md` for orientation,
+proof statements, the configuration-carrier obstruction, and commands.
+
+Actual declaration names differ from file names: `Config.lean` defines
+`CausalFabric.Fabric`, and `Resources.lean` defines `CausalFabric.LocalSystem`.
+References to `Config.Fabric` / `Resources.LocalSystem` below are file-qualified
+shorthand, not Lean namespaces.
 
 **Evidence labels in this record.**
 
@@ -22,23 +23,13 @@ the `L1`–`L8` directories (READMEs, scripts, and `results.json` summaries).
   cited for operational correspondence, not mechanically extracted from Lean.
 - **[N]** Informal note/prose statement only; not formalized.
 
-**Verification snapshot (authoritative gate re-run for this record).** From the
-repository root:
+**Current verification.** `python3 proofs/lean/CausalFabric/verify_causal_fabric_lean.py --json-out /tmp/cf_verify_w6.json`.
 
-```bash
-python3 proofs/lean/CausalFabric/verify_causal_fabric_lean.py \
-  --json-out /tmp/cf_verify_correspondence.json
-```
+At `2027-01-02T02:48:18Z`: **PASS**, exit 0; 20/20 modules compile, 1795 constants audited (1069 theorem constants), 826/826 public-theorem axiom probes. Zero forbidden/advisory token hits, compile errors, proof-hole warnings, missing imports, dependency cycles, or axiom violations. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
-`generated_utc = 2027-01-01T23:32:57Z`; exit code `0`, `passed = true`.
-Modules compiled in dependency order: `Compatibility`, `Config`, `Generativity`,
-`Observers`, `Resources`, `TimePresentation`, `Integration`. Static scan: 7
-files, 0 forbidden hits, 0 advisory hits. Compilation: all 7 modules rc 0, 0
-errors, 0 `sorry` warnings. Integration: pass. `Lean.collectAxioms` audit:
-`checked=557`, `theorems=316`, `violations=0`. Explicit `#print axioms` probe:
-218 requested, 218 observed, 0 missing, 0 violations. Standard axioms only:
-`propext`, `Classical.choice`, `Quot.sound`. This matches the machine-readable
-snapshot in `README.md` (apart from timestamp) and supersedes no source edits.
+Historical Wave-2 gate: 7 modules, 557 constants, 316 theorems, 218/218 probes,
+zero violations (2027-01-01T23:32:57Z). That snapshot is superseded for current
+coverage. The full current module inventory is in `README.md` and §11 below.
 
 **Reading guide.** This document maps each module's load-bearing definitions and
 theorems to (i) its operational definition/model, (ii) an executable lab
@@ -52,14 +43,15 @@ or pigeonhole facts.
 
 ## 0. Cross-module correspondence gaps (read first)
 
-1. **No single formal carrier matches the Wave-2 possibility fabric of T1.**
-   T1's fabric is a stable labelled event structure
-   `(E, Con, ⊢, λ)` with consistency, enabling, and labels [N]. The Lean modules
-   use four separate carriers: `Config.Fabric` (finite hereditary configuration
-   families), `Compatibility.ConstraintFamily` (extensional local relations),
-   `Observers.Fabric` (finite partial order), and `Resources.LocalSystem`
-   (finite graded deterministic Boolean DAG). No Lean theorem relates these
-   carriers to each other.
+1. **The graded Boolean specialization now has carrier bridges.**
+   `Bridge.lean` constructs `toObserverFabric` (ancestry order),
+   `toConstraintFamily` (local rules), `toCausalPresentation` (same parents),
+   and `downsetConfStruct` (faithful rooted downsets). The hereditary
+   `toConfigFabric` envelope is deliberately lossy: every subset is admitted
+   and forcing becomes equality. `closedConfigFabric` gives exactly the
+   downsets when all events are sources; a theorem proves this hypothesis
+   necessary. This is not an equivalence of arbitrary conflict/labelled event
+   structures and deterministic Boolean systems. [L]
 2. **Heredity collapses global forcing.** In `Config.Fabric`, nonempty +
    downward-closed configs put `∅` in the family (`empty_mem`), and every
    occurring event has an admissible singleton (`singleton_mem_of_occurs`);
@@ -71,7 +63,9 @@ or pigeonhole facts.
 3. **Local/disjunctive causation is annotation, not derived order.** In
    `Config.lean`, `disjunctiveLocalDep` is an externally supplied predicate on
    configurations. It is not derived from configs, and the lab's
-   `necessity_clauses` and `configuration_local_order` are not formalized.
+   `necessity_clauses` is not formalized there. Later `InfluenceConfig` and
+   `ConflictStructures` do formalize derived configuration-local orders on
+   separate non-hereditary carriers.
 4. **Generativity is not the full T1 predicate.** `Generativity.lean` proves
    finite-state pigeonhole/periodicity and a cardinality obstruction for
    *designated* reflective chains. It does **not** formalize T1's operational
@@ -81,12 +75,15 @@ or pigeonhole facts.
    open-ended development. The reflective `model` and `fresh` maps are
    supplied by the structure, not derived from local rules or operational
    novelty.
-5. **Resources is Boolean, deterministic, and graded; its docstring witnesses
-   are not Lean definitions.** `Resources.lean`'s module docstring advertises
-   nonvacuous witnesses ("fan-in-2 parity tree on 4 inputs attaining 4=2^2; a
-   star realization ...; a serialized-input equality chain"). Those are **not**
-   defined or proved in `Resources.lean`; they live in T2/T6 and the lab. The
-   Lean file has no concrete `LocalSystem` witness at all.
+5. **The old Boolean frontier had a vacuity limitation, now corrected.**
+   `boundary_card_lower` asks one Boolean output to distinguish `2^n`
+   scenarios; `single_output_injective_bits_le_one` proves that this forces
+   `n ≤ 1`. The result was correct but could not support multi-bit claims.
+   `boundary_card_lower_multi` uses finite output vectors, and
+   `ResourceWitnesses.twoCopy_frontier_witness` checks every hypothesis at
+   `n = 2` and equality in the boundary bound. This is a concrete
+   `LocalSystem`, unlike the external parity-tree/star/serialized-equality
+   examples mentioned in earlier prose. [L, W]
 6. **Observer locality is definitional.** `Architecture.recordAt` is defined as
    `readout (restrict (access b))`; hence `causal_horizon_locality` is `rfl`.
    The theorem records the architecture signature ("no readout depends on
@@ -102,9 +99,10 @@ or pigeonhole facts.
    lanes. This record records conceptual correspondence by definition matching
    and shared finite witnesses; there is no proof-assistant link extracting
    lab JSON or notes into Lean, and no claim that every lab test is proved.
-9. **No physical/geometric conclusion is formalized.** None of the seven
-   modules assumes or derives a metric, dimension, Lorentzian structure,
-   quantum structure, gravity, or a continuum limit. Any such reading requires
+9. **No physical/geometric conclusion is formalized.** The carrier bridges and resource bound do not derive a metric, dimension,
+   Lorentzian structure, gravity, or a continuum limit. The separate
+   `QuantumObserverBoundary` module supplies a finite operator model; it does
+   not derive quantum theory from the Boolean causal system. Any such reading requires
    additional axioms outside these files.
 
 ---
@@ -149,7 +147,8 @@ forcing with induced `classLe` / `eventClassPartialOrder`. [L]
   finite `Fabric` instances; `forcing_refl`/`forcing_trans` hold on them, and
   `ternary_occurs`/`disjunctive_occurs` show occurring events exist. [W]
 - **Correspondence gaps.** The lab's `necessity_clauses` (minimal disjunctive
-  conditions) and `configuration_local_order` are not in Lean. The lab keeps
+  conditions) are not in this module. Later `InfluenceConfig` and
+  `ConflictStructures` include configuration-local forcing on other carriers. The lab keeps
   non-hereditary rooted families; Lean `Fabric` enforces heredity, so only the
   degenerate global-forcing boundary is represented. Lab exhaustive checks are
   finite (3 tokens) and external; Lean has no exhaustive enumeration theorem.
@@ -173,8 +172,9 @@ forcing with induced `classLe` / `eventClassPartialOrder`. [L]
 - **Nonvacuity.** `ternary_occurs` proves every event occurs; `ternary_witness`
   bundles nonempty occurrence, empty binary conflict, and no full config. [W]
 - **Correspondence gaps.** Lean proves emptiness of binary conflict and absence
-  of the triple, but **not** L8's `no_poset_plus_binary_conflict_reproduces_family`
-  or `prime_event_structure_model_search`; those are external oracle checks.
+  of the triple. The later `ConflictStructures.ternary_no_prime_model` proves
+  the corresponding no-poset-plus-binary-conflict theorem on its own finite
+  carrier; the exact L8 search remains an external oracle check.
 
 ### 1.3 Disjunctive local pattern witness
 
@@ -423,8 +423,8 @@ clock, lattice, metric, or topology; `rank` is a supplied well-founded grading.
   are hypotheses; `Essential` is existential over such pairs; `i` is required
   to be a source. [L]
 - **Nonvacuity.** Hypotheses are satisfiable by a one-source system or a
-  two-source Boolean rule; no concrete `LocalSystem` instance is declared in
-  `Resources.lean`. [N, hand-checked; no in-module named witness]
+  two-source Boolean rule; the concrete `twoCopy` system now realizes all
+  four source assignments (`twoCopy_compatible`). [W]
 - **Correspondence gaps.** No theorem asserts existence of compatible
   valuations. `Essential` is language-level comparison of compatible
   valuations, not a formal intervention semantics (mechanism replacement,
@@ -432,7 +432,8 @@ clock, lattice, metric, or topology; `rank` is a supplied well-founded grading.
   correlation from T6/L1 are not formalized as separate layers. General finite
   local alphabets are not covered (Boolean only). The L1 result that effective
   dependence is background-dependent and need not be transitive has no Lean
-  counterpart.
+  counterpart in this module; `TimeAlgebra.rule90_effective_influence_not_transitive`
+  gives a separate exact cancellation witness.
 
 ### 4.2 Bounded fan-in cone bound
 
@@ -451,42 +452,46 @@ clock, lattice, metric, or topology; `rank` is a supplied well-founded grading.
   ancestor itself; `card_essential_le_pow` uses
   `essentialSet_subset_sourceCone`. [L]
 - **Nonvacuity.** A single source at rank 0 gives `1 ≤ b^0 = 1`; a binary tree
-  attains the recurrence. The docstring's "fan-in-2 parity tree on 4 inputs
-  attaining 4 = 2^2" is **not** a Lean declaration; it is an external T2/L1
-  witness. [N]
+  attains the recurrence. The historical "fan-in-2 parity tree on 4 inputs
+  attaining 4 = 2^2" remains an external T2/L1 witness. The new `twoCopy`
+  system has fan-in one and rank-one outputs. [N/W]
 - **Correspondence gaps.** Lean proves the upper bound, not an explicit depth
-  lower bound `d ≥ log_b n` as a named theorem; no concrete tree or star
-  witness; no statement about topology/dimension. The nonvacuous fan-in/star
-  examples in the module docstring are prose only and should not be cited as
-  Lean results.
+  lower bound `d ≥ log_b n` as a named theorem; no topology/dimension claim.
+  The separate `SustainedGeometry` module has finite tree/star cone witnesses;
+  these are not the old Resources parity-tree or serialized-equality claims.
 
-### 4.3 Down-set boundary and separated-frontier capacity
+### 4.3 Down-set boundary and multi-output frontier capacity
 
-- **Load-bearing results.** `downSet`, `boundary`, `mem_boundary`,
-  `ancestor_mem_of_downSet`, `sourceCone_subset_of_downSet`,
-  `boundary_separates`, `boundary_card_lower`. [L]
-- **Operational meaning.** If `A` is a finite down-set and `o ∉ A`, compatible
-  valuations that agree on all sources outside `A` and on every outgoing
-  boundary event of `A` agree at `o`. If additionally `ι` is a family of
-  `2^n` input states agreeing on sources outside `A` whose outputs at `o` are
-  pairwise distinct, then `n ≤ |boundary A|` (equivalently
-  `|ι| ≤ 2^{|∂A|}`): the boundary has at least `n` Boolean events. [L]
-- **Executable lab / witness.** `L1` anonymized spacetime fabrics and causal
-  templates; T2 Theorem 3.2 `[H]` (one-way communication/frontier capacity bound
-  with arbitrary bit-capacity `b_v`, equality attaining `n`); T6 `[N]`. [E/N]
-- **Assumptions / scope.** `A` finite down-set; `o ∉ A`; `ι` Fintype with
-  `Fintype.card ι = 2^n`; `hout` sources outside `A`; outputs at `o` pairwise
-  distinct; compatible valuations exist; Boolean values; boundary counted as
-  number of events (one bit each). [L]
-- **Nonvacuity.** A two-event system `s → o` with `A = {s}`, `o ∉ A`, rule
-  copying the source, and `Fin 2` inputs gives boundary `{s}`, `n = 1 ≤ 1`;
-  satisfiable. [N, hand-checked; no named in-module witness]
-- **Correspondence gaps.** No formal one-way communication complexity, no
-  equality-function instance, no serialized-input counterexample, no general
-  bit-capacity `∑ b_v`, and no tightness theorem. The docstring's star and
-  serialized-equality witnesses are **not** in Lean. Boundary is only the
-  outgoing boundary of a down-set; no other cut/separator notion or
-  non-deterministic/conflict case.
+- **Load-bearing results.** `boundary_separates`,
+  `boundary_assignment_injective`, `boundary_card_lower_multi`, and the
+  retained single-output `boundary_card_lower`. [L]
+- **Statement.** Fix `A : Finset S.V` with `S.downSet A`, finite
+  `O : Finset S.V` with every `o ∈ O` outside `A`, a finite scenario type `ι`,
+  source assignments `x`, and compatible valuations `val`. Suppose all
+  scenarios agree on sources outside `A`, and
+  `q ↦ (fun o : O => val q o.val)` is injective. Then the boundary assignment
+  map is injective, so `|ι| ≤ 2^|boundary A|`; if `|ι| = 2^n`, then
+  `n ≤ |boundary A|`. The proof uses `boundary_separates` coordinate by
+  coordinate and the cardinality of Boolean functions on the boundary. [L]
+- **Vacuity correction.** The original single-output premise
+  `Function.Injective (fun q => val q o)` has codomain `Bool`. It forces
+  `|ι| ≤ 2`, hence `n ≤ 1`; `single_output_injective_bits_le_one` checks that
+  conclusion in Lean. The original statement is preserved as the singleton
+  output-set corollary, with its limitation stated explicitly. [L]
+- **Concrete witness.** `ResourceWitnesses.twoCopy` has carrier `Fin 4`,
+  sources `0,1`, outputs `2,3`, and copy edges `0 → 2`, `1 → 3`. Rank is
+  `0,0,1,1`; `twoCopyCut = {0,1}`, `twoCopyOutputs = {2,3}`, and
+  `twoCopyVal` encodes all four bit pairs. `twoCopy_frontier_witness` bundles
+  closure, outside outputs, compatibility, outside-source agreement, vector
+  injectivity, `|Fin 4| = 2^2`, the exact boundary `{0,1}`, and the attained
+  bound `2 ≤ 2`. No outside sources exist in this witness, as permitted by
+  the theorem and the requested example. [W]
+- **Limits.** Boolean deterministic graded systems; supplied parent
+  interfaces. No communication-complexity equality-function theorem,
+  serialized-input counterexample, arbitrary per-event alphabet, or conflict
+  semantics follows. External T2/T6 and L1 artifacts are not extracted. The
+  frontier capacity is necessary for these operational distinctions, not a
+  geometry or generativity theorem.
 
 ---
 
@@ -526,7 +531,8 @@ conflict, or local rules; `step^[n]` uses an iteration index for analysis.
   sequence, not T1's operational-type novelty or strict constructional
   generativity. No `Fabric`/configuration semantics, resource cost model,
   intervention, or conflict is present. T1 Theorem 1's finite bounded-interface
-  type-count bound `2^{N_m^2}` is not formalized. Finite-capacity collapse is
+  type-count bound `2^{N_m^2}` is formalized separately in
+  `GenerativityBounds.bounded_interface_chain_bound`. Finite-capacity collapse is
   a deterministic dynamical specialty, not a general causal-fabric theorem.
 
 ### 5.2 Infinite separation
@@ -578,7 +584,8 @@ conflict, or local rules; `step^[n]` uses an iteration index for analysis.
   constructional extension or self-reproduction. No `CausalFabric` stage,
   operational type, rule, or local resource bound. T1 Theorem 2 (finite causal
   horizon bound `|D_O| ≤ 1+k+…+k^h`) is a different statement and is not
-  formalized here. `ReflectiveChain` has no requirement that stages or models
+  formalized here; see the separate `GenerativityBounds.FiniteHorizon` core.
+  `ReflectiveChain` has no requirement that stages or models
   be locally generated.
 
 ### 5.4 Pure duplication boundary and `Nat.succ`
@@ -708,8 +715,7 @@ posets: `TwoAntichain` and `DiamondPoset`. [L]
 
 ## 7. `Integration.lean` and `verify_causal_fabric_lean.py` — audit, no operational model
 
-**Role.** `Integration.lean` is an aggregate import root (`Compatibility`,
-`Config`, `Generativity`, `Observers`, `Resources`, `TimePresentation`) and an
+**Role.** `Integration.lean` imports all 19 other current modules and runs an
 environment axiom audit. It iterates every constant declared in a module whose
 name starts with `CausalFabric.`, calls `Lean.collectAxioms`, reports kind and
 axioms, and flags axioms outside `{propext, Classical.choice, Quot.sound}`,
@@ -733,10 +739,10 @@ over every public theorem. [L/script]
   flag (they remain in the axiom audit); the static scanner is lexical, not a
   Lean parser or macro expander, so kernel audit/probe cover macro-produced
   dependencies.
-- **Nonvacuity.** At the recorded run: 557 constants checked, 316 theorems,
-  0 violations; 218 public theorem `#print axioms` probes, 218 observed, 0
-  missing, 0 violations; 7 modules compile with 0 errors and 0 `sorry` warnings.
-  [verified]
+- **Verification coverage.** The current 20-module counts appear at the top
+  of this record and in `README.md`; every public theorem discovered by the
+  audit is probed. Coverage is not evidence of semantic nonvacuity: that is
+  supplied separately by concrete witnesses. [verified]
 - **Correspondence gaps.** The audit says nothing about whether Lean statements
   match lab artifacts or notes; it only checks compilation, forbidden tokens,
   and standard axioms. Admission of `Classical.choice` is standard for Mathlib
@@ -755,7 +761,7 @@ shared definitions and finite witnesses, not by mechanical proof extraction.**
 
 | Artifact | Exact contents relevant to correspondence | Lean anchors | Limits / gaps |
 |---|---|---|---|
-| `lab_core.py`, `test_lab_core.py` | Stdlib finite possibility fabrics; rooted/hereditary regimes; forcing preorder/quotient; conflict; `necessity_clauses`; config-local order; linear extensions; observer projection; canonical JSON; exhaustive 3-token checks; hereditary degeneracy test | `Config.lean` (forcing/quotient/ternary); partly `Compatibility`/`Observers` concepts | Lab keeps non-hereditary families; Lean `Fabric` is hereditary only; config-local order/necessity clauses not in Lean; exhaustive test is external |
+| `lab_core.py`, `test_lab_core.py` | Stdlib finite possibility fabrics; rooted/hereditary regimes; forcing preorder/quotient; conflict; `necessity_clauses`; config-local order; linear extensions; observer projection; canonical JSON; exhaustive 3-token checks; hereditary degeneracy test | `Config.lean` (forcing/quotient/ternary); partly `Compatibility`/`Observers` concepts | Lab keeps non-hereditary families; Lean `Fabric` is hereditary only; config-local order is in later carriers; necessity clauses/exhaustive lab test remain external |
 | `L1_ca_spacetime/` (`run_experiment.py`, `fabrics/*.json`, `results.json`) | Anonymous CA spacetime fabrics (Rule 90/110, Life, block CNOT, radius-4 template); causal template closure; syntactic vs effective dependence; reconstruction of rank/neighborhood/dimension | `Resources.lean` (ancestry/influence/cone concepts), `Observers` concepts | No Lean formalization of anonymized CA fabrics, do-intervention, syntactic-vs-effective layers, or reconstruction; only abstract local systems |
 | `L2_foliations/` (`l2_foliations.py`, `results.json`, tests) | Exact posets (`diamond`, `n_poset`, `two_chains`, `v_poset`, `antichain2`, `single_event`); linear extensions, strict layerings, cover-preserving layerings, ideals, Betti `β₀`; retiming; subdivision; conflict boundary | `TimePresentation.lean` (linear extensions, retiming, `DiamondPoset` rank) | Lean has no enumeration counts, strict-layerings, Betti, subdivision, or conflict boundary; `rank_unique` only diamond |
 | `L3_objects_gliders/` (`l3_objects_gliders.py`, `results.json`) | Complete finite Rule-110 spacetime; periodic ether/glider/collision/random/noise scenarios; five object criteria; ambiguity and scalar-proxy tables | `Generativity.lean` finite-state/periodicity concepts only | No Lean formalization of objects, gliders, criterion disagreement, or Rule 110; generativity module is not used |
@@ -774,41 +780,31 @@ shared definitions and finite witnesses, not by mechanical proof extraction.**
 | `Config.lean` | `ternaryFabric` + `ternary_witness`; `disjunctiveFabric` + `disjunctive_witness`; both have all events occurring | `lab_core.py` witnesses; `L8` 128 rooted systems; `L8` ternary/disjunctive families |
 | `Compatibility.lean` | `parity_triangle_witness` (local nonemptiness, pairwise consistency, no global section); `parity_proj_singleton` | `L4` join-tree positive control (24 sections), parity triangle (`global_section_count=0`), K4, Round-32; `L8` parity coloring |
 | `Observers.lean` | `chain3`, `fork3`, `chainObserver`, `forkObserver`, `tightObserver`; `chain_fork_view_iso`; `chain3_not_iso_fork3`; `binary_record_three_scenarios_collide` | `L6` poset/graph views, C3/C6, memory capacity; `L5` object/arrow metrics |
-| `Resources.lean` | **No concrete `LocalSystem` witness in module.** Hypotheses satisfiable by trivial one-source system; no named fan-in tree/star/serialized equality | `L1` anonymized CA fabrics; `L5` effective arity; T2 cone/frontier theorems and examples; `L8` benchmark families |
+| `Resources.lean` | `twoCopy_frontier_witness`: all multi-output hypotheses at `n=2`, exact two-event boundary, attained lower bound | `L1` anonymized CA fabrics; `L5` effective arity; T2 cone/frontier theorems and examples; `L8` benchmark families |
 | `Generativity.lean` | `transientStep` (transient + exact period-2); `finReflectiveChain` (`Fin (n+1)`); `natSucc_orbit_injective`; `natSucc_infinite`; `DupStage` single-module obstruction (`n≥2`) | `L8` eventual periodicity instances; `L5` period-2/duplication/noise controls; `L3` ether/glider/noise controls; T1 W0–W7 schemas |
 | `TimePresentation.lean` | `TwoAntichain` (two extensions disagree); `DiamondPoset` (`rank_coverPreserving`, `rank_unique`, `rank_fiber_left_right`, `retiming_example`) | `L2` exact enumerations of 6 finite posets, 3 strict layerings on diamond, 1 cover-preserving, retiming; `L5` arrow target |
-| `Integration.lean` | Verifier run: 7 modules, 557 constants, 316 theorems, 218 axiom probes, 0 violations | Python verifier + external L8 oracle; no semantic correspondence check |
+| `Integration.lean` | Current gate covers all 20 modules; counts at top of record (coverage, not a nonvacuity witness) | Python verifier + external L8 oracle; no semantic correspondence check |
 
 ---
 
-## 10. Residual risks and bottom line
+## 10. Residual risks
 
-- **Overclaim risk.** `README.md`'s prose table is broader than the Lean
-  declarations in two places: (a) `Resources.lean` docstring/README mention
-  parity-tree, star, and serialized-equality witnesses that are not in Lean;
-  (b) `Generativity.lean` formalizes deterministic finite-state and
-  designated-model cardinality obstructions, not T1's constructional
-  generativity predicate. This record narrows those claims; the corrected
-  `README.md` row for `Resources.lean` removes the false implication that those
-  witnesses are Lean results.
-- **Carrier fragmentation risk.** The four Lean carriers
-  (`Config.Fabric`, `ConstraintFamily`, `Observers.Fabric`, `LocalSystem`) are
-  not related by Lean theorems. Cross-module claims in the Wave-2 program must
-  not be read as a single formal theory.
-- **Definitional locality risk.** `Observers.causal_horizon_locality` and
-  `record_eq_of_boundary_view_iso` are consequences of `recordAt`'s definition
-  and `Architecture.respects_iso`; they do not establish locality of an
-  arbitrary physical readout.
-- **Lab linkage risk.** External lab results remain independently checked
-  (L4 `independent_check.py`; L8 `all_checks_passed`; L2 tests; etc.) but are
-  not extracted into Lean. The verifier proves compilation and standard axioms,
-  not correspondence.
-- **What is solid.** Every listed Lean result compiles under
-  `leanprover/lean4:v4.37.1` with Mathlib and uses only standard axioms, with
-  no `sorry`/`admit`/`native_decide`/`unsafe`/custom `axiom`, and all public
-  theorems pass the `#print axioms` probe. The finite witnesses in `Config`,
-  `Compatibility`, `Observers`, `Generativity`, and `TimePresentation` are
-  genuine in-Lean nonvacuity checks.
+- **Carrier scope.** `Bridge` connects the finite graded Boolean specialization,
+  not arbitrary constraint families or conflict-bearing fabrics. Exact causal
+  downsets cannot inhabit the arbitrary-subset-hereditary carrier unless all
+  events are sources; the rooted alternative and the lossy envelope are named
+  separately and kernel checked.
+- **Observer locality.** The readout signature already enforces access-view
+  locality and isomorphism invariance. The bridge supplies the ancestry order,
+  not a physical readout implementation.
+- **Supplied poset and rank.** `TimePresentation` still assumes a partial order;
+  local-system ancestry comes from supplied parents and rank. Neither proves
+  order reconstruction from raw observations.
+- **Lab linkage.** No lab JSON extraction or automatic correspondence test is
+  present. Compilation and axiom checks do not prove an external lab theorem.
+- **Generativity.** The frontier and bridges address finite necessary resources
+  and representation compatibility, not repair, reproduction, innovation, or
+  sustained generativity by themselves.
 
 ## Wave-4 Lean integration note (2027-01-02T01:31:47Z)
 
@@ -837,3 +833,47 @@ is formalized, and no mechanical extraction from the external T7/T9 lab
 artifacts is claimed. The Wave-4 verifier snapshot in `README.md` records
 `checked=1425` constants, `theorems=819`, `#print axioms` 625/625, and zero
 violations under standard axioms `{propext, Classical.choice, Quot.sound}`.
+
+
+## 11. Current modules added after the original Wave-2 mapping
+
+Together with §§1–7, this table covers all 20 current modules. These are module
+scopes checked against Lean source; it does not certify the associated external
+experiments or infer the same semantics across independent carriers.
+
+| Module | Checked content / witness | Scope boundary |
+|---|---|---|
+| `InfluenceConfig` | Configuration-local influence/ancestry, mechanism replacement, disjunctive and indefinite-order witnesses | Supplied enabling/rank; distinct stable event-structure carrier |
+| `ObstructionBoundary` | S2/odd-cycle obstruction, finite compactness, cofinal natural-number counterexample | Infinite-domain global failure is a separate specialization |
+| `TimeAlgebra` | Linear extensions, additive essential support, Rule-90 cancellation, bit-capacity bound | Parallel-channel capacity witness assumes boundary signature injectivity |
+| `ConflictStructures` | Rooted vs hereditary, local forcing, ternary no-prime-model, conflict proxies | Finite conflict families; now the faithful downset target in Bridge |
+| `DynamicObstruction` | Branch/deadlock/non-gluing/repair separation; finite maximal extensions | Finite history predicates |
+| `FactorizationInvariants` | Parity interfaces, lossless support overlap, corner blindness | Supplied finite interfaces; no general asymptotic premium theorem |
+| `GenerativityBounds` | Interface/horizon bounds, finite conflict branches, towers, exact repair | Cardinality and designated model assumptions |
+| `RepairBounds` | Record injection bound, attained identity model, repair/generativity separation | Exact restoration from a fixed finite record |
+| `SustainedGeometry` | Cone-depth capacity, binary-tree equality, fan-in-three counterexample | Graph cone tradeoff; no physical curvature or dimension |
+| `QuantumObserverBoundary` | Finite operator/table retraction, coherence loss, basis dependence, product failure | Supplied rational matrix layer; process-literature boundary prose is not proved |
+| `GenerativitySemantics` | Seriality plus all progressive finite paths iff conflict-robust progress; ray/tree/cycle witnesses | Operational type labels supplied; no algorithmic innovation theorem |
+| `OperationalFactorization` | Deterministic mask/reachability witness, exact chart/unstratified losses | Finite star/parity examples; no universal minimal-resource premium |
+| `Bridge` | Maps and preservation/obstruction theorems below | Graded Boolean LocalSystem specialization |
+
+### 11.1 Exact Bridge mappings
+
+All declarations except the concrete witness facts are under
+`CausalFabric.LocalSystem`.
+
+| Target / construction | Preservation theorem | Information omitted or boundary |
+|---|---|---|
+| `toObserverFabric` | `observer_le_eq_ancestor`; `ancestor_antisymm` from strict parent rank | Event carrier unchanged; no rule/value/readout retained |
+| `downsetConfStruct` | `mem_downsetConfStruct`; `downset_forcing_iff_ancestor`; `downSet_iff_observer_lower` | Rooted finite downset family, not arbitrary-subset hereditary |
+| `toConfigFabric` | `mem_toConfigFabric`; `toConfigFabric_forcing_iff_eq` | Hereditary envelope admits every subset and loses causal forcing |
+| `closedConfigFabric` | `mem_closedConfigFabric`; `exists_downset_configFabric_iff_all_sources` | Exact downsets only in the edgeless case; required heredity is then valid |
+| `toConstraintFamily` | `global_iff_ruleCompatible`; `compatible_iff_global_and_sources`; `global_iff_exists_compatible` | Scope is `insert v (parents v)`; source values unrestricted until supplied |
+| `toCausalPresentation` | `causalPresentation_parents`; `mem_backCone_ancestor` | Same events/parents; forgets rules/rank; finite-depth cone membership implies ancestry |
+
+`ResourceWitnesses.twoCopy_bridge_witness` proves a forward edge with no reverse
+edge, a genuine closed history, non-heredity, all four global sections, and the
+shared parent interface on the same `Fin 4` system.
+`twoCopy_no_downset_configFabric` explicitly refutes the originally requested
+unconditional hereditary-downset conversion. This is a boundary theorem, not
+an unresolved Lean proof or a changed definition.

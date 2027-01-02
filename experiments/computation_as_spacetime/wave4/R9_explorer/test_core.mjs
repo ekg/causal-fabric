@@ -35,7 +35,9 @@ function fakeNode(tag) {
     removeChild(c) { this.children = this.children.filter(x => x !== c); this.firstChild = this.children[0] || null; return c; },
     setAttribute(k, v) { this.attrs[k] = String(v); },
     getAttribute(k) { return this.attrs[k] ?? null; },
-    addEventListener() {}, focus() {}
+    listeners: {},
+    addEventListener(t, fn) { (this.listeners[t] = this.listeners[t] || []).push(fn); },
+    focus() {}
   };
 }
 const byId = {};
@@ -49,6 +51,10 @@ const fakeDoc = {
 };
 const fakeWin = { R9Core: core };
 new Function("window", "document", extract("lab-app"))(fakeWin, fakeDoc);
+function trigger(node, type, extra) {
+  const ev = Object.assign({ target: node, preventDefault() {}, key: "" }, extra || {});
+  (node.listeners[type] || []).forEach(fn => fn(ev));
+}
 
 let checks = 0;
 function eq(actual, expected, label) {
@@ -172,14 +178,135 @@ eq(tw.conflict_hereditary, false, "oriented conflict caveat");
 eq(core.patternAtDepth(0), "()", "pattern depth 0");
 eq(core.patternAtDepth(2), "((()))", "pattern depth 2");
 
+// Scene 7: tensor factorization / star-of-corners / parity tensor
+const tf = data.tensor_factorization;
+eq(tf.m_values, [2, 3, 4, 5], "star m values");
+const starExpected = [[2, 7, 2, 3, 2], [3, 10, 3, 4, 6], [4, 13, 4, 5, 12], [5, 16, 5, 6, 20]];
+const allocCount = { 2: 3, 3: 6, 4: 11, 5: 17 };
+for (const [m, size, beta, bp, L1] of starExpected) {
+  const c = tf.cases[String(m)];
+  eq(c.relation_size, size, `E_${m} size`);
+  eq(c.beta, beta, `beta E_${m}`);
+  eq(c.bp, bp, `bp E_${m}`);
+  eq(c.L1_unstratified, L1, `L1 E_${m}`);
+  eq(c.unrestricted.L1_cov, m - 1, `unrestricted L1cov ${m}`);
+  eq(c.unrestricted.peak, m + 1, `unrestricted peak ${m}`);
+  eq(c.unrestricted.total, 2 * m + 2, `unrestricted total ${m}`);
+  eq(c.unrestricted.nerve.components, 1, `unrestricted nerve c ${m}`);
+  eq(c.unrestricted.nerve.H1_gf2, 0, `unrestricted nerve H1 ${m}`);
+  eq(c.lossless_min.peak, m + Math.ceil(Math.sqrt(m)), `min peak ${m}`);
+  eq(c.lossless_min.total, 2 * m + Math.min(...[1, 2, 3, 4, 5].map(r => r + Math.ceil(m / r))), `min total ${m}`);
+  eq(c.valid_allocations.length, allocCount[m], `alloc count ${m}`);
+  for (const a of c.valid_allocations) {
+    eq(a.L1_cov, 0, `alloc L1cov ${m}`);
+    eq(a.nerve_components, m, `alloc nerve c ${m}`);
+    eq(a.nerve_H1_gf2, 0, `alloc H1 ${m}`);
+  }
+  eq(core.starRelation(m).length, size, `core starRelation ${m}`);
+  eq(core.starBeta(m), beta, `core starBeta ${m}`);
+  eq(core.starBp(m), bp, `core starBp ${m}`);
+  const u = core.starAllocation(m, 1, 1);
+  eq([u.peak, u.total, u.L1_cov, u.nerve.components, u.nerve.H1_gf2],
+     [c.unrestricted.peak, c.unrestricted.total, c.unrestricted.L1_cov, c.unrestricted.nerve.components, c.unrestricted.nerve.H1_gf2],
+     `core unrestricted allocation ${m}`);
+  const opt = c.optimal_allocation;
+  const a = core.starAllocation(m, opt.r, opt.s);
+  ok(a.valid_lossless, `core lossless valid ${m}`);
+  eq([a.peak, a.total, a.L1_cov, a.nerve.components, a.nerve.H1_gf2],
+     [c.lossless_min.peak, c.lossless_min.total, 0, m, 0], `core lossless allocation ${m}`);
+}
+const invAlloc = core.starAllocation(5, 1, 2);
+eq([invAlloc.valid_lossless, invAlloc.L1_cov, invAlloc.distinct_centre_pairs, invAlloc.nerve.components, invAlloc.nerve.H1_gf2],
+   [false, 3, 2, 2, 0], "invalid allocation m=5 r=1 s=2");
+const pt = tf.parity_tensor;
+eq([pt.real_rank, pt.boolean_rank, pt.flatten_rank, pt.boolean_box_count, pt.boolean_max_box_size], [2, 4, 2, 4, 1], "parity tensor embedded");
+const cpt = core.parityTensorRanks();
+eq([cpt.real_rank, cpt.boolean_rank, cpt.flatten_rank, cpt.boolean_box_count, cpt.real_decomposition_verified], [2, 4, 2, 4, true], "core parity tensor ranks");
+eq(tf.r8_cross_check.recomputed_box_closure, 4, "R8 corner closure");
+eq(tf.r8_cross_check.recomputed_join_loss, 1, "R8 corner loss");
+eq(tf.r8_cross_check.recomputed_ord, 2, "R8 corner ord");
+eq(tf.r8_cross_check.recomputed_missing_corner, [[2, 2]], "R8 corner missing");
+eq(tf.r8_cross_check.parity_E3_unstratified_join_loss, 4, "R8 parity loss");
+const r12 = tf.r12_operational_anchor;
+eq([r12.round34_positive_premium.min_peak_unrestricted, r12.round34_positive_premium.min_peak_lossless, r12.round34_positive_premium.peak_premium], [3, 6, 3], "R12 peak premium anchor");
+eq([r12.round34_positive_premium.min_total_unrestricted, r12.round34_positive_premium.min_total_lossless, r12.round34_positive_premium.total_premium], [6, 9, 3], "R12 total premium anchor");
+eq(r12.exhaustive_R3_A1.premium_peak_distribution, { "0": 72 }, "R12 R3 zero premium");
+eq(r12.exhaustive_R4_grid_A1.premium_peak_distribution, { "0": 24 }, "R12 R4 zero premium");
+eq(r12.witness_replay.raw_join_loss, 1, "R12 witness join loss");
+eq(r12.witness_replay.conflict_order_rho, 3, "R12 witness rho");
+eq(r12.witness_replay.box_nerve_H1_gf2, 0, "R12 witness nerve H1");
+
+// Scene 8: reconstructed geometry carriers
+const geo = data.geometry;
+eq(geo.carrier_ids, ["torus_6x6", "rewired_torus_6x6", "cycle_36", "path_36", "binary_tree_heap_36", "random_4regular_36"], "carrier ids");
+eq(geo.carrier_ids.map(id => geo.carriers[id].n), [36, 36, 36, 36, 36, 36], "carrier N");
+eq(geo.carrier_ids.map(id => geo.carriers[id].edges), [72, 72, 36, 35, 35, 72], "carrier edges");
+eq(geo.carrier_ids.map(id => geo.carriers[id].diameter), [6, 5, 18, 35, 9, 4], "carrier diameters");
+const tor = geo.carriers.torus_6x6, rew = geo.carriers.rewired_torus_6x6;
+eq(tor.degree_sequence, "4".repeat(36), "torus degree sequence");
+eq(rew.degree_sequence, "4".repeat(36), "rewired degree sequence");
+eq(tor.diameter, 6, "torus diameter");
+eq(rew.diameter, 5, "rewired diameter");
+eq(tor.ball_mean_by_radius[2], 13.0, "torus ball r2 mean");
+eq(Math.round(rew.ball_mean_by_radius[2] * 10000) / 10000, 15.7222, "rewired ball r2 mean");
+eq(tor.doubling_r14.r1.cover_greedy_max, 4, "torus doubling r1 max");
+eq(rew.doubling_r14.r1.cover_greedy_max, 7, "rewired doubling r1 max");
+eq([tor.separator_r14.lower_bound, tor.separator_r14.upper_bound_bfs_cut], [4, 8], "torus separator");
+eq([rew.separator_r14.lower_bound, rew.separator_r14.upper_bound_bfs_cut], [4, 8], "rewired separator");
+eq(geo.carriers.cycle_36.separator_r14.value, 2, "cycle separator");
+eq(geo.carriers.path_36.separator_r14.value, 1, "path separator");
+eq(geo.carriers.binary_tree_heap_36.separator_r14.value, 1, "tree separator");
+eq(geo.carriers.random_4regular_36.separator_r14.upper_bound_bfs_cut, 9, "random separator upper");
+eq(geo.carrier_ids.map(id => geo.carriers[id].repair.pass), [true, true, true, true, true, true], "all carrier repair pass");
+eq(geo.carrier_ids.map(id => geo.carriers[id].repair.max_heal_time), [3, 3, 3, 3, 3, 3], "all carrier max heal 3");
+eq(geo.carrier_ids.map(id => geo.carriers[id].code.exact_min_distance), [4, 4, 4, 4, 4, 4], "all carrier min distance 4");
+eq(geo.carrier_ids.map(id => geo.carriers[id].accumulation.n_blocks_capacity), [2, 2, 6, 6, 3, 2], "accumulation capacities");
+eq(geo.carrier_ids.map(id => geo.carriers[id].effective_dependence.mean_local_effective_slots), [1, 1, 1, 1, 1, 1], "local effective slots");
+eq(geo.carrier_ids.map(id => geo.carriers[id].effective_dependence.syntactic_cone_radius3.mean), [23, 31.5, 7, 6.5, 9, 29], "syntactic cone means");
+eq(tor.r3_reconstruction.edge_f1, 0.666667, "torus R3 F1");
+eq(geo.carriers.cycle_36.r3_reconstruction.edge_f1, 1.0, "cycle R3 F1");
+eq(geo.carriers.path_36.r3_reconstruction.predicted_class, "1d_ordered", "path R3 class");
+eq(geo.carriers.binary_tree_heap_36.r3_reconstruction.predicted_class, "tree", "tree R3 class");
+eq(tor.r3_reconstruction.exact_same_graph, true, "torus R3 same graph");
+eq(geo.carriers.random_4regular_36.r3_reconstruction.exact_same_graph, false, "random R3 different seed");
+eq(geo.r3_reference.length, 6, "R3 reference rows");
+eq(geo.r3_reference[4].edge_f1, 0.911392, "R3 random F1");
+eq(geo.r3_reference[5].edge_f1, 0.86747, "R3 rewired F1");
+eq(geo.r3_boundary_controls.c4_torus_equals_q4.bijection, true, "Q4 bijection");
+eq(geo.r3_boundary_controls.c4_torus_equals_q4.edges_preserved, true, "Q4 edges preserved");
+eq(geo.r3_boundary_controls.grid_4x4_torus_observer.predicted_class, "low_diameter", "Q4 boundary miss");
+eq(geo.r3_boundary_controls.grid_4x4_torus_observer.edge_f1, 0.571429, "Q4 boundary F1");
+eq(geo.non_forcing.same_rule_hash_all_carriers, true, "same rule hash");
+eq(geo.non_forcing.local_effective_slots, [1], "nonforcing local slots");
+eq(geo.non_forcing.max_heal_times, [3], "nonforcing max heal times");
+eq(geo.non_forcing.n_carriers, 6, "nonforcing carrier count");
+eq(geo.torus_vs_rewired.degree_sequence_shared, "4".repeat(36), "torus/rewired shared degree seq");
+eq([geo.torus_vs_rewired.torus_diameter, geo.torus_vs_rewired.rewired_diameter], [6, 5], "torus/rewired diameters");
+eq(geo.rule.symmetric_in_neighbour_slots, true, "R14 symmetric rule");
+eq(geo.rule.truth_table_entries, 1024, "R14 truth table entries");
+for (const cid of geo.carrier_ids) {
+  const c = geo.carriers[cid];
+  const D = core.allDistances(c.adj);
+  const diam = Math.max(...D.map(r => Math.max(...r)));
+  eq(diam, c.diameter, `core diameter ${cid}`);
+  const info = core.ballInfo(c.adj, D, 0, 2);
+  const spot = c.spot_checks_center0[2];
+  eq([info.ball.length, info.shell.length, info.doubling.packing_lower, info.doubling.greedy_upper, info.doubling.exact, info.doubling.half_radius],
+     [spot.ball_size, spot.shell_size, spot.packing_lower, spot.greedy_upper, spot.exact, spot.half_radius],
+     `core live ball/doubling ${cid}`);
+}
+eq(core.ballMembers(core.allDistances(tor.adj)[0], 2).length, 13, "core torus ball size r2");
+eq(core.ballInfo(tor.adj, core.allDistances(tor.adj), 0, 1).ball.length, 5, "core torus ball size r1");
+
 // Source integrity + ledger
-eq(Object.keys(data.sources).length, 6, "six sources");
+eq(Object.keys(data.sources).length, 10, "ten sources");
+eq(Object.keys(data.sources).sort(), ["wave2_L1", "wave2_L2", "wave2_L4", "wave2_L6", "wave3_R1", "wave3_R3", "wave3_R6", "wave4_R8", "wave5_R12", "wave5_R14"], "source keys");
 for (const [k, s] of Object.entries(data.sources)) {
   ok(/^[0-9a-f]{64}$/.test(s.sha256), `sha256 format ${k}`);
   ok(!s.path.startsWith("/"), `relative source path ${k}`);
 }
-eq(data.ledger.length, 6, "ledger entries");
-eq(data.schema, "computation_as_spacetime_R9_explorer_v1", "schema");
+eq(data.ledger.length, 8, "ledger entries");
+eq(data.schema, "computation_as_spacetime_R9_explorer_v2", "schema");
 
 // DOM stub initialisation assertions (all panels rendered once at startup).
 ok(byId["fol-diamond-status"].textContent.includes("3 slices"), "foliation panel initialised");
@@ -189,5 +316,46 @@ ok(byId["obs-status"].textContent.includes("Passive rooted view at depth 2"), "o
 ok(byId["obs-twins-status"].textContent.includes("2-sheet cover"), "twins panel initialised");
 ok(byId["ca-svg"].children.length >= 1, "CA SVG rendered into placeholder");
 ok(byId["obs-c3c6-svg"].children.length >= 1, "observer SVG rendered");
+ok(byId["tensor-status"].textContent.includes("m = 2"), "tensor panel initialised for m=2");
+ok(byId["tensor-status"].textContent.includes("NOT lossless"), "tensor panel unrestricted initial state");
+ok(byId["tensor-readouts"].children.length >= 8, "tensor readouts rendered");
+ok(byId["tensor-svg"].children.length >= 1, "tensor matrix SVG rendered");
+ok(byId["tensor-allocations"].children.length >= 2, "tensor allocation table rendered");
+ok(byId["tensor-charts"].children.length >= 2, "tensor chart table rendered");
+ok(byId["geo-status"].textContent.includes("Supplied carrier"), "geometry panel initialised");
+ok(byId["geo-status"].textContent.includes("reachable ball |B(c,R)| = 13"), "geometry initial ball size torus r2");
+ok(byId["geo-readouts"].children.length >= 8, "geometry readouts rendered");
+ok(byId["geo-svg"].children.length >= 1, "geometry SVG rendered");
+ok(byId["geo-carriers"].children.length === 6, "six carrier buttons rendered");
+ok(byId["geo-growth"].children.length >= 2, "geometry growth table rendered");
+ok(byId["geo-r3"].children.length >= 2, "geometry R3 cross-check table rendered");
+
+// Interaction handler checks (invoke wired listeners on the stub).
+const msel = byId["tensor-m"];
+msel.value = "5"; trigger(msel, "change");
+ok(byId["tensor-status"].textContent.includes("m = 5"), "tensor m change updates status");
+ok(byId["tensor-status"].textContent.includes("NOT lossless"), "tensor unrestricted m=5 flagged not lossless");
+trigger(byId["tensor-mode-lossless"], "click");
+ok(byId["tensor-status"].textContent.includes("valid lossless allocation"), "tensor lossless toggle valid");
+ok(byId["tensor-status"].textContent.includes("r·s = 6"), "tensor m=5 optimal r=2 s=3 rs=6");
+const rsel2 = byId["tensor-r"], ssel2 = byId["tensor-s"];
+rsel2.value = "1"; trigger(rsel2, "change");
+ssel2.value = "2"; trigger(ssel2, "change");
+ok(byId["tensor-status"].textContent.includes("NOT lossless"), "tensor invalid rs<m flagged");
+ok(byId["tensor-status"].textContent.includes("L1^cov = 3"), "tensor invalid m=5 r=1 s=2 loss 3");
+const geoButtons = byId["geo-carriers"].children;
+eq(geoButtons.length, 6, "six live carrier buttons");
+trigger(geoButtons[3], "click");
+ok(byId["geo-status"].textContent.includes("path P36"), "carrier switch updates status");
+ok(byId["geo-status"].textContent.includes("reachable ball |B(c,R)| = 3"), "path centre 0 R=2 ball size 3");
+const rad2 = byId["geo-radius"]; rad2.value = "5"; trigger(rad2, "input");
+ok(byId["geo-status"].textContent.includes("radius R=5"), "radius slider updates status");
+ok(byId["geo-status"].textContent.includes("reachable ball |B(c,R)| = 6"), "path centre 0 R=5 ball size 6");
+const csel2 = byId["geo-center"]; csel2.value = "18"; trigger(csel2, "change");
+ok(byId["geo-status"].textContent.includes("centre v=18"), "centre select updates status");
+ok(byId["geo-status"].textContent.includes("reachable ball |B(c,R)| = 11"), "path centre 18 R=5 ball size 11");
+trigger(geoButtons[5], "click");
+ok(byId["geo-status"].textContent.includes("random 4-regular"), "carrier switch to random 4-regular");
+ok(byId["geo-status"].textContent.includes("reachable ball |B(c,R)| = 14"), "random 4-regular centre 0 R=2 ball size 14");
 
 console.log(`test_core.mjs: ${checks} exact checks passed`);

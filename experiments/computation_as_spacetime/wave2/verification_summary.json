@@ -19,7 +19,7 @@
       "ok": true
     },
     {
-      "detail": "..............                                                           [100%]\n14 passed in 0.07s",
+      "detail": "..............                                                           [100%]\n14 passed in 0.19s",
       "lane": "core",
       "name": "pytest suite passed",
       "ok": true
@@ -28,6 +28,12 @@
       "detail": "",
       "lane": "L1",
       "name": "run_experiment.py exited 0",
+      "ok": true
+    },
+    {
+      "detail": "...                                                                      [100%]\n3 passed in 4.10s",
+      "lane": "L1",
+      "name": "pytest suite passed",
       "ok": true
     },
     {
@@ -205,6 +211,30 @@
       "ok": true
     },
     {
+      "detail": "got {'block_cnot': 'generic_local', 'life': 'block_2d', 'radius4_1d_template': 'ring_cycle', 'rule110': 'ring_cycle', 'rule90': 'ring_cycle'}, expected {'block_cnot': 'generic_local', 'life': 'block_2d', 'radius4_1d_template': 'ring_cycle', 'rule110': 'ring_cycle', 'rule90': 'ring_cycle'}",
+      "lane": "L1",
+      "name": "structural detectors",
+      "ok": true
+    },
+    {
+      "detail": "got {'block_cnot': 2, 'life': 4, 'radius4_1d_template': 8, 'rule110': 2, 'rule90': 2}, expected {'block_cnot': 2, 'life': 4, 'radius4_1d_template': 8, 'rule110': 2, 'rule90': 2}",
+      "lane": "L1",
+      "name": "derived overlap thresholds",
+      "ok": true
+    },
+    {
+      "detail": "got {'block_cnot': 1, 'life': 1, 'radius4_1d_template': 1, 'rule110': 1, 'rule90': 1}, expected {'block_cnot': 1, 'life': 1, 'radius4_1d_template': 1, 'rule110': 1, 'rule90': 1}",
+      "lane": "L1",
+      "name": "sample ranks",
+      "ok": true
+    },
+    {
+      "detail": "got {'block_cnot': 8, 'life': 7, 'radius4_1d_template': 8, 'rule110': 8, 'rule90': 8}, expected {'block_cnot': 8, 'life': 7, 'radius4_1d_template': 8, 'rule110': 8, 'rule90': 8}",
+      "lane": "L1",
+      "name": "dimension H budgets",
+      "ok": true
+    },
+    {
       "detail": "got True",
       "lane": "L1",
       "name": "Rule 90/110 identical template edge set",
@@ -259,7 +289,7 @@
       "ok": true
     },
     {
-      "detail": "got 4a2af503f3ff6e5e8a639386b3ec4689c565e5a0a3088b66a6d52c0568d4a38d, expected 4a2af503f3ff6e5e8a639386b3ec4689c565e5a0a3088b66a6d52c0568d4a38d",
+      "detail": "got 6fd41594237fbf55bdcb9ef6df87deb180feeb3266fae2b623e5178312aef1cd, expected 6fd41594237fbf55bdcb9ef6df87deb180feeb3266fae2b623e5178312aef1cd",
       "lane": "L1",
       "name": "canonical stable digest",
       "ok": true
@@ -331,7 +361,7 @@
       "ok": true
     },
     {
-      "detail": "........                                                                 [100%]\n8 passed in 0.03s",
+      "detail": "........                                                                 [100%]\n8 passed in 0.07s",
       "lane": "L2",
       "name": "pytest suite passed",
       "ok": true
@@ -631,7 +661,7 @@
       "ok": true
     },
     {
-      "detail": ".........                                                                [100%]\n9 passed in 0.03s",
+      "detail": ".........                                                                [100%]\n9 passed in 0.07s",
       "lane": "L5",
       "name": "pytest suite passed",
       "ok": true
@@ -769,7 +799,7 @@
       "ok": true
     },
     {
-      "detail": "----------------------------------------------------------------------\nRan 16 tests in 0.116s\n\nOK",
+      "detail": "----------------------------------------------------------------------\nRan 16 tests in 0.117s\n\nOK",
       "lane": "L6",
       "name": "unittest suite passed",
       "ok": true
@@ -992,13 +1022,13 @@
       ],
       "command": "python3 -m pytest -q -p no:cacheprovider test_lab_core.py",
       "cwd": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave2",
-      "duration_seconds": 0.368,
+      "duration_seconds": 0.51,
       "lane": "core",
       "name": "pytest",
       "ok": true,
       "returncode": 0,
       "stderr_tail": "",
-      "stdout_tail": "..............                                                           [100%]\n14 passed in 0.07s"
+      "stdout_tail": "..............                                                           [100%]\n14 passed in 0.19s"
     },
     {
       "argv": [
@@ -1007,13 +1037,33 @@
       ],
       "command": "python3 L1_ca_spacetime/run_experiment.py",
       "cwd": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave2",
-      "duration_seconds": 7.267,
+      "duration_seconds": 7.422,
       "lane": "L1",
       "name": "run_experiment.py",
       "ok": true,
       "returncode": 0,
       "stderr_tail": "",
-      "stdout_tail": "{\n  \"runtime_seconds\": 7.16,\n  \"fabrics\": {\n    \"rule90\": {\n      \"N\": 2501,\n      \"E\": 7320,\n      \"dim_est\": 1.0,\n      \"graded\": true,\n      \"cycle\": true\n    },\n    \"rule110\": {\n      \"N\": 2501,\n      \"E\": 7320,\n      \"dim_est\": 1.0,\n      \"graded\": true,\n      \"cycle\": true\n    },\n    \"life\": {\n      \"N\": 3328,\n      \"E\": 27648,\n      \"dim_est\": 2.0,\n      \"graded\": true,\n      \"cycle\": false\n    },\n    \"block_cnot\": {\n      \"N\": 1000,\n      \"E\": 1920,\n      \"dim_est\": 1.1162,\n      \"graded\": true,\n      \"cycle\": false\n    },\n    \"radius4_1d_template\": {\n      \"N\": 891,\n      \"E\": 7290,\n      \"dim_est\": 1.0843,\n      \"graded\": true,\n      \"cycle\": true\n    }\n  },\n  \"effective_pairs\": {\n    \"rule90\": 313418,\n    \"rule110\": 410233,\n    \"life\": 42824,\n    \"block_cnot\": 64920\n  },\n  \"results_path\": \"/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave2/L1_ca_spacetime/results.json\"\n}"
+      "stdout_tail": "{\n  \"runtime_seconds\": 7.31,\n  \"fabrics\": {\n    \"rule90\": {\n      \"N\": 2501,\n      \"E\": 7320,\n      \"dim_est\": 1.0,\n      \"graded\": true,\n      \"cycle\": true\n    },\n    \"rule110\": {\n      \"N\": 2501,\n      \"E\": 7320,\n      \"dim_est\": 1.0,\n      \"graded\": true,\n      \"cycle\": true\n    },\n    \"life\": {\n      \"N\": 3328,\n      \"E\": 27648,\n      \"dim_est\": 2.0,\n      \"graded\": true,\n      \"cycle\": false\n    },\n    \"block_cnot\": {\n      \"N\": 1000,\n      \"E\": 1920,\n      \"dim_est\": 1.1162,\n      \"graded\": true,\n      \"cycle\": false\n    },\n    \"radius4_1d_template\": {\n      \"N\": 891,\n      \"E\": 7290,\n      \"dim_est\": 1.0843,\n      \"graded\": true,\n      \"cycle\": true\n    }\n  },\n  \"effective_pairs\": {\n    \"rule90\": 313418,\n    \"rule110\": 410233,\n    \"life\": 42824,\n    \"block_cnot\": 64920\n  },\n  \"results_path\": \"/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave2/L1_ca_spacetime/results.json\"\n}"
+    },
+    {
+      "argv": [
+        "/bin/python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "L1_ca_spacetime/tests/test_name_free.py"
+      ],
+      "command": "python3 -m pytest -q -p no:cacheprovider L1_ca_spacetime/tests/test_name_free.py",
+      "cwd": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave2",
+      "duration_seconds": 4.412,
+      "lane": "L1",
+      "name": "pytest",
+      "ok": true,
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "...                                                                      [100%]\n3 passed in 4.10s"
     },
     {
       "argv": [
@@ -1022,7 +1072,7 @@
       ],
       "command": "python3 L2_foliations/l2_foliations.py",
       "cwd": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave2",
-      "duration_seconds": 0.061,
+      "duration_seconds": 0.06,
       "lane": "L2",
       "name": "l2_foliations.py",
       "ok": true,
@@ -1042,13 +1092,13 @@
       ],
       "command": "python3 -m pytest -q -p no:cacheprovider L2_foliations/tests/test_l2_foliations.py",
       "cwd": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave2",
-      "duration_seconds": 0.335,
+      "duration_seconds": 0.371,
       "lane": "L2",
       "name": "pytest",
       "ok": true,
       "returncode": 0,
       "stderr_tail": "",
-      "stdout_tail": "........                                                                 [100%]\n8 passed in 0.03s"
+      "stdout_tail": "........                                                                 [100%]\n8 passed in 0.07s"
     },
     {
       "argv": [
@@ -1057,7 +1107,7 @@
       ],
       "command": "python3 L3_objects_gliders/l3_objects_gliders.py",
       "cwd": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave2",
-      "duration_seconds": 3.829,
+      "duration_seconds": 4.19,
       "lane": "L3",
       "name": "l3_objects_gliders.py",
       "ok": true,
@@ -1072,7 +1122,7 @@
       ],
       "command": "python3 L4_compatibility/experiment.py",
       "cwd": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave2",
-      "duration_seconds": 0.074,
+      "duration_seconds": 0.073,
       "lane": "L4",
       "name": "experiment.py",
       "ok": true,
@@ -1087,7 +1137,7 @@
       ],
       "command": "python3 L4_compatibility/independent_check.py",
       "cwd": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave2",
-      "duration_seconds": 0.047,
+      "duration_seconds": 0.048,
       "lane": "L4",
       "name": "independent_check.py",
       "ok": true,
@@ -1102,7 +1152,7 @@
       ],
       "command": "python3 L5_blinded/run_experiment.py",
       "cwd": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave2",
-      "duration_seconds": 0.147,
+      "duration_seconds": 0.158,
       "lane": "L5",
       "name": "run_experiment.py",
       "ok": true,
@@ -1122,13 +1172,13 @@
       ],
       "command": "python3 -m pytest -q -p no:cacheprovider L5_blinded/tests/test_l5_blinded.py",
       "cwd": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave2",
-      "duration_seconds": 0.344,
+      "duration_seconds": 0.38,
       "lane": "L5",
       "name": "pytest",
       "ok": true,
       "returncode": 0,
       "stderr_tail": "",
-      "stdout_tail": ".........                                                                [100%]\n9 passed in 0.03s"
+      "stdout_tail": ".........                                                                [100%]\n9 passed in 0.07s"
     },
     {
       "argv": [
@@ -1137,7 +1187,7 @@
       ],
       "command": "python3 L6_observer/l6_observer_views.py",
       "cwd": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave2",
-      "duration_seconds": 0.055,
+      "duration_seconds": 0.054,
       "lane": "L6",
       "name": "l6_observer_views.py",
       "ok": true,
@@ -1159,12 +1209,12 @@
       ],
       "command": "python3 -m unittest discover -s L6_observer/tests -p 'test_*.py' -q",
       "cwd": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave2",
-      "duration_seconds": 0.181,
+      "duration_seconds": 0.187,
       "lane": "L6",
       "name": "unittest",
       "ok": true,
       "returncode": 0,
-      "stderr_tail": "----------------------------------------------------------------------\nRan 16 tests in 0.116s\n\nOK",
+      "stderr_tail": "----------------------------------------------------------------------\nRan 16 tests in 0.117s\n\nOK",
       "stdout_tail": ""
     },
     {
@@ -1174,7 +1224,7 @@
       ],
       "command": "python3 L7_visualizations/generate_visualizations.py",
       "cwd": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave2",
-      "duration_seconds": 0.085,
+      "duration_seconds": 0.083,
       "lane": "L7",
       "name": "generate_visualizations.py",
       "ok": true,
@@ -1196,7 +1246,7 @@
       ],
       "command": "python3 -m unittest discover -s L7_visualizations -p 'test_*.py' -q",
       "cwd": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave2",
-      "duration_seconds": 0.15,
+      "duration_seconds": 0.163,
       "lane": "L7",
       "name": "unittest",
       "ok": true,
@@ -1211,7 +1261,7 @@
       ],
       "command": "python3 L8_independent_oracle/run_all.py",
       "cwd": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave2",
-      "duration_seconds": 0.147,
+      "duration_seconds": 0.163,
       "lane": "L8",
       "name": "direct run_all.py",
       "ok": true,
@@ -1222,11 +1272,11 @@
   ],
   "counts": {
     "checks_failed": 0,
-    "checks_passed": 163,
-    "checks_total": 163,
+    "checks_passed": 168,
+    "checks_total": 168,
     "commands_failed": 0,
-    "commands_passed": 14,
-    "commands_total": 14
+    "commands_passed": 15,
+    "commands_total": 15
   },
   "deterministic_order": [
     "environment",
@@ -1240,7 +1290,7 @@
     "L7",
     "L8"
   ],
-  "elapsed_seconds": 13.157,
+  "elapsed_seconds": 18.333,
   "expected_file_hashes": {
     "L2_foliations/results.json": "27880ba08e006a5e651458ebe42272e3e8f2a3367359f0b5a532f4a64b622750",
     "L3_objects_gliders/results.json": "96aff3ae9e27c5f2c57ca3c2cb6d44c8302dc68b2bdbe7073ae926effad87b69",
@@ -1251,7 +1301,7 @@
     "L7_visualizations/outputs/fig3_parity_obstruction.svg": "deb4ef15ab1f6154c0fbec87c2d6bce300102c69ec75780470a146a81b65739b",
     "L8_independent_oracle/results.json": "db5fd32da0953a815f7a84e7ed6d338f43ba1e042408d7948a58fb17ba7e712b"
   },
-  "expected_l1_core_digest": "4a2af503f3ff6e5e8a639386b3ec4689c565e5a0a3088b66a6d52c0568d4a38d",
+  "expected_l1_core_digest": "6fd41594237fbf55bdcb9ef6df87deb180feeb3266fae2b623e5178312aef1cd",
   "expected_l1_fabric_hashes": {
     "L1_ca_spacetime/fabrics/block_cnot.json": "bd1afa004857072ebb610b027aa2b97ee9a1a0bc632f46e07ec6b3461926dac6",
     "L1_ca_spacetime/fabrics/life.json": "2e5ba74a4eec38c7b28a1d87f08296a4dc69781974a7d39584faeab2f07abf23",
@@ -1279,10 +1329,10 @@
       "ok": true
     },
     {
-      "checks_passed": 50,
-      "checks_total": 50,
+      "checks_passed": 55,
+      "checks_total": 55,
       "commands_failed": 0,
-      "commands_total": 1,
+      "commands_total": 2,
       "lane": "L1",
       "ok": true
     },

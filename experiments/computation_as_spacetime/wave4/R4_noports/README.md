@@ -2,6 +2,17 @@
 
 *Experiment: `experiments/computation_as_spacetime/wave4/R4_noports/`. Pre-registration written before evaluation (`PREREGISTRATION.md`, SHA-256 `8db1118cf473ab21878d45096d2da8d35fb5679745a5faa091e1912cbffd8ddd`). No commit.*
 
+## Protocol correction (Wave-6 audit)
+
+An independent audit found that the original Wave-4 `run_experiment.py` imported `generator`, both observers and `evaluator` in one process and generated truth, predicted and evaluated without a separate observer process or pre-reveal commitment. The driver is now a separate-process orchestrator (see `notes/computation_as_spacetime/wave6/R4_PROTOCOL_CORRECTION.md` and `protocol_log.json`):
+
+- `stage_generate.py` runs in a fresh Python subprocess and writes public fabrics only under `PUBLIC/` and truth/mapping only under `PRIVATE/`.
+- Each observer runs in its own temporary sandbox containing only a copy of `observer.py` (or `observer_ordered.py`) and public JSON files named by opaque tokens; the stdlib-only `observer_sandbox_runner.py` harness runs from an ephemeral directory outside the sandbox. No truth, private path, generator or example_id metadata is passed. Each writes `predictions.json` inside its sandbox.
+- The orchestrator maps opaque tokens back to example_ids, writes the canonical `protocol_artifacts/predictions.json` bundle and persists its SHA-256 commitment to `protocol_artifacts/commitment.json` **before** launching the evaluator.
+- `stage_evaluate.py` runs in a fresh subprocess, verifies the predictions SHA-256/size and that the commitment file predates its own process start, and only then reads `PRIVATE/truth.json`, computes the frozen metrics and writes `protocol_artifacts/evaluation_attestation.json`.
+
+The correction changes no dataset, seeds, observer code (`observer.py`, `observer_ordered.py`), generator (`generator.py`), evaluator (`evaluator.py`) or pre-registration (`PREREGISTRATION.md`) — all are byte-identical to Wave 4. `results.json` was regenerated through the separate-process pipeline and is **byte-identical** to the original Wave-4 file (SHA-256 `61b20f05bb0c339cca2b802cb20ab6d54ded29191098d3b003a3924071750d59`), so every result number below is unchanged. `protocol_log.json` records exact stage commands/argv, return codes, timestamps, file hashes, observed sandbox contents, isolation checks and `generate -> predict -> commit -> reveal -> evaluate` order checks.
+
 ## Orientation record (per `DIRECTION.md` / `AGENTS.md`)
 
 - **Conceptual question.** Wave-2 L5 and Wave-3 R2 supplied an **ordered local predecessor interface** (port slots: left/center/right; self/partner). R4 removes it: each non-initial event's `preds` is serialized as an **anonymous unordered set** (randomly permuted list whose order carries no semantics). What is still reconstructible about effective dependency arity, persistent objects, dimension class and temporal-arrow identifiability — and what *provably cannot* be reconstructed from the supplied encoding?
@@ -10,7 +21,7 @@
 - **Avoiding proxy progress.** Accuracy is not treated as progress. The load-bearing results are the exact anonymous-port identifiability boundary, the object-invariance control, the ordered-vs-unordered truth transitions, and the explicit misses.
 - **Unresolved.** Whether a partially ordered (poset) port abstraction recovers more than both extremes; richer schedules; object truth still generator-threshold-relative; dimension truth is declared family class and prevalence-dominated.
 
-## Frozen R4 design (evaluated once)
+## Frozen R4 design (evaluated once; protocol re-executed 2027-01-02 without changing results)
 
 - **Held-out seeds:** structured masters `98001–98004`; controls `98101–98114`, `98201–98212`; disjoint from R2 (`96xxx/97xxx`) and L5 (`91xxx–93xxx`).
 - **Larger fabrics / richer orbits:** CA `N=16,T=8` (144 events); async/constraint `N=16,steps=96` (112 events); async swap 208 events. Six orbits: `uniform, single, two, three, sparse, alternating`.
@@ -75,8 +86,9 @@
 
 ## Evidence and validation
 
-- `python3 experiments/computation_as_spacetime/wave4/R4_noports/run_experiment.py` → exit 0 (~12 s), deterministic `results.json`, prereg SHA-256 `8db1118c…`.
-- `python3 -m pytest -q experiments/computation_as_spacetime/wave4/R4_noports/tests/test_r4_noports.py` → **8 passed**.
+- `python3 experiments/computation_as_spacetime/wave4/R4_noports/run_experiment.py` → exit 0 (~17 s), writes deterministic `results.json` (byte-identical to the original Wave-4 output, SHA-256 `61b20f05…`), `protocol_log.json`, and `protocol_artifacts/{predictions.json,commitment.json,evaluation_attestation.json}`. Pre-registration SHA-256 `8db1118c…` unchanged.
+- `protocol_log.json` records four distinct subprocess PIDs (generator `682885`, main observer `682974`, ordered observer `683033`, evaluator `683106`), all return code 0; all stage order checks true; commitment file (SHA-256 `02e55a73…`) commits to predictions bundle SHA-256 `f51f0650…`, persisted at `2027-01-02T02:51:42.997465Z` before evaluator process start `2027-01-02T02:51:43.038413Z`; evaluator hash verification true before truth read.
+- `python3 -m pytest -q experiments/computation_as_spacetime/wave4/R4_noports/tests/` → **14 passed** (8 original coverage tests plus 6 protocol tests: distinct subprocess PIDs/order, observer sandboxes contain only the observer copy + public JSON and audit no truth/private files, commitment existed before evaluator start and evaluator verified it, tampered predictions rejected before truth read, sandbox-builder excludes private truth, observer/runner imports stdlib-only).
 - Primary source consulted for negative-control protocol: A. H. Petersen (2025), UAI 2025, PMLR **286**:3465–3479, https://proceedings.mlr.press/v286/petersen25a.html (Sec. 6 p. 3470 simulation-based negative controls with B repetitions and one-sided empirical p-values; Sec. 3 pp. 3467–3468 exact hypergeometric result applies to skeleton estimation and is not transferred here). No novelty claim.
 - Legacy audits in `results.json`: L5 (`results.json` SHA-256 `d4101af8…`) and R2 (`results.json` SHA-256 `4bdfb7bb…`) retained with original status and misses.
 
@@ -87,3 +99,4 @@
 3. Non-identifiability is orbit-dependent (161/380 realized-inconsistent vs 220 positional-rule examples): the rule-syntactic class overstates the encoding-level boundary.
 4. Object truth and observer share prevalence thresholds; label-shuffle object is confounded (0.7211). Dimension truth is declared family class.
 5. Finite laboratory (1030 examples; 4 replicate seeds); no claim beyond declared rules/fabrics, no physical-spacetime or dimensional claim.
+6. Protocol isolation is process/directory/argv hygiene on one machine, not OS-level confinement: a deliberately malicious observer process could still attempt to read absolute paths, but no private path or metadata is passed to it and its sandbox contents are inventoried and schema-checked before and inside the observer process. The SHA-256 commitment is a local pre-reveal record, not a third-party timestamp. Because data, predictions and metrics are unchanged (byte-identical `results.json`), this correction is a protocol/reproducibility fix, not a new scientific discovery; the W6-G unseen-universe lane remains separate.

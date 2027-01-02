@@ -304,75 +304,215 @@ def determinism_forward_reverse(N, edges, states):
 
 # ---------- reconstruction: rank, local neighborhood, overlap, dimension ----------
 
-def overlap_analysis(N, edges, rank_info, sample_rank=2, threshold=2):
-    rank = rank_info["rank"]
-    out_adj, in_adj = adjacency(N, edges)
-    nodes = [v for v in range(N) if rank[v] == sample_rank]
-    sets = [set(in_adj[v]) for v in nodes]
+def _overlap_histogram(nodes, sets_by_node):
     hist = collections.Counter()
+    total = len(nodes) * (len(nodes) - 1) // 2
     for i in range(len(nodes)):
         for j in range(i + 1, len(nodes)):
-            inter = len(sets[i] & sets[j])
+            inter = len(sets_by_node[nodes[i]] & sets_by_node[nodes[j]])
             if inter:
                 hist[inter] += 1
-    # Reconstruct adjacency among same-rank nodes using shared predecessor count >=2
+    return hist, total
+
+def _threshold_graph_summary(nodes, sets_by_node, threshold):
     adj = {v: set() for v in nodes}
     for i in range(len(nodes)):
+        vi = nodes[i]
         for j in range(i + 1, len(nodes)):
-            if len(sets[i] & sets[j]) >= threshold:
-                adj[nodes[i]].add(nodes[j])
-                adj[nodes[j]].add(nodes[i])
+            vj = nodes[j]
+            if len(sets_by_node[vi] & sets_by_node[vj]) >= threshold:
+                adj[vi].add(vj)
+                adj[vj].add(vi)
     deg_hist = collections.Counter(len(adj[v]) for v in nodes)
-    cycle_ok = False
-    cycle_order = []
-    if nodes and all(len(adj[v]) == 2 for v in nodes) and len(nodes) > 2:
-        start = nodes[0]
-        order = [start]
-        prev = None
-        cur = start
-        while True:
-            nxts = [w for w in adj[cur] if w != prev]
-            if not nxts:
-                break
-            nxt = nxts[0]
-            if nxt == start:
-                break
-            if nxt in order:
-                break
-            order.append(nxt)
-            prev, cur = cur, nxt
-        if len(order) == len(nodes):
-            cycle_ok = True
-            cycle_order = order
-    return {"sample_rank": sample_rank, "threshold": threshold, "nodes": len(nodes),
-            "shared_predecessor_overlap_histogram": dict(sorted(hist.items())),
-            "overlap_graph_degree_histogram": dict(sorted(deg_hist.items())),
-            "reconstructed_cycle": cycle_ok,
-            "reconstructed_cycle_order": cycle_order if cycle_ok else None}
+    comp_sizes = []
+    seen = set()
+    for v in nodes:
+        if v in seen:
+            continue
+        stack = [v]
+        seen.add(v)
+        size = 0
+        while stack:
+            x = stack.pop()
+            size += 1
+            for y in adj[x]:
+                if y not in seen:
+                    seen.add(y)
+                    stack.append(y)
+        comp_sizes.append(size)
+    comp_sizes.sort(reverse=True)
+    regular_degree = next(iter(deg_hist)) if len(deg_hist) == 1 else None
+    return {
+        "threshold": threshold,
+        "num_edges": sum(len(a) for a in adj.values()) // 2,
+        "degree_histogram": {str(k): int(v) for k, v in sorted(deg_hist.items())},
+        "regular": len(deg_hist) == 1,
+        "regular_degree": regular_degree,
+        "num_components": len(comp_sizes),
+        "component_size_multiset": comp_sizes,
+        "closed_neighborhood_size_if_regular": (regular_degree + 1) if regular_degree is not None else None,
+        "single_cycle": bool(regular_degree == 2 and len(comp_sizes) == 1 and len(nodes) > 2),
+    }
+
+def overlap_and_dispatch(N, edges, rank_info, in_adj):
+    """Threshold-free overlap profile and name-free structural dispatch.
+
+    Uses only anonymous graph structure: rank levels, predecessor sets and the
+    observed pairwise overlap multiplicity histogram.  No generator/rule name,
+    supplied coordinate, or pre-set threshold enters this function; thresholds
+    are derived from observed multiplicities by the structural rules recorded
+    in the returned rationale.
+    """
+    rank = rank_info["rank"]
+    levels = rank_info["levels"]
+    nonminimal = [r for r in sorted(levels) if r >= 1 and levels[r] > 0]
+    sample_rank = nonminimal[0] if nonminimal else (sorted(levels)[0] if levels else 0)
+    nodes = [v for v in range(N) if rank[v] == sample_rank]
+    sets_by_node = {v: set(in_adj[v]) for v in nodes}
+    hist, total_pairs = _overlap_histogram(nodes, sets_by_node)
+    thresholds = sorted(hist, reverse=True)
+    threshold_profiles = {}
+    for t in thresholds:
+        threshold_profiles[str(t)] = _threshold_graph_summary(nodes, sets_by_node, t)
+
+    bulk_deg_counter = collections.Counter(len(in_adj[v]) for v in range(N) if rank[v] >= 1)
+    bulk_in_degree = bulk_deg_counter.most_common(1)[0][0] if bulk_deg_counter else None
+
+    rationale = []
+    ring_thresholds = [t for t in thresholds if threshold_profiles[str(t)]["single_cycle"]]
+    detector = None
+    derived_threshold = None
+    ring_cycle = False
+    if ring_thresholds:
+        detector = "ring_cycle"
+        derived_threshold = ring_thresholds[0]  # thresholds are descending: largest valid
+        ring_cycle = True
+        rationale.append(
+            "ring detector: overlap graph at derived threshold %s is a single connected "
+            "2-regular cycle on %d nodes; dispatch ordered-cycle-window determinism with "
+            "window size = bulk in-degree %s" % (derived_threshold, len(nodes), bulk_in_degree))
+    else:
+        rationale.append(
+            "ring detector: no observed positive overlap threshold yields a single connected "
+            "2-regular cycle")
+
+    block_center_check = None
+    if detector is None:
+        rank2_nodes = [v for v in range(N) if rank[v] == 2]
+        in_sets = [set(a) for a in in_adj]
+        unique_center = 0
+        gaps = []
+        for v in rank2_nodes:
+            B = list(in_adj[v])
+            if len(B) < 2:
+                continue
+            scores = {u: sum(len(in_sets[u] & in_sets[w]) for w in B if w != u) for u in B}
+            vals = sorted(scores.values(), reverse=True)
+            if vals[0] > vals[1]:
+                unique_center += 1
+                gaps.append(vals[0] - vals[1])
+        block_center_check = {
+            "rank_tested": 2,
+            "nodes_checked": len(rank2_nodes),
+            "nodes_with_unique_predecessor_overlap_center": unique_center,
+            "nodes_without_unique_center": len(rank2_nodes) - unique_center,
+            "all_nodes_have_unique_center": bool(rank2_nodes) and unique_center == len(rank2_nodes),
+            "min_center_score_gap": min(gaps) if gaps else None,
+            "center_score_definition": "for each rank-2 node, sum over in-neighbourhood peers of |pred(u) intersect pred(peer)|; require a unique maximizer",
+        }
+        candidates = []
+        if bulk_in_degree and bulk_in_degree > 2 and block_center_check["all_nodes_have_unique_center"]:
+            for t in thresholds:
+                prof = threshold_profiles[str(t)]
+                if prof["regular"] and prof["regular_degree"] == bulk_in_degree - 1:
+                    candidates.append(t)
+        if candidates:
+            detector = "block_2d"
+            derived_threshold = candidates[0]
+            rationale.append(
+                "block detector: no ring cycle; overlap graph at derived threshold %s is regular "
+                "of degree %d = bulk in-degree %d - 1 (closed neighbourhood size equals block size), "
+                "and every rank-2 in-neighbourhood has a unique predecessor-overlap center"
+                % (derived_threshold, bulk_in_degree - 1, bulk_in_degree))
+        else:
+            rationale.append(
+                "block detector: no observed threshold simultaneously gives a regular overlap graph "
+                "with closed neighbourhood size = bulk in-degree %s and a unique predecessor-overlap "
+                "center in every rank-2 in-neighbourhood" % bulk_in_degree)
+    if detector is None:
+        detector = "generic_local"
+        derived_threshold = thresholds[0] if thresholds else 0
+        rationale.append(
+            "generic fallback: no structural ring/block dispatch; profile threshold is the largest "
+            "observed positive overlap %s, reported for inspection and not used to select a "
+            "specialised determinism routine" % derived_threshold)
+
+    dispatch_name = {
+        "ring_cycle": "ring_ordered_window_determinism",
+        "block_2d": "block_center_determinism",
+        "generic_local": "generic_tuple_determinism",
+    }[detector]
+    chosen = threshold_profiles.get(str(derived_threshold), {
+        "degree_histogram": {}, "regular": False, "regular_degree": None,
+        "num_components": 0, "component_size_multiset": [],
+        "closed_neighborhood_size_if_regular": None, "single_cycle": False, "num_edges": 0,
+    })
+    return {
+        "sample_rank": sample_rank,
+        "sample_rank_rule": "first non-minimal rank with nonempty level (for these uniform graded fabrics every interior rank has the same overlap profile)",
+        "nodes": len(nodes),
+        "pair_count": total_pairs,
+        "shared_predecessor_overlap_histogram": {str(k): int(v) for k, v in sorted(hist.items())},
+        "zero_overlap_pairs": total_pairs - sum(hist.values()),
+        "candidate_thresholds_descending": thresholds,
+        "threshold_graph_profiles": threshold_profiles,
+        "threshold": derived_threshold,
+        "derived_threshold": derived_threshold,
+        "derived_threshold_rule": "chosen from observed overlap multiplicities by the structural detector; no supplied threshold",
+        "overlap_graph_degree_histogram": chosen["degree_histogram"],
+        "reconstructed_cycle": ring_cycle,
+        "bulk_in_degree": bulk_in_degree,
+        "detector": detector,
+        "dispatch": dispatch_name,
+        "block_center_check": block_center_check,
+        "ring_cycle_thresholds": ring_thresholds,
+        "rationale": rationale,
+    }
 
 def dimension_estimate(reach, rank_info, max_h=8):
     """Shell growth estimator. S(h) = avg #events at exact rank difference h reachable from
     minimal-rank events. For a d-spatial-dimensional local cone bracketed by linear light
     rays, S(h) ~ h^d. We solve local exponents d_h = log(S(h+1)/S(h)) / log((2h+3)/(2h+1)),
-    which is exact for 1D (2h+1) and 2D ((2h+1)^2) lattice cones and cancels offsets."""
+    which is exact for 1D (2h+1) and 2D ((2h+1)^2) lattice cones and cancels offsets.
+
+    H is a fixed structural budget capped before a shell fills the entire rank level, so a
+    finite-size saturation tail does not masquerade as local cone growth. No name enters.
+    """
     rank = rank_info["rank"]
     N = len(rank)
     sources = [v for v in range(N) if rank[v] == 0]
     if not sources:
         return None
-    H = min(max_h, rank_info["height"])
-    if H < 3:
-        return {"H": H, "dimension": None}
+    H_requested = min(max_h, rank_info["height"])
+    if H_requested < 3:
+        return {"H": H_requested, "H_requested": H_requested, "dimension": None}
     maxr = max(rank)
     eq_mask = [0] * (maxr + 1)
     for v in range(N):
         eq_mask[rank[v]] |= (1 << v)
-    shells = [0.0] * (H + 1)
-    for h in range(1, H + 1):
+    raw_shells = [0.0] * (H_requested + 1)
+    for h in range(1, H_requested + 1):
         tot = 0
         for u in sources:
             tot += (reach[u] & eq_mask[h]).bit_count()
-        shells[h] = tot / len(sources)
+        raw_shells[h] = tot / len(sources)
+    level_width = max(rank_info["levels"].values()) if rank_info["levels"] else 0
+    H = H_requested
+    saturation_cap_applied = False
+    while H > 3 and level_width and raw_shells[H] >= level_width:
+        H -= 1
+        saturation_cap_applied = True
+    shells = raw_shells[:H + 1]
     dvals = []
     for h in range(1, H):
         if shells[h] > 0 and shells[h + 1] > 0:
@@ -381,12 +521,14 @@ def dimension_estimate(reach, rank_info, max_h=8):
             dvals.append(num / den)
     # use h>=2 to avoid first-step transient, report mean and last
     use = dvals[1:] if len(dvals) > 1 else dvals
-    return {"H": H, "shell_counts": [round(x, 3) for x in shells[1:]],
+    return {"H": H, "H_requested": H_requested, "level_width": level_width,
+            "saturation_cap_applied": saturation_cap_applied,
+            "shell_counts": [round(x, 3) for x in shells[1:]],
             "local_exponents_h_to_h1": [round(x, 4) for x in dvals],
             "dimension_estimate": round(statistics.mean(use), 4) if use else None,
             "dimension_estimate_last": round(use[-1], 4) if use else None,
             "sources": len(sources),
-            "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1"}
+            "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1; fixed H budget reduced before shell reaches level width"}
 
 def degree_histogram(N, edges):
     out_adj, in_adj = adjacency(N, edges)
@@ -690,34 +832,34 @@ def _cycle_index(orders, r):
         idx[v] = pos
     return idx
 
-def _ordered_triple_key(center_node, neighbors, order, states):
+def _ordered_window_key(neighbors, order, states, window_size):
     n = len(order)
     pos = {v: i for i, v in enumerate(order)}
     inds = sorted(pos[u] for u in neighbors)
-    # neighbors should be three consecutive positions modulo n
-    if len(inds) != 3:
+    if len(inds) != window_size or window_size < 1 or window_size % 2 == 0:
         return None
-    # find middle element adjacent (mod n) to both others
-    for j in range(3):
-        a, b = inds[(j - 1) % 3], inds[(j + 1) % 3]
-        mid = inds[j]
-        def adj_pos(p, q):
-            d = (p - q) % n
-            return d in (1, n - 1)
-        if adj_pos(mid, a) and adj_pos(mid, b):
-            other = [x for x in inds if x != mid]
-            # choose consistent orientation along cycle order
-            if (other[0] - mid) % n == 1:
-                left_pos, right_pos = other[0], other[1]
-            else:
-                left_pos, right_pos = other[1], other[0]
-            return (states[order[left_pos]], states[order[mid]], states[order[right_pos]])
-    return None
+    pos_set = set(inds)
+    # find the start of the contiguous arc on the cycle
+    start = None
+    for s in inds:
+        if (s - 1) % n not in pos_set:
+            start = s
+            break
+    if start is None:
+        return None
+    ordered = [(start + j) % n for j in range(window_size)]
+    if not all(p in pos_set for p in ordered):
+        return None
+    # Orientation is fixed by increasing cycle position at this rank; the reconstructed
+    # order of each rank is used consistently for all targets at the adjacent rank.
+    return tuple(states[order[p]] for p in ordered)
 
-def determinism_1d_structured(N, edges, states, rank_info, min_overlap=2):
+def determinism_ring_structured(N, edges, states, rank_info, min_overlap, window_size=3):
     out_adj, in_adj = adjacency(N, edges)
     rank = rank_info["rank"]
     orders = cycle_orders_by_rank(N, edges, rank_info, min_overlap=min_overlap)
+    method = ("cycle-reconstructed ordered in/out-neighbour triples" if window_size == 3 else
+              "cycle-reconstructed ordered in/out-neighbour windows (size %d)" % window_size)
     def ambiguity(direction):
         groups = collections.defaultdict(set)
         occurs = collections.Counter()
@@ -737,7 +879,7 @@ def determinism_1d_structured(N, edges, states, rank_info, min_overlap=2):
             if nr not in orders:
                 skipped += 1
                 continue
-            key = _ordered_triple_key(v, neigh, orders[nr], states)
+            key = _ordered_window_key(neigh, orders[nr], states, window_size)
             if key is None:
                 skipped += 1
                 continue
@@ -753,17 +895,17 @@ def determinism_1d_structured(N, edges, states, rank_info, min_overlap=2):
                 "ambiguous_all_contexts": sum(1 for k, s in groups.items() if len(s) > 1),
                 "functional_on_observed_support": all(len(s) == 1 for s in groups.values()),
                 "skipped_events": skipped,
-                "method": "cycle-reconstructed ordered in/out-neighbour triples"}
+                "method": method}
     return {"forward": ambiguity("forward"), "reverse": ambiguity("reverse")}
 
-def determinism_life_structured(N, edges, states, rank_info):
+def determinism_block_structured(N, edges, states, rank_info, block_size):
     out_adj, in_adj = adjacency(N, edges)
     rank = rank_info["rank"]
     in_sets = [set(a) for a in in_adj]
 
     def block_center_score(elements):
-        # For a set of rank-r cells forming a 3x3 spatial block, identify its spatial center
-        # via pairwise overlap of their rank-(r-1) predecessor blocks.
+        # For a set of same-rank cells forming a local block, identify its spatial center
+        # via pairwise overlap of their predecessor blocks.
         scores = {}
         for x in elements:
             sx = in_sets[x]
@@ -777,7 +919,7 @@ def determinism_life_structured(N, edges, states, rank_info):
         for v in range(N):
             r = rank[v]
             if direction == "forward":
-                if r < 2 or len(in_adj[v]) != 9:
+                if r < 2 or len(in_adj[v]) != block_size:
                     skipped += 1
                     continue
                 B = list(in_adj[v])
@@ -786,7 +928,7 @@ def determinism_life_structured(N, edges, states, rank_info):
                 key = (states[center], sum(states[u] for u in B if u != center))
                 key = (r, key)
             else:
-                if r < 1 or len(out_adj[v]) != 9:
+                if r < 1 or len(out_adj[v]) != block_size:
                     skipped += 1
                     continue
                 W = list(out_adj[v])
@@ -815,6 +957,71 @@ def determinism_life_structured(N, edges, states, rank_info):
                 "skipped_events": skipped,
                 "method": "structurally identified block center (predecessor-block overlap) plus neighbour count; contexts grouped per rank"}
     return {"forward": ambiguity("forward"), "reverse": ambiguity("reverse")}
+
+def analyze_fabric(fab):
+    """Name-free analysis of one anonymous fabric.
+
+    Reads only event ids, state bits and directed template edges.  No filename,
+    generator/rule label, supplied coordinate, threshold or max_h selected by
+    label enters: the structural detector chooses the dispatch and parameters.
+    """
+    N = len(fab["events"])
+    states = [e["state"] for e in fab["events"]]
+    edges = [tuple(e) for e in fab["edges"]]
+    out_adj, in_adj = adjacency(N, edges)
+    ri = rank_and_graded(N, in_adj, out_adj)
+    reach = transitive_reach(N, out_adj, ri["topo"])
+    deg = degree_histogram(N, edges)
+    wl_causal = wl_signature(N, edges, states=None)
+    wl_state = wl_signature(N, edges, states=states, state_gauge_complement=True)
+    dispatch = overlap_and_dispatch(N, edges, ri, in_adj)
+    if dispatch["detector"] == "ring_cycle":
+        det = determinism_ring_structured(N, edges, states, ri,
+                                          min_overlap=dispatch["derived_threshold"],
+                                          window_size=dispatch["bulk_in_degree"])
+    elif dispatch["detector"] == "block_2d":
+        det = determinism_block_structured(N, edges, states, ri,
+                                           block_size=dispatch["bulk_in_degree"])
+    else:
+        det = determinism_forward_reverse(N, edges, states)
+    dim = dimension_estimate(reach, ri, max_h=8)
+    lvl_widths = sorted(ri["levels"].values())
+    fabric_entry = {
+        "n_events": N,
+        "n_causal_template_edges": len(edges),
+        "in_degree_hist": deg["in_degree_hist"],
+        "out_degree_hist": deg["out_degree_hist"],
+        "rank": {"graded": ri["graded"], "height": ri["height"],
+                 "num_rank_levels": len(ri["levels"]),
+                 "level_width_multiset": lvl_widths,
+                 "level_widths_min_max": [min(lvl_widths), max(lvl_widths)]},
+        "comparability_pairs_template_reach": comparability_count(reach),
+        "wl_causal_only": wl_causal,
+        "wl_state_colored_mod_complement": wl_state,
+        "common_predecessor_overlap": dispatch,
+        "determinism": det,
+        "dimension_estimate_from_anonymous_fabric": dim,
+        "reconstructed_cycle_order_available": dispatch["reconstructed_cycle"],
+    }
+    reconstruction_entry = {
+        "recovered_rank_levels": len(ri["levels"]),
+        "recovered_height": ri["height"],
+        "recovered_graded": ri["graded"],
+        "recovered_in_degree_hist": deg["in_degree_hist"],
+        "recovered_dimension_estimate": dim,
+        "recovered_temporal_direction_from_local_determinism":
+            "forward functional / reverse non-functional" if (det["forward"]["functional_on_observed_support"] and not det["reverse"]["functional_on_observed_support"]) else
+            ("both directions functional (no local determinism arrow)" if (det["forward"]["functional_on_observed_support"] and det["reverse"]["functional_on_observed_support"]) else
+             ("neither direction functional on observed support" if not det["forward"]["functional_on_observed_support"] else "ambiguous")),
+        "overlap_cycle_reconstruction": dispatch["reconstructed_cycle"],
+        "structural_detector": dispatch["detector"],
+        "structural_dispatch": dispatch["dispatch"],
+        "structural_rationale": dispatch["rationale"],
+    }
+    return {"fabric_entry": fabric_entry, "reconstruction_entry": reconstruction_entry,
+            "rank_info": ri, "reach": reach, "states": states, "edges": edges,
+            "out_adj": out_adj, "in_adj": in_adj, "dispatch": dispatch,
+            "determinism": det, "dimension": dim, "degree": deg}
 
 # ---------- explicit isomorphism / counterexample checks ----------
 
@@ -888,55 +1095,13 @@ def main():
     out["checks"]["anonymization"] = anon_checks
 
     # ---- per-fabric anonymous invariants + determinism + reconstruction ----
+    # Name-free: analyze_fabric(obj) sees only event ids/states/edges; the structural
+    # detector chooses determinism routine, overlap threshold, sample rank and H budget.
+    analyses = {}
     for name, gt in gts.items():
-        fab = anon_objs[name]
-        N = len(fab["events"])
-        states = [e["state"] for e in fab["events"]]
-        edges = [tuple(e) for e in fab["edges"]]
-        out_adj, in_adj = adjacency(N, edges)
-        ri = rank_and_graded(N, in_adj, out_adj)
-        reach = transitive_reach(N, out_adj, ri["topo"])
-        deg = degree_histogram(N, edges)
-        wl_causal = wl_signature(N, edges, states=None)
-        wl_state = wl_signature(N, edges, states=states, state_gauge_complement=True)
-        if name in ("rule90", "rule110"):
-            det = determinism_1d_structured(N, edges, states, ri, min_overlap=2)
-        elif name == "life":
-            det = determinism_life_structured(N, edges, states, ri)
-        else:
-            det = determinism_forward_reverse(N, edges, states)
-        dim = dimension_estimate(reach, ri, max_h=8 if name != "life" else 6)
-        overlap = overlap_analysis(N, edges, ri, sample_rank=2 if name != "life" else 1, threshold=4 if name == "life" else (8 if name == "radius4_1d_template" else 2))
-        lvl_widths = sorted(ri["levels"].values())
-        out["fabrics"][name] = {
-            "n_events": N,
-            "n_causal_template_edges": len(edges),
-            "in_degree_hist": deg["in_degree_hist"],
-            "out_degree_hist": deg["out_degree_hist"],
-            "rank": {"graded": ri["graded"], "height": ri["height"],
-                     "num_rank_levels": len(ri["levels"]),
-                     "level_width_multiset": lvl_widths,
-                     "level_widths_min_max": [min(lvl_widths), max(lvl_widths)]},
-            "comparability_pairs_template_reach": comparability_count(reach),
-            "wl_causal_only": wl_causal,
-            "wl_state_colored_mod_complement": wl_state,
-            "determinism": det,
-            "dimension_estimate_from_anonymous_fabric": dim,
-            "common_predecessor_overlap": {k: v for k, v in overlap.items() if k != "reconstructed_cycle_order"},
-            "reconstructed_cycle_order_available": overlap["reconstructed_cycle"],
-        }
-        out["reconstruction"][name] = {
-            "recovered_rank_levels": len(ri["levels"]),
-            "recovered_height": ri["height"],
-            "recovered_graded": ri["graded"],
-            "recovered_in_degree_hist": deg["in_degree_hist"],
-            "recovered_dimension_estimate": dim,
-            "recovered_temporal_direction_from_local_determinism":
-                "forward functional / reverse non-functional" if (det["forward"]["functional_on_observed_support"] and not det["reverse"]["functional_on_observed_support"]) else
-                ("both directions functional (no local determinism arrow)" if det["forward"]["functional_on_observed_support"] and det["reverse"]["functional_on_observed_support"] else
-                 ("neither direction functional on observed support" if not det["forward"]["functional_on_observed_support"] else "ambiguous")),
-            "overlap_cycle_reconstruction": overlap["reconstructed_cycle"],
-        }
+        analyses[name] = analyze_fabric(anon_objs[name])
+        out["fabrics"][name] = analyses[name]["fabric_entry"]
+        out["reconstruction"][name] = analyses[name]["reconstruction_entry"]
 
     # ---- labelled vs anonymous causal-order invariants ----
     for name, gt in gts.items():
@@ -1200,14 +1365,24 @@ def main():
         "all_fabrics_pass": all(v["anonymous_check"] for v in anon_checks.values()),
         "forbidden_keys": sorted({"x", "y", "t", "time", "timestamp", "coord", "cell", "rule"}),
     }
+    out["checks"]["name_free_structural_dispatch"] = {
+        "selection_inputs": "anonymous event ids, state bits, directed edges only",
+        "detectors": {name: out["fabrics"][name]["common_predecessor_overlap"]["detector"] for name in gts},
+        "dispatches": {name: out["fabrics"][name]["common_predecessor_overlap"]["dispatch"] for name in gts},
+        "derived_thresholds": {name: out["fabrics"][name]["common_predecessor_overlap"]["derived_threshold"] for name in gts},
+        "sample_ranks": {name: out["fabrics"][name]["common_predecessor_overlap"]["sample_rank"] for name in gts},
+        "dimension_H": {name: out["fabrics"][name]["dimension_estimate_from_anonymous_fabric"]["H"] for name in gts},
+        "rationale_steps_recorded": {name: len(out["fabrics"][name]["common_predecessor_overlap"]["rationale"]) for name in gts},
+    }
     out["definitions"] = {
         "event_fabric": "Finite DAG: anonymous event ids colored by state bit; directed edges are the local causal-template cover relations (radius-1 1D, 3x3 2D, pair-block reversible). Coordinates, timestamps, cell labels, update schedules and rule names are not present in fabric files.",
         "causal_template_order": "Transitive closure of the fabric's directed causal-template edges.",
         "syntactic_dependency": "Rule-table support: an input slot is syntactically used iff flipping it in some rule-table context changes the output; syntactic reach is transitive closure of support edges.",
         "realized_direct_effective": "On the realized baseline trajectory, flip one input slot at one event and evaluate the rule; record whether the immediate target state changes (do-intervention, one step).",
         "multi_step_effective": "Flip the state at a source event, evolve the CA forward to the horizon, and record all later events whose states differ from baseline. Background- and rule-dependent; not transitive in general.",
-        "dimension_estimate": "From the anonymous causal order: average cumulative reachable event count C(h) by rank difference h from minimal-rank events; log-log slope beta fitted over h=2..H; report d_est = beta - 1 (C(h) ~ h^(d+1)).",
+        "dimension_estimate": "Shell-growth estimator from minimal-rank events: S(h) = mean reachable events at exact rank difference h; local exponents d_h = log(S(h+1)/S(h)) / log((2h+3)/(2h+1)); report the mean over h>=2. H is min(8, height) reduced before a shell fills the whole rank level (level saturations are finite-size artifacts, not local cone growth).",
         "rank": "Longest directed path from minimal events; graded if equal to shortest-path rank for every event.",
+        "structural_overlap_dispatch": "Name-free reconstruction dispatch. At the first non-minimal rank, compute the full threshold-free shared-predecessor overlap multiplicity histogram and each candidate threshold's graph profile. Priority: (1) ring_cycle if some observed threshold makes the overlap graph a single connected 2-regular cycle (>2 nodes), using ordered-cycle-window local determinism with window size = bulk in-degree; (2) block_2d otherwise if some threshold makes the overlap graph regular with closed neighbourhood size = bulk in-degree and every rank-2 in-neighbourhood has a unique predecessor-overlap centre, using block-centre determinism; (3) generic_local otherwise, using plain ordered in/out-neighbour tuple determinism. Every derived threshold, rank and rationale is stored per fabric in common_predecessor_overlap; no generator name, supplied coordinate, pre-set threshold or name-selected max_h enters.",
         "temporal_direction_test": "Compare state ambiguity of in-neighbour vs out-neighbour tuples on the anonymous fabric (both orientations); an exact function in one direction only indicates a dynamical arrow.",
     }
     out["external_references_checked"] = [

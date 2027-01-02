@@ -1,0 +1,438 @@
+{
+  "all_checks_pass": true,
+  "checks": {
+    "E7_fpa_fails": true,
+    "O2_fpa_on_0_4": true,
+    "O2_no_4_chain": true,
+    "O2_pairwise_incomparable": true,
+    "P_fin_chain_strict": true,
+    "Theorem2_P_fin_chain_strict": true,
+    "Theorem2_P_fin_covers": true,
+    "Theorem2_impl_chain_strict": true,
+    "Theorem2_impl_in_T": true,
+    "chain_completion_all": true,
+    "datum_count": true,
+    "incomp_completion_all": true,
+    "separation_consistent": true,
+    "toy_counting": true,
+    "toy_machine_kraft": true,
+    "toy_machine_prefix_free": true,
+    "toy_rk_monotone": true,
+    "toy_rk_nonempty": true,
+    "toy_rk_prefix_closed": true
+  },
+  "finite_window_diagnostics": {
+    "E7_top_jump": {
+      "N": 6,
+      "family_size": 2,
+      "fpa_fails_for_singleton": true,
+      "longest_strict_chain_cardinality": 2,
+      "minimal_forbidden_pattern_count": 30,
+      "note": "T={empty,E}: closed finitary, E in T, every finite F in T-history, but no proper approximation and no omega-chain."
+    },
+    "O2_disjoint_tail_incomparability": {
+      "A_masks": {
+        "0": 187649984473771,
+        "1": 75059993789511,
+        "2": 17661175009303,
+        "3": 1099528405263,
+        "4": 65567,
+        "5": 4294967359
+      },
+      "K": 6,
+      "N": 48,
+      "family_size": 8,
+      "fpa_checked_subsets_of_0_4": 32,
+      "fpa_holds_on_0_4": true,
+      "has_4_element_strict_chain": false,
+      "incomparable_pair_count": 15,
+      "longest_strict_chain_cardinality": 3,
+      "pairwise_incomparable_all": true,
+      "small_window": {
+        "K": 3,
+        "N": 6,
+        "by_literal_count": {
+          "1": 0,
+          "2": 13,
+          "3": 6,
+          "4": 0,
+          "5": 0,
+          "6": 0
+        },
+        "family_size": 5,
+        "minimal_forbidden_pattern_count": 19
+      },
+      "window_note": "Infinite O2: T closed, E countable, FPA holds, PD fails, no omega-cofinal chain (any strict chain has at most 2 steps). Window N=48 confirms pairwise incomparability for n,m<6 and FPA on [0,4]; the finite window cannot itself certify the absence of an infinite chain."
+    },
+    "P_fin_chain_window": {
+      "N": 6,
+      "chain_strict": true,
+      "chain_union_equals_window": true,
+      "family_size": 64,
+      "longest_strict_chain_cardinality": 7,
+      "window_note": "The window chain [0..n] reaches W; globally its union is N which is NOT in C=P_fin(N). Window masks the cofinal non-closure."
+    }
+  },
+  "meta": {
+    "generator": "experiments/computation_as_spacetime/wave6/W6_B_cofinal_accumulation/w6b_cofinal.py",
+    "infinite_claims": "symbolic; finite windows are diagnostics and can mask cofinal obstructions",
+    "lane": "W6-B",
+    "python": "stdlib only; deterministic"
+  },
+  "mlr_toy_checks": {
+    "counting": {
+      "all_ok": true,
+      "rows": [
+        {
+          "bound_2^m": 2,
+          "count_codewords_len_le_m": 1,
+          "m": 1,
+          "ok": true
+        },
+        {
+          "bound_2^m": 4,
+          "count_codewords_len_le_m": 2,
+          "m": 2,
+          "ok": true
+        },
+        {
+          "bound_2^m": 8,
+          "count_codewords_len_le_m": 3,
+          "m": 3,
+          "ok": true
+        },
+        {
+          "bound_2^m": 16,
+          "count_codewords_len_le_m": 4,
+          "m": 4,
+          "ok": true
+        },
+        {
+          "bound_2^m": 32,
+          "count_codewords_len_le_m": 5,
+          "m": 5,
+          "ok": true
+        },
+        {
+          "bound_2^m": 64,
+          "count_codewords_len_le_m": 6,
+          "m": 6,
+          "ok": true
+        },
+        {
+          "bound_2^m": 128,
+          "count_codewords_len_le_m": 7,
+          "m": 7,
+          "ok": true
+        },
+        {
+          "bound_2^m": 256,
+          "count_codewords_len_le_m": 8,
+          "m": 8,
+          "ok": true
+        }
+      ]
+    },
+    "prefix_machine": {
+      "codeword_lengths": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "kraft_deficit": "1/256",
+      "kraft_le_one": true,
+      "kraft_sum": "255/256",
+      "num_codewords": 8,
+      "prefix_free": true
+    },
+    "rk_tree": {
+      "N": 6,
+      "all_prefix_closed": true,
+      "monotone_in_k": true,
+      "nonempty_k_equals_N": true,
+      "trees": {
+        "0": {
+          "n_leaves": 56,
+          "prefix_closed": true,
+          "size": 119,
+          "tree_equals_prefixes_of_leaves": false
+        },
+        "1": {
+          "n_leaves": 56,
+          "prefix_closed": true,
+          "size": 119,
+          "tree_equals_prefixes_of_leaves": false
+        },
+        "2": {
+          "n_leaves": 56,
+          "prefix_closed": true,
+          "size": 119,
+          "tree_equals_prefixes_of_leaves": false
+        },
+        "3": {
+          "n_leaves": 56,
+          "prefix_closed": true,
+          "size": 119,
+          "tree_equals_prefixes_of_leaves": false
+        },
+        "4": {
+          "n_leaves": 64,
+          "prefix_closed": true,
+          "size": 127,
+          "tree_equals_prefixes_of_leaves": true
+        },
+        "5": {
+          "n_leaves": 64,
+          "prefix_closed": true,
+          "size": 127,
+          "tree_equals_prefixes_of_leaves": true
+        },
+        "6": {
+          "n_leaves": 64,
+          "prefix_closed": true,
+          "size": 127,
+          "tree_equals_prefixes_of_leaves": true
+        }
+      }
+    },
+    "symbolic_only": "Real facts used in Theorem 6 are symbolic: R_c={A: forall n K(A|n)>=n-c} is a nonempty Pi01 class of Martin-Lof randoms for large c (Cholak p.24; Downey Thm 3.4 p.24 and p.25; Schnorr). Toy K is not Kolmogorov complexity."
+  },
+  "no_finite_certificate_enumeration": {
+    "chain_completion_chain_strict_and_reaches_window_top": true,
+    "chain_completion_realizes_all_datums": true,
+    "chain_completion_windows_checked": 22,
+    "expected_num_datums": 22,
+    "finite_completion_has_no_omega_chain": true,
+    "incomp_completion_longest_chain_values": [
+      3
+    ],
+    "incomp_completion_no_member_meets_both_components": true,
+    "incomp_completion_realizes_all_datums": true,
+    "incomp_completion_windows_checked": 22,
+    "incomp_window_note": "M=16 avoids truncation inclusions among the incomparable A_n for the small n used; on smaller windows (e.g. M=6) truncation can create spurious inclusions (boundary artifact).",
+    "num_datums_size_le_2": 22,
+    "symbolic_only": "Closedness of both infinite completions and the absence of a global omega-cofinal chain in the incomparable completion are proved symbolically (see note Thm 5); windows verify realization and comparability patterns only."
+  },
+  "positive_witness_constructions": {
+    "Theorem2_P_fin": {
+      "covers_initial_segments": true,
+      "masks": [
+        1,
+        3,
+        7,
+        15,
+        31,
+        63,
+        127,
+        255
+      ],
+      "n_terms": 8,
+      "nondecreasing": true,
+      "strict": true,
+      "thinned_length": 8,
+      "thinned_masks": [
+        1,
+        3,
+        7,
+        15,
+        31,
+        63,
+        127,
+        255
+      ],
+      "thinned_strict": true
+    },
+    "Theorem2_implication_family": {
+      "all_members_in_T": true,
+      "covers_enumeration_prefix": true,
+      "masks": [
+        3,
+        3,
+        7,
+        15,
+        31,
+        63,
+        127,
+        255
+      ],
+      "n_terms": 8,
+      "nondecreasing": true,
+      "strict": false,
+      "thinned_length": 7,
+      "thinned_masks": [
+        3,
+        7,
+        15,
+        31,
+        63,
+        127,
+        255
+      ],
+      "thinned_strict": true
+    },
+    "symbolic_only": "The full omega-chain and union=omega are proved symbolically: for finite F_n covering e_0..e_n, h_n in T proper, h_n increasing, union contains every e_i."
+  },
+  "separation_table": {
+    "consistent": true,
+    "rows": [
+      {
+        "all_cofinal_ML_random": false,
+        "all_cofinal_noncomputable": false,
+        "effective_presentable": true,
+        "has_computable_cofinal_chain": true,
+        "name": "W7_preprogrammed_chain",
+        "note": "computable port tables along a computable chain",
+        "uses_external_stream": false
+      },
+      {
+        "all_cofinal_ML_random": false,
+        "all_cofinal_noncomputable": false,
+        "effective_presentable": true,
+        "has_computable_cofinal_chain": true,
+        "name": "C4_free_binary_tree",
+        "note": "also has noncomputable / ML-random cofinal branches",
+        "uses_external_stream": false
+      },
+      {
+        "all_cofinal_ML_random": null,
+        "all_cofinal_noncomputable": true,
+        "effective_presentable": true,
+        "has_computable_cofinal_chain": false,
+        "name": "E_T_Kleene_tree",
+        "note": "every infinite branch noncomputable; rate need not be positive",
+        "uses_external_stream": false
+      },
+      {
+        "all_cofinal_ML_random": true,
+        "all_cofinal_noncomputable": true,
+        "effective_presentable": true,
+        "has_computable_cofinal_chain": false,
+        "name": "E_Rc_ML_random_tree",
+        "note": "R_c = {A : forall n K(A|n)>=n-c} nonempty Pi01 for large c",
+        "uses_external_stream": false
+      },
+      {
+        "all_cofinal_ML_random": null,
+        "all_cofinal_noncomputable": true,
+        "effective_presentable": false,
+        "has_computable_cofinal_chain": false,
+        "name": "W8_oracle_chain",
+        "note": "unique cofinal chain noncomputable; oracle supplied",
+        "uses_external_stream": true
+      }
+    ]
+  },
+  "sources": [
+    {
+      "citation": "Peter Cholak, Lectures on Effective Randomness (Notre Dame, fall 2006), 66 pp.",
+      "locators": [
+        "Def 31 (Martin-Lof test) p.8; Def 32 (1-random avoids intersection) p.8; Theorem 34 (universal ML test) p.9",
+        "Section 9 p.24: 'The set of 1-randoms is a Sigma^0_2 class of measure 1'; P_k = {A: forall n K(A|n)>=n-k} is a Pi^0_1 class of 1-randoms",
+        "Theorem 81 (Schnorr) pp.22-23: 1-random iff LC-random"
+      ],
+      "read_this_pass": true,
+      "tag": "[P]",
+      "url": "https://academicweb.nd.edu/~cholak/papers/topics1.pdf"
+    },
+    {
+      "citation": "Rod Downey, Five Lectures on Algorithmic Randomness, IMS NUS lecture notes, June 26 2006, 91 pp.",
+      "locators": [
+        "Definition 3.2 p.24 (Levin-Schnorr-Chaitin random: forall n K(A|n)>=n-O(1))",
+        "Theorem 3.4 (Schnorr) p.24: LC-random iff Martin-Lof random",
+        "p.25: R = union_c R_c, R_c={A: forall n K(A|n)>=n-c}, is Sigma^0_2; from some c onwards R_c are nonempty Pi^0_1 classes (also Theorem 3.5 low randoms)",
+        "Theorem 3.1 p.23 (universal Martin-Lof test)"
+      ],
+      "read_this_pass": true,
+      "tag": "[P]",
+      "url": "https://homepages.ecs.vuw.ac.nz/~downey/publications/Singapore.pdf"
+    },
+    {
+      "citation": "Ludovic Patey, Computability Theory lecture notes: Pi^0_1 classes, trees and computable members",
+      "locators": [
+        "Prop 3.1 (Kreisel basis); Prop 3.4 isolated members computable; Cor 3.6 countable nonempty Pi01 has computable member, otherwise perfect; Thm 3.7 DNC_2 nonempty Pi01 without computable member; Exercise 3.9 Sigma^0_3 index set"
+      ],
+      "read_this_pass": true,
+      "tag": "[P]",
+      "url": "https://learning.ludovicpatey.com/courses/pi01-classes/computable-members/"
+    },
+    {
+      "citation": "Andrej Bauer, Konig's Lemma and Kleene Tree (2006), Thm 3.5 p.7; Wave-5 T3/T15 verified ledger",
+      "locators": [
+        "Lemma 2.1 p.2 (Konig); Theorem 3.5 p.7 (computable infinite binary tree with no computable path)"
+      ],
+      "read_this_pass": false,
+      "tag": "[P->]",
+      "url": "https://math.andrej.com/wp-content/uploads/2006/05/kleene-tree.pdf"
+    },
+    {
+      "citation": "Abramsky-Jung, Domain Theory, Def 2.2.1 p.18 (way-below, compact x<<x), Def 2.2.6 p.19; via Wave-5 T12 verified ledger",
+      "locators": [
+        "Def 2.2.1 p.18; Def 2.2.6 p.19"
+      ],
+      "read_this_pass": false,
+      "tag": "[P->]",
+      "url": "https://achimjungbham.github.io/pub/papers/handy1.pdf"
+    },
+    {
+      "citation": "Adjacent context only (search lead; not load-bearing): Adams, Zenil et al., Sci. Rep. 7 (2017) 10.1038/s41598-017-00810-8; Banzhaf et al., Defining and simulating open-ended novelty (2016)",
+      "locators": [
+        "abstract/search level only"
+      ],
+      "read_this_pass": false,
+      "tag": "[S]",
+      "url": "https://www.nature.com/articles/s41598-017-00810-8"
+    }
+  ],
+  "symbolic_claims": [
+    {
+      "id": "Thm1",
+      "statement": "CofAcc_T iff CofScheme_T: existence of an omega-cofinal chain in T iff T contains a countable directed proper family S (E notin S, union S=E).",
+      "status": "proved_symbolically"
+    },
+    {
+      "id": "Thm2",
+      "statement": "If E is countably infinite, T satisfies FPA (every finite F is in some g in T with g proper in E) and PD (any two proper g,h have a proper k in T containing g u h), then CofAcc_T; explicit dovetailing witness.",
+      "status": "proved_symbolically; finite witness prefix computed"
+    },
+    {
+      "id": "Thm2_Cor_effective",
+      "statement": "If the FPA/PD choices and membership/properness are computable then the witness chain is computable (preprogrammed tower); under EP+ED its type trace is computable and K-rate is 0.",
+      "status": "proved_symbolically"
+    },
+    {
+      "id": "Thm3",
+      "statement": "If E is countably infinite, T nonempty, countably-union-closed (SC), and properly progressive (PP: forall h in T exists k in T with h<k<E), then CofAcc_T.",
+      "status": "proved_symbolically (transfinite recursion, countable choice)"
+    },
+    {
+      "id": "Prop4_obstructions",
+      "statement": "O2 (closed countable FPA, PD fails, no CofAcc); O3 (E=omega_1 initial segments: closed finitary SC+PP+FPA+PD, no CofAcc by uncountable cofinality); E7 (close jum: E in T, FPA fails); P_fin (FPA+PD, E notin T, CofAcc).",
+      "status": "proved_symbolically; finite window diagnostics computed"
+    },
+    {
+      "id": "Thm5_no_finite_certificate",
+      "statement": "For rooted families (even closed, infinite), no finite positive datum (E0,T0) forces CofAcc and none forces not-CofAcc; indeed both closed infinite completions exist for every finite datum.",
+      "status": "proved_symbolically; all 22 datums |E0|<=2 enumerated with window completions"
+    },
+    {
+      "id": "Thm6_MLR_positive",
+      "statement": "For large c, R_c={A in 2^omega : forall n K(A|n)>=n-c} is a nonempty Pi01 class of Martin-Lof randoms; the computable tree event structure E_{R_c} is effectively presentable, has Max_inf = R_c, every cofinal chain trace has K(T_n)>=n-c-O(1) (rate >=1), and no cofinal chain is computable; hence GA^{forall-inf-exists} and NGA^{forall-inf-exists} hold with no external stream.",
+      "status": "proved_symbolically from Cholak/Downey/Schnorr; finite syntactic toy check only"
+    },
+    {
+      "id": "Thm7_separation",
+      "statement": "Pre (has computable cofinal chain) implies not NoCompCof; EffPres does not imply Pre (E_T, E_Rc); NoCompCof does not imply EffPres (W8 oracle); E_Rc is EffPres and all-cofinal-MLR. Free-branching noise satisfies the rate predicate, so it is not an organization criterion.",
+      "status": "proved_symbolically; table consistency checked"
+    },
+    {
+      "id": "Thm8_finite_observable_no_go",
+      "statement": "Trace-cylinder density: every nonempty finite type-prefix cylinder contains a computable (preprogrammed) trace. Hence no trace-cylinder-open property implies NoCompCof. Finite rule code can force NoCompCof (E_T,E_Rc); finite rule != finite observation certificate.",
+      "status": "inherited W5 T1/T15 plus proved_symbolically"
+    }
+  ]
+}

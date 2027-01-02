@@ -1,0 +1,220 @@
+{
+  "bw_fiber_CNS": {
+    "all_total_order_envs_logically_consistent": true,
+    "direct_total_probability_all_ones": true,
+    "eq98_match": true,
+    "f_map": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_functional_Edet1": "1/1",
+    "game_value_distribution_on_total_order_envs": {
+      "0": 193,
+      "1/2": 21,
+      "1/4": 46,
+      "1/8": 192,
+      "3/8": 30,
+      "5/8": 6
+    },
+    "logically_consistent_all_local_ops": true,
+    "matrix_column_sums": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "matrix_entries_binary": true,
+    "max_game_functional_on_total_order_envs": "5/8",
+    "name": "bw_edet1_classical_process",
+    "num_total_order_deterministic_envs": 488,
+    "order_set_contains_Edet1": false,
+    "per_order_new_counts": {
+      "012": 128,
+      "021": 96,
+      "102": 64,
+      "120": 96,
+      "201": 56,
+      "210": 48
+    },
+    "separator": "L(E)=1/8 sum_O E[game_target(O), O]",
+    "separator_gap": "3/8",
+    "source": "Baumeler-Wolf arXiv:1507.01714v2, Eq. (97) and Eq. (98), Sec. IV.1; Example 4 / Sec. V"
+  },
+  "common_schema": {
+    "bw": {
+      "max": "5/8",
+      "min": "1/1"
+    },
+    "form": "max_{x in X} ell(a_x) < min_{c in C} ell(c)",
+    "mermin": {
+      "max": 4,
+      "min": 6
+    },
+    "parity": {
+      "max": 2,
+      "min": 3
+    },
+    "toy_infeasible": {
+      "max": "1/1",
+      "min": "3/2"
+    }
+  },
+  "framework": "realization-geometry common obstruction scheme",
+  "mermin_face_CTX": {
+    "allowed_count_per_context": {
+      "C1": 4,
+      "C2": 4,
+      "C3": 4,
+      "R1": 4,
+      "R2": 4,
+      "R3": 4
+    },
+    "cover_certificate_values_neg_violations": [
+      -5,
+      -3,
+      -1
+    ],
+    "forbidden_cover_max_violations": 5,
+    "forbidden_cover_min_violations": 1,
+    "global_value_set": [
+      -4,
+      0,
+      4
+    ],
+    "name": "mermin_square",
+    "num_contexts": 6,
+    "num_forbidden_local_events": 24,
+    "num_global_assignments": 512,
+    "num_global_sections": 0,
+    "separator": "sum_{U != C3} E[Z_U] - E[Z_C3]",
+    "separator_coefficients": {
+      "C1": 1,
+      "C2": 1,
+      "C3": -1,
+      "R1": 1,
+      "R2": 1,
+      "R3": 1
+    },
+    "separator_max_on_global_diracs": 4,
+    "separator_value_on_face_product": 6,
+    "strict_gap": 2
+  },
+  "parity_face_CTX": {
+    "allowed_local": {
+      "XY": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "XZ": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "YZ": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "cover_certificate_values_neg_violations": [
+      -3,
+      -1
+    ],
+    "forbidden_cover_max_violations": 3,
+    "forbidden_cover_min_violations": 1,
+    "global_value_set": [
+      0,
+      2
+    ],
+    "name": "parity_triangle",
+    "num_forbidden_local_events": 6,
+    "num_global_assignments": 8,
+    "num_global_sections": 0,
+    "separator": "P(x=y)+P(y=z)+P(x!=z)",
+    "separator_max_on_global_diracs": 2,
+    "separator_min_on_face_product": 3,
+    "strict_gap": 1
+  },
+  "toy_fiber_gap": {
+    "X": [
+      0,
+      1
+    ],
+    "a_X": [
+      0,
+      1
+    ],
+    "dirac_feasible_for_w_in": false,
+    "max_y_times_aX": "1/1",
+    "mean_of_half_mix": "1/2",
+    "name": "toy_fiber_gap",
+    "no_strict_separator_for_w_in": {
+      "y_negative": "max(0,y)=0 > y/2",
+      "y_positive": "max(0,y)=y > y/2",
+      "y_zero": "max(0,0)=0 = 0"
+    },
+    "separator_valid_for_w_out": true,
+    "separator_y": "1/1",
+    "w_in": "1/2",
+    "w_out": "3/2",
+    "y_times_w_out": "3/2"
+  }
+}

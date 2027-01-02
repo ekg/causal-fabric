@@ -57,7 +57,7 @@ EXPECTED_L1_FABRIC_HASHES = {
     "L1_ca_spacetime/fabrics/rule90.json": "475025009863390cb2d9f3ff40b987109224a3c14d29b37d0e2ae111c00a31cb",
 }
 
-EXPECTED_L1_CORE_DIGEST = "4a2af503f3ff6e5e8a639386b3ec4689c565e5a0a3088b66a6d52c0568d4a38d"
+EXPECTED_L1_CORE_DIGEST = "6fd41594237fbf55bdcb9ef6df87deb180feeb3266fae2b623e5178312aef1cd"
 EXPECTED_L5_CORE_DIGEST = "534f3118b06a20f00f153a714b193bae90bed8a179073a458e7cd263bf0bc03f"
 EXPECTED_L5_PREREG_HASH = "fb60c85ab598dabc267e0a2425aa4f63ea78de67916303adc0d38a23ff0794d4"
 EXPECTED_L5_FAMILIES = {
@@ -296,6 +296,7 @@ def verify_l1() -> None:
     lane = "L1"
     rec = run_command(lane, "run_experiment.py", [sys.executable, "L1_ca_spacetime/run_experiment.py"], timeout=300)
     add_check(lane, "run_experiment.py exited 0", rec["returncode"] == 0, rec["stderr_tail"])
+    run_pytest_style_suite(lane, ["L1_ca_spacetime/tests/test_name_free.py"])
     data = load_json(lane, "L1_ca_spacetime/results.json")
     if data is None:
         return
@@ -326,6 +327,22 @@ def verify_l1() -> None:
     for name, pairs in expected_eff.items():
         check_eq(lane, f"{name} multi-step effective pairs",
                  get_path(data, f"effective_dependence.{name}.multi_step_perturbation.effective_pairs"), pairs)
+
+    # Name-free structural dispatch (detector, derived threshold, H budget).
+    dispatch_checks = get_path(data, "checks.name_free_structural_dispatch", {})
+    check_eq(lane, "structural detectors", dispatch_checks.get("detectors"),
+             {"block_cnot": "generic_local", "life": "block_2d",
+              "radius4_1d_template": "ring_cycle", "rule110": "ring_cycle",
+              "rule90": "ring_cycle"})
+    check_eq(lane, "derived overlap thresholds", dispatch_checks.get("derived_thresholds"),
+             {"block_cnot": 2, "life": 4, "radius4_1d_template": 8,
+              "rule110": 2, "rule90": 2})
+    check_eq(lane, "sample ranks", dispatch_checks.get("sample_ranks"),
+             {"block_cnot": 1, "life": 1, "radius4_1d_template": 1,
+              "rule110": 1, "rule90": 1})
+    check_eq(lane, "dimension H budgets", dispatch_checks.get("dimension_H"),
+             {"block_cnot": 8, "life": 7, "radius4_1d_template": 8,
+              "rule110": 8, "rule90": 8})
 
     # Exact non-identifiability witnesses (headline boundary facts).
     causal = get_path(data, "non_identifiability.causal_graph_ignores_rule", {})

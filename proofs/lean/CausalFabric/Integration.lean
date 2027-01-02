@@ -1,4 +1,5 @@
 import CausalFabric.Compatibility
+import CausalFabric.Bridge
 import CausalFabric.Config
 import CausalFabric.ConflictStructures
 import CausalFabric.DynamicObstruction
@@ -18,9 +19,9 @@ import CausalFabric.TimeAlgebra
 import CausalFabric.TimePresentation
 
 /-!
-# CausalFabric integration root and axiom audit (Wave 2 + Wave 3 + Wave 4)
+# CausalFabric integration root and axiom audit (Waves 2–6)
 
-Aggregate entry point for the Wave-2/Wave-3/Wave-4 *Computation as Spacetime*
+Aggregate entry point for the Wave-2 through Wave-6 *Computation as Spacetime*
 Lean formal core (`proofs/lean/CausalFabric/`).  It imports every CausalFabric
 module present when this file was generated, then runs an exhaustive environment
 audit over all constants declared in `CausalFabric.*` modules:
@@ -149,3 +150,23 @@ run_cmd do
 #print axioms CausalFabric.SustainedGeometry.CausalPresentation.card_backCone_le_pow
 #print axioms CausalFabric.SustainedGeometry.binaryTree2_cone_two_sharp
 #print axioms CausalFabric.SustainedGeometry.star3_cone_violates_bound
+-- Wave-6: multi-output frontier, concrete nonvacuity, and carrier bridges.
+#print axioms CausalFabric.LocalSystem.boundary_assignment_injective
+#print axioms CausalFabric.LocalSystem.boundary_card_lower_multi
+#print axioms CausalFabric.LocalSystem.single_output_injective_bits_le_one
+#print axioms CausalFabric.ResourceWitnesses.twoCopy_frontier_witness
+#print axioms CausalFabric.LocalSystem.ancestor_antisymm
+#print axioms CausalFabric.LocalSystem.observer_le_eq_ancestor
+#print axioms CausalFabric.LocalSystem.downSet_iff_observer_lower
+#print axioms CausalFabric.LocalSystem.downset_forcing_iff_ancestor
+#print axioms CausalFabric.LocalSystem.downset_hereditary_iff_all_sources
+#print axioms CausalFabric.LocalSystem.toConfigFabric_forcing_iff_eq
+#print axioms CausalFabric.LocalSystem.no_downset_configFabric_of_parent
+#print axioms CausalFabric.LocalSystem.exists_downset_configFabric_iff_all_sources
+#print axioms CausalFabric.LocalSystem.global_iff_ruleCompatible
+#print axioms CausalFabric.LocalSystem.compatible_iff_global_and_sources
+#print axioms CausalFabric.LocalSystem.global_iff_exists_compatible
+#print axioms CausalFabric.LocalSystem.causalPresentation_parents
+#print axioms CausalFabric.LocalSystem.mem_backCone_ancestor
+#print axioms CausalFabric.ResourceWitnesses.twoCopy_bridge_witness
+#print axioms CausalFabric.ResourceWitnesses.twoCopy_no_downset_configFabric

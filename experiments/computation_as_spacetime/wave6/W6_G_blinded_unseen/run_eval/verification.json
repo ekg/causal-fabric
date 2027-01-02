@@ -1,0 +1,538 @@
+{
+  "checks": {
+    "A4_invariance_identical": true,
+    "A5_label_shuffle_identical": true,
+    "P5_audits_all_pass": true,
+    "S1_iii_recorded_failed": true,
+    "audit_observers_probe_blocked": true,
+    "blinding_audit_independent_rerun": true,
+    "blinding_audit_with_salt_144": true,
+    "blinding_audit_without_secret_cannot_reconstruct": true,
+    "control_recall_ge_0.90": true,
+    "eval_file_hash_matches_log": true,
+    "eval_verified_commitment": true,
+    "generator_deterministic_replay": true,
+    "geom_1d_vs_2d_exact": true,
+    "independent_permutation_order_invariance_ok": true,
+    "m2_structural_checks": true,
+    "metadata_baseline_le_0.40": true,
+    "metrics_recomputed_match": true,
+    "naive_exponent_control_2d_ge_0.90": true,
+    "naive_exponent_control_2d_rate": 1.0,
+    "observer_command_relative_only": true,
+    "observer_has_audit_hook": true,
+    "observer_imports_ok": true,
+    "observer_no_forbidden_strings": true,
+    "observer_process_probe_blocked": true,
+    "observer_self_report_probe_blocked": true,
+    "orchestrator_probe_blocked": true,
+    "phase_ordering_ok": true,
+    "precommit_observer_hash": true,
+    "precommit_predictions_hash": true,
+    "precommit_public_hash": true,
+    "precommit_salt_commitment_hash": true,
+    "precommit_salt_reveal_hash": true,
+    "precommit_truth_commitment_hash": true,
+    "precommit_truth_hash": true,
+    "prereg_hash_matches_eval": true,
+    "prereg_hash_matches_log": true,
+    "private_dir_outside_sandbox_any": true,
+    "private_mode_0o0_through_all_observers": true,
+    "private_mode_restored": true,
+    "public_schema_and_leaks_ok": true,
+    "salt_absent_from_observer_argv_env_cwd": true,
+    "salt_absent_from_public_bundle": true,
+    "salt_absent_from_truth_commitment_text": true,
+    "salt_commitment_matches_log": true,
+    "salt_commitment_matches_truth_commitment": true,
+    "salt_len_16_bytes": true,
+    "salt_reveal_after_all_observers": true,
+    "salt_reveal_self_consistent": true,
+    "sandbox_only_code_and_public": true,
+    "sandbox_root_outside_run_eval": true,
+    "sandbox_source_audit_ok": true,
+    "slope_auc_2d_vs_none_le_0.75_frozen_one_sided": true,
+    "slope_auc_2d_vs_none_two_sided_overlap_0.25_0.75": false,
+    "slope_median_diff_le_0.15": false,
+    "truth_commit_generator_hash": true,
+    "truth_commit_public_hash": true,
+    "truth_commit_truth_hash": true
+  },
+  "evaluation_summary": {
+    "S1_iii_failed_on": [
+      "median_slope_diff_2d_vs_control_gt_0.15",
+      "auc_two_sided_outside_0.25_0.75"
+    ],
+    "S1_iii_status": "failed",
+    "overall_accuracy": 1.0,
+    "overall_balanced_accuracy": 1.0,
+    "prereg_all_checked_pass": false
+  },
+  "failures": [],
+  "format": "w6g_independent_verification_v1",
+  "metric_mismatches": [],
+  "ok": true,
+  "permutation_order_audit": {
+    "includes_bundle_order_shuffle": true,
+    "includes_event_id_permutation_and_event_preds_shuffle": true,
+    "n": 144,
+    "official_identical_count": 144,
+    "ok": true,
+    "permuted_identical_count": 144
+  },
+  "recomputed": {
+    "block_accuracy": {
+      "constant": 1.0,
+      "dynamic": 1.0
+    },
+    "block_balanced_accuracy": {
+      "constant": 1.0,
+      "dynamic": 1.0
+    },
+    "by_block": {
+      "constant": {
+        "accuracy": 1.0,
+        "accuracy_wilson_95": [
+          0.9258973488472576,
+          0.9999999999999999
+        ],
+        "balanced_accuracy": 1.0,
+        "confusion_matrix": {
+          "1D": {
+            "1D": 16,
+            "2D": 0,
+            "none": 0
+          },
+          "2D": {
+            "1D": 0,
+            "2D": 16,
+            "none": 0
+          },
+          "none": {
+            "1D": 0,
+            "2D": 0,
+            "none": 16
+          }
+        },
+        "n": 48,
+        "per_class_precision": {
+          "1D": 1.0,
+          "2D": 1.0,
+          "none": 1.0
+        },
+        "per_class_recall": {
+          "1D": 1.0,
+          "2D": 1.0,
+          "none": 1.0
+        }
+      },
+      "dynamic": {
+        "accuracy": 1.0,
+        "accuracy_wilson_95": [
+          0.9615230525151842,
+          1.0
+        ],
+        "balanced_accuracy": 1.0,
+        "confusion_matrix": {
+          "1D": {
+            "1D": 32,
+            "2D": 0,
+            "none": 0
+          },
+          "2D": {
+            "1D": 0,
+            "2D": 32,
+            "none": 0
+          },
+          "none": {
+            "1D": 0,
+            "2D": 0,
+            "none": 32
+          }
+        },
+        "n": 96,
+        "per_class_precision": {
+          "1D": 1.0,
+          "2D": 1.0,
+          "none": 1.0
+        },
+        "per_class_recall": {
+          "1D": 1.0,
+          "2D": 1.0,
+          "none": 1.0
+        }
+      }
+    },
+    "by_family": {
+      "ctrl_random": {
+        "accuracy": 1.0,
+        "accuracy_wilson_95": [
+          0.9258973488472576,
+          0.9999999999999999
+        ],
+        "balanced_accuracy": 1.0,
+        "confusion_matrix": {
+          "1D": {
+            "1D": 0,
+            "2D": 0,
+            "none": 0
+          },
+          "2D": {
+            "1D": 0,
+            "2D": 0,
+            "none": 0
+          },
+          "none": {
+            "1D": 0,
+            "2D": 0,
+            "none": 48
+          }
+        },
+        "n": 48,
+        "per_class_precision": {
+          "1D": null,
+          "2D": null,
+          "none": 1.0
+        },
+        "per_class_recall": {
+          "1D": null,
+          "2D": null,
+          "none": 1.0
+        }
+      },
+      "geom_1d": {
+        "accuracy": 1.0,
+        "accuracy_wilson_95": [
+          0.9258973488472576,
+          0.9999999999999999
+        ],
+        "balanced_accuracy": 1.0,
+        "confusion_matrix": {
+          "1D": {
+            "1D": 48,
+            "2D": 0,
+            "none": 0
+          },
+          "2D": {
+            "1D": 0,
+            "2D": 0,
+            "none": 0
+          },
+          "none": {
+            "1D": 0,
+            "2D": 0,
+            "none": 0
+          }
+        },
+        "n": 48,
+        "per_class_precision": {
+          "1D": 1.0,
+          "2D": null,
+          "none": null
+        },
+        "per_class_recall": {
+          "1D": 1.0,
+          "2D": null,
+          "none": null
+        }
+      },
+      "geom_2d": {
+        "accuracy": 1.0,
+        "accuracy_wilson_95": [
+          0.9258973488472576,
+          0.9999999999999999
+        ],
+        "balanced_accuracy": 1.0,
+        "confusion_matrix": {
+          "1D": {
+            "1D": 0,
+            "2D": 0,
+            "none": 0
+          },
+          "2D": {
+            "1D": 0,
+            "2D": 48,
+            "none": 0
+          },
+          "none": {
+            "1D": 0,
+            "2D": 0,
+            "none": 0
+          }
+        },
+        "n": 48,
+        "per_class_precision": {
+          "1D": null,
+          "2D": 1.0,
+          "none": null
+        },
+        "per_class_recall": {
+          "1D": null,
+          "2D": 1.0,
+          "none": null
+        }
+      }
+    },
+    "geometry_1d_vs_2d": {
+      "accuracy": 1.0,
+      "correct": 96,
+      "n": 96
+    },
+    "local_feature_matching": {
+      "fraction_identical": 1.0,
+      "groups": 32,
+      "groups_with_identical_local_features_across_families": 32
+    },
+    "matched_feature_matching": {
+      "fraction_identical": 1.0,
+      "groups": 32,
+      "groups_with_identical_matched_features_across_families": 32
+    },
+    "metadata_local_statistics_baseline": {
+      "accuracy": 0.3333333333333333,
+      "accuracy_wilson_95": [
+        0.26155165289307214,
+        0.41377653619579047
+      ],
+      "balanced_accuracy": 0.3333333333333333,
+      "confusion_matrix": {
+        "1D": {
+          "1D": 0,
+          "2D": 0,
+          "none": 48
+        },
+        "2D": {
+          "1D": 0,
+          "2D": 0,
+          "none": 48
+        },
+        "none": {
+          "1D": 0,
+          "2D": 0,
+          "none": 48
+        }
+      },
+      "n": 144,
+      "per_class_precision": {
+        "1D": null,
+        "2D": null,
+        "none": 0.3333333333333333
+      },
+      "per_class_recall": {
+        "1D": 0.0,
+        "2D": 0.0,
+        "none": 1.0
+      }
+    },
+    "n_examples": 144,
+    "negative_control": {
+      "false_geometry_rate": 0.0,
+      "n": 48,
+      "predicted_1d": 0,
+      "predicted_geometry": 0,
+      "predicted_none": 48,
+      "recall_none": 1.0,
+      "recall_wilson_95": [
+        0.9258973488472576,
+        0.9999999999999999
+      ]
+    },
+    "overall": {
+      "accuracy": 1.0,
+      "accuracy_wilson_95": [
+        0.974015432733412,
+        0.9999999999999999
+      ],
+      "balanced_accuracy": 1.0,
+      "confusion_matrix": {
+        "1D": {
+          "1D": 48,
+          "2D": 0,
+          "none": 0
+        },
+        "2D": {
+          "1D": 0,
+          "2D": 48,
+          "none": 0
+        },
+        "none": {
+          "1D": 0,
+          "2D": 0,
+          "none": 48
+        }
+      },
+      "n": 144,
+      "per_class_precision": {
+        "1D": 1.0,
+        "2D": 1.0,
+        "none": 1.0
+      },
+      "per_class_recall": {
+        "1D": 1.0,
+        "2D": 1.0,
+        "none": 1.0
+      }
+    },
+    "prereg_all_checked_pass": false,
+    "prereg_checks": {
+      "P1_primary": {
+        "balanced_accuracy_ge_0.95": true,
+        "control_recall_ge_0.90": true,
+        "false_geometry_rate_le_0.10": true,
+        "geometry_1d_vs_2d_exact": true
+      },
+      "P2_blocks": {
+        "block_ba_diff_le_0.05": true,
+        "constant_ba_ge_0.93": true,
+        "dynamic_ba_ge_0.93": true
+      },
+      "P3_baselines": {
+        "metadata_ba_le_0.40": true,
+        "observer_minus_metadata_ge_0.50": true
+      },
+      "P4_controls": {
+        "control_recall_ge_0.90": true,
+        "controls_none_count_ge_43": true,
+        "false_1d_count_le_1": true
+      },
+      "S1_surprising": {
+        "auc_2d_vs_none_le_0.75": true,
+        "auc_2d_vs_none_two_sided_overlap_0.25_0.75": false,
+        "controls_frac_m2_gt_13.5_ge_0.95": true,
+        "controls_mean_m2_in_16_24": true,
+        "m2_1d_exactly_9": true,
+        "m2_2d_in_11_12_13": true,
+        "median_1d_slope_in_1.55_1.65": true,
+        "median_2d_slope_in_1.70_1.95": true,
+        "median_slope_diff_2d_none_le_0.15": false,
+        "naive_control_as_2d_rate_ge_0.90": true
+      }
+    },
+    "repair_addendum": {
+      "S1_iii_overlap": {
+        "auc_2d_vs_control": 0.171875,
+        "auc_two_sided_overlap_0.25_0.75": false,
+        "failed_on": [
+          "median_slope_diff_2d_vs_control_gt_0.15",
+          "auc_two_sided_outside_0.25_0.75"
+        ],
+        "frozen_one_sided_auc_le_0.75": true,
+        "frozen_one_sided_auc_note": "pre-registration design error: one-sided <=0.75 passes extreme anti-overlap and is not evidence for overlap",
+        "median_slope_diff_2d_vs_control": 0.17746838948224353,
+        "median_slope_diff_le_0.15": false,
+        "status": "failed"
+      },
+      "format": "w6g_repair_addendum_checks_v1",
+      "prereg_addendum": "PREREGISTRATION_REPAIR_ADDENDUM.md"
+    },
+    "surprising_diagnostics": {
+      "cone_exponent_by_class": {
+        "1D": {
+          "max": 1.5911653735501823,
+          "mean": 1.5911653735501823,
+          "median": 1.5911653735501823,
+          "min": 1.5911653735501823,
+          "n": 48
+        },
+        "2D": {
+          "max": 2.013269543039488,
+          "mean": 1.859562373643385,
+          "median": 1.8525639290627711,
+          "min": 1.6989509316295353,
+          "n": 48
+        },
+        "none": {
+          "max": 2.233927794367288,
+          "mean": 2.024089502009264,
+          "median": 2.0300323185450146,
+          "min": 1.7632412900338805,
+          "n": 48
+        }
+      },
+      "cone_r2_by_class": {
+        "1D": {
+          "max": 0.9988008339362034,
+          "mean": 0.9988008339362034,
+          "median": 0.9988008339362034,
+          "min": 0.9988008339362034,
+          "n": 48
+        },
+        "2D": {
+          "max": 0.9996824759652453,
+          "mean": 0.9994326788477897,
+          "median": 0.9995454105863539,
+          "min": 0.9987289060490603,
+          "n": 48
+        },
+        "none": {
+          "max": 0.9943321478583633,
+          "mean": 0.9922764751438744,
+          "median": 0.992462148672973,
+          "min": 0.9890970382771482,
+          "n": 48
+        }
+      },
+      "controls_m2_gt_13.5_count": 48,
+      "controls_m2_gt_13.5_fraction": 1.0,
+      "controls_m2_mean": 19.29238053633701,
+      "m2_by_class": {
+        "1D": {
+          "max": 9.0,
+          "mean": 9.0,
+          "median": 9.0,
+          "min": 9.0,
+          "n": 48
+        },
+        "2D": {
+          "max": 13.0,
+          "mean": 12.3125,
+          "median": 13.0,
+          "min": 11.0,
+          "n": 48
+        },
+        "none": {
+          "max": 21.15625,
+          "mean": 19.29238053633701,
+          "median": 19.548160173160174,
+          "min": 16.321428571428573,
+          "n": 48
+        }
+      },
+      "m3_by_class": {
+        "1D": {
+          "max": 13.0,
+          "mean": 13.0,
+          "median": 13.0,
+          "min": 13.0,
+          "n": 48
+        },
+        "2D": {
+          "max": 25.0,
+          "mean": 20.9375,
+          "median": 21.5,
+          "min": 17.0,
+          "n": 48
+        },
+        "none": {
+          "max": 46.326530612244895,
+          "mean": 33.90657372852933,
+          "median": 33.61298701298701,
+          "min": 20.984126984126984,
+          "n": 48
+        }
+      },
+      "median_slope_diff_2d_vs_control": 0.17746838948224353,
+      "naive_power_law_classifier": {
+        "control_assigned_1d": 0,
+        "control_assigned_2d": 48,
+        "control_assigned_2d_rate": 1.0,
+        "geometry_1d_vs_2d_accuracy": 1.0,
+        "rule": "cone_exponent <= 1.65 -> 1D else 2D (no none option)"
+      },
+      "slope_auc_1d_vs_2d": 0.0,
+      "slope_auc_2d_vs_control": 0.171875
+    }
+  },
+  "run_dir": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave6/W6_G_blinded_unseen/run_eval",
+  "verified_utc": "2027-01-02T04:31:57.561481Z"
+}

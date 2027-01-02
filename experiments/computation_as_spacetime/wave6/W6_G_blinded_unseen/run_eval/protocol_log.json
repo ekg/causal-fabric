@@ -1,0 +1,586 @@
+{
+  "audits": {
+    "blinding_salt_reconstruction": {
+      "path": "blinding_audit.json",
+      "result": {
+        "audited_utc": "2027-01-02T04:17:55.715982Z",
+        "format": "w6g_blinding_audit_v1",
+        "n_examples": 144,
+        "salt_commitment_sha256": "2f5f4c0d058cf88cff0ebd12fc27d2a01f0934f3c5aa623d3d42f9839549a3b8",
+        "salt_commitment_verified": true,
+        "salt_entropy_bits": 128,
+        "split": "eval",
+        "with_revealed_salt": {
+          "class_matches": 144,
+          "fraction_truth_records_exact": 1.0,
+          "public_id_matches": 144,
+          "truth_records_exact_matches": 144
+        },
+        "without_secret": {
+          "canonical_unshuffled_order_exact_spec_matches": 1,
+          "canonical_unshuffled_order_family_matches": 48,
+          "chance_class_agreement_fraction": 0.3333333333333333,
+          "legacy_class_agreement_fraction": 0.3263888888888889,
+          "legacy_public_id_formula_matches": 0,
+          "legacy_public_order_class_agreement": 47,
+          "legacy_public_order_exact_spec_matches": 1,
+          "legacy_public_order_family_matches": 47,
+          "mapping_unknown_without_secret": true,
+          "note": "public_id is SHA-256(domain|salt_hex|split|index)[:16] and bundle order is Fisher-Yates shuffled by a SHA-256(salt)-seeded RNG; without the 128-bit salt the position->spec mapping is not derivable from the public bundle or public protocol constants."
+        }
+      },
+      "sha256": "e471dc164891bf7d29c17d65be0660a7df3b74f2f376cc166c296c649f00d5c2"
+    },
+    "invariance": {
+      "cooperative_isolation_only": true,
+      "label": "invariance",
+      "observer_process_restricted_probe": {
+        "probe_attempted": true,
+        "probe_blocked": true,
+        "probe_path_length": 124,
+        "probe_result": "PermissionError"
+      },
+      "observer_process_restricted_probe_blocked": true,
+      "orchestrator_restricted_probe_blocked": true,
+      "orchestrator_restricted_probe_result": "PermissionError",
+      "os_confinement_claimed": false,
+      "pid": 780567,
+      "prediction_equality_rate": 1.0,
+      "predictions_identical": true,
+      "predictions_sha256": "8cb3d642a6d2d4146f37acdbb756113388f86fbd63b4b5b2a4e2540c1476201c",
+      "private_dir_inside_sandbox": false,
+      "sandbox_dir_outside_run_eval": true,
+      "sandbox_files_after": [
+        "observer.py",
+        "observer_self_report.json",
+        "predictions.json",
+        "public_fabrics.json"
+      ],
+      "sandbox_files_before": [
+        "observer.py",
+        "public_fabrics.json"
+      ],
+      "variant_bundle_sha256": "22830099b3e0a7300c50bd21c4a51a55ab4c73e25c7817d30f4d5dd8a926c352"
+    },
+    "label_shuffle": {
+      "cooperative_isolation_only": true,
+      "label": "label_shuffle",
+      "observer_process_restricted_probe": {
+        "probe_attempted": true,
+        "probe_blocked": true,
+        "probe_path_length": 124,
+        "probe_result": "PermissionError"
+      },
+      "observer_process_restricted_probe_blocked": true,
+      "orchestrator_restricted_probe_blocked": true,
+      "orchestrator_restricted_probe_result": "PermissionError",
+      "os_confinement_claimed": false,
+      "pid": 780573,
+      "prediction_equality_rate": 1.0,
+      "predictions_identical": true,
+      "predictions_sha256": "048b346dc723d664d4d5c4404782767be3cbe3efd0936651a97dcf075815b70b",
+      "private_dir_inside_sandbox": false,
+      "sandbox_dir_outside_run_eval": true,
+      "sandbox_files_after": [
+        "observer.py",
+        "observer_self_report.json",
+        "predictions.json",
+        "public_fabrics.json"
+      ],
+      "sandbox_files_before": [
+        "observer.py",
+        "public_fabrics.json"
+      ],
+      "variant_bundle_sha256": "0b2411f5fdfb6943afe30063dae66209959600a9267935049b3a96cab8e14c69"
+    }
+  },
+  "blinding_design": {
+    "public_bundle_order": "SHA-256(salt_hex|domain|split) seeded Fisher-Yates shuffle",
+    "public_id": "SHA-256(domain|salt_hex|split|index)[:16]",
+    "salt_commitment_algorithm": "SHA-256 of raw 16-byte salt",
+    "salt_commitment_sha256": "2f5f4c0d058cf88cff0ebd12fc27d2a01f0934f3c5aa623d3d42f9839549a3b8",
+    "salt_passed_to_generator_only_via_env_key": "W6G_SALT_HEX",
+    "salt_revealed_after_all_observers": true,
+    "salt_source": "os.urandom(16) in orchestrator memory only"
+  },
+  "commitments": {
+    "prereveal_commitment": {
+      "path": "commitment/prereveal_commitment.json",
+      "payload": {
+        "audit_invariance_predictions_sha256": "8cb3d642a6d2d4146f37acdbb756113388f86fbd63b4b5b2a4e2540c1476201c",
+        "audit_label_shuffle_predictions_sha256": "048b346dc723d664d4d5c4404782767be3cbe3efd0936651a97dcf075815b70b",
+        "created_utc": "2027-01-02T04:17:55.579218Z",
+        "format": "w6g_prereveal_commitment_v1",
+        "n_examples": 144,
+        "note": "persisted after observer+audits and before evaluator launch",
+        "observer_script_sha256": "5dbc266bcd1da2703078e984a33f667f8af5ad9d1383891ea305254011db91c8",
+        "orchestrator_pid": 780545,
+        "predictions_sha256": "048b346dc723d664d4d5c4404782767be3cbe3efd0936651a97dcf075815b70b",
+        "public_sha256": "96e1f8d4a910b201539da571490bf228a00641c718e29f28e5bd0f37bc669b6f",
+        "salt_commitment_sha256": "2f5f4c0d058cf88cff0ebd12fc27d2a01f0934f3c5aa623d3d42f9839549a3b8",
+        "salt_reveal_sha256": "38c589cfadd8e9019134d354d37419646aeaa51d020736e1448ae5f30f542941",
+        "split": "eval",
+        "truth_commitment_sha256": "86476eb7158b64f6f43b0057c2cfa4625b05d8638527af86f16836333125a383",
+        "truth_sha256": "f324bd2905c56e4d0ec3ac2a33d82ad182408df91d1507b6b0f9cafdc13bb77e"
+      },
+      "sha256": "92467f5d68bfc0c8e7ff66e680af1b0f90f866f2f07de42f6503213f930f14fd"
+    },
+    "salt_commitment": {
+      "algorithm": "SHA-256 of raw 16-byte salt",
+      "created_utc": "2027-01-02T04:17:54.260616Z",
+      "persisted_in": "commitment/truth_commitment.json",
+      "salt_commitment_sha256": "2f5f4c0d058cf88cff0ebd12fc27d2a01f0934f3c5aa623d3d42f9839549a3b8"
+    },
+    "truth_commitment": {
+      "path": "commitment/truth_commitment.json",
+      "payload": {
+        "created_utc": "2027-01-02T04:17:54.260616Z",
+        "format": "w6g_truth_commitment_v1",
+        "generator_pid": 780547,
+        "generator_script_sha256": "b766829191e311b7c51806f88412670c3465a4bae00566aa7754b01e944321ec",
+        "note": "persisted after generator and before observer launch; contains salt hash only",
+        "public_sha256": "96e1f8d4a910b201539da571490bf228a00641c718e29f28e5bd0f37bc669b6f",
+        "salt_commitment_algorithm": "SHA-256 of raw 16-byte os.urandom salt",
+        "salt_commitment_sha256": "2f5f4c0d058cf88cff0ebd12fc27d2a01f0934f3c5aa623d3d42f9839549a3b8",
+        "salt_reveal_policy": "salt_hex is revealed only after official and audit observer processes exit and predictions are written (salt_reveal.json)",
+        "split": "eval",
+        "truth_sha256": "f324bd2905c56e4d0ec3ac2a33d82ad182408df91d1507b6b0f9cafdc13bb77e"
+      },
+      "sha256": "86476eb7158b64f6f43b0057c2cfa4625b05d8638527af86f16836333125a383"
+    }
+  },
+  "created_utc": "2027-01-02T04:17:53.198744Z",
+  "evaluation_summary": {
+    "negative_control": {
+      "false_geometry_rate": 0.0,
+      "n": 48,
+      "predicted_1d": 0,
+      "predicted_geometry": 0,
+      "predicted_none": 48,
+      "recall_none": 1.0,
+      "recall_wilson_95": [
+        0.9258973488472576,
+        0.9999999999999999
+      ]
+    },
+    "overall": {
+      "accuracy": 1.0,
+      "accuracy_wilson_95": [
+        0.974015432733412,
+        0.9999999999999999
+      ],
+      "balanced_accuracy": 1.0,
+      "confusion_matrix": {
+        "1D": {
+          "1D": 48,
+          "2D": 0,
+          "none": 0
+        },
+        "2D": {
+          "1D": 0,
+          "2D": 48,
+          "none": 0
+        },
+        "none": {
+          "1D": 0,
+          "2D": 0,
+          "none": 48
+        }
+      },
+      "n": 144,
+      "per_class_precision": {
+        "1D": 1.0,
+        "2D": 1.0,
+        "none": 1.0
+      },
+      "per_class_recall": {
+        "1D": 1.0,
+        "2D": 1.0,
+        "none": 1.0
+      }
+    },
+    "path": "evaluation/evaluation.json",
+    "prereg_all_checked_pass": false,
+    "prereg_checks": {
+      "P1_primary": {
+        "balanced_accuracy_ge_0.95": true,
+        "control_recall_ge_0.90": true,
+        "false_geometry_rate_le_0.10": true,
+        "geometry_1d_vs_2d_exact": true
+      },
+      "P2_blocks": {
+        "block_ba_diff_le_0.05": true,
+        "constant_ba_ge_0.93": true,
+        "dynamic_ba_ge_0.93": true
+      },
+      "P3_baselines": {
+        "metadata_ba_le_0.40": true,
+        "observer_minus_metadata_ge_0.50": true
+      },
+      "P4_controls": {
+        "control_recall_ge_0.90": true,
+        "controls_none_count_ge_43": true,
+        "false_1d_count_le_1": true
+      },
+      "S1_surprising": {
+        "auc_2d_vs_none_le_0.75": true,
+        "auc_2d_vs_none_two_sided_overlap_0.25_0.75": false,
+        "controls_frac_m2_gt_13.5_ge_0.95": true,
+        "controls_mean_m2_in_16_24": true,
+        "m2_1d_exactly_9": true,
+        "m2_2d_in_11_12_13": true,
+        "median_1d_slope_in_1.55_1.65": true,
+        "median_2d_slope_in_1.70_1.95": true,
+        "median_slope_diff_2d_none_le_0.15": false,
+        "naive_control_as_2d_rate_ge_0.90": true
+      }
+    },
+    "repair_addendum": {
+      "S1_iii_overlap": {
+        "auc_2d_vs_control": 0.171875,
+        "auc_two_sided_overlap_0.25_0.75": false,
+        "failed_on": [
+          "median_slope_diff_2d_vs_control_gt_0.15",
+          "auc_two_sided_outside_0.25_0.75"
+        ],
+        "frozen_one_sided_auc_le_0.75": true,
+        "frozen_one_sided_auc_note": "pre-registration design error: one-sided <=0.75 passes extreme anti-overlap and is not evidence for overlap",
+        "median_slope_diff_2d_vs_control": 0.17746838948224353,
+        "median_slope_diff_le_0.15": false,
+        "status": "failed"
+      },
+      "format": "w6g_repair_addendum_checks_v1",
+      "prereg_addendum": "PREREGISTRATION_REPAIR_ADDENDUM.md"
+    },
+    "sha256": "885ccfe5307994a1fb22ffd7dbc711c2f49100b00ec41824fdf47116090fa7bb"
+  },
+  "file_hashes": {
+    "PREREGISTRATION.md": "2fb06f40ab97ec9f01afba05b0264ffdb295a9e4a628e04c18c1544bdb2cb251",
+    "PREREGISTRATION_REPAIR_ADDENDUM.md": "d11529cd5df12ab107bde110e22547e8c4cfd510f3888e58ee3a7f327f934767",
+    "audit_blinding.py": "d31f35148dd13ec81507283df07200d969b01c6bb17e8ccd7a570e49c26b78f0",
+    "blinding_audit.json": "e471dc164891bf7d29c17d65be0660a7df3b74f2f376cc166c296c649f00d5c2",
+    "evaluator.py": "f0051bb6d3466d8eb92fdc61c50a728fe2e62b9ecb8eac6895fd2ef7d316a738",
+    "generator.py": "b766829191e311b7c51806f88412670c3465a4bae00566aa7754b01e944321ec",
+    "observer.py": "5dbc266bcd1da2703078e984a33f667f8af5ad9d1383891ea305254011db91c8",
+    "predictions.json": "048b346dc723d664d4d5c4404782767be3cbe3efd0936651a97dcf075815b70b",
+    "public_fabrics.json": "96e1f8d4a910b201539da571490bf228a00641c718e29f28e5bd0f37bc669b6f",
+    "salt_reveal.json": "38c589cfadd8e9019134d354d37419646aeaa51d020736e1448ae5f30f542941",
+    "truth_private.json": "f324bd2905c56e4d0ec3ac2a33d82ad182408df91d1507b6b0f9cafdc13bb77e"
+  },
+  "format": "w6g_protocol_log_v1",
+  "isolation_assertions": {
+    "observer": {
+      "all_observers_under_private_mode_0o0": true,
+      "cooperative_isolation_only": true,
+      "observer_command_relative_paths_only": true,
+      "observer_cwd_is_sandbox": true,
+      "observer_env_keys": [
+        "PATH",
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "observer_predictions_sha256_canonical": "048b346dc723d664d4d5c4404782767be3cbe3efd0936651a97dcf075815b70b",
+      "observer_predictions_sha256_sandbox": "048b346dc723d664d4d5c4404782767be3cbe3efd0936651a97dcf075815b70b",
+      "observer_process_restricted_probe": {
+        "probe_attempted": true,
+        "probe_blocked": true,
+        "probe_path_length": 124,
+        "probe_result": "PermissionError"
+      },
+      "observer_process_restricted_probe_blocked": true,
+      "observer_self_report_sha256": "3b325400412a0ce12899eef41a5dbb0f1607692a4cdcc938dd51edecca0eecdd",
+      "observer_source_audit": {
+        "allowed_imports": [
+          "json",
+          "math",
+          "os",
+          "sys"
+        ],
+        "audit_hook_present": true,
+        "forbidden_strings_found": [],
+        "forbidden_strings_ok": true,
+        "imports": [
+          "json",
+          "math",
+          "os",
+          "sys"
+        ],
+        "imports_ok": true,
+        "source_sha256": "5dbc266bcd1da2703078e984a33f667f8af5ad9d1383891ea305254011db91c8"
+      },
+      "orchestrator_restricted_probe_blocked": true,
+      "orchestrator_restricted_probe_result": "PermissionError",
+      "os_confinement_claimed": false,
+      "private_dir_inside_sandbox": false,
+      "private_dir_inside_sandbox_any": false,
+      "private_dir_mode_before": "0o775",
+      "private_dir_mode_during_all_observers": "0o0",
+      "private_dir_mode_restored": "0o775",
+      "sandbox_files_after": [
+        "observer.py",
+        "observer_self_report.json",
+        "predictions.json",
+        "public_fabrics.json"
+      ],
+      "sandbox_files_before": [
+        "observer.py",
+        "public_fabrics.json"
+      ],
+      "sandbox_files_before_exact": true,
+      "sandbox_path": "/tmp/w6g_observer_root_mm2be4pq/sandbox_observer",
+      "sandbox_root": "/tmp/w6g_observer_root_mm2be4pq",
+      "sandbox_root_outside_run_eval": true,
+      "sandbox_root_removed_after_run": true,
+      "timestamp_authority": "local wall-clock/filesystem only; no third-party timestamping"
+    },
+    "summary": {
+      "A1_schema_no_leak_source_audit": true,
+      "A2_audit_hook_present": true,
+      "A2_audit_observers_private_probe_blocked": true,
+      "A2_observer_command_relative_paths_only": true,
+      "A2_observer_imports_whitelist": true,
+      "A2_observer_process_private_probe_blocked": true,
+      "A2_orchestrator_private_probe_blocked": true,
+      "A2_private_mode_0o0_through_all_observers": true,
+      "A2_sandbox_only_code_and_public": true,
+      "A2_sandbox_root_outside_run_eval": true,
+      "A3_commitments_verified_by_evaluator": true,
+      "A4_invariance_predictions_identical": true,
+      "A5_label_shuffle_predictions_identical": true,
+      "HIGH1_with_salt_reconstruction_144": true
+    }
+  },
+  "lane": "W6-G",
+  "orchestrator_pid": 780545,
+  "phase_order": [
+    {
+      "end_utc": "2027-01-02T04:17:54.257479Z",
+      "phase": "generator"
+    },
+    {
+      "created_utc": "2027-01-02T04:17:54.260616Z",
+      "phase": "truth_commitment"
+    },
+    {
+      "end_utc": "2027-01-02T04:17:54.657967Z",
+      "phase": "observer",
+      "start_utc": "2027-01-02T04:17:54.301364Z"
+    },
+    {
+      "phase": "audits_complete",
+      "utc": "2027-01-02T04:17:55.575595Z"
+    },
+    {
+      "created_utc": "2027-01-02T04:17:55.578266Z",
+      "phase": "salt_reveal"
+    },
+    {
+      "created_utc": "2027-01-02T04:17:55.579218Z",
+      "phase": "prereveal_commitment"
+    },
+    {
+      "end_utc": "2027-01-02T04:17:55.642137Z",
+      "phase": "evaluator",
+      "start_utc": "2027-01-02T04:17:55.582261Z"
+    },
+    {
+      "end_utc": "2027-01-02T04:17:55.725042Z",
+      "phase": "blinding_audit",
+      "start_utc": "2027-01-02T04:17:55.642450Z"
+    }
+  ],
+  "preregistration": {
+    "path": "PREREGISTRATION.md",
+    "sha256": "2fb06f40ab97ec9f01afba05b0264ffdb295a9e4a628e04c18c1544bdb2cb251"
+  },
+  "preregistration_repair_addendum": {
+    "path": "PREREGISTRATION_REPAIR_ADDENDUM.md",
+    "sha256": "d11529cd5df12ab107bde110e22547e8c4cfd510f3888e58ee3a7f327f934767"
+  },
+  "processes": [
+    {
+      "command": [
+        "/bin/python3",
+        "-I",
+        "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave6/W6_G_blinded_unseen/generator.py",
+        "--split",
+        "eval",
+        "--out-public",
+        "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave6/W6_G_blinded_unseen/run_eval/public/public_fabrics.json",
+        "--out-truth",
+        "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave6/W6_G_blinded_unseen/run_eval/private/truth_private.json"
+      ],
+      "cwd": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave6/W6_G_blinded_unseen",
+      "end_utc": "2027-01-02T04:17:54.257479Z",
+      "env_keys": [
+        "PATH",
+        "PYTHONDONTWRITEBYTECODE",
+        "W6G_SALT_HEX"
+      ],
+      "exit_code": 0,
+      "label": "generator",
+      "pid": 780547,
+      "start_utc": "2027-01-02T04:17:53.198801Z",
+      "stderr": "",
+      "stdin_bytes": 0,
+      "stdout": "",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/bin/python3",
+        "-I",
+        "observer.py",
+        "public_fabrics.json",
+        "predictions.json"
+      ],
+      "cwd": "/tmp/w6g_observer_root_mm2be4pq/sandbox_observer",
+      "end_utc": "2027-01-02T04:17:54.657967Z",
+      "env_keys": [
+        "PATH",
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "exit_code": 0,
+      "label": "observer",
+      "pid": 780558,
+      "start_utc": "2027-01-02T04:17:54.301364Z",
+      "stderr": "",
+      "stdin_bytes": 125,
+      "stdout": "",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/bin/python3",
+        "-I",
+        "observer.py",
+        "public_fabrics.json",
+        "predictions.json"
+      ],
+      "cwd": "/tmp/w6g_observer_root_mm2be4pq/sandbox_audit_invariance",
+      "end_utc": "2027-01-02T04:17:55.177612Z",
+      "env_keys": [
+        "PATH",
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "exit_code": 0,
+      "label": "audit_observer_invariance",
+      "pid": 780567,
+      "start_utc": "2027-01-02T04:17:54.827247Z",
+      "stderr": "",
+      "stdin_bytes": 125,
+      "stdout": "",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/bin/python3",
+        "-I",
+        "observer.py",
+        "public_fabrics.json",
+        "predictions.json"
+      ],
+      "cwd": "/tmp/w6g_observer_root_mm2be4pq/sandbox_audit_label_shuffle",
+      "end_utc": "2027-01-02T04:17:55.567480Z",
+      "env_keys": [
+        "PATH",
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "exit_code": 0,
+      "label": "audit_observer_label_shuffle",
+      "pid": 780573,
+      "start_utc": "2027-01-02T04:17:55.223360Z",
+      "stderr": "",
+      "stdin_bytes": 125,
+      "stdout": "",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/bin/python3",
+        "-I",
+        "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave6/W6_G_blinded_unseen/evaluator.py",
+        "--predictions",
+        "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave6/W6_G_blinded_unseen/run_eval/predictions.json",
+        "--truth",
+        "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave6/W6_G_blinded_unseen/run_eval/private/truth_private.json",
+        "--commitment",
+        "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave6/W6_G_blinded_unseen/run_eval/commitment/prereveal_commitment.json",
+        "--truth-commitment",
+        "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave6/W6_G_blinded_unseen/run_eval/commitment/truth_commitment.json",
+        "--public",
+        "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave6/W6_G_blinded_unseen/run_eval/public/public_fabrics.json",
+        "--observer-script",
+        "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave6/W6_G_blinded_unseen/observer.py",
+        "--generator-script",
+        "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave6/W6_G_blinded_unseen/generator.py",
+        "--prereg-sha256",
+        "2fb06f40ab97ec9f01afba05b0264ffdb295a9e4a628e04c18c1544bdb2cb251",
+        "--out",
+        "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave6/W6_G_blinded_unseen/run_eval/evaluation/evaluation.json"
+      ],
+      "cwd": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave6/W6_G_blinded_unseen",
+      "end_utc": "2027-01-02T04:17:55.642137Z",
+      "env_keys": [
+        "PATH",
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "exit_code": 0,
+      "label": "evaluator",
+      "pid": 780577,
+      "start_utc": "2027-01-02T04:17:55.582261Z",
+      "stderr": "",
+      "stdin_bytes": 0,
+      "stdout": "",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "/bin/python3",
+        "-I",
+        "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave6/W6_G_blinded_unseen/audit_blinding.py",
+        "--split",
+        "eval",
+        "--salt-hex",
+        "447ee79f2fc3b5ca84843ff1ac7a6b87",
+        "--salt-commitment-sha256",
+        "2f5f4c0d058cf88cff0ebd12fc27d2a01f0934f3c5aa623d3d42f9839549a3b8",
+        "--public",
+        "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave6/W6_G_blinded_unseen/run_eval/public/public_fabrics.json",
+        "--truth",
+        "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave6/W6_G_blinded_unseen/run_eval/private/truth_private.json",
+        "--out",
+        "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave6/W6_G_blinded_unseen/run_eval/blinding_audit.json"
+      ],
+      "cwd": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave6/W6_G_blinded_unseen",
+      "end_utc": "2027-01-02T04:17:55.725042Z",
+      "env_keys": [
+        "PATH",
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "exit_code": 0,
+      "label": "blinding_audit",
+      "pid": 780578,
+      "start_utc": "2027-01-02T04:17:55.642450Z",
+      "stderr": "",
+      "stdin_bytes": 0,
+      "stdout": "",
+      "timed_out": false
+    }
+  ],
+  "secret_reveal": {
+    "path": "commitment/salt_reveal.json",
+    "payload": {
+      "all_observers_end_utc": "2027-01-02T04:17:55.567480Z",
+      "created_utc": "2027-01-02T04:17:55.578266Z",
+      "format": "w6g_salt_reveal_v1",
+      "note": "created after official and audit observer processes exited and predictions were copied",
+      "revealed_after_all_observers": true,
+      "salt_commitment_matches": true,
+      "salt_hex": "447ee79f2fc3b5ca84843ff1ac7a6b87",
+      "salt_sha256": "2f5f4c0d058cf88cff0ebd12fc27d2a01f0934f3c5aa623d3d42f9839549a3b8"
+    },
+    "sha256": "38c589cfadd8e9019134d354d37419646aeaa51d020736e1448ae5f30f542941"
+  },
+  "split": "eval",
+  "updated_utc": "2027-01-02T04:17:55.728393Z"
+}

@@ -21,15 +21,16 @@ Main results:
 * `card_sourceCone_le_pow` / `card_essential_le_pow`: with fan-in at most `b`, an
   event at rank `d` has at most `b^d` source ancestors; hence at most `b^d`
   essential variables and depth `d ≥ log_b n`.
-* `boundary_separates` / `boundary_card_lower`: a finite down-set boundary
-  separates computations; if `2^n` input states give pairwise distinct outputs
-  while sharing all sources outside the down-set, then the boundary has at least
-  `n` one-bit events.
-* Nonvacuity: the generic bounds are nonvacuous for simple systems (e.g. one
-  source feeding one event), but this module contains **no** named finite
-  parity-tree, star, or serialized-equality witnesses.  Those three external
-  witnesses are recorded in Wave-2 notes T2/T6 and the L1 lab and are mapped in
-  `CORRESPONDENCE.md`; no in-module Lean nonvacuity claim is made for them.
+* `boundary_separates` / `boundary_card_lower_multi`: a down-set boundary
+  separates compatible computations. If `2^n` scenarios give distinct Boolean
+  vectors on a finite output set outside the down-set, while sharing sources
+  outside it, the boundary has at least `n` one-bit events.
+* `twoCopy_frontier_witness`: a concrete four-event system with two independent
+  source-to-output copies realizes all four output vectors, attaining `n = 2`.
+* `boundary_card_lower` remains a single-output corollary. Its Boolean-output
+  injectivity hypothesis forces `n ≤ 1` (`single_output_injective_bits_le_one`);
+  it cannot establish a nonvacuous multi-bit frontier. External parity-tree,
+  star, and serialized-equality examples are not witnesses in this module.
 -/
 
 namespace CausalFabric
@@ -363,10 +364,42 @@ theorem boundary_separates {A : Finset S.V} (hA : S.downSet A)
         · exact ih u (by have := S.parents_rank w u hu; omega) huA
   exact key (S.rank o) o le_rfl ho
 
-/-- Boundary capacity bound.  Let `ι` be a finite family of input states all
-agreeing on sources outside the down-set `A`, with compatible valuations whose
-outputs at `o` are pairwise distinct.  Then the boundary has at least
-`log_2 |ι|` one-bit events; explicitly, `|ι| ≤ 2^{|∂A|}`. -/
+/-- Distinct output vectors require distinct boundary assignments. The output
+set may contain several events; no single Boolean value must encode a scenario. -/
+theorem boundary_assignment_injective {A : Finset S.V} (hA : S.downSet A)
+    (O : Finset S.V) (hO : ∀ o ∈ O, o ∉ A) {ι : Type}
+    (x val : ι → S.V → Bool)
+    (hval : ∀ q, S.Compatible (x q) (val q))
+    (hout : ∀ q q', ∀ s, S.IsSource s → s ∉ A → x q s = x q' s)
+    (hinj : Function.Injective (fun q => fun o : O => val q o.1)) :
+    Function.Injective (fun q => fun b : S.boundary A => val q b.1) := by
+  intro q q' hq
+  apply hinj
+  funext o
+  apply S.boundary_separates hA (hO o.1 o.2) (hval q) (hval q') (hout q q')
+  intro b hb
+  exact congrFun hq ⟨b, hb⟩
+
+/-- Multi-output frontier capacity. For `2^n` compatible scenarios agreeing
+on sources outside a down-set `A`, pairwise-distinct output vectors on a finite
+set `O` outside `A` force at least `n` one-bit boundary events. -/
+theorem boundary_card_lower_multi {A : Finset S.V} (hA : S.downSet A)
+    (O : Finset S.V) (hO : ∀ o ∈ O, o ∉ A) {ι : Type} [Fintype ι]
+    (x val : ι → S.V → Bool)
+    (hval : ∀ q, S.Compatible (x q) (val q))
+    (hout : ∀ q q', ∀ s, S.IsSource s → s ∉ A → x q s = x q' s)
+    (hinj : Function.Injective (fun q => fun o : O => val q o.1))
+    (n : ℕ) (hcard : Fintype.card ι = 2 ^ n) :
+    n ≤ (S.boundary A).card := by
+  classical
+  have hle := Fintype.card_le_of_injective _
+    (S.boundary_assignment_injective hA O hO x val hval hout hinj)
+  rw [Fintype.card_fun, Fintype.card_bool, Fintype.card_coe, hcard] at hle
+  exact (Nat.pow_le_pow_iff_right (by norm_num : 1 < 2)).mp hle
+
+/-- Historical single-output specialization, retained for API compatibility.
+Since the output is Boolean, its hypotheses are satisfiable only for `n ≤ 1`.
+Use `boundary_card_lower_multi` for a multi-bit frontier. -/
 theorem boundary_card_lower {A : Finset S.V} (hA : S.downSet A)
     {o : S.V} (ho : o ∉ A) {ι : Type} [Fintype ι]
     (x : ι → S.V → Bool) (val : ι → S.V → Bool)
@@ -375,25 +408,103 @@ theorem boundary_card_lower {A : Finset S.V} (hA : S.downSet A)
     (hinj : Function.Injective fun q => val q o)
     (n : ℕ) (hcard : Fintype.card ι = 2 ^ n) :
     n ≤ (S.boundary A).card := by
-  classical
-  let B := {b : S.V // b ∈ S.boundary A}
-  let bm : ι → (B → Bool) := fun q b => val q b.1
-  have hbm_inj : Function.Injective bm := by
-    intro q q' hq
-    apply hinj
-    apply S.boundary_separates hA ho (hval q) (hval q') (hout q q')
-    intro b hb
-    have := congrFun hq ⟨b, hb⟩
-    simpa [bm] using this
-  have hle : Fintype.card ι ≤ Fintype.card (B → Bool) :=
-    Fintype.card_le_of_injective bm hbm_inj
-  have hB : Fintype.card B = (S.boundary A).card := Fintype.card_coe _
-  have hfun : Fintype.card (B → Bool) = 2 ^ (S.boundary A).card := by
-    rw [Fintype.card_fun, hB]
-    simp
-  rw [hcard, hfun] at hle
-  exact (Nat.pow_le_pow_iff_right (by norm_num : 1 < 2)).mp hle
+  apply S.boundary_card_lower_multi hA {o} (by simpa using ho) x val hval hout
+    (n := n) (hcard := hcard)
+  intro q q' hq
+  exact hinj (congrFun hq ⟨o, Finset.mem_singleton_self o⟩)
+
+/-- The old single-Boolean injectivity premise excludes every `n > 1`,
+independently of the causal system. -/
+theorem single_output_injective_bits_le_one {ι : Type} [Fintype ι]
+    (out : ι → Bool) (hinj : Function.Injective out)
+    (n : ℕ) (hcard : Fintype.card ι = 2 ^ n) : n ≤ 1 := by
+  have hle := Fintype.card_le_of_injective out hinj
+  rw [hcard, Fintype.card_bool] at hle
+  exact (Nat.pow_le_pow_iff_right (by norm_num : 1 < 2)).mp
+    (show 2 ^ n ≤ 2 ^ 1 by simpa using hle)
 
 end LocalSystem
+
+/-! ## Concrete nonvacuity: two independent copies -/
+
+namespace ResourceWitnesses
+
+/-- Sources `0,1`, outputs `2,3`, with edges `0 → 2` and `1 → 3`. -/
+def twoCopyParents : Fin 4 → Finset (Fin 4) := ![∅, ∅, {0}, {1}]
+
+/-- Rank-one copy system; rules at sources are unused by `Compatible`. -/
+abbrev twoCopy : LocalSystem where
+  V := Fin 4
+  parents := twoCopyParents
+  rank := ![0, 0, 1, 1]
+  parents_rank := by decide
+  rank_source := by decide
+  rule := fun v f =>
+    if h : (0 : Fin 4) ∈ twoCopyParents v then f 0 h
+    else if h : (1 : Fin 4) ∈ twoCopyParents v then f 1 h
+    else false
+
+def twoCopyCut : Finset twoCopy.V := {0, 1}
+def twoCopyOutputs : Finset twoCopy.V := {2, 3}
+
+/-- Scenarios `0,1,2,3` encode `00,10,01,11` on sources and their copies. -/
+def twoCopyVal (q : Fin 4) : twoCopy.V → Bool :=
+  let b0 := decide (q.val % 2 = 1)
+  let b1 := decide (2 ≤ q.val)
+  ![b0, b1, b0, b1]
+
+theorem twoCopy_compatible (q : Fin 4) :
+    twoCopy.Compatible (twoCopyVal q) (twoCopyVal q) := by
+  revert q
+  unfold LocalSystem.Compatible LocalSystem.IsSource
+  decide
+
+theorem twoCopy_downSet : twoCopy.downSet twoCopyCut := by
+  unfold LocalSystem.downSet
+  decide
+
+theorem twoCopy_outputs_outside : ∀ o ∈ twoCopyOutputs, o ∉ twoCopyCut := by
+  decide
+
+theorem twoCopy_sources_outside_agree : ∀ q q' : Fin 4, ∀ s,
+    twoCopy.IsSource s → s ∉ twoCopyCut → twoCopyVal q s = twoCopyVal q' s := by
+  unfold LocalSystem.IsSource
+  decide
+
+theorem twoCopy_output_injective :
+    Function.Injective (fun q : Fin 4 => fun o : twoCopyOutputs => twoCopyVal q o.1) := by
+  intro q q' h
+  have h2 := congrFun h ⟨2, by decide⟩
+  have h3 := congrFun h ⟨3, by decide⟩
+  fin_cases q <;> fin_cases q' <;> simp_all [twoCopyVal]
+
+theorem twoCopy_boundary : twoCopy.boundary twoCopyCut = twoCopyCut := by
+  ext v
+  rw [LocalSystem.mem_boundary]
+  fin_cases v <;> decide
+
+/-- All multi-output hypotheses hold simultaneously at `n = 2`; the exact
+boundary has two events, and the general theorem gives the attained bound. -/
+theorem twoCopy_frontier_witness :
+    twoCopy.downSet twoCopyCut ∧
+    (∀ o ∈ twoCopyOutputs, o ∉ twoCopyCut) ∧
+    (∀ q, twoCopy.Compatible (twoCopyVal q) (twoCopyVal q)) ∧
+    (∀ q q' : Fin 4, ∀ s, twoCopy.IsSource s → s ∉ twoCopyCut →
+      twoCopyVal q s = twoCopyVal q' s) ∧
+    Function.Injective (fun q : Fin 4 => fun o : twoCopyOutputs => twoCopyVal q o.1) ∧
+    Fintype.card (Fin 4) = 2 ^ 2 ∧
+    twoCopy.boundary twoCopyCut = ({0, 1} : Finset twoCopy.V) ∧
+    (twoCopy.boundary twoCopyCut).card = 2 ∧
+    2 ≤ (twoCopy.boundary twoCopyCut).card := by
+  refine ⟨twoCopy_downSet, twoCopy_outputs_outside, twoCopy_compatible,
+    twoCopy_sources_outside_agree, twoCopy_output_injective, by decide,
+    twoCopy_boundary, ?_, ?_⟩
+  · rw [twoCopy_boundary]
+    decide
+  · exact twoCopy.boundary_card_lower_multi twoCopy_downSet twoCopyOutputs
+      twoCopy_outputs_outside twoCopyVal twoCopyVal twoCopy_compatible
+      twoCopy_sources_outside_agree twoCopy_output_injective 2 (by decide)
+
+end ResourceWitnesses
 
 end CausalFabric

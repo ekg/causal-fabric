@@ -1,0 +1,88 @@
+{
+  "stage": "evaluate",
+  "pid": 710653,
+  "argv": [
+    "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/stage_evaluate.py",
+    "--truth",
+    "/tmp/r4_protocol_run_idq4hgsl/PRIVATE/truth.json",
+    "--predictions",
+    "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/protocol_artifacts/predictions.json",
+    "--commitment",
+    "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/protocol_artifacts/commitment.json",
+    "--out",
+    "/tmp/r4_protocol_run_idq4hgsl/evaluation/evaluation.json"
+  ],
+  "process_started_at_utc": "2027-01-02T03:19:15.882649Z",
+  "process_started_at_epoch": 1798859955.8826392,
+  "process_finished_at_utc": "2027-01-02T03:19:20.572825Z",
+  "process_finished_at_epoch": 1798859960.5728247,
+  "commitment_verification": {
+    "commitment_path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/protocol_artifacts/commitment.json",
+    "predictions_path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/protocol_artifacts/predictions.json",
+    "expected_sha256": "f51f0650db0bda9df5a32e69de2ad9a21c64da49e9937043c28c01caf5763efd",
+    "actual_sha256": "f51f0650db0bda9df5a32e69de2ad9a21c64da49e9937043c28c01caf5763efd",
+    "hash_match": true,
+    "expected_size_bytes": 515384,
+    "actual_size_bytes": 515384,
+    "size_match": true,
+    "predictions_filename_matches_commitment": true,
+    "committed_at_utc": "2027-01-02T03:19:15.837190Z",
+    "committed_at_epoch": 1798859955.83719,
+    "commitment_sha256": "ed7bc2585f09509af58fa098efd0c67f4492e97058d6cdc3f7866454259e84e1",
+    "commitment_file_mtime_ns": 1798859955835962535,
+    "commitment_file_mtime_utc": "2027-01-02T03:19:15.835963Z",
+    "commitment_file_mtime_epoch": 1798859955.8359625,
+    "process_started_at_utc": "2027-01-02T03:19:15.882649Z",
+    "process_started_at_epoch": 1798859955.8826392,
+    "process_started_epoch_ns": 1798859955882639644,
+    "commitment_mtime_before_process_start": true,
+    "verified": true,
+    "verified_and_committed_before_start": true,
+    "verification_completed_at_utc": "2027-01-02T03:19:15.888477Z",
+    "verification_completed_epoch": 1798859955.8884768,
+    "truth_read_started_at_utc": "2027-01-02T03:19:15.888477Z",
+    "truth_read_started_epoch": 1798859955.888477,
+    "truth_read_completed_at_utc": "2027-01-02T03:19:15.900632Z",
+    "verification_completed_before_truth_read": true
+  },
+  "truth_read": true,
+  "truth": {
+    "path": "/tmp/r4_protocol_run_idq4hgsl/PRIVATE/truth.json",
+    "sha256": "06be58108b51848eba86210a4a40d7f2b6ae05dd47a6ebdbdd29e4aa7333c395",
+    "size_bytes": 1281655,
+    "read_started_at_epoch": 1798859955.888477,
+    "read_completed_at_epoch": 1798859955.9006317
+  },
+  "predictions": {
+    "path": "/home/erikg/causal-fabric/experiments/computation_as_spacetime/wave4/R4_noports/protocol_artifacts/predictions.json",
+    "sha256": "f51f0650db0bda9df5a32e69de2ad9a21c64da49e9937043c28c01caf5763efd",
+    "size_bytes": 515384
+  },
+  "label_shuffle": {
+    "n": 380,
+    "definition": "main noports localized core examples with event labels randomly permuted (fixed seed); same graph/ids/unordered preds",
+    "effective_arity_accuracy": 0.0,
+    "object_present_accuracy": 0.7211,
+    "dimension_accuracy": 0.0026,
+    "arrow_accuracy": 0.4263
+  },
+  "comparison": {
+    "n_structured": 504,
+    "object_prediction_agreement": 1.0,
+    "arity_prediction_agreement": 0.5377,
+    "dimension_prediction_agreement": 0.8194,
+    "arrow_prediction_agreement": 0.5992,
+    "ordered_arrow_truth_to_unordered_arrow_truth_all_structured": {
+      "ambiguous->ambiguous": 86,
+      "directional->directional": 213,
+      "ambiguous->none": 32,
+      "directional->none": 173
+    },
+    "ordered_reference_targets": {
+      "effective_arity": 0.6905,
+      "object_present": 0.881,
+      "dimension": 1.0,
+      "arrow": 0.9643
+    }
+  }
+}

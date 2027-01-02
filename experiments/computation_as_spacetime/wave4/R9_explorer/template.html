@@ -75,6 +75,8 @@ summary{cursor:pointer;font-weight:600}
     <button role="tab" id="tab-con" aria-controls="panel-con" aria-selected="false" tabindex="-1" data-tab="con">4 · Conflict / contextuality</button>
     <button role="tab" id="tab-obs" aria-controls="panel-obs" aria-selected="false" tabindex="-1" data-tab="obs">5 · Covering twins / observer</button>
     <button role="tab" id="tab-note" aria-controls="panel-note" aria-selected="false" tabindex="-1" data-tab="note">6 · Evidence ledger</button>
+    <button role="tab" id="tab-tensor" aria-controls="panel-tensor" aria-selected="false" tabindex="-1" data-tab="tensor">7 · Tensor factorization</button>
+    <button role="tab" id="tab-geo" aria-controls="panel-geo" aria-selected="false" tabindex="-1" data-tab="geo">8 · Reconstructed geometry</button>
   </nav>
 </header>
 
@@ -235,14 +237,106 @@ summary{cursor:pointer;font-weight:600}
   <p class="lead">Every displayed value is tagged by evidence status. Finite exact computations are separated from symbolic claims, presentation choices, and things not claimed.</p>
   <div class="table-wrap"><table id="note-ledger"><caption>Claim / status / exact detail</caption></table></div>
   <h3>Embedded source files (SHA-256 computed at generation)</h3>
-  <div class="table-wrap"><table id="note-sources"><caption>Source JSON hashes; regeneration is deterministic</caption></table></div>
+  <div class="table-wrap"><table id="note-sources"><caption>Source JSON hashes; regeneration is deterministic. <span class="mono">wave2_L1</span> uses a stable canonical core digest excluding volatile <span class="mono">runtime_seconds</span>/<span class="mono">generated_utc</span>; other sources are full-file digests.</caption></table></div>
   <div class="callout"><strong>Self-containment:</strong> single HTML file with inline CSS, JS and SVG. No external CDN, script, stylesheet, font, image or network access. Running the stdlib generator regenerates <span class="mono">index.html</span> from the committed source JSON and independent Rule-80/parity recomputations.</div>
   <details><summary>Text summary for screen readers and no-JavaScript fallback</summary>
     <p class="small">Rule-80 fabric: 117 events, 296 covers, 99 label-0 and 18 label-1 events, one defect component of 18 events with width 2 and height 9; F1 has 9 slices of 13, F2 has 27 slices of sizes 2–7. Generativity suite: 480 fabrics; positive 40/40 accepted, all 8 sterile controls 0/40, tower boundary 40/40; S8 survives gadget inflation but H-GEN-O is a finite-window artifact and metadata blinding failed at BA 0.9938. Parity triangle: 0/8 global sections while every pair is consistent; K4 has 0 proper 3-colorings but 6 after any edge deletion; positive controls: square 2/16 and join tree 24 sections. C3/C6: passive views equal at tested depths 0–14, active return probe 3 vs 6, single-lift cut distinguishes at depth 3; 2-/3-sheet conflict covers share past views with 8/12 events and 11/16 configurations.</p>
   </details>
 </section>
 
-<noscript><div class="noscript"><strong>JavaScript is disabled.</strong> The static text summary is in the Evidence ledger panel. Exact key values: Rule 80 has 117 events, 296 covers, 99 label-0 and 18 label-1, defect D=18 with width 2 and height 9; F1=9×13, F2=27 slices (2–7). R1 has 480 fabrics, positives 40/40, sterile controls 0/40, tower boundary 40/40, metadata blinding BA=0.9938. Parity triangle 0/8 global vs each pair 2/8; K4 0 proper 3-colorings. C3/C6 active return 3 vs 6; 2-/3-sheet twins have 8/12 events and 11/16 configurations.</div></noscript>
+<section id="panel-tensor" role="tabpanel" aria-labelledby="tab-tensor" tabindex="0" hidden>
+  <h2>7 · Tensor factorization: star-of-corners E<sub>m</sub> and hidden-copy premium</h2>
+  <p class="lead">Exact two-component relation <span class="mono">E<sub>m</sub> = {(a0,a0)} ∪ ⋃<sub>i=1..m</sub> {(a0,a<sub>i</sub>),(a<sub>i</sub>,a0),(a<sub>i</sub>,a<sub>i</sub>)}</span> on <span class="mono">{a0..a<sub>m</sub>}²</span>, <span class="mono">|E<sub>m</sub>| = 3m+1</span> (T8 Theorem 3). Controls select m = 2..5 and either the unrestricted Q=m corner charting or a lossless hidden-copy chart allocation with centre-copy counts (r,s), rs ≥ m. Every displayed number is recomputed from definitions in the generator and cross-checked against R8/R12 where applicable.</p>
+  <div class="callout warn"><strong>Declared factorization and class:</strong> β, bp, L1 and the premium are relative to the declared two-component factorization <span class="mono">E ⊆ S1 × S2</span> (row roles × column roles). Merging the two components makes E<sub>m</sub> a single unary box (β = bp = 1, L1 = 0, premium 0). The unbounded star-of-corners premium lives in the <em>static charted-refinement class</em> (observable E<sub>m</sub> fixed, Q = m charts, hidden role/state duplication permitted); it is <strong>not</strong> the R12 operational all-shared-action transition/mask class, whose exhaustive R=3/R=4 boxes have zero premium and whose fixed-R bound is premium ≤ R−1.</div>
+  <div class="controls">
+    <label for="tensor-m" class="small"><strong>Star order m</strong></label>
+    <select id="tensor-m" aria-label="Star-of-corners order m">
+      <option value="2">m = 2</option><option value="3">m = 3</option><option value="4">m = 4</option><option value="5">m = 5</option>
+    </select>
+    <button id="tensor-mode-unrestricted" aria-pressed="true">Unrestricted (no hidden copies)</button>
+    <button id="tensor-mode-lossless" aria-pressed="false">Lossless hidden-copy allocation</button>
+    <label for="tensor-r" class="small">centre copies side 1 <span class="mono">r</span></label>
+    <select id="tensor-r" aria-label="Centre copies r on side 1"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+    <label for="tensor-s" class="small">centre copies side 2 <span class="mono">s</span></label>
+    <select id="tensor-s" aria-label="Centre copies s on side 2"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+  </div>
+  <div class="status" id="tensor-status" aria-live="polite"></div>
+  <div class="grid3" id="tensor-readouts"></div>
+  <div class="grid2">
+    <div>
+      <h3>Current copy-state matrix and chart-box partition</h3>
+      <div class="legend" id="tensor-legend" aria-label="Legend for the current star-of-corners chart boxes"></div>
+      <div id="tensor-svg" role="img" aria-label="Copy-state matrix with colour-coded chart boxes and text chart labels"></div>
+      <p class="small muted" id="tensor-matrix-note"></p>
+    </div>
+    <div>
+      <h3>Exact invariants for the current selection</h3>
+      <div class="table-wrap"><table id="tensor-invariants" aria-label="Exact star-of-corners invariants for current selection"></table></div>
+      <h3>All valid lossless allocations (r·s ≥ m)</h3>
+      <div class="table-wrap"><table id="tensor-allocations" aria-label="All valid hidden-copy allocations and premiums"></table></div>
+    </div>
+  </div>
+  <h3>Chart fibres, box cells and exact chart-wise join loss</h3>
+  <div class="table-wrap"><table id="tensor-charts" aria-label="Per-chart box, fibre and loss"></table></div>
+  <h3>Observed E<sub>m</sub> pairs and observed box-cover multiplicity</h3>
+  <div class="table-wrap"><table id="tensor-observed" aria-label="Observed relation pairs and projected box multiplicity"></table></div>
+  <div class="grid2">
+    <div>
+      <h3>Parity tensor: real vs Boolean rank</h3>
+      <div class="table-wrap"><table id="tensor-parity" aria-label="Parity tensor entries, flattening rank and Boolean rank"></table></div>
+    </div>
+    <div>
+      <h3>R8 static anchors and R12 operational-class anchor</h3>
+      <div class="table-wrap"><table id="tensor-crosscheck" aria-label="R8 and R12 cross-checks"></table></div>
+    </div>
+  </div>
+  <div class="callout"><strong>H¹ and conflict invariants are blind here:</strong> the minimal m-box cover of E<sub>m</sub> has a full (m−1)-simplex nerve (H¹ = 0, c = 1), and after hidden-copy splitting the nerve is m disjoint vertices (H¹ = 0, c = m). Both have H¹ = 0 while chart-wise L1 falls from m−1 to 0 and the peak premium is ⌈√m⌉−1. The exact losslessness criterion is U = R and c = |Q|, not H¹ = 0.</div>
+  <details><summary>Current factorization and exact text fallback</summary><div id="tensor-text" class="small"></div></details>
+</section>
+
+<section id="panel-geo" role="tabpanel" aria-labelledby="tab-geo" tabindex="0" hidden>
+  <h2>8 · Reconstructed geometry: supplied carriers vs reconstructed metrics</h2>
+  <p class="lead">Exact finite carriers from R14 <span class="mono">main_carriers</span> (six N = 36 graphs; torus, cycle, path and heap tree have adjacency identical to the R3 carriers). Select a carrier, a ball centre and radius R to highlight the reachable ball and update exact size/shell and doubling bounds. Supplied graph metrics are separated from R3 observer reconstruction and R14 behavioral status.</p>
+  <div class="callout warn"><strong>Supplied vs reconstructed:</strong> <em>supplied</em> = the carrier graph G = (V,E) and its graph metric (degree sequence, diameter, BFS ball/shell growth, doubling cover bounds, balanced separators, frontier). <em>Reconstructed / behavioral</em> = R3 anonymous-observer overlap graph from shuffled causal templates (topology class, edge F1, graded rank); R14 local effective dependence, repair, code and accumulation under the one uniform rule. No supplied metric is claimed as forced by behavior.</div>
+  <div class="controls" id="geo-carriers" aria-label="Select supplied carrier"></div>
+  <div class="controls">
+    <label for="geo-center" class="small"><strong>Ball centre c</strong> (supplied vertex index)</label>
+    <select id="geo-center" aria-label="Ball centre vertex"></select>
+    <label for="geo-radius" class="small"><strong>Ball radius R = <span id="geo-radius-val">2</span></strong></label>
+    <input id="geo-radius" type="range" min="0" max="6" value="2" step="1" aria-label="Ball radius">
+  </div>
+  <div class="status" id="geo-status" aria-live="polite"></div>
+  <div class="grid3" id="geo-readouts"></div>
+  <div class="grid2">
+    <div>
+      <h3 id="geo-view-title">Supplied carrier view</h3>
+      <div id="geo-svg" role="img" aria-label="Supplied carrier with highlighted reachable ball"></div>
+      <div class="legend" id="geo-legend" aria-label="Legend for the carrier view"></div>
+      <p class="small muted" id="geo-view-note"></p>
+    </div>
+    <div>
+      <h3>Supplied carrier invariants</h3>
+      <div class="table-wrap"><table id="geo-invariants" aria-label="Supplied carrier invariants"></table></div>
+      <h3>Exact R14 doubling scales</h3>
+      <div class="table-wrap"><table id="geo-doubling" aria-label="Supplied doubling bounds at scales r=1,2"></table></div>
+      <h3>Reconstruction and behavior status</h3>
+      <div class="table-wrap"><table id="geo-reconstruction" aria-label="Reconstruction and behavioral status"></table></div>
+    </div>
+  </div>
+  <h3>Exact shell growth from the supplied adjacency</h3>
+  <div class="table-wrap"><table id="geo-growth" aria-label="Mean ball and shell sizes by radius"></table></div>
+  <h3>Selected reachable ball B(c,R)</h3>
+  <div class="table-wrap"><table id="geo-ball" aria-label="Selected ball members, shell, frontier and live doubling"></table></div>
+  <h3>T13-C non-forcing across carriers and torus vs rewired</h3>
+  <div class="table-wrap"><table id="geo-nonforcing" aria-label="T13-C non-forcing comparison across carriers"></table></div>
+  <h3>R3 exact independent-instance cross-check</h3>
+  <div class="table-wrap"><table id="geo-r3" aria-label="R3 exact graph metrics and observer reconstruction"></table></div>
+  <div class="callout"><strong>T13-C non-forcing preserved:</strong> one uniform symmetric rule and matched budget pass repair (max heal 3), distance-4 code, local effective dependence (1 slot) and supplied-write accumulation on every carrier, while supplied diameters span 4–35 and ball-r2 means span 4.83–15.89. Same degree sequence does not fix geometry: torus 6×6 and degree-preserving rewired torus both have degree sequence 4<sup>36</sup>, yet diameter 6 vs 5, ball-r2 mean 13.0 vs 15.7222, doubling-r1 greedy max 4 vs 7, frontier-r2 10.0 vs 16.22.</div>
+  <div class="callout warn"><strong>Boundary control (R3):</strong> the 4×4 torus C4×C4 is exactly the 4-cube Q4 (exact Gray-code bijection, edges preserved); the declared R3 observer therefore classifies it <span class="mono">low_diameter</span> rather than <span class="mono">2d_grid</span> (edge F1 0.5714). A finite grid label is representation-dependent; low diameter is not spatial dimension.</div>
+  <details><summary>Current carrier and exact text fallback</summary><div id="geo-text" class="small"></div></details>
+</section>
+
+<noscript><div class="noscript"><strong>JavaScript is disabled.</strong> The static text summary is in the Evidence ledger panel. Exact key values: Rule 80 has 117 events, 296 covers, 99 label-0 and 18 label-1, defect D=18 with width 2 and height 9; F1=9×13, F2=27 slices (2–7). R1 has 480 fabrics, positives 40/40, sterile controls 0/40, tower boundary 40/40, metadata blinding BA=0.9938. Parity triangle 0/8 global vs each pair 2/8; K4 0 proper 3-colorings. C3/C6 active return 3 vs 6; 2-/3-sheet twins have 8/12 events and 11/16 configurations. Tensor panel: E_m for m=2..5 has |E_m|=7,10,13,16; β=2,3,4,5; bp=3,4,5,6; unstratified L1=2,6,12,20; unrestricted Q=m chart-wise L1=m−1 and peak/total m+1, 2m+2; lossless hidden-copy min peak m+⌈√m⌉ and min total 2m+min_r(r+⌈m/r⌉); parity tensor real rank 2 vs Boolean rank 4. Geometry panel: six R14 N=36 carriers; torus vs degree-preserving rewired torus share 4^36 but diameter 6 vs 5 and ball-r2 mean 13.0 vs 15.7222; all pass repair (max heal 3), code distance 4, effective dependence 1 slot and accumulation; torus/rewired doubling-r1 greedy max 4 vs 7. R3 observer exact on path/cycle/tree (F1 1.0), torus F1 0.6667; C4×C4 = Q4 boundary miss preserved.</div></noscript>
 </main>
 
 <footer>
@@ -253,6 +347,7 @@ summary{cursor:pointer;font-weight:600}
 <script id="lab-core">
 (function (global) {
   "use strict";
+  function popcount(x) { var c = 0; while (x) { x &= x - 1; c++; } return c; }
   var R9Core = {
     parseData: function (text) { return JSON.parse(text); },
     caEventList: function (rule80) {
@@ -292,6 +387,300 @@ summary{cursor:pointer;font-weight:600}
     patternAtDepth: function (h) {
       if (h <= 0) return "()";
       return "(" + R9Core.patternAtDepth(h - 1) + ")";
+    },
+    gf2Rank: function (rows, ncols) {
+      var rs = rows.filter(function (r) { return r; });
+      var rank = 0;
+      for (var col = 0; col < ncols; col++) {
+        var piv = null;
+        for (var i = rank; i < rs.length; i++) if ((rs[i] >> col) & 1) { piv = i; break; }
+        if (piv === null) continue;
+        var tmp = rs[rank]; rs[rank] = rs[piv]; rs[piv] = tmp;
+        for (var j = 0; j < rs.length; j++) if (j !== rank && ((rs[j] >> col) & 1)) rs[j] ^= rs[rank];
+        rank++;
+      }
+      return rank;
+    },
+    starRelation: function (m) {
+      var E = [[0, 0]];
+      for (var i = 1; i <= m; i++) E.push([0, i], [i, 0], [i, i]);
+      E.sort(function (a, b) { return (a[0] - b[0]) || (a[1] - b[1]); });
+      return E;
+    },
+    _starBoxes: function (m) {
+      var rel = R9Core.starRelation(m);
+      var E = {}, idx = {};
+      rel.forEach(function (p, i) { var k = p[0] + "," + p[1]; E[k] = true; idx[k] = i; });
+      var S = m + 1, boxes = {};
+      for (var am = 1; am < (1 << S); am++) {
+        for (var bm = 1; bm < (1 << S); bm++) {
+          var mask = 0, ok = true;
+          for (var a = 0; a < S && ok; a++) if ((am >> a) & 1) {
+            for (var b = 0; b < S; b++) if ((bm >> b) & 1) {
+              var key = a + "," + b;
+              if (!E[key]) { ok = false; break; }
+              mask |= (1 << idx[key]);
+            }
+          }
+          if (ok) boxes[String(mask)] = mask;
+        }
+      }
+      return { points: rel, idx: idx, masks: Object.keys(boxes).map(Number) };
+    },
+    starBeta: function (m) {
+      var info = R9Core._starBoxes(m), full = (1 << info.points.length) - 1;
+      var masks = info.masks.slice().sort(function (a, b) { return popcount(b) - popcount(a) || a - b; });
+      var kept = [];
+      masks.forEach(function (mask) {
+        if (!kept.some(function (k) { return (mask | k) === k; })) kept.push(mask);
+      });
+      var seen = { "0": true }, frontier = [0], depth = 0;
+      while (!seen[String(full)]) {
+        depth++;
+        var next = [];
+        for (var fi = 0; fi < frontier.length; fi++) {
+          for (var mi = 0; mi < kept.length; mi++) {
+            var u = frontier[fi] | kept[mi];
+            if (!seen[String(u)]) {
+              seen[String(u)] = true;
+              if (u === full) return depth;
+              next.push(u);
+            }
+          }
+        }
+        frontier = next;
+      }
+      return 0;
+    },
+    starBp: function (m) {
+      var info = R9Core._starBoxes(m), npts = info.points.length;
+      var byPt = [];
+      for (var i = 0; i < npts; i++) byPt.push([]);
+      info.masks.forEach(function (mask) {
+        for (var i = 0; i < npts; i++) if ((mask >> i) & 1) byPt[i].push(mask);
+      });
+      var full = (1 << npts) - 1, memo = { "0": 0 };
+      function solve(rem) {
+        if (memo[String(rem)] !== undefined) return memo[String(rem)];
+        var low = 0; while (((rem >> low) & 1) === 0) low++;
+        var best = 1e9;
+        for (var i = 0; i < byPt[low].length; i++) {
+          var mask = byPt[low][i];
+          if (mask & ~rem) continue;
+          var v = 1 + solve(rem & ~mask);
+          if (v < best) best = v;
+        }
+        memo[String(rem)] = best;
+        return best;
+      }
+      return solve(full);
+    },
+    boxNerve: function (boxes) {
+      var V = boxes.length;
+      var sets = boxes.map(function (b) {
+        var s = {}; b.forEach(function (c) { s[c[0] + "," + c[1]] = true; }); return s;
+      });
+      function inter(list) {
+        var firstSet = sets[list[0]];
+        for (var k in firstSet) if (Object.prototype.hasOwnProperty.call(firstSet, k)) {
+          var ok = true;
+          for (var i = 1; i < list.length; i++) if (!sets[list[i]][k]) { ok = false; break; }
+          if (ok) return true;
+        }
+        return false;
+      }
+      var edges = [], tris = [];
+      for (var i = 0; i < V; i++) for (var j = i + 1; j < V; j++) if (inter([i, j])) edges.push([i, j]);
+      for (var a = 0; a < V; a++) for (var b = a + 1; b < V; b++) for (var c = b + 1; c < V; c++) if (inter([a, b, c])) tris.push([a, b, c]);
+      var parent = []; for (var p = 0; p < V; p++) parent.push(p);
+      function find(x) { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; }
+      edges.forEach(function (e) { var ra = find(e[0]), rb = find(e[1]); if (ra !== rb) parent[ra] = rb; });
+      var compSet = {}; for (var v = 0; v < V; v++) compSet[find(v)] = true;
+      var components = V ? Object.keys(compSet).length : 0;
+      var d0 = edges.map(function (e) { return (1 << e[0]) ^ (1 << e[1]); });
+      var ei = {}; edges.forEach(function (e, ix) { ei[e[0] + "," + e[1]] = ix; });
+      var d1 = tris.map(function (t) {
+        var row = 0;
+        [[t[0], t[1]], [t[0], t[2]], [t[1], t[2]]].forEach(function (e) {
+          var ix = ei[e[0] + "," + e[1]];
+          if (ix !== undefined) row ^= (1 << ix);
+        });
+        return row;
+      });
+      var rank0 = R9Core.gf2Rank(d0, V), rank1 = R9Core.gf2Rank(d1, edges.length);
+      return { V: V, E: edges.length, T: tris.length, components: components,
+               H1_gf2: edges.length - rank0 - rank1, rank_d0: rank0, rank_d1: rank1 };
+    },
+    starAllocation: function (m, r, s) {
+      var rowLabels = [], colLabels = [];
+      for (var k = 0; k < r; k++) rowLabels.push("a0(" + (k + 1) + ")");
+      for (var i = 1; i <= m; i++) rowLabels.push("a" + i);
+      for (var k2 = 0; k2 < s; k2++) colLabels.push("b0(" + (k2 + 1) + ")");
+      for (var i2 = 1; i2 <= m; i2++) colLabels.push("b" + i2);
+      var rs = r * s, pairs = [];
+      for (var j = 0; j < m; j++) { var p = j % rs; pairs.push([Math.floor(p / s), p % s]); }
+      var first = {}, realized = {}, boxes = [], fibers = [], charts = [], losses = [];
+      for (var q = 0; q < m; q++) {
+        var rr = pairs[q][0], ss = pairs[q][1], rrole = r + q, crole = s + q;
+        var box = [[rr, ss], [rr, crole], [rrole, ss], [rrole, crole]];
+        var fib = [[rr, crole], [rrole, ss], [rrole, crole]];
+        var key = rr + "," + ss, owns = false;
+        if (first[key] === undefined) { first[key] = q; fib.push([rr, ss]); owns = true; }
+        fib.forEach(function (c) { realized[c[0] + "," + c[1]] = true; });
+        boxes.push(box); fibers.push(fib);
+        var loss = box.length - fib.length;
+        losses.push(loss);
+        charts.push({ chart: q + 1, role: "a" + (q + 1), centre_pair: [rr + 1, ss + 1],
+          owns_centre: owns, box_size: box.length, fiber_size: fib.length, loss: loss });
+      }
+      var nerve = R9Core.boxNerve(boxes);
+      var seenPairs = {}, distinct = 0;
+      pairs.forEach(function (p) { var k = p[0] + "," + p[1]; if (!seenPairs[k]) { seenPairs[k] = true; distinct++; } });
+      return {
+        m: m, r: r, s: s, rs: rs, valid_lossless: rs >= m,
+        row_count: m + r, col_count: m + s, row_labels: rowLabels, col_labels: colLabels,
+        centre_pairs: pairs.map(function (p) { return [p[0] + 1, p[1] + 1]; }),
+        distinct_centre_pairs: distinct,
+        peak: m + Math.max(r, s), total: 2 * m + r + s,
+        peak_premium: Math.max(r, s) - 1, total_premium: r + s - 2,
+        peak_state_counts: [m + r, m + s],
+        L1_cov: losses.reduce(function (a, b) { return a + b; }, 0),
+        chart_losses: losses, realized_cell_count: Object.keys(realized).length,
+        box_cell_count: boxes.reduce(function (a, b) { return a + b.length; }, 0),
+        nerve: nerve, charts: charts, boxes: boxes, fibers: fibers, realized: realized
+      };
+    },
+    parityTensorRanks: function () {
+      var support = [[0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0]];
+      var inSupport = {};
+      support.forEach(function (t) { inSupport[t.join(",")] = true; });
+      var entries = [], T = {};
+      for (var x = 0; x < 2; x++) for (var y = 0; y < 2; y++) for (var z = 0; z < 2; z++) {
+        var val = inSupport[[x, y, z].join(",")] ? 1 : 0;
+        T[x + "," + y + "," + z] = val;
+        entries.push([x, y, z, val]);
+      }
+      var flatten = [];
+      for (var X = 0; X < 2; X++) {
+        var row = [];
+        for (var Y = 0; Y < 2; Y++) for (var Z = 0; Z < 2; Z++) row.push(T[X + "," + Y + "," + Z]);
+        flatten.push(row);
+      }
+      var nz = false;
+      for (var i = 0; i < 2; i++) for (var j = 0; j < 4; j++) if (flatten[i][j] !== 0) nz = true;
+      var flattenRank = 0;
+      if (nz) {
+        flattenRank = 1;
+        for (var c1 = 0; c1 < 4; c1++) for (var c2 = c1 + 1; c2 < 4; c2++) {
+          if (flatten[0][c1] * flatten[1][c2] - flatten[0][c2] * flatten[1][c1] !== 0) flattenRank = 2;
+        }
+      }
+      var decompOk = true;
+      for (var ei = 0; ei < entries.length; ei++) {
+        var e = entries[ei];
+        var rhs = 1 + (((e[0] + e[1] + e[2]) % 2 === 0) ? 1 : -1);
+        if (2 * e[3] !== rhs) decompOk = false;
+      }
+      var boxes = {};
+      for (var am = 1; am < 4; am++) for (var bm = 1; bm < 4; bm++) for (var cm = 1; cm < 4; cm++) {
+        var cells = [], ok = true;
+        for (var a = 0; a < 2 && ok; a++) if ((am >> a) & 1)
+          for (var b = 0; b < 2 && ok; b++) if ((bm >> b) & 1)
+            for (var c = 0; c < 2 && ok; c++) if ((cm >> c) & 1) {
+              var key = [a, b, c].join(",");
+              if (!inSupport[key]) ok = false; else cells.push(key);
+            }
+        if (!ok) continue;
+        var mask = 0;
+        cells.forEach(function (cell) {
+          for (var si = 0; si < support.length; si++) if (support[si].join(",") === cell) mask |= (1 << si);
+        });
+        boxes[String(mask)] = mask;
+      }
+      var masks = Object.keys(boxes).map(Number), full = (1 << support.length) - 1;
+      var seen = { "0": true }, frontier = [0], depth = 0;
+      while (!seen[String(full)]) {
+        depth++;
+        var next = [];
+        for (var fi = 0; fi < frontier.length; fi++) for (var mi = 0; mi < masks.length; mi++) {
+          var u = frontier[fi] | masks[mi];
+          if (!seen[String(u)]) {
+            seen[String(u)] = true;
+            if (u === full) return { real_rank: decompOk ? flattenRank : null, boolean_rank: depth,
+              flatten_rank: flattenRank, flatten_matrix: flatten, entries: entries,
+              real_decomposition_verified: decompOk, boolean_box_count: masks.length };
+            next.push(u);
+          }
+        }
+        frontier = next;
+      }
+      return { real_rank: decompOk ? flattenRank : null, boolean_rank: 0,
+        flatten_rank: flattenRank, flatten_matrix: flatten, entries: entries,
+        real_decomposition_verified: decompOk, boolean_box_count: masks.length };
+    },
+    allDistances: function (adj) {
+      var n = adj.length, D = [];
+      for (var s = 0; s < n; s++) {
+        var d = []; for (var i = 0; i < n; i++) d.push(-1);
+        d[s] = 0; var q = [s], head = 0;
+        while (head < q.length) {
+          var u = q[head++];
+          for (var j = 0; j < adj[u].length; j++) {
+            var v = adj[u][j];
+            if (d[v] < 0) { d[v] = d[u] + 1; q.push(v); }
+          }
+        }
+        D.push(d);
+      }
+      return D;
+    },
+    ballMembers: function (distRow, r) {
+      var out = [];
+      for (var i = 0; i < distRow.length; i++) if (distRow[i] >= 0 && distRow[i] <= r) out.push(i);
+      return out;
+    },
+    liveDoubling: function (adj, D, center, R) {
+      var n = adj.length;
+      var target = R9Core.ballMembers(D[center], R);
+      if (R === 0) return { radius: 0, ball_size: 1, shell_size: 1, half_radius: 0, packing_lower: 1, greedy_upper: 1, exact: true };
+      var prev = R9Core.ballMembers(D[center], R - 1);
+      var h = Math.floor(R / 2);
+      if (h === 0) return { radius: R, ball_size: target.length, shell_size: target.length - prev.length, half_radius: 0, packing_lower: target.length, greedy_upper: target.length, exact: true };
+      var uncovered = {}; target.forEach(function (u) { uncovered[u] = true; });
+      var remaining = target.length, count = 0;
+      while (remaining > 0) {
+        var best = 0, bestGain = -1;
+        for (var x = 0; x < n; x++) {
+          var gain = 0;
+          for (var u in uncovered) if (D[x][Number(u)] <= h) gain++;
+          if (gain > bestGain) { bestGain = gain; best = x; }
+        }
+        for (var v in uncovered) if (D[best][Number(v)] <= h) { delete uncovered[v]; remaining--; }
+        count++;
+      }
+      var pack = [], sorted = target.slice().sort(function (a, b) { return a - b; });
+      for (var i = 0; i < sorted.length; i++) {
+        var x2 = sorted[i], ok = true;
+        for (var j = 0; j < pack.length; j++) if (D[x2][pack[j]] <= 2 * h) { ok = false; break; }
+        if (ok) pack.push(x2);
+      }
+      return { radius: R, ball_size: target.length, shell_size: target.length - prev.length,
+               half_radius: h, packing_lower: pack.length, greedy_upper: count,
+               exact: pack.length === count };
+    },
+    ballInfo: function (adj, D, center, R) {
+      var ball = R9Core.ballMembers(D[center], R);
+      var inBall = {}, inPrev = {};
+      ball.forEach(function (u) { inBall[u] = true; });
+      var prev = R > 0 ? R9Core.ballMembers(D[center], R - 1) : [];
+      prev.forEach(function (u) { inPrev[u] = true; });
+      var shell = ball.filter(function (u) { return !inPrev[u]; });
+      var frontier = [];
+      for (var v = 0; v < adj.length; v++) if (!inBall[v]) {
+        for (var j = 0; j < adj[v].length; j++) if (inBall[adj[v][j]]) { frontier.push(v); break; }
+      }
+      return { ball: ball, shell: shell, frontier: frontier,
+               doubling: R9Core.liveDoubling(adj, D, center, R) };
     }
   };
   global.R9Core = R9Core;
@@ -812,6 +1201,588 @@ summary{cursor:pointer;font-weight:600}
     renderObs();
   }
 
+  // ---------------- Scene 7: tensor factorization ----------------
+  var tensorState = { m: 2, mode: "unrestricted", r: 1, s: 1 };
+  var TENSOR_COLORS = ["#dbeafe", "#fde68a", "#fbcfe8", "#bbf7d0", "#e9d5ff"];
+  function tensorColor(i) { return TENSOR_COLORS[(i - 1) % TENSOR_COLORS.length]; }
+  function tensorCase(m) { return data.tensor_factorization.cases[String(m)]; }
+  function setOptions(sel, values, value) {
+    clear(sel);
+    values.forEach(function (v) { sel.appendChild(el("option", { value: String(v) }, String(v))); });
+    sel.value = String(value);
+  }
+  function rangeValues(lo, hi) {
+    var out = []; for (var i = lo; i <= hi; i++) out.push(i); return out;
+  }
+  function renderTensor() {
+    var m = tensorState.m, cs = tensorCase(m);
+    var unrestricted = tensorState.mode === "unrestricted";
+    var r = unrestricted ? 1 : tensorState.r;
+    var s = unrestricted ? 1 : tensorState.s;
+    var alloc = core.starAllocation(m, r, s);
+    document.getElementById("tensor-m").value = String(m);
+    document.getElementById("tensor-mode-unrestricted").setAttribute("aria-pressed", String(unrestricted));
+    document.getElementById("tensor-mode-lossless").setAttribute("aria-pressed", String(!unrestricted));
+    var rsel = document.getElementById("tensor-r"), ssel = document.getElementById("tensor-s");
+    setOptions(rsel, rangeValues(1, m), r);
+    setOptions(ssel, rangeValues(1, m), s);
+    rsel.disabled = unrestricted; ssel.disabled = unrestricted;
+    rsel.setAttribute("aria-disabled", String(unrestricted));
+    ssel.setAttribute("aria-disabled", String(unrestricted));
+    var nv = alloc.nerve;
+    document.getElementById("tensor-status").textContent =
+      "m = " + m + ", mode = " + (unrestricted ? "unrestricted (identity roles)" : "lossless hidden-copy allocation") +
+      ". |E_m| = " + cs.relation_size + " pairs; beta = " + cs.beta + ", bp = " + cs.bp +
+      ", unstratified L1 = " + cs.L1_unstratified + ". Current (r,s) = (" + alloc.r + "," + alloc.s + "), r·s = " + alloc.rs +
+      (alloc.valid_lossless
+        ? " >= m: valid lossless allocation; boxes pairwise disjoint; chart-wise L1^cov = 0; nerve has c = " + nv.components + " components, H1 = " + nv.H1_gf2 + "."
+        : " < m: NOT lossless; only " + alloc.distinct_centre_pairs + " distinct centre-copy pair(s) used; chart-wise L1^cov = " + alloc.L1_cov + "; nerve c = " + nv.components + ", H1 = " + nv.H1_gf2 + ".") +
+      (unrestricted ? " Unrestricted baseline peak = " + alloc.peak + ", total = " + alloc.total + "; toggling lossless permits hidden copies r,s with rs >= m." : "");
+    var ro = document.getElementById("tensor-readouts"); clear(ro);
+    ro.appendChild(statCard("beta (box cover / Boolean rank)", cs.beta, "E_m subset S1 x S2; relative to declared two-component factorization"));
+    ro.appendChild(statCard("bp (disjoint box partition)", cs.bp, "fixed role alphabet; beta < bp for m >= 2"));
+    ro.appendChild(statCard("L1 unstratified", cs.L1_unstratified, "|J1(E_m) \\ E_m| = (m+1)^2 - (3m+1); current chart-wise L1^cov = " + alloc.L1_cov));
+    ro.appendChild(statCard("Nerve / H1", "V=" + nv.V + ", E=" + nv.E + ", T=" + nv.T, "components c = " + nv.components + "; H1 over GF(2) = " + nv.H1_gf2 + "; rank d0/d1 = " + nv.rank_d0 + "/" + nv.rank_d1));
+    ro.appendChild(statCard("Peak / total states", alloc.peak + " / " + alloc.total, "profile |S1'|=" + alloc.row_count + ", |S2'|=" + alloc.col_count + "; unrestricted baseline " + (m + 1) + " / " + (2 * m + 2)));
+    ro.appendChild(statCard("Peak premium (current)", alloc.peak_premium, "unrestricted baseline peak " + (m + 1) + "; minimum lossless " + cs.lossless_min.peak_premium + " at peak " + cs.lossless_min.peak + (alloc.valid_lossless ? "" : (unrestricted ? "; unrestricted baseline (r=s=1, not lossless)" : "; NOT admissible for lossless (rs<m)"))));
+    ro.appendChild(statCard("Total premium (current)", alloc.total_premium, "unrestricted baseline total " + (2 * m + 2) + "; minimum lossless " + cs.lossless_min.total_premium + " at total " + cs.lossless_min.total + (alloc.valid_lossless ? "" : (unrestricted ? "; unrestricted baseline (r=s=1, not lossless)" : "; NOT admissible for lossless (rs<m)"))));
+    ro.appendChild(statCard("Relation / charts", cs.relation_size + " pairs / Q=" + m, "grid " + (m + 1) + " x " + (m + 1) + "; current r=" + alloc.r + ", s=" + alloc.s + "; distinct centre pairs " + alloc.distinct_centre_pairs));
+
+    var cellCharts = {}, cellOwner = {};
+    alloc.boxes.forEach(function (box, bi) {
+      box.forEach(function (c) { var k = c[0] + "," + c[1]; (cellCharts[k] = cellCharts[k] || []).push(bi + 1); });
+    });
+    alloc.fibers.forEach(function (fib, fi) {
+      fib.forEach(function (c) { cellOwner[c[0] + "," + c[1]] = fi + 1; });
+    });
+    var rows = alloc.row_count, cols = alloc.col_count;
+    var cell = Math.max(28, Math.min(46, Math.floor(420 / cols)));
+    var left = 74, top = 46, W = left + cols * cell + 18, H = top + rows * cell + 18;
+    var host = document.getElementById("tensor-svg"); clear(host);
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label",
+      "Copy-state matrix for m=" + m + ", r=" + alloc.r + ", s=" + alloc.s + ": " + rows + " rows by " + cols + " columns; " +
+      alloc.distinct_centre_pairs + " distinct centre-copy pairs; chart-wise L1^cov=" + alloc.L1_cov + "; cells carry printed covering chart ids.");
+    svg.appendChild(svgEl("title", null, "Star-of-corners copy-state matrix with chart boxes"));
+    svg.appendChild(svgEl("desc", null, "Each cell lists covering chart ids; neutral cells are covered by multiple boxes; solid border marks realized fibre cells."));
+    for (var rr = 0; rr < rows; rr++) {
+      svg.appendChild(svgEl("text", { x: left - 6, y: top + rr * cell + cell / 2 + 3, "text-anchor": "end", "font-size": 9, fill: "#334155" }, alloc.row_labels[rr]));
+    }
+    for (var cc = 0; cc < cols; cc++) {
+      svg.appendChild(svgEl("text", { x: left + cc * cell + cell / 2, y: top - 8, "text-anchor": "middle", "font-size": 9, fill: "#334155" }, alloc.col_labels[cc]));
+    }
+    for (var i = 0; i < rows; i++) {
+      for (var j = 0; j < cols; j++) {
+        var k = i + "," + j, ids = cellCharts[k] || [];
+        var fill = ids.length === 0 ? "#ffffff" : (ids.length === 1 ? tensorColor(ids[0]) : "#e2e8f0");
+        var realized = Object.prototype.hasOwnProperty.call(alloc.realized, k);
+        var x = left + j * cell, y = top + i * cell;
+        svg.appendChild(svgEl("rect", {
+          x: x + 1, y: y + 1, width: cell - 2, height: cell - 2, rx: 3, fill: fill,
+          stroke: ids.length === 0 ? "#e2e8f0" : (realized ? "#334155" : "#9b1c1c"),
+          "stroke-width": ids.length === 0 ? 1 : (realized ? 1.4 : 2),
+          "stroke-dasharray": realized || ids.length === 0 ? "none" : "3 2"
+        }));
+        var txt = ids.length === 0 ? "—" : (ids.length <= 2 ? ids.join("+") : ids[0] + ".." + ids[ids.length - 1]);
+        svg.appendChild(svgEl("text", {
+          x: x + cell / 2, y: y + cell / 2 + 3, "text-anchor": "middle",
+          "font-size": Math.max(7, Math.min(11, Math.floor(cell / 4.2))),
+          "font-weight": ids.length > 1 ? 700 : 400,
+          fill: ids.length === 0 ? "#94a3b8" : "#17202a"
+        }, txt));
+      }
+    }
+    host.appendChild(svg);
+    var leg = document.getElementById("tensor-legend"); clear(leg);
+    alloc.charts.forEach(function (ch, i) {
+      var item = el("span");
+      var sw = el("span", { class: "swatch" }); sw.style.background = tensorColor(ch.chart);
+      item.appendChild(sw);
+      item.appendChild(el("span", null, "B" + ch.chart + " (chart " + ch.chart + ", role a" + ch.chart + ", centre pair " + ch.centre_pair.join(",") + ")"));
+      leg.appendChild(item);
+    });
+    var multi = el("span"); var msw = el("span", { class: "swatch" }); msw.style.background = "#e2e8f0";
+    multi.appendChild(msw); multi.appendChild(el("span", null, "cell in >1 box (overlap multiplicity; printed ids list boxes)"));
+    leg.appendChild(multi);
+    document.getElementById("tensor-matrix-note").textContent =
+      "Rows S1' (" + rows + "): " + alloc.row_labels.join(", ") + ". Columns S2' (" + cols + "): " + alloc.col_labels.join(", ") +
+      ". Cells print covering chart ids (e.g. 1+2; 1..5 means all charts 1 through 5), '—' is empty; solid border = realized fibre cell; neutral fill = overlap. Colour is redundant with the printed ids and the chart table.";
+
+    var invRows = [
+      ["Relation E_m", "{(a0,a0)} union_i {(a0,ai),(ai,a0),(ai,ai)} on {a0..am}^2", "|E_m| = " + cs.relation_size + " = 3m+1"],
+      ["Declared two-component grid", "|S1| x |S2| = (m+1)^2", String(cs.full_grid_size)],
+      ["beta (biclique cover / Boolean rank)", "minimum boxes A x B subset E_m covering E_m", String(cs.beta) + " (exact enumeration; T8 Thm 3)"],
+      ["bp (biclique partition)", "minimum pairwise-disjoint boxes covering E_m", String(cs.bp) + " (exact DP; beta < bp for m >= 2)"],
+      ["L1 unstratified", "|J1(E_m) \\ E_m| = (m+1)^2 - (3m+1)", String(cs.L1_unstratified) + " = m(m-1)"],
+      ["Unrestricted baseline (r=s=1, Q=m)", "identity roles; chart-wise fibres are star corners; centre owned once", "peak " + (m + 1) + ", total " + (2 * m + 2) + ", L1^cov " + cs.unrestricted.L1_cov + ", nerve c=" + cs.unrestricted.nerve.components + ", H1=" + cs.unrestricted.nerve.H1_gf2],
+      ["Current allocation", "mode=" + tensorState.mode + ", r=" + alloc.r + ", s=" + alloc.s + ", r*s=" + alloc.rs, "valid lossless=" + alloc.valid_lossless + "; |S1'|=" + alloc.row_count + ", |S2'|=" + alloc.col_count],
+      ["Current peak / total", "max(|S1'|,|S2'|) / |S1'|+|S2'|", alloc.peak + " / " + alloc.total + " (premium " + alloc.peak_premium + " / " + alloc.total_premium + ")"],
+      ["Current chart-wise L1^cov", "sum_q (|A'_q||B'_q| - |fibre_q|)", String(alloc.L1_cov) + " (sum box cells " + alloc.box_cell_count + " - realized cells " + alloc.realized_cell_count + ")"],
+      ["Current nerve", "box-nerve of current chart boxes", "V=" + nv.V + ", E=" + nv.E + ", T=" + nv.T + ", c=" + nv.components + ", H1_GF2=" + nv.H1_gf2],
+      ["Lossless minimum (rs >= m)", "min over r,s>=1 with rs>=m", "peak " + cs.lossless_min.peak + " = m+ceil(sqrt m); total " + cs.lossless_min.total + " = 2m+min_r(r+ceil(m/r))"],
+      ["Minimum lossless premium", "against unrestricted baseline (m+1, 2m+2)", "peak " + cs.lossless_min.peak_premium + "; total " + cs.lossless_min.total_premium],
+      ["Attaining pairs", "min-peak / min-total allocations", "peak: " + JSON.stringify(cs.lossless_min.min_peak_allocations) + "; total: " + JSON.stringify(cs.lossless_min.min_total_allocations)],
+      ["Generator optimal allocation", "minimises (peak,total,r,s)", "r=" + cs.optimal_allocation.r + ", s=" + cs.optimal_allocation.s]
+    ];
+    table(document.getElementById("tensor-invariants"), ["Quantity", "Definition", "Exact value"], invRows);
+
+    var allocRows = cs.valid_allocations.map(function (a) {
+      var flags = [];
+      if (!unrestricted && a.r === alloc.r && a.s === alloc.s) flags.push("current");
+      if (a.peak === cs.lossless_min.peak) flags.push("min peak");
+      if (a.total === cs.lossless_min.total) flags.push("min total");
+      return [String(a.r), String(a.s), String(a.rs), String(a.peak), String(a.total),
+        String(a.peak_premium), String(a.total_premium), String(a.L1_cov),
+        String(a.nerve_components), String(a.nerve_H1_gf2), flags.join(", ")];
+    });
+    table(document.getElementById("tensor-allocations"),
+      [{ label: "r", numeric: true }, { label: "s", numeric: true }, { label: "r·s", numeric: true },
+       { label: "peak", numeric: true }, { label: "total", numeric: true }, { label: "peak prem", numeric: true },
+       { label: "total prem", numeric: true }, { label: "L1^cov", numeric: true }, { label: "nerve c", numeric: true },
+       { label: "H1", numeric: true }, { label: "flags" }],
+      allocRows, { rowClass: function (row) { return String(row[10]).indexOf("current") >= 0 ? "sel" : ""; } });
+
+    var chartRows = alloc.charts.map(function (ch, idx) {
+      var rr = ch.centre_pair[0] - 1, ss = ch.centre_pair[1] - 1;
+      return [String(ch.chart), ch.role, "(" + ch.centre_pair.join(",") + ")",
+        alloc.row_labels[rr] + ", " + alloc.row_labels[r + idx],
+        alloc.col_labels[ss] + ", " + alloc.col_labels[s + idx],
+        String(ch.owns_centre), String(ch.box_size), String(ch.fiber_size), String(ch.loss)];
+    });
+    chartRows.push(["sum", "", "", "", "", "", String(alloc.box_cell_count), String(alloc.realized_cell_count), String(alloc.L1_cov)]);
+    table(document.getElementById("tensor-charts"),
+      [{ label: "chart" }, { label: "role" }, { label: "centre pair (r,s)" }, { label: "A'_q states" }, { label: "B'_q states" },
+       { label: "owns centre" }, { label: "|A'_q||B'_q|", numeric: true }, { label: "|fibre|", numeric: true }, { label: "loss", numeric: true }],
+      chartRows);
+
+    var obsRows = core.starRelation(m).map(function (p) {
+      var a = p[0], b = p[1], cover = [];
+      for (var i = 1; i <= m; i++) if ((a === 0 || a === i) && (b === 0 || b === i)) cover.push(i);
+      var note = (a === 0 && b === 0)
+        ? "observed centre: all " + m + " projected boxes B_i overlap here"
+        : "corner pair covered only by B_" + (cover.length ? cover[0] : "?");
+      return ["(a" + a + ", a" + b + ")", "YES", "B" + cover.join(", B"), String(cover.length), note];
+    });
+    table(document.getElementById("tensor-observed"), ["Observed pair", "in E_m", "Projected boxes covering", { label: "multiplicity", numeric: true }, "Note"], obsRows);
+
+    var pt = data.tensor_factorization.parity_tensor;
+    table(document.getElementById("tensor-parity"), ["Parity tensor quantity", "Exact value"], [
+      ["Support triples (T = 1)", pt.support.map(function (t) { return "(" + t.join(",") + ")"; }).join(" ")],
+      ["Entries (x,y,z) -> T", pt.entries.map(function (e) { return e.slice(0, 3).join("") + ":" + e[3]; }).join(", ")],
+      ["Flattening matrix x vs (y,z)", pt.flatten_matrix_x_vs_yz.map(function (r) { return "[" + r.join(",") + "]"; }).join(" ; ")],
+      ["Flattening rank (real rank lower bound)", String(pt.flatten_rank)],
+      ["Real tensor rank (exact)", String(pt.real_rank)],
+      ["Explicit rank-2 real decomposition", pt.real_decomposition + " (verified: " + pt.real_decomposition_verified + ")"],
+      ["Boolean rank (exact box cover of 3-bit support)", String(pt.boolean_rank)],
+      ["Contained 3D boxes / max box size", pt.boolean_box_count + " / " + pt.boolean_max_box_size + " (all boxes singletons)"],
+      ["Wave-2 L4 cross-check (real / Boolean)", pt.l4_cross_check.real_rank + " / " + pt.l4_cross_check.boolean_rank],
+      ["R8 parity E_3 at A=1 beta cross-check", String(pt.r8_parity_E3_beta_A1)]
+    ]);
+
+    var r8c = data.tensor_factorization.r8_cross_check, r12a = data.tensor_factorization.r12_operational_anchor;
+    var xRows = [
+      ["R8 single corner E5: recomputed closure / loss / ord / missing", r8c.recomputed_box_closure + " / " + r8c.recomputed_join_loss + " / " + r8c.recomputed_ord + " / " + JSON.stringify(r8c.recomputed_missing_corner)],
+      ["R8 single corner E5: stored values", r8c.r8_stored.box_closure_size + " / " + r8c.r8_stored.join_loss + " / " + r8c.r8_stored.ord + " / " + JSON.stringify(r8c.r8_stored.missing_corner)],
+      ["R8 parity E_3 join loss (recomputed vs stored)", r8c.parity_E3_unstratified_join_loss + " vs " + r8c.r8_parity_E3_join_loss],
+      ["R8 complete-availability premium sequence (different incidence-splitting family)", r8c.r8_complete_availability_premium_sequence.join(", ")],
+      ["R12 Round-34 operational positive premium: peak", r12a.round34_positive_premium.min_peak_unrestricted + " -> " + r12a.round34_positive_premium.min_peak_lossless + " (premium " + r12a.round34_positive_premium.peak_premium + ")"],
+      ["R12 Round-34 operational positive premium: total", r12a.round34_positive_premium.min_total_unrestricted + " -> " + r12a.round34_positive_premium.min_total_lossless + " (premium " + r12a.round34_positive_premium.total_premium + ")"],
+      ["R12 exhaustive R=3 A=1", r12a.exhaustive_R3_A1.n_specs + " specs, " + r12a.exhaustive_R3_A1.n_feasible + " feasible; premium peak dist " + JSON.stringify(r12a.exhaustive_R3_A1.premium_peak_distribution) + "; max raw join loss " + r12a.exhaustive_R3_A1.max_raw_join_loss + "; box-nerve H1 dist " + JSON.stringify(r12a.exhaustive_R3_A1.box_nerve_H1_distribution)],
+      ["R12 exhaustive R=4 grid A=1", r12a.exhaustive_R4_grid_A1.n_specs + " specs, " + r12a.exhaustive_R4_grid_A1.n_feasible + " feasible; premium peak dist " + JSON.stringify(r12a.exhaustive_R4_grid_A1.premium_peak_distribution) + "; max raw join loss " + r12a.exhaustive_R4_grid_A1.max_raw_join_loss],
+      ["R12 Round-34 witness replay", "raw join loss " + r12a.witness_replay.raw_join_loss + "; conflict order " + r12a.witness_replay.conflict_order_rho + "; box-nerve H1 " + r12a.witness_replay.box_nerve_H1_gf2 + "; reachable pairs " + r12a.witness_replay.reachable_pairs + "; own verifier accepts " + r12a.witness_replay.own_verifier_accepts],
+      ["R12 fixed-R theorem T4", r12a.theorems.T4_fixed_R_bound],
+      ["Declared class label", "Star E_m: static charted-refinement (T8/R8). R12 anchor: operational all-shared-action transition/mask class. Not the same class."]
+    ];
+    table(document.getElementById("tensor-crosscheck"), ["Cross-check item", "Exact value"], xRows);
+
+    var textLines = [
+      "m=" + m + ", mode=" + tensorState.mode + ", (r,s)=(" + alloc.r + "," + alloc.s + "), r*s=" + alloc.rs + ", valid_lossless=" + alloc.valid_lossless,
+      "|E_m|=" + cs.relation_size + ", beta=" + cs.beta + ", bp=" + cs.bp + ", L1_unstratified=" + cs.L1_unstratified,
+      "profile |S1'|=" + alloc.row_count + ", |S2'|=" + alloc.col_count + ", peak=" + alloc.peak + ", total=" + alloc.total + ", peak_premium=" + alloc.peak_premium + ", total_premium=" + alloc.total_premium,
+      "chart-wise L1^cov=" + alloc.L1_cov + ", distinct centre pairs=" + alloc.distinct_centre_pairs + ", nerve V/E/T/c/H1=" + nv.V + "/" + nv.E + "/" + nv.T + "/" + nv.components + "/" + nv.H1_gf2,
+      "lossless_min peak=" + cs.lossless_min.peak + ", total=" + cs.lossless_min.total + ", peak_premium=" + cs.lossless_min.peak_premium + ", total_premium=" + cs.lossless_min.total_premium,
+      "charts: " + alloc.charts.map(function (ch) { return "B" + ch.chart + " centre" + JSON.stringify(ch.centre_pair) + " box" + ch.box_size + " fibre" + ch.fiber_size + " loss" + ch.loss; }).join("; "),
+      "parity tensor real_rank=" + pt.real_rank + ", boolean_rank=" + pt.boolean_rank + ", flatten_rank=" + pt.flatten_rank
+    ];
+    document.getElementById("tensor-text").textContent = textLines.join("\n");
+  }
+
+  function buildTensor() {
+    var msel = document.getElementById("tensor-m");
+    msel.addEventListener("change", function () {
+      tensorState.m = Number(msel.value);
+      var cs = tensorCase(tensorState.m);
+      if (tensorState.mode === "lossless") {
+        tensorState.r = cs.optimal_allocation.r; tensorState.s = cs.optimal_allocation.s;
+      } else { tensorState.r = 1; tensorState.s = 1; }
+      renderTensor();
+    });
+    document.getElementById("tensor-mode-unrestricted").addEventListener("click", function () {
+      tensorState.mode = "unrestricted"; tensorState.r = 1; tensorState.s = 1; renderTensor();
+    });
+    document.getElementById("tensor-mode-lossless").addEventListener("click", function () {
+      tensorState.mode = "lossless";
+      var cs = tensorCase(tensorState.m);
+      tensorState.r = cs.optimal_allocation.r; tensorState.s = cs.optimal_allocation.s;
+      renderTensor();
+    });
+    var rsel = document.getElementById("tensor-r"), ssel = document.getElementById("tensor-s");
+    rsel.addEventListener("change", function () { tensorState.r = Number(rsel.value); renderTensor(); });
+    ssel.addEventListener("change", function () { tensorState.s = Number(ssel.value); renderTensor(); });
+    renderTensor();
+  }
+
+  // ---------------- Scene 8: reconstructed geometry ----------------
+  var geoState = { carrier: "torus_6x6", center: 0, radius: 2, cache: {} };
+  function geoCarrier(id) { return data.geometry.carriers[id]; }
+  function geoDistances(id) {
+    if (!geoState.cache[id]) geoState.cache[id] = core.allDistances(geoCarrier(id).adj);
+    return geoState.cache[id];
+  }
+  function updateCarrierButtons() {
+    Array.prototype.slice.call(document.querySelectorAll("#geo-carriers button")).forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-carrier") === geoState.carrier));
+    });
+  }
+  function populateGeoCenter(cid) {
+    var c = geoCarrier(cid), sel = document.getElementById("geo-center"); clear(sel);
+    for (var i = 0; i < c.n; i++) sel.appendChild(el("option", { value: String(i) }, "v" + i));
+    sel.value = String(geoState.center);
+  }
+  function geoLegendSwatch(bg, border, text, dashed) {
+    var sp = el("span");
+    var sw = el("span", { class: "swatch" });
+    sw.style.background = bg; sw.style.borderColor = border;
+    if (dashed) sw.style.borderStyle = "dashed";
+    sp.appendChild(sw); sp.appendChild(el("span", null, text));
+    return sp;
+  }
+  function geoLegendLine(text, dashed) {
+    var sp = el("span");
+    var sw = el("span", { class: "swatch line" });
+    sw.style.borderTopStyle = dashed ? "dashed" : "solid";
+    sw.style.borderTopColor = "#94a3b8";
+    sp.appendChild(sw); sp.appendChild(el("span", null, text));
+    return sp;
+  }
+  function geoVertexStatus(c, D, center, R, v) {
+    var inBall = D[center][v] <= R;
+    document.getElementById("geo-status").textContent =
+      "Vertex v=" + v + " of supplied carrier " + c.id + ": distance from centre " + center + " = " + D[center][v] +
+      "; in B(" + center + "," + R + ") = " + inBall + "; degree " + c.adj[v].length +
+      ". Supplied graph metric; layout coordinates are presentation only.";
+  }
+  function drawGeoCarrier(c, D, center, R, info) {
+    var host = document.getElementById("geo-svg"); clear(host);
+    var NS = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(NS, "svg");
+    var inBall = {}, frontier = {};
+    info.ball.forEach(function (u) { inBall[u] = true; });
+    info.frontier.forEach(function (u) { frontier[u] = true; });
+    var ballLabel = "ball vertices: " + (info.ball.length ? info.ball.join(", ") : "none");
+    if (c.layout === "matrix") {
+      var n = c.n, cell = 9, left = 34, top = 34;
+      var size = left + n * cell + 12;
+      svg.setAttribute("viewBox", "0 0 " + size + " " + size);
+      svg.setAttribute("role", "img");
+      svg.setAttribute("aria-label", "Adjacency matrix of supplied carrier " + c.id + ", " + n + " by " + n + "; centre v=" + center + ", radius " + R + ", ball size " + info.ball.length + "; " + ballLabel + ". No spatial layout is claimed.");
+      svg.appendChild(svgEl("title", null, "Supplied adjacency matrix: " + c.id));
+      svg.appendChild(svgEl("desc", null, "Rows and columns are supplied vertex indices 0.." + (n - 1) + ". Dark cells are supplied edges; row/column bands mark vertices in the reachable ball; amber bands mark the centre."));
+      svg.appendChild(svgEl("rect", { x: left, y: top, width: n * cell, height: n * cell, fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": 1 }));
+      info.ball.forEach(function (v) {
+        svg.appendChild(svgEl("rect", { x: left, y: top + v * cell, width: n * cell, height: cell, fill: "#0b5cad", opacity: 0.13 }));
+        svg.appendChild(svgEl("rect", { x: left + v * cell, y: top, width: cell, height: n * cell, fill: "#0b5cad", opacity: 0.13 }));
+      });
+      svg.appendChild(svgEl("rect", { x: left, y: top + center * cell, width: n * cell, height: cell, fill: "none", stroke: "#b45309", "stroke-width": 1.6 }));
+      svg.appendChild(svgEl("rect", { x: left + center * cell, y: top, width: cell, height: n * cell, fill: "none", stroke: "#b45309", "stroke-width": 1.6 }));
+      for (var u = 0; u < n; u++) {
+        for (var j = 0; j < c.adj[u].length; j++) {
+          var v = c.adj[u][j];
+          if (v > u) {
+            svg.appendChild(svgEl("rect", { x: left + v * cell, y: top + u * cell, width: cell - 1, height: cell - 1, fill: "#17202a" }));
+            svg.appendChild(svgEl("rect", { x: left + u * cell, y: top + v * cell, width: cell - 1, height: cell - 1, fill: "#17202a" }));
+          }
+        }
+      }
+      for (var tick = 0; tick < n; tick += 5) {
+        svg.appendChild(svgEl("text", { x: left - 5, y: top + tick * cell + cell / 2 + 3, "text-anchor": "end", "font-size": 9, fill: "#52606d" }, String(tick)));
+        svg.appendChild(svgEl("text", { x: left + tick * cell + cell / 2, y: top - 5, "text-anchor": "middle", "font-size": 9, fill: "#52606d" }, String(tick)));
+      }
+      svg.appendChild(svgEl("text", { x: size / 2, y: size - 5, "text-anchor": "middle", "font-size": 10, fill: "#52606d" }, "supplied adjacency matrix (vertex index order is presentation)"));
+      host.appendChild(svg);
+      return;
+    }
+    var pos = {}, rnode = 12, wrapCheck = false;
+    if (c.layout === "torus_grid") {
+      var side = Math.round(Math.sqrt(c.n));
+      for (var t = 0; t < c.n; t++) { var row = Math.floor(t / side), col = t % side; pos[t] = [48 + col * 72, 48 + row * 58]; }
+      rnode = 15; wrapCheck = true;
+      svg.setAttribute("viewBox", "0 0 480 380");
+    } else if (c.layout === "cycle") {
+      for (var i = 0; i < c.n; i++) {
+        var ang = -Math.PI / 2 + 2 * Math.PI * i / c.n;
+        pos[i] = [230 + 138 * Math.cos(ang), 176 + 138 * Math.sin(ang)];
+      }
+      rnode = 10; svg.setAttribute("viewBox", "0 0 460 350");
+    } else if (c.layout === "path") {
+      for (var p = 0; p < c.n; p++) pos[p] = [28 + p * 23.2, 96];
+      rnode = 9; svg.setAttribute("viewBox", "0 0 860 150");
+    } else {
+      var depthGroups = [];
+      for (var w = 0; w < c.n; w++) {
+        var dep = Math.floor(Math.log2(w + 1));
+        (depthGroups[dep] = depthGroups[dep] || []).push(w);
+      }
+      var maxDepth = depthGroups.length - 1;
+      for (var d = 0; d < depthGroups.length; d++) {
+        var group = depthGroups[d] || [];
+        for (var gi = 0; gi < group.length; gi++) {
+          pos[group[gi]] = [30 + (gi + 1) * (880 / (group.length + 1)), 36 + d * 62];
+        }
+      }
+      rnode = 12; svg.setAttribute("viewBox", "0 0 " + 940 + " " + (maxDepth * 62 + 86));
+    }
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "Supplied carrier " + c.label + " with " + c.n + " vertices; centre v=" + center + ", radius " + R + ", ball size " + info.ball.length + "; " + ballLabel + ". Layout coordinates are presentation only.");
+    svg.appendChild(svgEl("title", null, "Supplied carrier: " + c.label));
+    svg.appendChild(svgEl("desc", null, "Nodes show supplied vertex indices; filled nodes are in the reachable ball B(" + center + "," + R + "); amber ring is the centre; dashed outline is the outside frontier; edges are supplied carrier edges."));
+    for (var eu = 0; eu < c.n; eu++) {
+      for (var ej = 0; ej < c.adj[eu].length; ej++) {
+        var ev = c.adj[eu][ej];
+        if (ev > eu) {
+          var wrap = wrapCheck && (Math.abs(pos[eu][0] - pos[ev][0]) > 100 || Math.abs(pos[eu][1] - pos[ev][1]) > 100);
+          svg.appendChild(svgEl("line", {
+            x1: pos[eu][0], y1: pos[eu][1], x2: pos[ev][0], y2: pos[ev][1],
+            stroke: "#94a3b8", "stroke-width": 1.3, opacity: wrap ? 0.35 : 0.55,
+            "stroke-dasharray": wrap ? "4 3" : "none"
+          }));
+        }
+      }
+    }
+    for (var vv = 0; vv < c.n; vv++) {
+      (function (vtx) {
+      var g = svgEl("g", { class: "node", tabindex: "0", role: "button" });
+      var isBall = !!inBall[vtx], isFront = !!frontier[vtx], isCenter = vtx === center;
+      var aria = "vertex " + vtx + ", distance " + D[center][vtx] + " from centre " + center + ", " +
+        (isCenter ? "ball centre" : (isBall ? "in reachable ball" : (isFront ? "outside frontier" : "outside ball"))) + ", degree " + c.adj[vtx].length;
+      g.setAttribute("aria-label", aria);
+      g.appendChild(svgEl("title", null, aria));
+      g.appendChild(svgEl("circle", {
+        cx: pos[vtx][0], cy: pos[vtx][1], r: rnode,
+        fill: isBall ? "#0b5cad" : "#ffffff",
+        stroke: isCenter ? "#b45309" : (isBall ? "#0b5cad" : (isFront ? "#8a4b00" : "#334155")),
+        "stroke-width": isCenter ? 4 : (isBall ? 2 : (isFront ? 2.4 : 1.5)),
+        "stroke-dasharray": (!isCenter && isFront) ? "4 2" : "none"
+      }));
+      g.appendChild(svgEl("text", {
+        x: pos[vtx][0], y: pos[vtx][1] + 3.5, "text-anchor": "middle",
+        "font-size": c.layout === "path" ? 7 : 9, "font-weight": 700,
+        fill: isBall ? "#ffffff" : "#17202a"
+      }, String(vtx)));
+      g.addEventListener("focus", function (ev) { geoVertexStatus(c, D, center, R, vtx); });
+      g.addEventListener("mouseenter", function () { geoVertexStatus(c, D, center, R, vtx); });
+      g.addEventListener("click", function () { geoVertexStatus(c, D, center, R, vtx); });
+      g.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); geoVertexStatus(c, D, center, R, vtx); } });
+      svg.appendChild(g);
+      })(vv);
+    }
+    host.appendChild(svg);
+  }
+  function renderGeo() {
+    var cid = geoState.carrier, c = geoCarrier(cid);
+    if (geoState.center < 0 || geoState.center >= c.n) geoState.center = 0;
+    if (geoState.radius < 0) geoState.radius = 0;
+    if (geoState.radius > c.diameter) geoState.radius = c.diameter;
+    var center = geoState.center, R = geoState.radius;
+    var D = geoDistances(cid);
+    var info = core.ballInfo(c.adj, D, center, R);
+    var dbl = info.doubling;
+    var centerSel = document.getElementById("geo-center"); centerSel.value = String(center);
+    var rad = document.getElementById("geo-radius");
+    rad.setAttribute("min", "0"); rad.setAttribute("max", String(c.diameter)); rad.setAttribute("value", String(R)); rad.value = String(R);
+    document.getElementById("geo-radius-val").textContent = String(R);
+    var sep = c.separator_r14;
+    var sepText = sep.exact ? String(sep.value) + " exact" : "[" + sep.lower_bound + ", " + sep.upper_bound_bfs_cut + "]";
+    document.getElementById("geo-status").textContent =
+      "Supplied carrier " + c.label + " (" + c.n + " vertices, " + c.edges + " edges); centre v=" + center + ", radius R=" + R +
+      ": reachable ball |B(c,R)| = " + info.ball.length + ", shell = " + info.shell.length + ", outside frontier = " + info.frontier.length +
+      ". Live doubling cover of B(c,R) by radius-" + dbl.half_radius + " balls: packing lower " + dbl.packing_lower + ", greedy upper " + dbl.greedy_upper +
+      (dbl.exact ? " (equal, hence exact minimum)." : " (bounds; R3/R14 N=36 convention).") +
+      " Supplied graph metric, not reconstructed; layout coordinates are presentation only.";
+    var ro = document.getElementById("geo-readouts"); clear(ro);
+    ro.appendChild(statCard("Degree sequence", c.degree_summary, "min/max degree " + c.min_degree + "/" + c.max_degree + "; n=" + c.n + ", edges=" + c.edges));
+    ro.appendChild(statCard("Diameter / radius", c.diameter + " / " + c.radius, "mean distance " + c.mean_distance.toFixed(4) + "; radius vertices " + JSON.stringify(c.radius_vertices)));
+    ro.appendChild(statCard("Ball |B(c,R)|", info.ball.length, "centre " + center + ", R=" + R + "; shell " + info.shell.length + "; frontier " + info.frontier.length));
+    ro.appendChild(statCard("Live doubling bounds", "[" + dbl.packing_lower + ", " + dbl.greedy_upper + "]", "half-radius h=" + dbl.half_radius + "; R14 all-centre r1 max " + c.doubling_r14.r1.cover_greedy_max + ", r2 max " + c.doubling_r14.r2.cover_greedy_max));
+    ro.appendChild(statCard("Separator beta=2/3", sepText, "R14 balanced separator; beta=2/3 (not R3 beta=1/2)"));
+    ro.appendChild(statCard("Repair (R14)", c.repair.pass ? "pass" : "fail", "max heal " + c.repair.max_heal_time + "; deletion sets " + c.repair.n_deletion_sets_tested + "; failures " + c.repair.n_failures));
+    ro.appendChild(statCard("Accumulation (R14)", c.accumulation.n_blocks_capacity + " blocks", "supplied-write growth persists=" + c.accumulation.write_growth_persists + "; endogenous claimed=" + c.accumulation.endogenous_growth_claimed));
+    ro.appendChild(statCard("R3 observer (reconstructed)", c.r3_reconstruction.exact_same_graph ? c.r3_reconstruction.predicted_class : "R3 seed differs", c.r3_reconstruction.exact_same_graph ? "edge F1 " + c.r3_reconstruction.edge_f1 + "; target " + c.r3_reconstruction.target_class : "same construction class; see R3 independent-instance table"));
+
+    drawGeoCarrier(c, D, center, R, info);
+    var leg = document.getElementById("geo-legend"); clear(leg);
+    if (c.layout === "matrix") {
+      leg.appendChild(geoLegendSwatch("#17202a", "#17202a", "supplied edge cell"));
+      leg.appendChild(geoLegendSwatch("#dbeafe", "#0b5cad", "row/column of a vertex in B(c,R)"));
+      leg.appendChild(geoLegendSwatch("#ffffff", "#b45309", "ball centre row/column (amber outline)"));
+      leg.appendChild(el("span", null, "Rows and columns are supplied vertex indices 0.." + (c.n - 1) + "; no spatial coordinates are claimed."));
+    } else {
+      leg.appendChild(geoLegendSwatch("#0b5cad", "#0b5cad", "vertex in reachable ball B(c,R)"));
+      leg.appendChild(geoLegendSwatch("#ffffff", "#334155", "vertex outside ball"));
+      leg.appendChild(geoLegendSwatch("#ffffff", "#b45309", "ball centre c (thick amber ring)"));
+      leg.appendChild(geoLegendSwatch("#ffffff", "#8a4b00", "frontier: outside vertex adjacent to ball (dashed amber)", true));
+      leg.appendChild(geoLegendLine("supplied carrier edge", false));
+      if (c.layout === "torus_grid") leg.appendChild(geoLegendLine("torus wrap edge (dashed)", true));
+      leg.appendChild(el("span", null, "Fill/text and the table below encode ball membership; colour is not the only encoding."));
+    }
+    var titles = { torus_grid: "6x6 torus grid layout (presentation only; supplied carrier)", cycle: "Cycle layout (presentation only)", path: "Path layout (presentation only)", tree: "Heap-tree layout (presentation only)", matrix: "Supplied adjacency matrix (no spatial layout claimed)" };
+    document.getElementById("geo-view-title").textContent = titles[c.layout] || "Supplied carrier view";
+    document.getElementById("geo-view-note").textContent = "Presentation drawing only. Vertex order and coordinates are supplied for display; distances and balls are computed from the supplied adjacency list. " + ballSummaryText(info);
+
+    table(document.getElementById("geo-invariants"), ["Supplied carrier quantity", "Exact value"], [
+      ["Carrier", c.label],
+      ["Source", c.source],
+      ["Vertices / edges", c.n + " / " + c.edges],
+      ["Degree sequence", c.degree_sequence + " (" + c.degree_summary + ")"],
+      ["Diameter / radius", c.diameter + " / " + c.radius],
+      ["Mean distance", c.mean_distance.toFixed(4)],
+      ["Radius vertices", JSON.stringify(c.radius_vertices)],
+      ["Ball-r2 mean / min / max", c.ball_mean_by_radius[2].toFixed(4) + " / " + c.ball_min_by_radius[2] + " / " + c.ball_max_by_radius[2]],
+      ["Frontier at r=2", "vertex boundary mean " + c.frontier_r2.vertex_boundary_mean + ", max " + c.frontier_r2.vertex_boundary_max + "; edge boundary mean " + c.frontier_r2.edge_boundary_mean],
+      ["Balanced separator beta=2/3", sepText + (sep.exact ? " (example removed " + JSON.stringify(sep.example_removed) + ")" : " (lower bound from exhaustive k<=3; upper bound from BFS ball boundary)")],
+      ["Shell growth exponent proxy", c.growth_exponent_proxy + " (R3 log-log def; finite pre-saturation radii " + JSON.stringify(c.pre_saturation_radii) + ")"]
+    ]);
+
+    table(document.getElementById("geo-doubling"), ["R14 scale r", "Cover greedy max", "Cover greedy mean", "Packing lower max", "Packing lower mean", "Definition"],
+      ["r1", "r2"].map(function (key) {
+        var dd = c.doubling_r14[key];
+        return [String(dd.scale_r), String(dd.cover_greedy_max), dd.cover_greedy_mean.toFixed(4), String(dd.packing_lower_max), dd.packing_lower_mean.toFixed(4), "cover each radius-" + (2 * dd.scale_r) + " ball by radius-" + dd.scale_r + " balls"];
+      }));
+
+    var r3r = c.r3_reconstruction;
+    table(document.getElementById("geo-reconstruction"), ["Layer / quantity", "Exact value"], [
+      ["Supplied carrier and graph metric", "SUPPLIED (not reconstructed): adjacency, degree, diameter, balls, shell growth, doubling bounds, separators, frontier"],
+      ["R3 anonymous observer: exact same graph?", String(r3r.exact_same_graph) + (r3r.exact_same_graph ? " (R3 name " + r3r.r3_name + ")" : " — " + r3r.note)],
+      ["R3 target / predicted topology class", r3r.exact_same_graph ? r3r.target_class + " / " + r3r.predicted_class : "n/a (see R3 reference table)"],
+      ["R3 overlap edge F1 / precision / recall", r3r.exact_same_graph ? r3r.edge_f1 + " / " + r3r.edge_precision + " / " + r3r.edge_recall : "n/a"],
+      ["R3 predicted / true overlap edges", r3r.exact_same_graph ? r3r.predicted_overlap_edges + " / " + r3r.true_edges + " (TP " + r3r.true_positives + ")" : "n/a"],
+      ["R3 graded rank reconstruction", r3r.exact_same_graph ? String(r3r.graded_rank_reconstruction) : "n/a"],
+      ["R14 uniform rule", data.geometry.rule.name + " (sha256 " + data.geometry.rule.truth_table_sha256.slice(0, 16) + "..., symmetric=" + data.geometry.rule.symmetric_in_neighbour_slots + ")"],
+      ["R14 effective dependence", "mean local effective slots " + c.effective_dependence.mean_local_effective_slots + " vs syntactic radius-3 cone mean/min/max " + c.effective_dependence.syntactic_cone_radius3.mean + " / " + c.effective_dependence.syntactic_cone_radius3.min + " / " + c.effective_dependence.syntactic_cone_radius3.max],
+      ["R14 repair", "pass=" + c.repair.pass + "; deletion sets tested=" + c.repair.n_deletion_sets_tested + "; max heal time=" + c.repair.max_heal_time + "; failures=" + c.repair.n_failures],
+      ["R14 code", "pass=" + c.code.pass + "; exact min distance=" + c.code.exact_min_distance + "; erasure f verified=" + c.code.erasure_correction_f_verified + "; code size=" + c.code.code_size],
+      ["R14 accumulation", "blocks capacity=" + c.accumulation.n_blocks_capacity + "; supplied write growth persists=" + c.accumulation.write_growth_persists + "; endogenous growth claimed=" + c.accumulation.endogenous_growth_claimed + "; fixed ceiling=" + c.accumulation.fixed_fabric_config_ceiling],
+      ["R14 conditional bounds", "pass=" + c.conditional_bounds.pass + "; local singleton m=" + c.conditional_bounds.local_singleton_required_m + "; local Hamming holds=" + c.conditional_bounds.local_hamming_q4_holds],
+      ["R14 T13-C correction / P4 heal trace", data.geometry.r3_boundary_controls.p4_heal_trace.trace_t0_to_t3.map(function (x) { return "[" + x.join(",") + "]"; }).join(" -> ") + "; healed_at_t2=" + data.geometry.r3_boundary_controls.p4_heal_trace.healed_at_t2 + ", healed_at_t3=" + data.geometry.r3_boundary_controls.p4_heal_trace.healed_at_t3],
+      ["T13-C non-forcing", "same rule hash/budget/task passes all six carriers; supplied metrics vary; geometry not selected"]
+    ]);
+
+    var growthRows = [];
+    for (var rg = 0; rg <= c.diameter; rg++) {
+      growthRows.push([String(rg), c.ball_mean_by_radius[rg].toFixed(4), String(c.ball_min_by_radius[rg]), String(c.ball_max_by_radius[rg]),
+        rg === 0 ? "—" : c.shell_mean_by_radius[rg - 1].toFixed(4), rg <= 4 ? "R14 radius-" + rg + " mean " + c.ball_mean_by_radius[rg].toFixed(4) : "—"]);
+    }
+    table(document.getElementById("geo-growth"),
+      [{ label: "Radius R", numeric: true }, { label: "Mean |B(c,R)|", numeric: true }, { label: "Min", numeric: true }, { label: "Max", numeric: true }, { label: "Mean shell", numeric: true }, { label: "Cross-check" }],
+      growthRows, { rowClass: function (row) { return Number(row[0]) === R ? "sel" : ""; } });
+
+    table(document.getElementById("geo-ball"), ["Quantity", "Exact value"], [
+      ["Carrier / centre / radius", c.id + " / v=" + center + " / R=" + R],
+      ["Reachable ball B(c,R) size", String(info.ball.length) + " of " + c.n],
+      ["Ball members", info.ball.length ? info.ball.join(", ") : "none"],
+      ["Shell members (at exact distance R)", info.shell.length ? info.shell.join(", ") : "none"],
+      ["Outside frontier (adjacent to ball)", info.frontier.length ? info.frontier.join(", ") : "none"],
+      ["Live doubling half-radius h", "floor(R/2) = " + dbl.half_radius],
+      ["Live doubling packing lower (order-dependent greedy packing of B(c,R), pairwise dist > 2h)", String(dbl.packing_lower)],
+      ["Live doubling greedy cover upper (radius-h balls centred anywhere)", String(dbl.greedy_upper)],
+      ["Live doubling exact?", String(dbl.exact) + (dbl.exact ? " (lower = upper)" : " (bounds; N=36 convention)")],
+      ["Cross-check at R=2 / R=4", c.spot_checks_center0.length > 2 ? "centre 0 stored spot checks: R2 size " + c.spot_checks_center0[2].ball_size + " bounds [" + c.spot_checks_center0[2].packing_lower + "," + c.spot_checks_center0[2].greedy_upper + "]" : "short diameter"]
+    ]);
+
+    var nonRows = data.geometry.carrier_ids.map(function (id) {
+      var cc = geoCarrier(id), ss = cc.separator_r14;
+      return [cc.label, cc.degree_summary, String(cc.diameter), String(cc.radius), cc.ball_mean_by_radius[2].toFixed(4),
+        String(cc.doubling_r14.r1.cover_greedy_max), ss.exact ? "exact " + ss.value : "[" + ss.lower_bound + ", " + ss.upper_bound_bfs_cut + "]",
+        cc.effective_dependence.syntactic_cone_radius3.mean.toFixed(2), cc.effective_dependence.mean_local_effective_slots.toFixed(1),
+        String(cc.repair.pass), String(cc.accumulation.n_blocks_capacity)];
+    });
+    var tv = data.geometry.torus_vs_rewired;
+    nonRows.push(["torus vs rewired (same 4^36)", "same 4×36", tv.torus_diameter + " vs " + tv.rewired_diameter,
+      geoCarrier("torus_6x6").radius + " vs " + geoCarrier("rewired_torus_6x6").radius,
+      tv.torus_ball_r2_mean.toFixed(4) + " vs " + tv.rewired_ball_r2_mean.toFixed(4),
+      tv.torus_doubling_r1.cover_greedy_max + " vs " + tv.rewired_doubling_r1.cover_greedy_max,
+      "[" + tv.torus_separator.lower_bound + "," + tv.torus_separator.upper_bound_bfs_cut + "] both",
+      tv.torus_syntactic_cone_r3.mean.toFixed(1) + " vs " + tv.rewired_syntactic_cone_r3.mean.toFixed(1),
+      "1.0 both", String(tv.torus_repair_pass) + " / " + String(tv.rewired_repair_pass),
+      tv.torus_accumulation_capacity + " / " + tv.rewired_accumulation_capacity]);
+    table(document.getElementById("geo-nonforcing"),
+      [{ label: "Carrier" }, { label: "Degree seq" }, { label: "Diam", numeric: true }, { label: "Radius", numeric: true },
+       { label: "Ball r2 mean", numeric: true }, { label: "Dbl r1 greedy max", numeric: true }, { label: "Separator beta=2/3" },
+       { label: "Syn. cone r3 mean", numeric: true }, { label: "Local eff slots", numeric: true }, { label: "Repair pass" }, { label: "Accum blocks", numeric: true }],
+      nonRows, { rowClass: function (row) { return row[0] === c.label ? "sel" : ""; } });
+
+    var r3Rows = data.geometry.r3_reference.map(function (row) {
+      var sp = row.separator_r3;
+      var sepStr = sp.exact ? String(sp.lower_bound) + " exact" : "[" + sp.lower_bound + ", " + sp.upper_bound + "]";
+      return [row.name, row.n + "/" + row.edges, row.degree_summary, String(row.diameter), String(row.radius),
+        row.ball_r2_mean.toFixed(4), String(row.growth_exponent_proxy), sepStr,
+        row.doubling_R1_max_cover + " / " + row.doubling_R2_max_cover,
+        row.observer_target_class + " -> " + row.observer_predicted_class,
+        row.edge_f1 + " / " + row.edge_precision + " / " + row.edge_recall,
+        row.predicted_overlap_edges + " / " + row.true_edges,
+        String(row.graded_rank_reconstruction), String(row.defect_events_parity)];
+    });
+    table(document.getElementById("geo-r3"),
+      [{ label: "R3 instance" }, { label: "N/edges" }, { label: "Degree seq" }, { label: "Diam", numeric: true }, { label: "Radius", numeric: true },
+       { label: "Ball r2 mean", numeric: true }, { label: "Growth exp", numeric: true }, { label: "R3 separator beta=1/2" },
+       { label: "R3 dbl R1/R2 max cover (R3 scale; R=2 ≈ R14 r=1)" }, { label: "R3 observer target -> predicted" }, { label: "F1 / prec / rec" }, { label: "Overlap edges pred/true" },
+       { label: "Graded rank" }, { label: "Parity defect events", numeric: true }], r3Rows);
+
+    var t = data.geometry.r3_boundary_controls.c4_torus_equals_q4;
+    document.getElementById("geo-text").textContent = [
+      "carrier=" + c.id + ", label=" + c.label + ", n=" + c.n + ", edges=" + c.edges + ", degree=" + c.degree_sequence + " (" + c.degree_summary + ")",
+      "diameter=" + c.diameter + ", radius=" + c.radius + ", mean_distance=" + c.mean_distance.toFixed(4),
+      "centre=" + center + ", radius=" + R + ", ball_size=" + info.ball.length + ", shell_size=" + info.shell.length + ", frontier=" + info.frontier.length,
+      "ball_members=" + info.ball.join(",") + "; shell_members=" + info.shell.join(","),
+      "live_doubling half_radius=" + dbl.half_radius + ", packing_lower=" + dbl.packing_lower + ", greedy_upper=" + dbl.greedy_upper + ", exact=" + dbl.exact,
+      "r14_doubling r1 max/mean=" + c.doubling_r14.r1.cover_greedy_max + "/" + c.doubling_r14.r1.cover_greedy_mean + ", r2 max/mean=" + c.doubling_r14.r2.cover_greedy_max + "/" + c.doubling_r14.r2.cover_greedy_mean,
+      "separator_beta_2over3=" + sepText + "; repair_pass=" + c.repair.pass + ", max_heal=" + c.repair.max_heal_time + "; accumulation_capacity=" + c.accumulation.n_blocks_capacity,
+      "r3_observer_exact_same_graph=" + r3r.exact_same_graph + (r3r.exact_same_graph ? ", predicted=" + r3r.predicted_class + ", edge_f1=" + r3r.edge_f1 : ""),
+      "torus_vs_rewired: degree_sequence_shared=" + tv.degree_sequence_shared + ", diameter " + tv.torus_diameter + " vs " + tv.rewired_diameter + ", ball_r2 " + tv.torus_ball_r2_mean.toFixed(4) + " vs " + tv.rewired_ball_r2_mean.toFixed(4) + ", doubling_r1 " + tv.torus_doubling_r1.cover_greedy_max + " vs " + tv.rewired_doubling_r1.cover_greedy_max,
+      "r3_boundary: " + t.statement + "; bijection=" + t.bijection + ", edges_preserved=" + t.edges_preserved
+    ].join("\n");
+  }
+  function ballSummaryText(info) {
+    return "Selected ball has " + info.ball.length + " vertices, shell " + info.shell.length + ", frontier " + info.frontier.length + ".";
+  }
+
+  function buildGeo() {
+    var host = document.getElementById("geo-carriers"); clear(host);
+    data.geometry.carrier_ids.forEach(function (cid) {
+      var c = geoCarrier(cid);
+      var b = el("button", { "data-carrier": cid, "aria-pressed": String(cid === geoState.carrier) }, c.label);
+      b.addEventListener("click", function () {
+        geoState.carrier = cid; geoState.center = 0;
+        geoState.radius = Math.min(2, geoCarrier(cid).diameter);
+        populateGeoCenter(cid); updateCarrierButtons(); renderGeo();
+      });
+      host.appendChild(b);
+    });
+    populateGeoCenter(geoState.carrier);
+    var c0 = geoCarrier(geoState.carrier);
+    var rad = document.getElementById("geo-radius");
+    rad.setAttribute("min", "0"); rad.setAttribute("max", String(c0.diameter)); rad.setAttribute("value", String(geoState.radius)); rad.value = String(geoState.radius);
+    document.getElementById("geo-radius").addEventListener("input", function (ev) {
+      geoState.radius = Number(ev.target.value); renderGeo();
+    });
+    document.getElementById("geo-center").addEventListener("change", function (ev) {
+      geoState.center = Number(ev.target.value); renderGeo();
+    });
+    renderGeo();
+  }
+
   // ---------------- Scene 6: ledger ----------------
   function buildNote() {
     table(document.getElementById("note-ledger"), ["Claim", "Evidence status", "Exact detail"],
@@ -822,7 +1793,7 @@ summary{cursor:pointer;font-weight:600}
       }));
   }
 
-  buildCA(); buildFol(); buildGen(); buildConflict(); buildObs(); buildNote();
+  buildCA(); buildFol(); buildGen(); buildConflict(); buildObs(); buildNote(); buildTensor(); buildGeo();
 })();
 </script>
 </body>

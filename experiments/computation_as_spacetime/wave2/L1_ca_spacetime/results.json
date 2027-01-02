@@ -85,6 +85,51 @@
         "y"
       ]
     },
+    "name_free_structural_dispatch": {
+      "derived_thresholds": {
+        "block_cnot": 2,
+        "life": 4,
+        "radius4_1d_template": 8,
+        "rule110": 2,
+        "rule90": 2
+      },
+      "detectors": {
+        "block_cnot": "generic_local",
+        "life": "block_2d",
+        "radius4_1d_template": "ring_cycle",
+        "rule110": "ring_cycle",
+        "rule90": "ring_cycle"
+      },
+      "dimension_H": {
+        "block_cnot": 8,
+        "life": 7,
+        "radius4_1d_template": 8,
+        "rule110": 8,
+        "rule90": 8
+      },
+      "dispatches": {
+        "block_cnot": "generic_tuple_determinism",
+        "life": "block_center_determinism",
+        "radius4_1d_template": "ring_ordered_window_determinism",
+        "rule110": "ring_ordered_window_determinism",
+        "rule90": "ring_ordered_window_determinism"
+      },
+      "rationale_steps_recorded": {
+        "block_cnot": 3,
+        "life": 2,
+        "radius4_1d_template": 1,
+        "rule110": 1,
+        "rule90": 1
+      },
+      "sample_ranks": {
+        "block_cnot": 1,
+        "life": 1,
+        "radius4_1d_template": 1,
+        "rule110": 1,
+        "rule90": 1
+      },
+      "selection_inputs": "anonymous event ids, state bits, directed edges only"
+    },
     "rule90_cycle_reconstruction": {
       "degree_histogram": {
         "2": 61
@@ -94,11 +139,12 @@
   },
   "definitions": {
     "causal_template_order": "Transitive closure of the fabric's directed causal-template edges.",
-    "dimension_estimate": "From the anonymous causal order: average cumulative reachable event count C(h) by rank difference h from minimal-rank events; log-log slope beta fitted over h=2..H; report d_est = beta - 1 (C(h) ~ h^(d+1)).",
+    "dimension_estimate": "Shell-growth estimator from minimal-rank events: S(h) = mean reachable events at exact rank difference h; local exponents d_h = log(S(h+1)/S(h)) / log((2h+3)/(2h+1)); report the mean over h>=2. H is min(8, height) reduced before a shell fills the whole rank level (level saturations are finite-size artifacts, not local cone growth).",
     "event_fabric": "Finite DAG: anonymous event ids colored by state bit; directed edges are the local causal-template cover relations (radius-1 1D, 3x3 2D, pair-block reversible). Coordinates, timestamps, cell labels, update schedules and rule names are not present in fabric files.",
     "multi_step_effective": "Flip the state at a source event, evolve the CA forward to the horizon, and record all later events whose states differ from baseline. Background- and rule-dependent; not transitive in general.",
     "rank": "Longest directed path from minimal events; graded if equal to shortest-path rank for every event.",
     "realized_direct_effective": "On the realized baseline trajectory, flip one input slot at one event and evaluate the rule; record whether the immediate target state changes (do-intervention, one step).",
+    "structural_overlap_dispatch": "Name-free reconstruction dispatch. At the first non-minimal rank, compute the full threshold-free shared-predecessor overlap multiplicity histogram and each candidate threshold's graph profile. Priority: (1) ring_cycle if some observed threshold makes the overlap graph a single connected 2-regular cycle (>2 nodes), using ordered-cycle-window local determinism with window size = bulk in-degree; (2) block_2d otherwise if some threshold makes the overlap graph regular with closed neighbourhood size = bulk in-degree and every rank-2 in-neighbourhood has a unique predecessor-overlap centre, using block-centre determinism; (3) generic_local otherwise, using plain ordered in/out-neighbour tuple determinism. Every derived threshold, rank and rationale is stored per fabric in common_predecessor_overlap; no generator name, supplied coordinate, pre-set threshold or name-selected max_h enters.",
     "syntactic_dependency": "Rule-table support: an input slot is syntactically used iff flipping it in some rule-table context changes the output; syntactic reach is transitive closure of support edges.",
     "temporal_direction_test": "Compare state ambiguity of in-neighbour vs out-neighbour tuples on the anonymous fabric (both orientations); an exact function in one direction only indicates a dynamical arrow."
   },
@@ -309,16 +355,78 @@
   "fabrics": {
     "block_cnot": {
       "common_predecessor_overlap": {
+        "block_center_check": {
+          "all_nodes_have_unique_center": false,
+          "center_score_definition": "for each rank-2 node, sum over in-neighbourhood peers of |pred(u) intersect pred(peer)|; require a unique maximizer",
+          "min_center_score_gap": null,
+          "nodes_checked": 40,
+          "nodes_with_unique_predecessor_overlap_center": 0,
+          "nodes_without_unique_center": 40,
+          "rank_tested": 2
+        },
+        "bulk_in_degree": 2,
+        "candidate_thresholds_descending": [
+          2
+        ],
+        "derived_threshold": 2,
+        "derived_threshold_rule": "chosen from observed overlap multiplicities by the structural detector; no supplied threshold",
+        "detector": "generic_local",
+        "dispatch": "generic_tuple_determinism",
         "nodes": 40,
         "overlap_graph_degree_histogram": {
           "1": 40
         },
+        "pair_count": 780,
+        "rationale": [
+          "ring detector: no observed positive overlap threshold yields a single connected 2-regular cycle",
+          "block detector: no observed threshold simultaneously gives a regular overlap graph with closed neighbourhood size = bulk in-degree 2 and a unique predecessor-overlap center in every rank-2 in-neighbourhood",
+          "generic fallback: no structural ring/block dispatch; profile threshold is the largest observed positive overlap 2, reported for inspection and not used to select a specialised determinism routine"
+        ],
         "reconstructed_cycle": false,
-        "sample_rank": 2,
+        "ring_cycle_thresholds": [],
+        "sample_rank": 1,
+        "sample_rank_rule": "first non-minimal rank with nonempty level (for these uniform graded fabrics every interior rank has the same overlap profile)",
         "shared_predecessor_overlap_histogram": {
           "2": 20
         },
-        "threshold": 2
+        "threshold": 2,
+        "threshold_graph_profiles": {
+          "2": {
+            "closed_neighborhood_size_if_regular": 2,
+            "component_size_multiset": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "degree_histogram": {
+              "1": 40
+            },
+            "num_components": 20,
+            "num_edges": 20,
+            "regular": true,
+            "regular_degree": 1,
+            "single_cycle": false,
+            "threshold": 2
+          }
+        },
+        "zero_overlap_pairs": 760
       },
       "comparability_pairs_template_reach": 206400,
       "determinism": {
@@ -341,9 +449,11 @@
       },
       "dimension_estimate_from_anonymous_fabric": {
         "H": 8,
-        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1",
+        "H_requested": 8,
+        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1; fixed H budget reduced before shell reaches level width",
         "dimension_estimate": 1.1162,
         "dimension_estimate_last": 1.0669,
+        "level_width": 40,
         "local_exponents_h_to_h1": [
           1.3569,
           1.205,
@@ -353,6 +463,7 @@
           1.0772,
           1.0669
         ],
+        "saturation_cap_applied": false,
         "shell_counts": [
           2.0,
           4.0,
@@ -429,12 +540,40 @@
     },
     "life": {
       "common_predecessor_overlap": {
+        "block_center_check": {
+          "all_nodes_have_unique_center": true,
+          "center_score_definition": "for each rank-2 node, sum over in-neighbourhood peers of |pred(u) intersect pred(peer)|; require a unique maximizer",
+          "min_center_score_gap": 7,
+          "nodes_checked": 256,
+          "nodes_with_unique_predecessor_overlap_center": 256,
+          "nodes_without_unique_center": 0,
+          "rank_tested": 2
+        },
+        "bulk_in_degree": 9,
+        "candidate_thresholds_descending": [
+          6,
+          4,
+          3,
+          2,
+          1
+        ],
+        "derived_threshold": 4,
+        "derived_threshold_rule": "chosen from observed overlap multiplicities by the structural detector; no supplied threshold",
+        "detector": "block_2d",
+        "dispatch": "block_center_determinism",
         "nodes": 256,
         "overlap_graph_degree_histogram": {
           "8": 256
         },
+        "pair_count": 32640,
+        "rationale": [
+          "ring detector: no observed positive overlap threshold yields a single connected 2-regular cycle",
+          "block detector: no ring cycle; overlap graph at derived threshold 4 is regular of degree 8 = bulk in-degree 9 - 1 (closed neighbourhood size equals block size), and every rank-2 in-neighbourhood has a unique predecessor-overlap center"
+        ],
         "reconstructed_cycle": false,
+        "ring_cycle_thresholds": [],
         "sample_rank": 1,
+        "sample_rank_rule": "first non-minimal rank with nonempty level (for these uniform graded fabrics every interior rank has the same overlap profile)",
         "shared_predecessor_overlap_histogram": {
           "1": 512,
           "2": 1024,
@@ -442,7 +581,85 @@
           "4": 512,
           "6": 512
         },
-        "threshold": 4
+        "threshold": 4,
+        "threshold_graph_profiles": {
+          "1": {
+            "closed_neighborhood_size_if_regular": 25,
+            "component_size_multiset": [
+              256
+            ],
+            "degree_histogram": {
+              "24": 256
+            },
+            "num_components": 1,
+            "num_edges": 3072,
+            "regular": true,
+            "regular_degree": 24,
+            "single_cycle": false,
+            "threshold": 1
+          },
+          "2": {
+            "closed_neighborhood_size_if_regular": 21,
+            "component_size_multiset": [
+              256
+            ],
+            "degree_histogram": {
+              "20": 256
+            },
+            "num_components": 1,
+            "num_edges": 2560,
+            "regular": true,
+            "regular_degree": 20,
+            "single_cycle": false,
+            "threshold": 2
+          },
+          "3": {
+            "closed_neighborhood_size_if_regular": 13,
+            "component_size_multiset": [
+              256
+            ],
+            "degree_histogram": {
+              "12": 256
+            },
+            "num_components": 1,
+            "num_edges": 1536,
+            "regular": true,
+            "regular_degree": 12,
+            "single_cycle": false,
+            "threshold": 3
+          },
+          "4": {
+            "closed_neighborhood_size_if_regular": 9,
+            "component_size_multiset": [
+              256
+            ],
+            "degree_histogram": {
+              "8": 256
+            },
+            "num_components": 1,
+            "num_edges": 1024,
+            "regular": true,
+            "regular_degree": 8,
+            "single_cycle": false,
+            "threshold": 4
+          },
+          "6": {
+            "closed_neighborhood_size_if_regular": 5,
+            "component_size_multiset": [
+              256
+            ],
+            "degree_histogram": {
+              "4": 256
+            },
+            "num_components": 1,
+            "num_edges": 512,
+            "regular": true,
+            "regular_degree": 4,
+            "single_cycle": false,
+            "threshold": 6
+          }
+        },
+        "zero_overlap_pairs": 29568
       },
       "comparability_pairs_template_reach": 2289408,
       "determinism": {
@@ -468,24 +685,29 @@
         }
       },
       "dimension_estimate_from_anonymous_fabric": {
-        "H": 6,
-        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1",
+        "H": 7,
+        "H_requested": 8,
+        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1; fixed H budget reduced before shell reaches level width",
         "dimension_estimate": 2.0,
         "dimension_estimate_last": 2.0,
+        "level_width": 256,
         "local_exponents_h_to_h1": [
+          2.0,
           2.0,
           2.0,
           2.0,
           2.0,
           2.0
         ],
+        "saturation_cap_applied": true,
         "shell_counts": [
           9.0,
           25.0,
           49.0,
           81.0,
           121.0,
-          169.0
+          169.0,
+          225.0
         ],
         "sources": 256
       },
@@ -541,12 +763,36 @@
     },
     "radius4_1d_template": {
       "common_predecessor_overlap": {
+        "block_center_check": null,
+        "bulk_in_degree": 9,
+        "candidate_thresholds_descending": [
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "derived_threshold": 8,
+        "derived_threshold_rule": "chosen from observed overlap multiplicities by the structural detector; no supplied threshold",
+        "detector": "ring_cycle",
+        "dispatch": "ring_ordered_window_determinism",
         "nodes": 81,
         "overlap_graph_degree_histogram": {
           "2": 81
         },
+        "pair_count": 3240,
+        "rationale": [
+          "ring detector: overlap graph at derived threshold 8 is a single connected 2-regular cycle on 81 nodes; dispatch ordered-cycle-window determinism with window size = bulk in-degree 9"
+        ],
         "reconstructed_cycle": true,
-        "sample_rank": 2,
+        "ring_cycle_thresholds": [
+          8
+        ],
+        "sample_rank": 1,
+        "sample_rank_rule": "first non-minimal rank with nonempty level (for these uniform graded fabrics every interior rank has the same overlap profile)",
         "shared_predecessor_overlap_histogram": {
           "1": 81,
           "2": 81,
@@ -557,7 +803,130 @@
           "7": 81,
           "8": 81
         },
-        "threshold": 8
+        "threshold": 8,
+        "threshold_graph_profiles": {
+          "1": {
+            "closed_neighborhood_size_if_regular": 17,
+            "component_size_multiset": [
+              81
+            ],
+            "degree_histogram": {
+              "16": 81
+            },
+            "num_components": 1,
+            "num_edges": 648,
+            "regular": true,
+            "regular_degree": 16,
+            "single_cycle": false,
+            "threshold": 1
+          },
+          "2": {
+            "closed_neighborhood_size_if_regular": 15,
+            "component_size_multiset": [
+              81
+            ],
+            "degree_histogram": {
+              "14": 81
+            },
+            "num_components": 1,
+            "num_edges": 567,
+            "regular": true,
+            "regular_degree": 14,
+            "single_cycle": false,
+            "threshold": 2
+          },
+          "3": {
+            "closed_neighborhood_size_if_regular": 13,
+            "component_size_multiset": [
+              81
+            ],
+            "degree_histogram": {
+              "12": 81
+            },
+            "num_components": 1,
+            "num_edges": 486,
+            "regular": true,
+            "regular_degree": 12,
+            "single_cycle": false,
+            "threshold": 3
+          },
+          "4": {
+            "closed_neighborhood_size_if_regular": 11,
+            "component_size_multiset": [
+              81
+            ],
+            "degree_histogram": {
+              "10": 81
+            },
+            "num_components": 1,
+            "num_edges": 405,
+            "regular": true,
+            "regular_degree": 10,
+            "single_cycle": false,
+            "threshold": 4
+          },
+          "5": {
+            "closed_neighborhood_size_if_regular": 9,
+            "component_size_multiset": [
+              81
+            ],
+            "degree_histogram": {
+              "8": 81
+            },
+            "num_components": 1,
+            "num_edges": 324,
+            "regular": true,
+            "regular_degree": 8,
+            "single_cycle": false,
+            "threshold": 5
+          },
+          "6": {
+            "closed_neighborhood_size_if_regular": 7,
+            "component_size_multiset": [
+              81
+            ],
+            "degree_histogram": {
+              "6": 81
+            },
+            "num_components": 1,
+            "num_edges": 243,
+            "regular": true,
+            "regular_degree": 6,
+            "single_cycle": false,
+            "threshold": 6
+          },
+          "7": {
+            "closed_neighborhood_size_if_regular": 5,
+            "component_size_multiset": [
+              81
+            ],
+            "degree_histogram": {
+              "4": 81
+            },
+            "num_components": 1,
+            "num_edges": 162,
+            "regular": true,
+            "regular_degree": 4,
+            "single_cycle": false,
+            "threshold": 7
+          },
+          "8": {
+            "closed_neighborhood_size_if_regular": 3,
+            "component_size_multiset": [
+              81
+            ],
+            "degree_histogram": {
+              "2": 81
+            },
+            "num_components": 1,
+            "num_edges": 81,
+            "regular": true,
+            "regular_degree": 2,
+            "single_cycle": true,
+            "threshold": 8
+          }
+        },
+        "zero_overlap_pairs": 2592
       },
       "comparability_pairs_template_reach": 147015,
       "determinism": {
@@ -565,24 +934,30 @@
           "ambiguity_rate_repeated": 0.0,
           "ambiguous_all_contexts": 0,
           "ambiguous_repeated_contexts": 0,
-          "contexts_observed": 1,
+          "contexts_observed": 9,
           "functional_on_observed_support": true,
-          "repeated_contexts": 1
+          "method": "cycle-reconstructed ordered in/out-neighbour windows (size 9)",
+          "repeated_contexts": 9,
+          "skipped_events": 81
         },
         "reverse": {
           "ambiguity_rate_repeated": 0.0,
           "ambiguous_all_contexts": 0,
           "ambiguous_repeated_contexts": 0,
-          "contexts_observed": 1,
+          "contexts_observed": 10,
           "functional_on_observed_support": true,
-          "repeated_contexts": 1
+          "method": "cycle-reconstructed ordered in/out-neighbour windows (size 9)",
+          "repeated_contexts": 10,
+          "skipped_events": 0
         }
       },
       "dimension_estimate_from_anonymous_fabric": {
         "H": 8,
-        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1",
+        "H_requested": 8,
+        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1; fixed H budget reduced before shell reaches level width",
         "dimension_estimate": 1.0843,
         "dimension_estimate_last": 1.0493,
+        "level_width": 81,
         "local_exponents_h_to_h1": [
           1.245,
           1.1462,
@@ -592,6 +967,7 @@
           1.0568,
           1.0493
         ],
+        "saturation_cap_applied": false,
         "shell_counts": [
           9.0,
           17.0,
@@ -654,17 +1030,68 @@
     },
     "rule110": {
       "common_predecessor_overlap": {
+        "block_center_check": null,
+        "bulk_in_degree": 3,
+        "candidate_thresholds_descending": [
+          2,
+          1
+        ],
+        "derived_threshold": 2,
+        "derived_threshold_rule": "chosen from observed overlap multiplicities by the structural detector; no supplied threshold",
+        "detector": "ring_cycle",
+        "dispatch": "ring_ordered_window_determinism",
         "nodes": 61,
         "overlap_graph_degree_histogram": {
           "2": 61
         },
+        "pair_count": 1830,
+        "rationale": [
+          "ring detector: overlap graph at derived threshold 2 is a single connected 2-regular cycle on 61 nodes; dispatch ordered-cycle-window determinism with window size = bulk in-degree 3"
+        ],
         "reconstructed_cycle": true,
-        "sample_rank": 2,
+        "ring_cycle_thresholds": [
+          2
+        ],
+        "sample_rank": 1,
+        "sample_rank_rule": "first non-minimal rank with nonempty level (for these uniform graded fabrics every interior rank has the same overlap profile)",
         "shared_predecessor_overlap_histogram": {
           "1": 61,
           "2": 61
         },
-        "threshold": 2
+        "threshold": 2,
+        "threshold_graph_profiles": {
+          "1": {
+            "closed_neighborhood_size_if_regular": 5,
+            "component_size_multiset": [
+              61
+            ],
+            "degree_histogram": {
+              "4": 61
+            },
+            "num_components": 1,
+            "num_edges": 122,
+            "regular": true,
+            "regular_degree": 4,
+            "single_cycle": false,
+            "threshold": 1
+          },
+          "2": {
+            "closed_neighborhood_size_if_regular": 3,
+            "component_size_multiset": [
+              61
+            ],
+            "degree_histogram": {
+              "2": 61
+            },
+            "num_components": 1,
+            "num_edges": 61,
+            "regular": true,
+            "regular_degree": 2,
+            "single_cycle": true,
+            "threshold": 2
+          }
+        },
+        "zero_overlap_pairs": 1708
       },
       "comparability_pairs_template_reach": 1423740,
       "determinism": {
@@ -691,9 +1118,11 @@
       },
       "dimension_estimate_from_anonymous_fabric": {
         "H": 8,
-        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1",
+        "H_requested": 8,
+        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1; fixed H budget reduced before shell reaches level width",
         "dimension_estimate": 1.0,
         "dimension_estimate_last": 1.0,
+        "level_width": 61,
         "local_exponents_h_to_h1": [
           1.0,
           1.0,
@@ -703,6 +1132,7 @@
           1.0,
           1.0
         ],
+        "saturation_cap_applied": false,
         "shell_counts": [
           3.0,
           5.0,
@@ -795,17 +1225,68 @@
     },
     "rule90": {
       "common_predecessor_overlap": {
+        "block_center_check": null,
+        "bulk_in_degree": 3,
+        "candidate_thresholds_descending": [
+          2,
+          1
+        ],
+        "derived_threshold": 2,
+        "derived_threshold_rule": "chosen from observed overlap multiplicities by the structural detector; no supplied threshold",
+        "detector": "ring_cycle",
+        "dispatch": "ring_ordered_window_determinism",
         "nodes": 61,
         "overlap_graph_degree_histogram": {
           "2": 61
         },
+        "pair_count": 1830,
+        "rationale": [
+          "ring detector: overlap graph at derived threshold 2 is a single connected 2-regular cycle on 61 nodes; dispatch ordered-cycle-window determinism with window size = bulk in-degree 3"
+        ],
         "reconstructed_cycle": true,
-        "sample_rank": 2,
+        "ring_cycle_thresholds": [
+          2
+        ],
+        "sample_rank": 1,
+        "sample_rank_rule": "first non-minimal rank with nonempty level (for these uniform graded fabrics every interior rank has the same overlap profile)",
         "shared_predecessor_overlap_histogram": {
           "1": 61,
           "2": 61
         },
-        "threshold": 2
+        "threshold": 2,
+        "threshold_graph_profiles": {
+          "1": {
+            "closed_neighborhood_size_if_regular": 5,
+            "component_size_multiset": [
+              61
+            ],
+            "degree_histogram": {
+              "4": 61
+            },
+            "num_components": 1,
+            "num_edges": 122,
+            "regular": true,
+            "regular_degree": 4,
+            "single_cycle": false,
+            "threshold": 1
+          },
+          "2": {
+            "closed_neighborhood_size_if_regular": 3,
+            "component_size_multiset": [
+              61
+            ],
+            "degree_histogram": {
+              "2": 61
+            },
+            "num_components": 1,
+            "num_edges": 61,
+            "regular": true,
+            "regular_degree": 2,
+            "single_cycle": true,
+            "threshold": 2
+          }
+        },
+        "zero_overlap_pairs": 1708
       },
       "comparability_pairs_template_reach": 1423740,
       "determinism": {
@@ -832,9 +1313,11 @@
       },
       "dimension_estimate_from_anonymous_fabric": {
         "H": 8,
-        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1",
+        "H_requested": 8,
+        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1; fixed H budget reduced before shell reaches level width",
         "dimension_estimate": 1.0,
         "dimension_estimate_last": 1.0,
+        "level_width": 61,
         "local_exponents_h_to_h1": [
           1.0,
           1.0,
@@ -844,6 +1327,7 @@
           1.0,
           1.0
         ],
+        "saturation_cap_applied": false,
         "shell_counts": [
           3.0,
           5.0,
@@ -935,7 +1419,7 @@
       }
     }
   },
-  "generated_utc": "2027-01-01T23:51:30Z",
+  "generated_utc": "2027-01-02T03:41:25Z",
   "non_identifiability": {
     "bounded_access_circumference": {
       "claim": "Two Rule 90 tori of different widths (101 vs 61) with the same initial patch on [-12,12] (length 4h+1 = 25, the initial offsets reached by the depth-6 forward diamond) have identical state-labeled causal diamonds of depth 6 around the root; global circumference/topology is not identifiable from bounded causal access.",
@@ -978,24 +1462,29 @@
     "local_degree_9_ambiguity": {
       "claim": "A 1D radius-4 causal template has in-degree 9, identical to 2D Life's 3x3 template, yet its cone-growth dimension is 1, not 2. Local in-degree alone cannot identify spatial dimension.",
       "life_dimension_estimate": {
-        "H": 6,
-        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1",
+        "H": 7,
+        "H_requested": 8,
+        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1; fixed H budget reduced before shell reaches level width",
         "dimension_estimate": 2.0,
         "dimension_estimate_last": 2.0,
+        "level_width": 256,
         "local_exponents_h_to_h1": [
+          2.0,
           2.0,
           2.0,
           2.0,
           2.0,
           2.0
         ],
+        "saturation_cap_applied": true,
         "shell_counts": [
           9.0,
           25.0,
           49.0,
           81.0,
           121.0,
-          169.0
+          169.0,
+          225.0
         ],
         "sources": 256
       },
@@ -1009,9 +1498,11 @@
       },
       "radius4_dimension_estimate": {
         "H": 8,
-        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1",
+        "H_requested": 8,
+        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1; fixed H budget reduced before shell reaches level width",
         "dimension_estimate": 1.0843,
         "dimension_estimate_last": 1.0493,
+        "level_width": 81,
         "local_exponents_h_to_h1": [
           1.245,
           1.1462,
@@ -1021,6 +1512,7 @@
           1.0568,
           1.0493
         ],
+        "saturation_cap_applied": false,
         "shell_counts": [
           9.0,
           17.0,
@@ -1408,9 +1900,11 @@
       "overlap_cycle_reconstruction": false,
       "recovered_dimension_estimate": {
         "H": 8,
-        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1",
+        "H_requested": 8,
+        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1; fixed H budget reduced before shell reaches level width",
         "dimension_estimate": 1.1162,
         "dimension_estimate_last": 1.0669,
+        "level_width": 40,
         "local_exponents_h_to_h1": [
           1.3569,
           1.205,
@@ -1420,6 +1914,7 @@
           1.0772,
           1.0669
         ],
+        "saturation_cap_applied": false,
         "shell_counts": [
           2.0,
           4.0,
@@ -1439,29 +1934,41 @@
         "2": 960
       },
       "recovered_rank_levels": 25,
-      "recovered_temporal_direction_from_local_determinism": "neither direction functional on observed support"
+      "recovered_temporal_direction_from_local_determinism": "neither direction functional on observed support",
+      "structural_detector": "generic_local",
+      "structural_dispatch": "generic_tuple_determinism",
+      "structural_rationale": [
+        "ring detector: no observed positive overlap threshold yields a single connected 2-regular cycle",
+        "block detector: no observed threshold simultaneously gives a regular overlap graph with closed neighbourhood size = bulk in-degree 2 and a unique predecessor-overlap center in every rank-2 in-neighbourhood",
+        "generic fallback: no structural ring/block dispatch; profile threshold is the largest observed positive overlap 2, reported for inspection and not used to select a specialised determinism routine"
+      ]
     },
     "life": {
       "overlap_cycle_reconstruction": false,
       "recovered_dimension_estimate": {
-        "H": 6,
-        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1",
+        "H": 7,
+        "H_requested": 8,
+        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1; fixed H budget reduced before shell reaches level width",
         "dimension_estimate": 2.0,
         "dimension_estimate_last": 2.0,
+        "level_width": 256,
         "local_exponents_h_to_h1": [
+          2.0,
           2.0,
           2.0,
           2.0,
           2.0,
           2.0
         ],
+        "saturation_cap_applied": true,
         "shell_counts": [
           9.0,
           25.0,
           49.0,
           81.0,
           121.0,
-          169.0
+          169.0,
+          225.0
         ],
         "sources": 256
       },
@@ -1472,15 +1979,23 @@
         "9": 3072
       },
       "recovered_rank_levels": 13,
-      "recovered_temporal_direction_from_local_determinism": "forward functional / reverse non-functional"
+      "recovered_temporal_direction_from_local_determinism": "forward functional / reverse non-functional",
+      "structural_detector": "block_2d",
+      "structural_dispatch": "block_center_determinism",
+      "structural_rationale": [
+        "ring detector: no observed positive overlap threshold yields a single connected 2-regular cycle",
+        "block detector: no ring cycle; overlap graph at derived threshold 4 is regular of degree 8 = bulk in-degree 9 - 1 (closed neighbourhood size equals block size), and every rank-2 in-neighbourhood has a unique predecessor-overlap center"
+      ]
     },
     "radius4_1d_template": {
       "overlap_cycle_reconstruction": true,
       "recovered_dimension_estimate": {
         "H": 8,
-        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1",
+        "H_requested": 8,
+        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1; fixed H budget reduced before shell reaches level width",
         "dimension_estimate": 1.0843,
         "dimension_estimate_last": 1.0493,
+        "level_width": 81,
         "local_exponents_h_to_h1": [
           1.245,
           1.1462,
@@ -1490,6 +2005,7 @@
           1.0568,
           1.0493
         ],
+        "saturation_cap_applied": false,
         "shell_counts": [
           9.0,
           17.0,
@@ -1509,15 +2025,22 @@
         "9": 810
       },
       "recovered_rank_levels": 11,
-      "recovered_temporal_direction_from_local_determinism": "both directions functional (no local determinism arrow)"
+      "recovered_temporal_direction_from_local_determinism": "both directions functional (no local determinism arrow)",
+      "structural_detector": "ring_cycle",
+      "structural_dispatch": "ring_ordered_window_determinism",
+      "structural_rationale": [
+        "ring detector: overlap graph at derived threshold 8 is a single connected 2-regular cycle on 81 nodes; dispatch ordered-cycle-window determinism with window size = bulk in-degree 9"
+      ]
     },
     "rule110": {
       "overlap_cycle_reconstruction": true,
       "recovered_dimension_estimate": {
         "H": 8,
-        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1",
+        "H_requested": 8,
+        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1; fixed H budget reduced before shell reaches level width",
         "dimension_estimate": 1.0,
         "dimension_estimate_last": 1.0,
+        "level_width": 61,
         "local_exponents_h_to_h1": [
           1.0,
           1.0,
@@ -1527,6 +2050,7 @@
           1.0,
           1.0
         ],
+        "saturation_cap_applied": false,
         "shell_counts": [
           3.0,
           5.0,
@@ -1546,15 +2070,22 @@
         "3": 2440
       },
       "recovered_rank_levels": 41,
-      "recovered_temporal_direction_from_local_determinism": "forward functional / reverse non-functional"
+      "recovered_temporal_direction_from_local_determinism": "forward functional / reverse non-functional",
+      "structural_detector": "ring_cycle",
+      "structural_dispatch": "ring_ordered_window_determinism",
+      "structural_rationale": [
+        "ring detector: overlap graph at derived threshold 2 is a single connected 2-regular cycle on 61 nodes; dispatch ordered-cycle-window determinism with window size = bulk in-degree 3"
+      ]
     },
     "rule90": {
       "overlap_cycle_reconstruction": true,
       "recovered_dimension_estimate": {
         "H": 8,
-        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1",
+        "H_requested": 8,
+        "definition": "mean local shell-growth exponent using linear-cone bracket 2h+1; fixed H budget reduced before shell reaches level width",
         "dimension_estimate": 1.0,
         "dimension_estimate_last": 1.0,
+        "level_width": 61,
         "local_exponents_h_to_h1": [
           1.0,
           1.0,
@@ -1564,6 +2095,7 @@
           1.0,
           1.0
         ],
+        "saturation_cap_applied": false,
         "shell_counts": [
           3.0,
           5.0,
@@ -1583,8 +2115,13 @@
         "3": 2440
       },
       "recovered_rank_levels": 41,
-      "recovered_temporal_direction_from_local_determinism": "forward functional / reverse non-functional"
+      "recovered_temporal_direction_from_local_determinism": "forward functional / reverse non-functional",
+      "structural_detector": "ring_cycle",
+      "structural_dispatch": "ring_ordered_window_determinism",
+      "structural_rationale": [
+        "ring detector: overlap graph at derived threshold 2 is a single connected 2-regular cycle on 61 nodes; dispatch ordered-cycle-window determinism with window size = bulk in-degree 3"
+      ]
     }
   },
-  "runtime_seconds": 7.16
+  "runtime_seconds": 7.11
 }

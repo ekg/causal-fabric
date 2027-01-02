@@ -26,7 +26,7 @@
 
 ## Dispatch 5 — status/manuscript integration (Draft 0.11)
 
-- Completed in main checkout (no delegated worker): created `STATUS_WAVE11.md`; updated `manuscript_causal_fabric.md` to Draft 0.11 (header/change-log row 0.11 and new §20, preserving §§1–19); updated this orchestration log. No lane result/hash changed; final post-synthesis verification pending.
+- Completed in main checkout (no delegated worker): created `STATUS_WAVE11.md`; updated `manuscript_causal_fabric.md` to Draft 0.11 (header/change-log row 0.11 and new §20, preserving §§1–19); updated this orchestration log. No lane result/hash changed; final post-synthesis verification subsequently completed in Dispatch 6 and final appendices updated.
 
 ## Dispatch 6 — final post-synthesis verification
 
@@ -34,7 +34,7 @@
 
 ## Concurrency count
 
-Ten delegated fresh lane workers were launched across two workflows (five + five), including one codex agent for W11-H Lean. Nine initial lanes delivered; W11-A original failed/stalled and was replaced by W11-A2, which delivered. Dispatch 3 added three concurrent lanes (synthesis, review, verification); Dispatch 4 added one audit-fix run; Dispatch 5 integration was completed in the main checkout; Dispatch 6 (final verification) is pending. Workers wrote only new Wave-11 notes/labs (or assigned Lean module/integration updates) in isolated worktrees; no prior-wave research edits or commits were made by them. Lane artifacts were integrated at `8f079c9a` (F–J + Lean), `675bddd4` (B–E), `e994331d` (A replacement), synthesis/review/verification at `218b89ee`, audit fixes at `7f80f8f7`.
+Ten delegated fresh lane workers were launched across two workflows (five + five), including one codex agent for W11-H Lean. Nine initial lanes delivered; W11-A original failed/stalled and was replaced by W11-A2, which delivered. Dispatch 3 added three concurrent lanes (synthesis, review, verification); Dispatch 4 added one audit-fix run; Dispatch 5 integration was completed in the main checkout; Dispatch 6 (final verification) delivered PASS-with-gaps (two documentation-only discrepancies addressed). Workers wrote only new Wave-11 notes/labs (or assigned Lean module/integration updates) in isolated worktrees; no prior-wave research edits or commits were made by them. Lane artifacts were integrated at `8f079c9a` (F–J + Lean), `675bddd4` (B–E), `e994331d` (A replacement), synthesis/review/verification at `218b89ee`, audit fixes at `7f80f8f7`, status/Draft 0.11 at `67f6e336`, and final verification/status finalization in the Wave-11 integration commit created after verification.
 
 ## Integration status
 
@@ -44,7 +44,7 @@ Ten delegated fresh lane workers were launched across two workflows (five + five
 - [x] Adversarial/verification pass (`ADVERSARIAL_REVIEW_WAVE11.md`, `VERIFICATION_WAVE11.md` + addendum)
 - [x] Audit fixes (`W11_AUDIT_FIXES.md`, commit `7f80f8f7`)
 - [x] Status/manuscript integration (`STATUS_WAVE11.md`, Draft 0.11 §20, this log — Dispatch 5)
-- [ ] Final post-synthesis verification (`FINAL_VERIFICATION_WAVE11.md`) — pending
-- [ ] Final Wave-11 integration commit — pending
+- [x] Final post-synthesis verification (`FINAL_VERIFICATION_WAVE11.md`) — PASS-with-gaps (documentation-only gaps addressed)
+- [x] Final Wave-11 integration commit — created after final verification
 
-*Status entries record only actual artifacts and checks. Final post-synthesis verification is pending; the overall research program is not completed.*
+*Status entries record only actual artifacts and checks. Final post-synthesis verification passed with documentation-only gaps addressed (`FINAL_VERIFICATION_WAVE11.md`); Wave-11 integration is committed; the overall research program is not completed.*

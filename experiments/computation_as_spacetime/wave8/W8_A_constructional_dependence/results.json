@@ -1,0 +1,1411 @@
+{
+  "all_checks_pass": true,
+  "checks": {
+    "part_A_repair_dependence:Dep_differs_same_obs_type_set": true,
+    "part_A_repair_dependence:multi_block_replica_Dep_is_K3": true,
+    "part_A_repair_dependence:multi_block_replica_coord_injective": true,
+    "part_A_repair_dependence:multi_block_replica_repairable": true,
+    "part_A_repair_dependence:multi_block_witness_D01_Dep": true,
+    "part_A_repair_dependence:multi_block_witness_D01_repairable": true,
+    "part_A_repair_dependence:parity_Dep_is_K3": true,
+    "part_A_repair_dependence:parity_not_coord_injective": true,
+    "part_A_repair_dependence:parity_repairable": true,
+    "part_A_repair_dependence:replica_Dep_empty": true,
+    "part_A_repair_dependence:replica_coord_injective": true,
+    "part_A_repair_dependence:replica_repairable": true,
+    "part_A_repair_dependence:same_block_alphabet_size": true,
+    "part_A_repair_dependence:same_block_count": true,
+    "part_A_repair_dependence:same_type_set_size": true,
+    "part_A_repair_dependence:single_block_only_replica_Dep_empty": true,
+    "part_B_rigidity:all_length3_size2_Dep_empty": true,
+    "part_B_rigidity:all_repairable_size4_have_K3": true,
+    "part_B_rigidity:length2_max_dep_degree_1": true,
+    "part_B_rigidity:length2_size2_codes_2": true,
+    "part_B_rigidity:length3_size2_codes_4": true,
+    "part_B_rigidity:length3_size4_repairable_exactly_2": true,
+    "part_B_rigidity:length3_size4_total_70": true,
+    "part_C_staged_truncation:damage_patterns_16": true,
+    "part_C_staged_truncation:leaves_16": true,
+    "part_C_staged_truncation:parity_Dep_K3_within_stages": true,
+    "part_C_staged_truncation:parity_campaign_all_exact": true,
+    "part_C_staged_truncation:parity_repairable": true,
+    "part_C_staged_truncation:replica_Dep_empty": true,
+    "part_C_staged_truncation:replica_campaign_all_exact": true,
+    "part_C_staged_truncation:replica_repairable": true,
+    "part_C_staged_truncation:same_observed_type_set": true,
+    "part_D_padding:FB_has_one_separable_partition": true,
+    "part_D_padding:J_carries_fresh": true,
+    "part_D_padding:J_extends_old": true,
+    "part_D_padding:J_has_no_separable_partition": true,
+    "part_D_padding:J_image_size_8": true,
+    "part_D_padding:J_injective": true,
+    "part_D_padding:J_mixed_coord_depends_on_fresh": true,
+    "part_D_padding:J_mixed_coord_depends_on_old": true,
+    "part_D_padding:J_same_information_as_parent": true,
+    "part_E_task_refinement:AB_A_0_carried": true,
+    "part_E_task_refinement:AB_B_1_carried": true,
+    "part_E_task_refinement:AB_strict_A_to_B": true,
+    "part_E_task_refinement:Ch_C4_edges_12": true,
+    "part_E_task_refinement:Ch_C4_vertices_12": true,
+    "part_E_task_refinement:O_cons_2_components": true,
+    "part_E_task_refinement:O_const_1_component": true,
+    "part_E_task_refinement:O_quasi_1_component": true,
+    "part_E_task_refinement:consensus_0_carried": true,
+    "part_E_task_refinement:consensus_refines_quasi": true,
+    "part_E_task_refinement:const_1_carried": true,
+    "part_E_task_refinement:const_not_refines_quasi": true,
+    "part_E_task_refinement:quasi_3_carried": true,
+    "part_E_task_refinement:quasi_not_refines_consensus": true,
+    "part_E_task_refinement:quasi_refines_const": true
+  },
+  "description": "constructional dependence / second relation finite checks",
+  "lane": "W8-A",
+  "n_checks": 56,
+  "n_failed": 0,
+  "part_A_repair_dependence": {
+    "checks": {
+      "Dep_differs_same_obs_type_set": true,
+      "multi_block_replica_Dep_is_K3": true,
+      "multi_block_replica_coord_injective": true,
+      "multi_block_replica_repairable": true,
+      "multi_block_witness_D01_Dep": true,
+      "multi_block_witness_D01_repairable": true,
+      "parity_Dep_is_K3": true,
+      "parity_not_coord_injective": true,
+      "parity_repairable": true,
+      "replica_Dep_empty": true,
+      "replica_coord_injective": true,
+      "replica_repairable": true,
+      "same_block_alphabet_size": true,
+      "same_block_count": true,
+      "same_type_set_size": true,
+      "single_block_only_replica_Dep_empty": true
+    },
+    "code_parity": {
+      "audit": {
+        "Dep": {
+          "0": [
+            1,
+            2
+          ],
+          "1": [
+            0,
+            2
+          ],
+          "2": [
+            0,
+            1
+          ]
+        },
+        "Dep_sizes": {
+          "0": 2,
+          "1": 2,
+          "2": 2
+        },
+        "conflicts": [],
+        "coord_injective": [
+          false,
+          false,
+          false
+        ],
+        "dep_empty": false,
+        "dep_is_complete": true,
+        "k": 3,
+        "max_dep_degree": 2,
+        "repairable": true,
+        "size": 4
+      },
+      "codewords": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "obs_types": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "code_replica": {
+      "audit": {
+        "Dep": {
+          "0": [],
+          "1": [],
+          "2": []
+        },
+        "Dep_sizes": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        },
+        "conflicts": [],
+        "coord_injective": [
+          true,
+          true,
+          true
+        ],
+        "dep_empty": true,
+        "dep_is_complete": false,
+        "k": 3,
+        "max_dep_degree": 0,
+        "repairable": true,
+        "size": 4
+      },
+      "codewords": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "obs_types": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "multi_block_replica_counterexample": {
+      "audit_at_most_two_erased": {
+        "Dep": {
+          "0": [
+            1,
+            2
+          ],
+          "1": [
+            0,
+            2
+          ],
+          "2": [
+            0,
+            1
+          ]
+        },
+        "Dep_sizes": {
+          "0": 2,
+          "1": 2,
+          "2": 2
+        },
+        "conflicts": [],
+        "coord_injective": [
+          true,
+          true,
+          true
+        ],
+        "dep_empty": false,
+        "dep_is_complete": true,
+        "k": 3,
+        "max_dep_degree": 2,
+        "repairable": true,
+        "size": 2
+      },
+      "audit_single_block_only": {
+        "Dep": {
+          "0": [],
+          "1": [],
+          "2": []
+        },
+        "Dep_sizes": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        },
+        "conflicts": [],
+        "coord_injective": [
+          true,
+          true,
+          true
+        ],
+        "dep_empty": true,
+        "dep_is_complete": false,
+        "k": 3,
+        "max_dep_degree": 0,
+        "repairable": true,
+        "size": 2
+      },
+      "audit_witness_D01": {
+        "Dep": {
+          "0": [
+            2
+          ],
+          "1": [
+            2
+          ],
+          "2": []
+        },
+        "Dep_sizes": {
+          "0": 1,
+          "1": 1,
+          "2": 0
+        },
+        "conflicts": [],
+        "coord_injective": [
+          true,
+          true,
+          true
+        ],
+        "dep_empty": false,
+        "dep_is_complete": false,
+        "k": 3,
+        "max_dep_degree": 1,
+        "repairable": true,
+        "size": 2
+      },
+      "codewords": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "damage_family_at_most_two_erased": [
+        [],
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2
+        ]
+      ],
+      "obs_types": [
+        0,
+        1
+      ],
+      "witness_damage_D": [
+        0,
+        1
+      ]
+    }
+  },
+  "part_B_rigidity": {
+    "checks": {
+      "all_length3_size2_Dep_empty": true,
+      "all_repairable_size4_have_K3": true,
+      "length2_max_dep_degree_1": true,
+      "length2_size2_codes_2": true,
+      "length3_size2_codes_4": true,
+      "length3_size4_repairable_exactly_2": true,
+      "length3_size4_total_70": true
+    },
+    "length2_size2": {
+      "codes": [
+        {
+          "Dep": {
+            "0": [
+              1
+            ],
+            "1": [
+              0
+            ]
+          },
+          "Dep_sizes": {
+            "0": 1,
+            "1": 1
+          },
+          "codewords": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "max_dep_degree": 1,
+          "pair": [
+            0,
+            3
+          ]
+        },
+        {
+          "Dep": {
+            "0": [
+              1
+            ],
+            "1": [
+              0
+            ]
+          },
+          "Dep_sizes": {
+            "0": 1,
+            "1": 1
+          },
+          "codewords": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "max_dep_degree": 1,
+          "pair": [
+            1,
+            2
+          ]
+        }
+      ],
+      "count": 2
+    },
+    "length3_size2": {
+      "codes": [
+        {
+          "Dep": {
+            "0": [],
+            "1": [],
+            "2": []
+          },
+          "Dep_empty": true,
+          "codewords": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "max_dep_degree": 0,
+          "pair": [
+            0,
+            7
+          ]
+        },
+        {
+          "Dep": {
+            "0": [],
+            "1": [],
+            "2": []
+          },
+          "Dep_empty": true,
+          "codewords": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          "max_dep_degree": 0,
+          "pair": [
+            1,
+            6
+          ]
+        },
+        {
+          "Dep": {
+            "0": [],
+            "1": [],
+            "2": []
+          },
+          "Dep_empty": true,
+          "codewords": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ]
+          ],
+          "max_dep_degree": 0,
+          "pair": [
+            2,
+            5
+          ]
+        },
+        {
+          "Dep": {
+            "0": [],
+            "1": [],
+            "2": []
+          },
+          "Dep_empty": true,
+          "codewords": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "max_dep_degree": 0,
+          "pair": [
+            3,
+            4
+          ]
+        }
+      ],
+      "count": 4
+    },
+    "length3_size4": {
+      "codes": [
+        {
+          "Dep": {
+            "0": [
+              1,
+              2
+            ],
+            "1": [
+              0,
+              2
+            ],
+            "2": [
+              0,
+              1
+            ]
+          },
+          "Dep_is_K3": true,
+          "codewords": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          "repairable": true,
+          "subset": [
+            0,
+            3,
+            5,
+            6
+          ]
+        },
+        {
+          "Dep": {
+            "0": [
+              1,
+              2
+            ],
+            "1": [
+              0,
+              2
+            ],
+            "2": [
+              0,
+              1
+            ]
+          },
+          "Dep_is_K3": true,
+          "codewords": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "repairable": true,
+          "subset": [
+            1,
+            2,
+            4,
+            7
+          ]
+        }
+      ],
+      "repairable_count": 2,
+      "total_subsets": 70
+    }
+  },
+  "part_C_staged_truncation": {
+    "block_roles": 6,
+    "checks": {
+      "damage_patterns_16": true,
+      "leaves_16": true,
+      "parity_Dep_K3_within_stages": true,
+      "parity_campaign_all_exact": true,
+      "parity_repairable": true,
+      "replica_Dep_empty": true,
+      "replica_campaign_all_exact": true,
+      "replica_repairable": true,
+      "same_observed_type_set": true
+    },
+    "damage_patterns": 16,
+    "leaves": 16,
+    "parity": {
+      "audit": {
+        "Dep": {
+          "0": [
+            1,
+            2
+          ],
+          "1": [
+            0,
+            2
+          ],
+          "2": [
+            0,
+            1
+          ],
+          "3": [
+            4,
+            5
+          ],
+          "4": [
+            3,
+            5
+          ],
+          "5": [
+            3,
+            4
+          ]
+        },
+        "Dep_sizes": {
+          "0": 2,
+          "1": 2,
+          "2": 2,
+          "3": 2,
+          "4": 2,
+          "5": 2
+        },
+        "conflicts": [],
+        "dep_empty": false,
+        "dep_is_K3_within_stages": true,
+        "n_survivors": 256,
+        "repairable": true
+      },
+      "campaign": {
+        "exact_restore": 256,
+        "obs_restored": 256,
+        "total": 256
+      },
+      "configs": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "observed_types": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ]
+    },
+    "replica": {
+      "audit": {
+        "Dep": {
+          "0": [],
+          "1": [],
+          "2": [],
+          "3": [],
+          "4": [],
+          "5": []
+        },
+        "Dep_sizes": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "conflicts": [],
+        "dep_empty": true,
+        "dep_is_K3_within_stages": false,
+        "n_survivors": 256,
+        "repairable": true
+      },
+      "campaign": {
+        "exact_restore": 256,
+        "obs_restored": 256,
+        "total": 256
+      },
+      "configs": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          3,
+          3
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          1,
+          3,
+          3,
+          3
+        ],
+        [
+          2,
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          3,
+          3,
+          1,
+          1,
+          1
+        ],
+        [
+          3,
+          3,
+          3,
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      ],
+      "observed_types": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ]
+    },
+    "stages": 2,
+    "tree_depth": 4
+  },
+  "part_D_padding": {
+    "J_table": [
+      {
+        "J": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "theta": 0,
+        "x": [
+          0,
+          0
+        ]
+      },
+      {
+        "J": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "theta": 1,
+        "x": [
+          0,
+          0
+        ]
+      },
+      {
+        "J": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "theta": 0,
+        "x": [
+          0,
+          1
+        ]
+      },
+      {
+        "J": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "theta": 1,
+        "x": [
+          0,
+          1
+        ]
+      },
+      {
+        "J": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "theta": 0,
+        "x": [
+          1,
+          0
+        ]
+      },
+      {
+        "J": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "theta": 1,
+        "x": [
+          1,
+          0
+        ]
+      },
+      {
+        "J": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "theta": 0,
+        "x": [
+          1,
+          1
+        ]
+      },
+      {
+        "J": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "theta": 1,
+        "x": [
+          1,
+          1
+        ]
+      }
+    ],
+    "X_size": 4,
+    "checks": {
+      "FB_has_one_separable_partition": true,
+      "J_carries_fresh": true,
+      "J_extends_old": true,
+      "J_has_no_separable_partition": true,
+      "J_image_size_8": true,
+      "J_injective": true,
+      "J_mixed_coord_depends_on_fresh": true,
+      "J_mixed_coord_depends_on_old": true,
+      "J_same_information_as_parent": true
+    },
+    "mixed_coord": {
+      "coord": 3,
+      "fresh_determined": false,
+      "old_determined": false
+    },
+    "separable_partitions_FB": [
+      [
+        0,
+        1
+      ]
+    ],
+    "separable_partitions_J": [],
+    "theta_size": 2
+  },
+  "part_E_task_refinement": {
+    "Ch_C4": {
+      "edges": 12,
+      "vertices": 12
+    },
+    "carried_maps": {
+      "consensus": {
+        "capped": false,
+        "example": null,
+        "total": 16,
+        "valid": 0
+      },
+      "const": {
+        "capped": false,
+        "example": {
+          "(0, ((0, 0), (1, 0)))": [
+            0,
+            0
+          ],
+          "(0, ((0, 0), (1, 1)))": [
+            0,
+            0
+          ],
+          "(0, ((0, 0),))": [
+            0,
+            0
+          ],
+          "(0, ((0, 1), (1, 0)))": [
+            0,
+            0
+          ],
+          "(0, ((0, 1), (1, 1)))": [
+            0,
+            0
+          ],
+          "(0, ((0, 1),))": [
+            0,
+            0
+          ],
+          "(1, ((0, 0), (1, 0)))": [
+            1,
+            0
+          ],
+          "(1, ((0, 0), (1, 1)))": [
+            1,
+            0
+          ],
+          "(1, ((0, 1), (1, 0)))": [
+            1,
+            0
+          ],
+          "(1, ((0, 1), (1, 1)))": [
+            1,
+            0
+          ],
+          "(1, ((1, 0),))": [
+            1,
+            0
+          ],
+          "(1, ((1, 1),))": [
+            1,
+            0
+          ]
+        },
+        "total": 1,
+        "valid": 1
+      },
+      "quasi": {
+        "capped": false,
+        "example": {
+          "(0, ((0, 0), (1, 0)))": [
+            0,
+            0
+          ],
+          "(0, ((0, 0), (1, 1)))": [
+            0,
+            1
+          ],
+          "(0, ((0, 0),))": [
+            0,
+            0
+          ],
+          "(0, ((0, 1), (1, 0)))": [
+            0,
+            0
+          ],
+          "(0, ((0, 1), (1, 1)))": [
+            0,
+            1
+          ],
+          "(0, ((0, 1),))": [
+            0,
+            1
+          ],
+          "(1, ((0, 0), (1, 0)))": [
+            1,
+            0
+          ],
+          "(1, ((0, 0), (1, 1)))": [
+            1,
+            0
+          ],
+          "(1, ((0, 1), (1, 0)))": [
+            1,
+            0
+          ],
+          "(1, ((0, 1), (1, 1)))": [
+            1,
+            1
+          ],
+          "(1, ((1, 0),))": [
+            1,
+            0
+          ],
+          "(1, ((1, 1),))": [
+            1,
+            1
+          ]
+        },
+        "total": 16,
+        "valid": 3
+      }
+    },
+    "checks": {
+      "AB_A_0_carried": true,
+      "AB_B_1_carried": true,
+      "AB_strict_A_to_B": true,
+      "Ch_C4_edges_12": true,
+      "Ch_C4_vertices_12": true,
+      "O_cons_2_components": true,
+      "O_const_1_component": true,
+      "O_quasi_1_component": true,
+      "consensus_0_carried": true,
+      "consensus_refines_quasi": true,
+      "const_1_carried": true,
+      "const_not_refines_quasi": true,
+      "quasi_3_carried": true,
+      "quasi_not_refines_consensus": true,
+      "quasi_refines_const": true
+    },
+    "output_complexes": {
+      "consensus_components": 2,
+      "const_components": 1,
+      "quasi_components": 1
+    },
+    "refinement": {
+      "consensus_to_quasi": {
+        "capped": false,
+        "examples": [
+          {
+            "(0, 0)": [
+              0,
+              0
+            ],
+            "(0, 1)": [
+              0,
+              1
+            ],
+            "(1, 0)": [
+              1,
+              0
+            ],
+            "(1, 1)": [
+              1,
+              1
+            ]
+          }
+        ],
+        "total": 16,
+        "valid": 1
+      },
+      "const_to_quasi": {
+        "capped": false,
+        "examples": [],
+        "total": 4,
+        "valid": 0
+      },
+      "quasi_to_consensus": {
+        "capped": false,
+        "examples": [],
+        "total": 16,
+        "valid": 0
+      },
+      "quasi_to_const": {
+        "capped": false,
+        "examples": [
+          {
+            "(0, 0)": [
+              0,
+              0
+            ],
+            "(0, 1)": [
+              0,
+              0
+            ],
+            "(1, 0)": [
+              1,
+              0
+            ],
+            "(1, 1)": [
+              1,
+              0
+            ]
+          }
+        ],
+        "total": 1,
+        "valid": 1
+      }
+    },
+    "tasks_AB": {
+      "carried_maps": {
+        "A": {
+          "capped": false,
+          "example": null,
+          "total": 4,
+          "valid": 0
+        },
+        "B": {
+          "capped": false,
+          "example": {
+            "(0, ((0, 0), (1, 1)))": [
+              0,
+              0
+            ],
+            "(0, ((0, 0),))": [
+              0,
+              0
+            ],
+            "(1, ((0, 0), (1, 1)))": [
+              1,
+              0
+            ],
+            "(1, ((1, 1),))": [
+              1,
+              0
+            ]
+          },
+          "total": 4,
+          "valid": 1
+        }
+      },
+      "refinement": {
+        "A_to_B": {
+          "capped": false,
+          "examples": [
+            {
+              "(0, 0)": [
+                0,
+                0
+              ],
+              "(0, 1)": [
+                0,
+                0
+              ],
+              "(1, 0)": [
+                1,
+                0
+              ],
+              "(1, 1)": [
+                1,
+                0
+              ]
+            }
+          ],
+          "total": 16,
+          "valid": 1
+        },
+        "B_to_A": {
+          "capped": false,
+          "examples": [],
+          "total": 16,
+          "valid": 0
+        }
+      }
+    }
+  }
+}

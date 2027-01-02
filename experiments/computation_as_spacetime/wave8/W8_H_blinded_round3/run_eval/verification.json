@@ -1,0 +1,129 @@
+{
+  "artifact_hashes": {
+    "calibration_sha256": "012d4fc85fd2af0619fc05084e88cc08daeb1b277180bf24119176cf8e80a79f",
+    "evaluation_sha256": "957c21dec55800d41a026ad75e574c3448db74d337d0ef6f15921a0d5a0f4e39",
+    "generator_sha256": "e968233e50731f3cd928ed44b489db43850ee5498c122c7fbc7e6beb1d75f038",
+    "observer_sha256": "1e845cd1abd16e55e27fb6d8366d1805f77c610dcade3fb5e286e3b5fc6a83e4",
+    "predictions_sha256": "bdb3a402ed0a7916709c2599492e4bdacff2dcd3b2cb65a4386af7fa0471df67",
+    "prereg_sha256": "e8c1e30956b486a33172a531e7a308bddbcf782fa736773e7826064b0265d418",
+    "public_sha256": "80628ddd0de23dc587c97556e94a9bad681610a10cb2ec817563b9472af916f2",
+    "truth_sha256": "9fb51fc467a1bc190d95552c7f23da4fe039a1a0797d2f31060bab63f07fa854"
+  },
+  "checks": {
+    "blinding_audit_ok": true,
+    "commitment_ordering": true,
+    "deterministic_replay": true,
+    "fresh_permutation_invariance": true,
+    "fresh_permutation_probe_blocked": true,
+    "fresh_relabel_invariance": true,
+    "fresh_relabel_probe_blocked": true,
+    "hashes_calibration": true,
+    "hashes_generator": true,
+    "hashes_predictions": true,
+    "hashes_prereg": true,
+    "hashes_public": true,
+    "hashes_truth": true,
+    "independent_C1_features_match": true,
+    "independent_diagnostics_match": true,
+    "legacy_id_zero_matches": true,
+    "observer_audit_hook_present": true,
+    "observer_imports_allowed": true,
+    "observer_no_forbidden_strings": true,
+    "observer_self_probe_blocked": true,
+    "orchestrator_probe_blocked": true,
+    "prereg_all_checked_pass_matches": true,
+    "prereg_check_statuses_match": true,
+    "private_mode_during_observers": true,
+    "private_not_in_sandbox": true,
+    "public_ids_are_valid_permutations": true,
+    "salt_absent_from_observer_surfaces": true,
+    "salt_absent_from_public": true,
+    "salt_hash_commit": true,
+    "salt_reconstruct_ids": true,
+    "salt_reconstruct_specs": true,
+    "salt_reveal_hash": true,
+    "sandbox_files_exact": true,
+    "sandbox_outside_run_eval": true,
+    "schema_leak_scan_clean": true,
+    "verify_PS_edge_type_differs": true,
+    "verify_PS_symbol_degree_equal": true,
+    "verify_census_equal_PR": true,
+    "verify_edge_symdiff_4_edges": true,
+    "verify_p2_232_diff_exact_1": true,
+    "verify_radius1_census_equal_PI": true,
+    "verify_typed_invariant_differs_PR": true,
+    "verify_untyped_isomorphism_PR": true
+  },
+  "failures": [],
+  "format": "w8h_verification_v1",
+  "fresh_permutation_identical": "192/192",
+  "fresh_relabel_identical": "192/192",
+  "independent_metric_summary": {
+    "census1": {
+      "paired_auc": {
+        "I": 0.5,
+        "R": 0.5,
+        "S": 0.5
+      },
+      "three_way_ba": 0.645833,
+      "two_class_ba": {
+        "I": 0.5,
+        "R": 0.5,
+        "S": 0.96875
+      }
+    },
+    "motif2": {
+      "paired_auc": {
+        "I": 0.78125,
+        "R": 1.0,
+        "S": 0.6875
+      },
+      "three_way_ba": 0.833333,
+      "two_class_ba": {
+        "I": 0.677083,
+        "R": 0.791667,
+        "S": 0.885417
+      }
+    },
+    "typed": {
+      "paired_auc": {
+        "I": 0.65625,
+        "R": 1.0,
+        "S": 1.0
+      },
+      "three_way_ba": 0.965278,
+      "two_class_ba": {
+        "I": 0.760417,
+        "R": 1.0,
+        "S": 1.0
+      }
+    },
+    "untyped": {
+      "paired_auc": {
+        "I": 0.5,
+        "R": 0.5,
+        "S": 0.5
+      },
+      "three_way_ba": 0.333333,
+      "two_class_ba": {
+        "I": 0.5,
+        "R": 0.5,
+        "S": 0.5
+      }
+    }
+  },
+  "metric_mismatches": [],
+  "n_checks": 43,
+  "n_examples": 192,
+  "n_failed_checks": 0,
+  "n_pairs": 48,
+  "notes": [
+    "deterministic replay reuses generator.py; this audits determinism/protocol, not an independent generator",
+    "isolation is local cooperative code hygiene only (not OS confinement)",
+    "timestamps are local wall-clock/filesystem only",
+    "fresh observer runs use observer.py in fresh temp sandboxes with private dir 0o0",
+    "independent feature/metric recomputation is separate code from evaluator"
+  ],
+  "ok": true,
+  "prereg_status_mismatches": []
+}

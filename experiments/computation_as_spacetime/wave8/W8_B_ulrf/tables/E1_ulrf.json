@@ -1,0 +1,178 @@
+{
+  "alphabet": [
+    "0",
+    "1",
+    "2",
+    "A",
+    "$",
+    "Q0",
+    "Q1",
+    "Q2",
+    "Q0i",
+    "Q0d",
+    "Q0z",
+    "Q1d",
+    "Q1z"
+  ],
+  "branch_phase_symbols": [
+    "Q0",
+    "Q1",
+    "Q2"
+  ],
+  "description": "Finite branch-deterministic semi-Thue ULRF with a one-counter verifier; infinite branch language L = {0^omega} U {0^n 1^n 2^omega : n >= 0}, which is omega-context-free (Cohen-Gold) and not omega-regular.",
+  "name": "E1_ctxfree_nonregular",
+  "record_symbols": [
+    "0",
+    "1",
+    "2"
+  ],
+  "rules": [
+    {
+      "branch": true,
+      "id": "B0",
+      "label": "0",
+      "lhs": [
+        "Q0"
+      ],
+      "rhs": [
+        "0",
+        "Q0i"
+      ]
+    },
+    {
+      "branch": true,
+      "id": "B1",
+      "label": "1",
+      "lhs": [
+        "Q0"
+      ],
+      "rhs": [
+        "1",
+        "Q0d"
+      ]
+    },
+    {
+      "branch": true,
+      "id": "B2",
+      "label": "2",
+      "lhs": [
+        "Q0"
+      ],
+      "rhs": [
+        "2",
+        "Q0z"
+      ]
+    },
+    {
+      "branch": true,
+      "id": "B3",
+      "label": "1",
+      "lhs": [
+        "Q1"
+      ],
+      "rhs": [
+        "1",
+        "Q1d"
+      ]
+    },
+    {
+      "branch": true,
+      "id": "B4",
+      "label": "2",
+      "lhs": [
+        "Q1"
+      ],
+      "rhs": [
+        "2",
+        "Q1z"
+      ]
+    },
+    {
+      "branch": true,
+      "id": "B5",
+      "label": "2",
+      "lhs": [
+        "Q2"
+      ],
+      "rhs": [
+        "2",
+        "Q2"
+      ]
+    },
+    {
+      "branch": false,
+      "id": "D1",
+      "label": null,
+      "lhs": [
+        "Q0i"
+      ],
+      "rhs": [
+        "Q0",
+        "A"
+      ]
+    },
+    {
+      "branch": false,
+      "id": "D2",
+      "label": null,
+      "lhs": [
+        "Q0d",
+        "A"
+      ],
+      "rhs": [
+        "Q1"
+      ]
+    },
+    {
+      "branch": false,
+      "id": "D3",
+      "label": null,
+      "lhs": [
+        "Q0z",
+        "$"
+      ],
+      "rhs": [
+        "Q2",
+        "$"
+      ]
+    },
+    {
+      "branch": false,
+      "id": "D4",
+      "label": null,
+      "lhs": [
+        "Q1d",
+        "A"
+      ],
+      "rhs": [
+        "Q1"
+      ]
+    },
+    {
+      "branch": false,
+      "id": "D5",
+      "label": null,
+      "lhs": [
+        "Q1z",
+        "$"
+      ],
+      "rhs": [
+        "Q2",
+        "$"
+      ]
+    }
+  ],
+  "seed": [
+    "Q0",
+    "$"
+  ],
+  "type_map": {
+    "code": "e(v_w)=1^{2|w|}0 encode(w); 0->00,1->01,2->10",
+    "kind": "growing_interface_record_prefix",
+    "record_symbols": [
+      "0",
+      "1",
+      "2"
+    ]
+  }
+}

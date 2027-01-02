@@ -1,6 +1,6 @@
 # CausalFabric — Operational Correspondence Record
 
-*Current scope: all 21 modules through Wave 7, including `Bridge.lean` and `Wave7Formal.lean`.*
+*Current scope: all 22 modules through Wave 8, including `Bridge.lean`, `Wave7Formal.lean`, and `Wave8Formal.lean`.*
 
 The Wave-6 update read `DIRECTION.md`, the program charter and orientation,
 `wave6/WAVE6_BRIEF.md`, every current Lean module, the verifier, and these
@@ -23,9 +23,9 @@ shorthand, not Lean namespaces.
   cited for operational correspondence, not mechanically extracted from Lean.
 - **[N]** Informal note/prose statement only; not formalized.
 
-**Current verification.** `python3 proofs/lean/CausalFabric/verify_causal_fabric_lean.py --json-out /tmp/cf_verify_w7.json`.
+**Current verification.** `python3 proofs/lean/CausalFabric/verify_causal_fabric_lean.py --json-out /tmp/cf_verify_w8.json`.
 
-At `2027-01-02T04:46:20Z`: **PASS**, exit 0; 21/21 modules compile, 1871 constants audited (1116 theorem constants), 861/861 public-theorem axiom probes. Zero forbidden/advisory token hits, compile errors, proof-hole warnings, missing imports, dependency cycles, or axiom violations. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+At `2027-01-02T06:14:44Z`: **PASS**, exit 0; 22/22 modules compile, 2027 constants audited (1189 theorem constants), 932/932 public-theorem axiom probes. Zero forbidden/advisory token hits, compile errors, proof-hole warnings, missing imports, dependency cycles, or axiom violations. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Historical Wave-2 gate: 7 modules, 557 constants, 316 theorems, 218/218 probes,
 zero violations (2027-01-01T23:32:57Z). That snapshot is superseded for current
@@ -715,7 +715,7 @@ posets: `TwoAntichain` and `DiamondPoset`. [L]
 
 ## 7. `Integration.lean` and `verify_causal_fabric_lean.py` — audit, no operational model
 
-**Role.** `Integration.lean` imports all 20 other current modules and runs an
+**Role.** `Integration.lean` imports all 21 other current modules and runs an
 environment axiom audit. It iterates every constant declared in a module whose
 name starts with `CausalFabric.`, calls `Lean.collectAxioms`, reports kind and
 axioms, and flags axioms outside `{propext, Classical.choice, Quot.sound}`,
@@ -739,7 +739,7 @@ over every public theorem. [L/script]
   flag (they remain in the axiom audit); the static scanner is lexical, not a
   Lean parser or macro expander, so kernel audit/probe cover macro-produced
   dependencies.
-- **Verification coverage.** The current 21-module counts appear at the top
+- **Verification coverage.** The current 22-module counts appear at the top
   of this record and in `README.md`; every public theorem discovered by the
   audit is probed. Coverage is not evidence of semantic nonvacuity: that is
   supplied separately by concrete witnesses. [verified]
@@ -783,8 +783,9 @@ shared definitions and finite witnesses, not by mechanical proof extraction.**
 | `Resources.lean` | `twoCopy_frontier_witness`: all multi-output hypotheses at `n=2`, exact two-event boundary, attained lower bound | `L1` anonymized CA fabrics; `L5` effective arity; T2 cone/frontier theorems and examples; `L8` benchmark families |
 | `Generativity.lean` | `transientStep` (transient + exact period-2); `finReflectiveChain` (`Fin (n+1)`); `natSucc_orbit_injective`; `natSucc_infinite`; `DupStage` single-module obstruction (`n≥2`) | `L8` eventual periodicity instances; `L5` period-2/duplication/noise controls; `L3` ether/glider/noise controls; T1 W0–W7 schemas |
 | `TimePresentation.lean` | `TwoAntichain` (two extensions disagree); `DiamondPoset` (`rank_coverPreserving`, `rank_unique`, `rank_fiber_left_right`, `retiming_example`) | `L2` exact enumerations of 6 finite posets, 3 strict layerings on diamond, 1 cover-preserving, retiming; `L5` arrow target |
-| `Integration.lean` | Current gate covers all 21 modules; counts at top of record (coverage, not a nonvacuity witness) | Python verifier + external L8 oracle; no semantic correspondence check |
+| `Integration.lean` | Current gate covers all 22 modules; counts at top of record (coverage, not a nonvacuity witness) | Python verifier + external L8 oracle; no semantic correspondence check |
 | `Wave7Formal.lean` | `forkFibration`, fibre counts, empty-anchor and missing-prefix boundaries; cofinal/jump completions and nonempty positive datum | W6-E §5 W1 and W6-B Theorem 5 are correspondence sources, not extracted lab data |
+| `Wave8Formal.lean` | Strict/lossless collapse realization; impossible tensor; strict/lossless stuttering product; observable nonconstant Bool task; all-depth C3/C6 views | W7-D §4 and W7-B §§1–2 are correspondence sources, not extracted lab data |
 
 ---
 
@@ -838,7 +839,7 @@ violations under standard axioms `{propext, Classical.choice, Quot.sound}`.
 
 ## 11. Current modules added after the original Wave-2 mapping
 
-Together with §§1–7, this table covers all 21 current modules. These are module
+Together with §§1–7, this table covers all 22 current modules. These are module
 scopes checked against Lean source; it does not certify the associated external
 experiments or infer the same semantics across independent carriers.
 
@@ -858,6 +859,7 @@ experiments or infer the same semantics across independent carriers.
 | `OperationalFactorization` | Deterministic mask/reachability witness, exact chart/unstratified losses | Finite star/parity examples; no universal minimal-resource premium |
 | `Bridge` | Maps and preservation/obstruction theorems below | Graded Boolean LocalSystem specialization |
 | `Wave7Formal` | Anchored fibre invariance and missing-prefix witness; finite cofinal and positive-data obstructions (§12) | Declared finite set/path specialization; no labelled-poset bridge or topological closedness proof |
+| `Wave8Formal` | Strict full-mask composition and observation-fiber boundaries (§13) | No partial masks, optimum costs, lab extraction, or general task-language classification |
 
 ### 11.1 Exact Bridge mappings
 
@@ -938,3 +940,101 @@ construction, countable `CofAcc ↔ CofScheme`, FPA+PD/SC+PP, negative observati
 computability, randomness, ULRF compilation, and organized generativity remain
 outside this formalization. These bounds concern what finite data establish,
 not whether a system can sustain, repair, or reproduce organization.
+
+## 13. Wave-8 finite core of Wave-7 composition and observation
+
+All declarations in this section are in `CausalFabric.Wave8Formal` in
+`Wave8Formal.lean`. The governing orientation is [DIRECTION.md](../../../DIRECTION.md):
+distinguish observed behavior, admissible causal realization, and mathematical
+representation. This addition tests two boundaries on necessary organization,
+not a general account of sustained generativity. The lane record is
+[W8-I_lean_wave7.md](../../../notes/computation_as_spacetime/wave8/W8-I_lean_wave7.md).
+
+### 13.1 W7-D §4 — strict synchronous composition
+
+**Carrier and exact correspondence.** `Tensor.System Q A` has an initial
+residual and a total transition table. Every action is enabled; all outputs
+are constant. `System.Reach` is the inductively generated finite-word
+reachability relation. `Layout` supplies two local state spaces, initial
+states, transitions, set-valued supports, and a functional chart. Its
+`machine` generates exactly the reachable local tuples. `Layout.Strict`
+requires both support families to be nonempty, distinct, and covering, local
+containment closure, initial/refinement chart laws, and both exact-support
+equalities. Nonempty supports under full masks have full ready sets, so the
+all-shared guard and constant-output laws of W7-D are automatic in this
+specialization. The chart is total for convenience; its value on unreachable
+tuples has no operational meaning. [L]
+
+| Declarations | Kernel-checked content | Correspondence / limits |
+|---|---|---|
+| `Tensor.Layout.Strict.chart_reachable`, `all_residuals_reachable` | Every reachable chart value follows a residual path; exact support coverage implies all residuals reachable | Load-bearing implication in W7-D's empty-fiber argument |
+| `Tensor.collapse`, `singletonLayout`, `singleton_strict`, `singleton_lossless` | `Q=Bool`, `A=Unit`, initial false, every step true; singleton supports in each of two components form a strict lossless realization | Exact `(2,2)` witness for W7-D's `S`; no minimum-cost computation [W] |
+| `Tensor.collapse_tensor_reach_iff`, `collapse_tensor_empty_fiber`, `tensor_counterexample` | Synchronous square reaches exactly equal Boolean pairs; no layout of that square is strict, for any local carrier types | The unpruned four-residual `S⊗S` has an empty realization fiber [W] |
+| `Tensor.System.ExactlySynchronized`, `reach_tensor_iff` | Joint reachability equals Cartesian individual reachability under the named hypothesis | Applied to the actual chosen local machines, not merely to specifications |
+| `Tensor.System.synchronized_of_stutters` | Identity actions on each composed state space imply exact synchronization | Explicitly implemented stutters; finite reachability induction supplies an action sequence |
+| `Tensor.Layout.product_strict`, `product_lossless` | Rebracketed products of local states/supports preserve every strict law, and preserve losslessness, under synchronization | Full-mask/constant-output specialization of W7-D Proposition 3 |
+| `Tensor.Layout.product_profile`, `profile_bounds` | Local-state cardinalities multiply; peak and sum obey the stated elementary upper bounds | No infimum, extended-natural cost, or optimal-witness submultiplicativity formalized |
+| `Tensor.synchronized_product_witness` | Two-state factors with step `q OR a` and identity action false are strict/lossless; their product is strict/lossless and reaches a cross residual | Nontrivial positive finite instance of both product theorems [W] |
+
+**Preserved boundary.** Synchronization is a hypothesis, not inferred from
+individual reachability. The negative example has realizable factors and
+unreachable cross residuals; the positive example adds identity transitions on
+the actual local states. No residual pruning, replacement of exact supports by
+upper approximations, or weakening of functional charts occurs. The generic
+lemmas allow arbitrary carrier types; every stated counterexample and
+nonvacuity instance is finite, and the cardinality corollary explicitly
+requires `Fintype`.
+
+**Gaps.** Partial masks, nonconstant outputs, proper-subset participation,
+`k>2`, optimal costs/premia/asymptotics, and the metric-wise optimal-witness
+corollary remain external. This is an independently defined strict carrier;
+there is no proved conversion to `OperationalFactorization.DetMaskSpec`, whose
+reachability relation also carries the residual, or to Python lab objects.
+No numerical value `∞` is assigned to empty-fiber cost in Lean. Thus the
+formal statement is the empty fiber and the conditional construction, not a
+formal inequality comparing minima of arbitrary masked specifications.
+
+### 13.2 W7-B §§1–2 — recoverability, forcing, and view-local tasks
+
+**Carrier.** A set `F` is an already specified task/budget subfiber; `obs`
+and `G` are arbitrary observation and target maps. `Fibers.Forced` includes
+`F.Nonempty` and pairwise constancy of `G`. `Recoverable` is the kernel
+condition on `F`; `Factors` is existence of an observation-to-value map
+agreeing with `G` on `F`. A nonempty fiber supplies a default value outside
+`obs '' F`; classical choice supplies representatives inside it. The budget
+is explicit in `ObservationClosed budget F obs`. [L]
+
+| Declarations | Kernel-checked content | Correspondence / limits |
+|---|---|---|
+| `Fibers.recoverable_iff_factors`, `forcing_decomposition` | Recoverability iff observation factorization; forcing iff a factor is constant across all observed profiles, on nonempty `F` | W7-B Theorem 1.1; generic set theorem |
+| `Fibers.forced_recoverable`, `exact_observation_forcing_iff` | Forcing implies recoverability; converse when the observation is constant on the fiber | W7-B Theorem 1.1(ii–iii) |
+| `Fibers.selection_triviality`, `selection_not_observation_closed` | Any attained value is forced by selecting its inverse image; selection separates an equal-observation/different-value pair and is then not observation-closed | Precise local-pair version of W7-B Proposition 1.2 |
+| `Fibers.nonforcing_of_indistinguishable` | A task containing one member of a conflicting observational pair and closed under observations in the budget cannot force the functional | Both members must be admitted by the declared budget |
+| `Fibers.recoverable_not_forced_witness`, `empty_not_forced` | On all Booleans, identity observation recovers identity but does not force it; an empty fiber never forces | Explicit nonvacuity and empty-fiber control [W] |
+| `Fibers.Views.uniform_regular_views`, `regular_viewSet` | Every depth of a uniformly colored regular neighbor system has the same recursively defined view; the deduplicated view set is a singleton | Induction over all finite depths, not extrapolation from a finite enumeration |
+| `Fibers.Views.cycle_degrees`, `cycle_simple_symmetric`, `cycle_views_equal` | Explicit C3/C6 tables are simple symmetric degree-two neighbor systems with equal view sets at all depths | Finite carrier witness; recursive views retain backtracking walks [W] |
+| `Fibers.Views.cycle_task_nonforcing`, `view_local_witness` | Every task predicate on the shared view set that accepts C3 also accepts C6, so cannot force their vertex count; count is not recoverable from that view | Budget contains both sizes; no fixed-`N` assertion [W] |
+
+**Gaps and precision.** The view is a recursively unfolded neighbor multiset
+with a root color, not an induced metric ball or a formal graph-cover object.
+No graph-fibration or topology library bridge is proved. Global collection
+multiplicity and vertex count are deliberately absent from observation. The
+explicit values `3` and `6` in `vertexCount` correspond to the carrier types
+`Fin 3` and `Fin 6`; these are supplied examples, not emergent sizes. No
+matched-size invariant, diameter/doubling/separator computation, general
+anonymous protocol trajectory theorem, geometry-forcing classification, or
+global task syntax is formalized. Nonrecoverability on an ambient class alone
+does not imply nonforcing on every subfiber; the formal obstruction names the
+specific pair and budget closure.
+
+### 13.3 Scope and verification discipline
+
+W7-G threshold/rule-C facts, W7-F spectator hardening and its no-go theorems,
+and W7-A bounded-volume lassos were read as alternative targets but are not
+part of this module. Their external claims are not certified by the expanded
+Lean gate. Existing mathematical modules and the verifier are preserved;
+`Integration.lean` imports the new module and adds 20 explicit axiom anchors.
+All public theorems are additionally discovered/probed by the unchanged
+verifier. Its coverage counts appear at the top of this record; they attest
+the proof artifacts, not correspondence to laboratory JSON, geometry,
+constructional dependence, or organized generativity.

@@ -18,11 +18,12 @@ import CausalFabric.SustainedGeometry
 import CausalFabric.TimeAlgebra
 import CausalFabric.TimePresentation
 import CausalFabric.Wave7Formal
+import CausalFabric.Wave8Formal
 
 /-!
-# CausalFabric integration root and axiom audit (Waves 2–7)
+# CausalFabric integration root and axiom audit (Waves 2–8)
 
-Aggregate entry point for the Wave-2 through Wave-7 *Computation as Spacetime*
+Aggregate entry point for the Wave-2 through Wave-8 *Computation as Spacetime*
 Lean formal core (`proofs/lean/CausalFabric/`).  It imports every CausalFabric
 module present when this file was generated, then runs an exhaustive environment
 audit over all constants declared in `CausalFabric.*` modules:
@@ -187,3 +188,24 @@ run_cmd do
 #print axioms CausalFabric.Wave7Formal.Cofinality.jump_not_cofAcc
 #print axioms CausalFabric.Wave7Formal.Cofinality.no_finite_positive_certificate
 #print axioms CausalFabric.Wave7Formal.Cofinality.positive_datum_witness
+-- Wave-8: strict synchronous composition and observation-fiber boundaries.
+#print axioms CausalFabric.Wave8Formal.Tensor.System.synchronized_of_stutters
+#print axioms CausalFabric.Wave8Formal.Tensor.Layout.Strict.all_residuals_reachable
+#print axioms CausalFabric.Wave8Formal.Tensor.collapse_tensor_reach_iff
+#print axioms CausalFabric.Wave8Formal.Tensor.collapse_tensor_empty_fiber
+#print axioms CausalFabric.Wave8Formal.Tensor.tensor_counterexample
+#print axioms CausalFabric.Wave8Formal.Tensor.Layout.product_strict
+#print axioms CausalFabric.Wave8Formal.Tensor.Layout.product_lossless
+#print axioms CausalFabric.Wave8Formal.Tensor.Layout.profile_bounds
+#print axioms CausalFabric.Wave8Formal.Tensor.Layout.product_profile
+#print axioms CausalFabric.Wave8Formal.Tensor.synchronized_product_witness
+#print axioms CausalFabric.Wave8Formal.Fibers.recoverable_iff_factors
+#print axioms CausalFabric.Wave8Formal.Fibers.forcing_decomposition
+#print axioms CausalFabric.Wave8Formal.Fibers.exact_observation_forcing_iff
+#print axioms CausalFabric.Wave8Formal.Fibers.selection_triviality
+#print axioms CausalFabric.Wave8Formal.Fibers.selection_not_observation_closed
+#print axioms CausalFabric.Wave8Formal.Fibers.recoverable_not_forced_witness
+#print axioms CausalFabric.Wave8Formal.Fibers.Views.uniform_regular_views
+#print axioms CausalFabric.Wave8Formal.Fibers.Views.cycle_simple_symmetric
+#print axioms CausalFabric.Wave8Formal.Fibers.Views.cycle_task_nonforcing
+#print axioms CausalFabric.Wave8Formal.Fibers.Views.view_local_witness

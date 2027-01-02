@@ -311,3 +311,7 @@ Wave-3 modules (`GenerativityBounds`, `ConflictStructures`) are now present and
 verified; `DynamicObstruction`, `QuantumObserverBoundary`, `RepairBounds` and
 `SustainedGeometry` are likewise imported and verified. No physical or
 quantum-gravity claim follows.
+
+## Wave-5 verification snapshot (2027-01-02T01:56:32Z)
+
+Re-running `python3 proofs/lean/CausalFabric/verify_causal_fabric_lean.py --json-out /tmp/cf_w5_fix.json` after adding `GenerativitySemantics.lean` and `OperationalFactorization.lean` and updating `Integration.lean` gives exit 0 PASS on 19 modules (`Compatibility`, `Config`, `ConflictStructures`, `DynamicObstruction`, `FactorizationInvariants`, `OperationalFactorization`, `Generativity`, `GenerativitySemantics`, `GenerativityBounds`, `InfluenceConfig`, `Observers`, `ObstructionBoundary`, `QuantumObserverBoundary`, `RepairBounds`, `Resources`, `SustainedGeometry`, `TimeAlgebra`, `TimePresentation`, `Integration`): 1725 constants checked, 1012 theorems, 0 axiom violations, and 781/781 explicit `#print axioms` probes. This verifies the committed modules only; Wave-5 lanes R11, R14, ALT-E, and the unresolved-source update remained incomplete/absent.

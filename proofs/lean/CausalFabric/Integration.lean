@@ -3,7 +3,9 @@ import CausalFabric.Config
 import CausalFabric.ConflictStructures
 import CausalFabric.DynamicObstruction
 import CausalFabric.FactorizationInvariants
+import CausalFabric.OperationalFactorization
 import CausalFabric.Generativity
+import CausalFabric.GenerativitySemantics
 import CausalFabric.GenerativityBounds
 import CausalFabric.InfluenceConfig
 import CausalFabric.Observers

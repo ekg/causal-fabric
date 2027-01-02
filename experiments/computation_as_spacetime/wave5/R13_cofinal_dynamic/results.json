@@ -1,0 +1,2448 @@
+{
+  "boundary_artifacts": [
+    "P_fin_N finite windows: full window is the unique window maximal and live, masking global Max=empty and cofinal non-gluing.",
+    "P_fin_plus_top finite windows: survivor N\\{0} is a window configuration and repairs itself, masking global repair failure.",
+    "AtMostOne finite windows: full pair-clause set on the window has singleton maxima, masking that no finite constraint subset certifies maximality globally."
+  ],
+  "definitions": {
+    "B_C(h)": "at least two maximal configurations k of C with h subset k",
+    "Dead_C(h)": "h in C and no k in C with h < k (inclusion-maximal)",
+    "Live_T(s)": "exists k in T with s subset k (s arbitrary subset of E)",
+    "Sterile_T(h)": "h in C and not Live_T(h)",
+    "closed_finitary": "closed in product topology 2^E, equivalently intersection of finitary Boolean constraints",
+    "history_family": "C subset 2^E, rooted (empty in C); T subset C",
+    "repair": "exists k in T with k disjoint D and h\\D subset k; equivalently continuation in amputated C_{-D}",
+    "ungluable": "cover {U_i} of E and compatible s_i in F_C(U_i); union s_i not in C; unique amalgamation criterion"
+  },
+  "experiment": "R13_cofinal_dynamic_obstructions",
+  "finite_models": {
+    "branching_live_no_deadlock": {
+      "branching_at": [
+        []
+      ],
+      "configs": [
+        [],
+        [
+          "a"
+        ],
+        [
+          "b"
+        ],
+        [
+          "a",
+          "c"
+        ],
+        [
+          "b",
+          "d"
+        ]
+      ],
+      "dead": [
+        [
+          "a",
+          "c"
+        ],
+        [
+          "b",
+          "d"
+        ]
+      ],
+      "events": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "live": [
+        [],
+        [
+          "a"
+        ],
+        [
+          "b"
+        ],
+        [
+          "a",
+          "c"
+        ],
+        [
+          "b",
+          "d"
+        ]
+      ],
+      "maximal": [
+        [
+          "a",
+          "c"
+        ],
+        [
+          "b",
+          "d"
+        ]
+      ],
+      "sterile": [],
+      "sterile_dead": [],
+      "target": [
+        [],
+        [
+          "a"
+        ],
+        [
+          "b"
+        ],
+        [
+          "a",
+          "c"
+        ],
+        [
+          "b",
+          "d"
+        ]
+      ]
+    },
+    "branching_with_dead_branch": {
+      "branching_at": [
+        []
+      ],
+      "configs": [
+        [],
+        [
+          "a"
+        ],
+        [
+          "b"
+        ],
+        [
+          "a",
+          "c"
+        ],
+        [
+          "b",
+          "d"
+        ]
+      ],
+      "dead": [
+        [
+          "a",
+          "c"
+        ],
+        [
+          "b",
+          "d"
+        ]
+      ],
+      "events": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "live": [
+        [],
+        [
+          "a"
+        ],
+        [
+          "a",
+          "c"
+        ]
+      ],
+      "maximal": [
+        [
+          "a",
+          "c"
+        ],
+        [
+          "b",
+          "d"
+        ]
+      ],
+      "sterile": [
+        [
+          "b"
+        ],
+        [
+          "b",
+          "d"
+        ]
+      ],
+      "sterile_dead": [
+        [
+          "b",
+          "d"
+        ]
+      ],
+      "target": [
+        [
+          "a",
+          "c"
+        ]
+      ]
+    },
+    "finite_at_most_one": {
+      "all_singleton_cover": {
+        "amalgamations": [],
+        "compatible": true,
+        "cover": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "local_sections_valid": true,
+        "n_amalgamations": 0,
+        "sections": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "ungluable": true,
+        "union": [
+          0,
+          1,
+          2
+        ],
+        "union_in_C": false
+      },
+      "profile": {
+        "branching_at": [
+          []
+        ],
+        "configs": [
+          [],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "dead": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "events": [
+          0,
+          1,
+          2
+        ],
+        "live": [
+          [],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "maximal": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "sterile": [],
+        "sterile_dead": [],
+        "target": [
+          [],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "ungluable_subsets": [
+        {
+          "sections": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "union_in_C": false
+        },
+        {
+          "sections": [
+            [
+              0
+            ],
+            [
+              2
+            ]
+          ],
+          "union_in_C": false
+        },
+        {
+          "sections": [
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "union_in_C": false
+        },
+        {
+          "sections": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "union_in_C": false
+        }
+      ]
+    },
+    "non_gluing_unique_maximal": {
+      "cover_analysis": {
+        "amalgamations": [],
+        "compatible": true,
+        "cover": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "d"
+          ]
+        ],
+        "local_sections_valid": true,
+        "n_amalgamations": 0,
+        "sections": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          []
+        ],
+        "ungluable": true,
+        "union": [
+          "a",
+          "b",
+          "c"
+        ],
+        "union_in_C": false
+      },
+      "profile": {
+        "branching_at": [],
+        "configs": [
+          [],
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        ],
+        "dead": [
+          [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        ],
+        "events": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "live": [
+          [],
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        ],
+        "maximal": [
+          [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        ],
+        "sterile": [],
+        "sterile_dead": [],
+        "target": [
+          [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    "nonhereditary_single_event_warning": {
+      "branching_at": [],
+      "configs": [
+        [],
+        [
+          "a"
+        ],
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ],
+      "dead": [
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ],
+      "events": [
+        "a",
+        "b",
+        "c"
+      ],
+      "extensions_of_a": [
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ],
+      "live": [
+        [],
+        [
+          "a"
+        ],
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ],
+      "maximal": [
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ],
+      "single_event_additions_from_a": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "a",
+          "c"
+        ]
+      ],
+      "single_event_additions_in_C": [],
+      "sterile": [],
+      "sterile_dead": [],
+      "target": [
+        [],
+        [
+          "a"
+        ],
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ]
+    },
+    "parity_E3": {
+      "cover_analysis": {
+        "amalgamations": [],
+        "compatible": true,
+        "cover": [
+          [
+            "e0_0",
+            "e0_1",
+            "e1_0",
+            "e1_1"
+          ],
+          [
+            "e1_0",
+            "e1_1",
+            "e2_0",
+            "e2_1"
+          ],
+          [
+            "e0_0",
+            "e0_1",
+            "e2_0",
+            "e2_1"
+          ]
+        ],
+        "local_sections_valid": true,
+        "n_amalgamations": 0,
+        "sections": [
+          [
+            "e0_0",
+            "e1_0"
+          ],
+          [
+            "e1_0",
+            "e2_1"
+          ],
+          [
+            "e0_0",
+            "e2_1"
+          ]
+        ],
+        "ungluable": true,
+        "union": [
+          "e0_0",
+          "e1_0",
+          "e2_1"
+        ],
+        "union_in_C": false
+      },
+      "join_counts": {
+        "1": {
+          "J": 8,
+          "J_equals_R": false,
+          "L": 4
+        },
+        "2": {
+          "J": 8,
+          "J_equals_R": false,
+          "L": 4
+        },
+        "3": {
+          "J": 4,
+          "J_equals_R": true,
+          "L": 0
+        }
+      },
+      "note": "All partial even-compatible assignments extend to an even assignment; the displayed 2-block cover is overlap-compatible and its union is the odd assignment (0,0,1), not in C.",
+      "ord": 3,
+      "profile": {
+        "branching_at": [
+          [],
+          [
+            "e0_0"
+          ],
+          [
+            "e0_1"
+          ],
+          [
+            "e1_0"
+          ],
+          [
+            "e1_1"
+          ],
+          [
+            "e2_0"
+          ],
+          [
+            "e2_1"
+          ]
+        ],
+        "configs": [
+          [],
+          [
+            "e0_0"
+          ],
+          [
+            "e0_1"
+          ],
+          [
+            "e1_0"
+          ],
+          [
+            "e1_1"
+          ],
+          [
+            "e2_0"
+          ],
+          [
+            "e2_1"
+          ],
+          [
+            "e0_0",
+            "e1_0"
+          ],
+          [
+            "e0_0",
+            "e1_1"
+          ],
+          [
+            "e0_0",
+            "e2_0"
+          ],
+          [
+            "e0_0",
+            "e2_1"
+          ],
+          [
+            "e0_1",
+            "e1_0"
+          ],
+          [
+            "e0_1",
+            "e1_1"
+          ],
+          [
+            "e0_1",
+            "e2_0"
+          ],
+          [
+            "e0_1",
+            "e2_1"
+          ],
+          [
+            "e1_0",
+            "e2_0"
+          ],
+          [
+            "e1_0",
+            "e2_1"
+          ],
+          [
+            "e1_1",
+            "e2_0"
+          ],
+          [
+            "e1_1",
+            "e2_1"
+          ],
+          [
+            "e0_0",
+            "e1_0",
+            "e2_0"
+          ],
+          [
+            "e0_0",
+            "e1_1",
+            "e2_1"
+          ],
+          [
+            "e0_1",
+            "e1_0",
+            "e2_1"
+          ],
+          [
+            "e0_1",
+            "e1_1",
+            "e2_0"
+          ]
+        ],
+        "dead": [
+          [
+            "e0_0",
+            "e1_0",
+            "e2_0"
+          ],
+          [
+            "e0_0",
+            "e1_1",
+            "e2_1"
+          ],
+          [
+            "e0_1",
+            "e1_0",
+            "e2_1"
+          ],
+          [
+            "e0_1",
+            "e1_1",
+            "e2_0"
+          ]
+        ],
+        "events": [
+          "e0_0",
+          "e0_1",
+          "e1_0",
+          "e1_1",
+          "e2_0",
+          "e2_1"
+        ],
+        "live": [
+          [],
+          [
+            "e0_0"
+          ],
+          [
+            "e0_1"
+          ],
+          [
+            "e1_0"
+          ],
+          [
+            "e1_1"
+          ],
+          [
+            "e2_0"
+          ],
+          [
+            "e2_1"
+          ],
+          [
+            "e0_0",
+            "e1_0"
+          ],
+          [
+            "e0_0",
+            "e1_1"
+          ],
+          [
+            "e0_0",
+            "e2_0"
+          ],
+          [
+            "e0_0",
+            "e2_1"
+          ],
+          [
+            "e0_1",
+            "e1_0"
+          ],
+          [
+            "e0_1",
+            "e1_1"
+          ],
+          [
+            "e0_1",
+            "e2_0"
+          ],
+          [
+            "e0_1",
+            "e2_1"
+          ],
+          [
+            "e1_0",
+            "e2_0"
+          ],
+          [
+            "e1_0",
+            "e2_1"
+          ],
+          [
+            "e1_1",
+            "e2_0"
+          ],
+          [
+            "e1_1",
+            "e2_1"
+          ],
+          [
+            "e0_0",
+            "e1_0",
+            "e2_0"
+          ],
+          [
+            "e0_0",
+            "e1_1",
+            "e2_1"
+          ],
+          [
+            "e0_1",
+            "e1_0",
+            "e2_1"
+          ],
+          [
+            "e0_1",
+            "e1_1",
+            "e2_0"
+          ]
+        ],
+        "maximal": [
+          [
+            "e0_0",
+            "e1_0",
+            "e2_0"
+          ],
+          [
+            "e0_0",
+            "e1_1",
+            "e2_1"
+          ],
+          [
+            "e0_1",
+            "e1_0",
+            "e2_1"
+          ],
+          [
+            "e0_1",
+            "e1_1",
+            "e2_0"
+          ]
+        ],
+        "sterile": [],
+        "sterile_dead": [],
+        "target": [
+          [
+            "e0_0",
+            "e1_0",
+            "e2_0"
+          ],
+          [
+            "e0_0",
+            "e1_1",
+            "e2_1"
+          ],
+          [
+            "e0_1",
+            "e1_0",
+            "e2_1"
+          ],
+          [
+            "e0_1",
+            "e1_1",
+            "e2_0"
+          ]
+        ]
+      }
+    },
+    "repair_amputated_deadlock": {
+      "D": [
+        "x"
+      ],
+      "amputated_configs": [
+        [],
+        [
+          "x'"
+        ],
+        [
+          "y"
+        ],
+        [
+          "y'"
+        ],
+        [
+          "x'",
+          "y'"
+        ]
+      ],
+      "amputated_maximal": [
+        [
+          "y"
+        ],
+        [
+          "x'",
+          "y'"
+        ]
+      ],
+      "h": [
+        "x",
+        "y"
+      ],
+      "h_in_T": true,
+      "live_survivor_in_original_T": true,
+      "repair_exists": false,
+      "repairs": [],
+      "survivor": [
+        "y"
+      ],
+      "survivor_in_amputated_target": false,
+      "survivor_maximal_in_amputated": true
+    }
+  },
+  "independent_checks": {
+    "all_passed": true,
+    "checks": {
+      "at_most_one_no_finite_witness": true,
+      "closed_repair_finite_witness": true,
+      "example_A_T_live_set": true,
+      "example_A_maxima": true,
+      "example_B_ungluable": true,
+      "example_D_amputated_deadlock": true,
+      "finite_at_most_one": true,
+      "non_closed_witness_patterns": true,
+      "nonhereditary_pairs": true,
+      "nonhereditary_single_event": true,
+      "parity_join_counts": true,
+      "pfin_plus_top_repair_escape": true,
+      "pfin_windows": true
+    }
+  },
+  "infinite_models": {
+    "AtMostOne": {
+      "model": "at most one event: closed finitary deadlock/branching with no finite constraint witness",
+      "symbolic": {
+        "C": "{empty} union {{n} : n in N}",
+        "T_is_C_all_live": true,
+        "T_is_empty_only_sterile_dead_singletons": true,
+        "T_variants": [
+          "C",
+          "{empty}"
+        ],
+        "branching_T5_at_empty": true,
+        "branching_finite_witness": false,
+        "branching_witness_argument": "for any finite K choose two fresh indices m,k; {0,m,k} satisfies K, so no singleton is maximal in the finite subtheory",
+        "clauses": "all pairwise clauses not(x_n and x_m), n != m (finitary)",
+        "closed": true,
+        "dead_singletons": true,
+        "deadlock_finite_witness": false,
+        "deadlock_witness_argument": "for any finite set K of pairwise exclusion clauses, choose m not occurring in K; {0,m} satisfies K and extends {0}",
+        "finitary": true,
+        "hereditary": true,
+        "maximal_configurations": "all singletons {n}, countably infinite",
+        "note": "Closed finitary family with maximal extensions (T4 Thm 2), but maximality (and hence Dead and Max-branching) is not finitely certified. T5's finite-list witness does not extend literally.",
+        "rooted": true
+      },
+      "windows": [
+        {
+          "N": 3,
+          "boundary_artifact": "the windowed family has finitely many maximal singletons; the infinite family has countably many and no finite set of defining clauses certifies any singleton's maximality",
+          "finite_subtheory_audits": [
+            {
+              "active_indices": [
+                0,
+                1
+              ],
+              "extension_of_0_exists_in_subtheory": true,
+              "fresh_pair_satisfies_clauses": true,
+              "fresh_pair_witness": [
+                0,
+                2
+              ],
+              "max_config_count_in_subtheory": 2,
+              "n_pair_clauses": 1
+            }
+          ],
+          "full_C_dead_singletons": 3,
+          "full_C_extension_of_singleton_exists": false,
+          "profile_T_is_C": {
+            "branching_at": [
+              []
+            ],
+            "configs": [
+              [],
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            "dead": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            "events": [
+              0,
+              1,
+              2
+            ],
+            "live": [
+              [],
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            "maximal": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            "sterile": [],
+            "sterile_dead": [],
+            "target": [
+              [],
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ]
+          },
+          "profile_T_is_empty_only": {
+            "branching_at": [
+              []
+            ],
+            "configs": [
+              [],
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            "dead": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            "events": [
+              0,
+              1,
+              2
+            ],
+            "live": [
+              []
+            ],
+            "maximal": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            "sterile": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            "sterile_dead": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            "target": [
+              []
+            ]
+          }
+        },
+        {
+          "N": 5,
+          "boundary_artifact": "the windowed family has finitely many maximal singletons; the infinite family has countably many and no finite set of defining clauses certifies any singleton's maximality",
+          "finite_subtheory_audits": [
+            {
+              "active_indices": [
+                0,
+                1
+              ],
+              "extension_of_0_exists_in_subtheory": true,
+              "fresh_pair_satisfies_clauses": true,
+              "fresh_pair_witness": [
+                0,
+                4
+              ],
+              "max_config_count_in_subtheory": 2,
+              "n_pair_clauses": 1
+            },
+            {
+              "active_indices": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "extension_of_0_exists_in_subtheory": true,
+              "fresh_pair_satisfies_clauses": true,
+              "fresh_pair_witness": [
+                0,
+                4
+              ],
+              "max_config_count_in_subtheory": 4,
+              "n_pair_clauses": 6
+            }
+          ],
+          "full_C_dead_singletons": 5,
+          "full_C_extension_of_singleton_exists": false,
+          "profile_T_is_C": {
+            "branching_at": [
+              []
+            ],
+            "configs": [
+              [],
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ]
+            ],
+            "dead": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ]
+            ],
+            "events": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "live": [
+              [],
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ]
+            ],
+            "maximal": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ]
+            ],
+            "sterile": [],
+            "sterile_dead": [],
+            "target": [
+              [],
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ]
+            ]
+          },
+          "profile_T_is_empty_only": {
+            "branching_at": [
+              []
+            ],
+            "configs": [
+              [],
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ]
+            ],
+            "dead": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ]
+            ],
+            "events": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "live": [
+              []
+            ],
+            "maximal": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ]
+            ],
+            "sterile": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ]
+            ],
+            "sterile_dead": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ]
+            ],
+            "target": [
+              []
+            ]
+          }
+        },
+        {
+          "N": 7,
+          "boundary_artifact": "the windowed family has finitely many maximal singletons; the infinite family has countably many and no finite set of defining clauses certifies any singleton's maximality",
+          "finite_subtheory_audits": [
+            {
+              "active_indices": [
+                0,
+                1
+              ],
+              "extension_of_0_exists_in_subtheory": true,
+              "fresh_pair_satisfies_clauses": true,
+              "fresh_pair_witness": [
+                0,
+                6
+              ],
+              "max_config_count_in_subtheory": 2,
+              "n_pair_clauses": 1
+            },
+            {
+              "active_indices": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "extension_of_0_exists_in_subtheory": true,
+              "fresh_pair_satisfies_clauses": true,
+              "fresh_pair_witness": [
+                0,
+                6
+              ],
+              "max_config_count_in_subtheory": 4,
+              "n_pair_clauses": 6
+            }
+          ],
+          "full_C_dead_singletons": 7,
+          "full_C_extension_of_singleton_exists": false,
+          "profile_T_is_C": {
+            "branching_at": [
+              []
+            ],
+            "configs": [
+              [],
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5
+              ],
+              [
+                6
+              ]
+            ],
+            "dead": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5
+              ],
+              [
+                6
+              ]
+            ],
+            "events": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "live": [
+              [],
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5
+              ],
+              [
+                6
+              ]
+            ],
+            "maximal": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5
+              ],
+              [
+                6
+              ]
+            ],
+            "sterile": [],
+            "sterile_dead": [],
+            "target": [
+              [],
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5
+              ],
+              [
+                6
+              ]
+            ]
+          },
+          "profile_T_is_empty_only": {
+            "branching_at": [
+              []
+            ],
+            "configs": [
+              [],
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5
+              ],
+              [
+                6
+              ]
+            ],
+            "dead": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5
+              ],
+              [
+                6
+              ]
+            ],
+            "events": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "live": [
+              []
+            ],
+            "maximal": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5
+              ],
+              [
+                6
+              ]
+            ],
+            "sterile": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5
+              ],
+              [
+                6
+              ]
+            ],
+            "sterile_dead": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5
+              ],
+              [
+                6
+              ]
+            ],
+            "target": [
+              []
+            ]
+          }
+        }
+      ]
+    },
+    "ClosedRepairFiniteWitness": {
+      "model": "closed finitary repair obstruction with infinite survivor still has singleton finite witness",
+      "symbolic": {
+        "C": "2^N (all subsets; closed)",
+        "D": "{1} (finite partial damage)",
+        "T": "{X : (2 in X) => (1 in X)} (closed finitary)",
+        "closed": true,
+        "finitary": true,
+        "finite_witness_F": "{2}",
+        "h": "N (in C and T)",
+        "no_cofinal_escape_in_closed_finitary_class": true,
+        "repair_exists": false,
+        "survivor_s": "N\\{1} (infinite)",
+        "witness_argument": "any k in T containing 2 must contain 1; k disjoint from D={1} cannot contain 1, so even the singleton finite F={2} has no repair"
+      },
+      "windows": [
+        {
+          "N": 3,
+          "boundary_artifact": null,
+          "finite_witness_F": [
+            2
+          ],
+          "h_in_T": true,
+          "n_configs": 8,
+          "n_target": 6,
+          "repair_exists": false,
+          "witness_F_is_subset_s": true,
+          "witness_F_repairs": [],
+          "witness_F_unrepairable": true
+        },
+        {
+          "N": 5,
+          "boundary_artifact": null,
+          "finite_witness_F": [
+            2
+          ],
+          "h_in_T": true,
+          "n_configs": 32,
+          "n_target": 24,
+          "repair_exists": false,
+          "witness_F_is_subset_s": true,
+          "witness_F_repairs": [],
+          "witness_F_unrepairable": true
+        },
+        {
+          "N": 7,
+          "boundary_artifact": null,
+          "finite_witness_F": [
+            2
+          ],
+          "h_in_T": true,
+          "n_configs": 128,
+          "n_target": 96,
+          "repair_exists": false,
+          "witness_F_is_subset_s": true,
+          "witness_F_repairs": [],
+          "witness_F_unrepairable": true
+        }
+      ]
+    },
+    "NonHereditaryPairs": {
+      "model": "non-hereditary infinite pair family: no single-event extension yet many two-event extensions",
+      "symbolic": {
+        "C": "{empty, {a}} union {{a,b_n,c_n} : n in N}",
+        "T": "C",
+        "all_configurations_live_T_is_C": true,
+        "branching_T5_at_a": true,
+        "branching_T5_at_empty": true,
+        "clauses": "b_n=>a, c_n=>a, b_n=>c_n, c_n=>b_n; and for n!=m, at most one index occurs among {b_n,c_n,b_m,c_m}",
+        "closed": true,
+        "dead_a": false,
+        "extensions_of_a": "all triples {a,b_n,c_n}",
+        "finitary": true,
+        "hereditary": false,
+        "maximal_configurations": "all triples {a,b_n,c_n}, countably infinite",
+        "maximality_finite_witness": false,
+        "note": "Closed finitary non-hereditary infinite family: single-event addition tests fail to detect extensions; branching has infinitely many maximal continuations (T5's Max-based B is true).",
+        "rooted": true,
+        "single_event_extensions_of_a": [],
+        "single_event_test_would_falsely_declare_dead_a": true
+      },
+      "windows": [
+        {
+          "N": 1,
+          "branching_at_a": false,
+          "clause_models_match_C": true,
+          "dead_a": false,
+          "extensions_of_a": [
+            [
+              "a",
+              "b0",
+              "c0"
+            ]
+          ],
+          "n_configs": 3,
+          "nonhereditary_witness": {
+            "in_C": false,
+            "subset": [
+              "b0"
+            ],
+            "superconfig": [
+              "a",
+              "b0",
+              "c0"
+            ],
+            "superconfig_in_C": true
+          },
+          "profile": {
+            "branching_at": [],
+            "configs": [
+              [],
+              [
+                "a"
+              ],
+              [
+                "a",
+                "b0",
+                "c0"
+              ]
+            ],
+            "dead": [
+              [
+                "a",
+                "b0",
+                "c0"
+              ]
+            ],
+            "events": [
+              "a",
+              "b0",
+              "c0"
+            ],
+            "live": [
+              [],
+              [
+                "a"
+              ],
+              [
+                "a",
+                "b0",
+                "c0"
+              ]
+            ],
+            "maximal": [
+              [
+                "a",
+                "b0",
+                "c0"
+              ]
+            ],
+            "sterile": [],
+            "sterile_dead": [],
+            "target": [
+              [],
+              [
+                "a"
+              ],
+              [
+                "a",
+                "b0",
+                "c0"
+              ]
+            ]
+          },
+          "single_event_additions_from_a": [
+            [
+              "a",
+              "b0"
+            ],
+            [
+              "a",
+              "c0"
+            ]
+          ],
+          "single_event_additions_from_a_in_C": []
+        },
+        {
+          "N": 2,
+          "branching_at_a": true,
+          "clause_models_match_C": true,
+          "dead_a": false,
+          "extensions_of_a": [
+            [
+              "a",
+              "b0",
+              "c0"
+            ],
+            [
+              "a",
+              "b1",
+              "c1"
+            ]
+          ],
+          "n_configs": 4,
+          "nonhereditary_witness": {
+            "in_C": false,
+            "subset": [
+              "b0"
+            ],
+            "superconfig": [
+              "a",
+              "b0",
+              "c0"
+            ],
+            "superconfig_in_C": true
+          },
+          "profile": {
+            "branching_at": [
+              [],
+              [
+                "a"
+              ]
+            ],
+            "configs": [
+              [],
+              [
+                "a"
+              ],
+              [
+                "a",
+                "b0",
+                "c0"
+              ],
+              [
+                "a",
+                "b1",
+                "c1"
+              ]
+            ],
+            "dead": [
+              [
+                "a",
+                "b0",
+                "c0"
+              ],
+              [
+                "a",
+                "b1",
+                "c1"
+              ]
+            ],
+            "events": [
+              "a",
+              "b0",
+              "b1",
+              "c0",
+              "c1"
+            ],
+            "live": [
+              [],
+              [
+                "a"
+              ],
+              [
+                "a",
+                "b0",
+                "c0"
+              ],
+              [
+                "a",
+                "b1",
+                "c1"
+              ]
+            ],
+            "maximal": [
+              [
+                "a",
+                "b0",
+                "c0"
+              ],
+              [
+                "a",
+                "b1",
+                "c1"
+              ]
+            ],
+            "sterile": [],
+            "sterile_dead": [],
+            "target": [
+              [],
+              [
+                "a"
+              ],
+              [
+                "a",
+                "b0",
+                "c0"
+              ],
+              [
+                "a",
+                "b1",
+                "c1"
+              ]
+            ]
+          },
+          "single_event_additions_from_a": [
+            [
+              "a",
+              "b0"
+            ],
+            [
+              "a",
+              "c0"
+            ],
+            [
+              "a",
+              "b1"
+            ],
+            [
+              "a",
+              "c1"
+            ]
+          ],
+          "single_event_additions_from_a_in_C": []
+        },
+        {
+          "N": 3,
+          "branching_at_a": true,
+          "clause_models_match_C": true,
+          "dead_a": false,
+          "extensions_of_a": [
+            [
+              "a",
+              "b0",
+              "c0"
+            ],
+            [
+              "a",
+              "b1",
+              "c1"
+            ],
+            [
+              "a",
+              "b2",
+              "c2"
+            ]
+          ],
+          "n_configs": 5,
+          "nonhereditary_witness": {
+            "in_C": false,
+            "subset": [
+              "b0"
+            ],
+            "superconfig": [
+              "a",
+              "b0",
+              "c0"
+            ],
+            "superconfig_in_C": true
+          },
+          "profile": {
+            "branching_at": [
+              [],
+              [
+                "a"
+              ]
+            ],
+            "configs": [
+              [],
+              [
+                "a"
+              ],
+              [
+                "a",
+                "b0",
+                "c0"
+              ],
+              [
+                "a",
+                "b1",
+                "c1"
+              ],
+              [
+                "a",
+                "b2",
+                "c2"
+              ]
+            ],
+            "dead": [
+              [
+                "a",
+                "b0",
+                "c0"
+              ],
+              [
+                "a",
+                "b1",
+                "c1"
+              ],
+              [
+                "a",
+                "b2",
+                "c2"
+              ]
+            ],
+            "events": [
+              "a",
+              "b0",
+              "b1",
+              "b2",
+              "c0",
+              "c1",
+              "c2"
+            ],
+            "live": [
+              [],
+              [
+                "a"
+              ],
+              [
+                "a",
+                "b0",
+                "c0"
+              ],
+              [
+                "a",
+                "b1",
+                "c1"
+              ],
+              [
+                "a",
+                "b2",
+                "c2"
+              ]
+            ],
+            "maximal": [
+              [
+                "a",
+                "b0",
+                "c0"
+              ],
+              [
+                "a",
+                "b1",
+                "c1"
+              ],
+              [
+                "a",
+                "b2",
+                "c2"
+              ]
+            ],
+            "sterile": [],
+            "sterile_dead": [],
+            "target": [
+              [],
+              [
+                "a"
+              ],
+              [
+                "a",
+                "b0",
+                "c0"
+              ],
+              [
+                "a",
+                "b1",
+                "c1"
+              ],
+              [
+                "a",
+                "b2",
+                "c2"
+              ]
+            ]
+          },
+          "single_event_additions_from_a": [
+            [
+              "a",
+              "b0"
+            ],
+            [
+              "a",
+              "c0"
+            ],
+            [
+              "a",
+              "b1"
+            ],
+            [
+              "a",
+              "c1"
+            ],
+            [
+              "a",
+              "b2"
+            ],
+            [
+              "a",
+              "c2"
+            ]
+          ],
+          "single_event_additions_from_a_in_C": []
+        }
+      ]
+    },
+    "P_fin_N": {
+      "model": "bare finite subsets: cofinal non-gluing and cofinal sterility escapes; no maximal/deadlock",
+      "symbolic": {
+        "C": "P_fin(N) = all finite subsets of N",
+        "T": "C",
+        "branching_T5_at_empty": false,
+        "closed": false,
+        "deadlock_count": 0,
+        "every_finite_F_subset_N_live": true,
+        "every_finite_subfamily_of_singleton_cover_glues": true,
+        "finitary": false,
+        "finite_witness_for_non_gluing": false,
+        "finite_witness_for_sterility_of_N": false,
+        "hereditary": true,
+        "incompatible_finite_extensions": true,
+        "live_T_s_for_s_N": false,
+        "maximal_configurations": [],
+        "maximal_count": 0,
+        "non_closed_witness": "[n] = {0,...,n-1} -> N pointwise; [n] in C, N not in C",
+        "rooted": true,
+        "singleton_cover_amalgamation": false,
+        "singleton_cover_compatible": true,
+        "singleton_cover_local_sections_valid": true
+      },
+      "windows": [
+        {
+          "N": 3,
+          "all_nonempty_subfamilies_glue": true,
+          "boundary_artifact": "the finite window includes its full event set, which is maximal and live; the infinite family has no maximal configuration and the full union N is not a configuration",
+          "live_full_window": true,
+          "maximal": [
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "maximal_count": 1,
+          "n_configs": 8,
+          "n_nonempty_subfamilies_checked": 7,
+          "singleton_cover_amalgamates": true,
+          "window_full_config_exists": true
+        },
+        {
+          "N": 5,
+          "all_nonempty_subfamilies_glue": true,
+          "boundary_artifact": "the finite window includes its full event set, which is maximal and live; the infinite family has no maximal configuration and the full union N is not a configuration",
+          "live_full_window": true,
+          "maximal": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          "maximal_count": 1,
+          "n_configs": 32,
+          "n_nonempty_subfamilies_checked": 31,
+          "singleton_cover_amalgamates": true,
+          "window_full_config_exists": true
+        },
+        {
+          "N": 7,
+          "all_nonempty_subfamilies_glue": true,
+          "boundary_artifact": "the finite window includes its full event set, which is maximal and live; the infinite family has no maximal configuration and the full union N is not a configuration",
+          "live_full_window": true,
+          "maximal": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "maximal_count": 1,
+          "n_configs": 128,
+          "n_nonempty_subfamilies_checked": 127,
+          "singleton_cover_amalgamates": true,
+          "window_full_config_exists": true
+        }
+      ]
+    },
+    "P_fin_plus_top": {
+      "model": "finite subsets plus unique cofinal top: cofinal repair escape after finite partial damage",
+      "symbolic": {
+        "C": "P_fin(N) union {N}",
+        "T": "C",
+        "bad_history_h": "N",
+        "branching_T5_at_empty": false,
+        "closed": false,
+        "closure": "2^N",
+        "damage_D": "{0} (one event, finite partial damage)",
+        "dead_N": true,
+        "dead_N_is_terminal_success": true,
+        "every_finite_F_subset_s_repairable": true,
+        "finitary": false,
+        "finite_witness_for_repair_obstruction": false,
+        "hereditary": true,
+        "live_all_configurations": true,
+        "maximal_configurations": [
+          "N"
+        ],
+        "maximal_count": 1,
+        "non_closed_witness": "E_k={0,2,...,2k} finite -> E_even pointwise; E_k in C, E_even not in C (neither finite nor N)",
+        "note": "Adding the unique cofinal top N repairs the cofinal non-gluing of P_fin(N), but creates a cofinal partly-damaged repair escape with a unique terminal maximal configuration and no deadlock.",
+        "repair_exists": false,
+        "repairable_by_which_k": "k = F (finite subset of s)",
+        "rooted": true,
+        "singleton_cover_amalgamation": true,
+        "sterile_deadlock_count": 0,
+        "survivor_s": "N\\{0} (infinite)",
+        "total_damage_D_N": "D=N, survivor empty: repair k=empty exists",
+        "total_damage_repair_exists": true
+      },
+      "windows": [
+        {
+          "N": 3,
+          "all_finite_F_subset_s_repairable": true,
+          "boundary_artifact": "the finite window includes N; the survivor N\\{0} is itself a window configuration and repairs it, while globally the only infinite configuration is N and N intersects the damage",
+          "maximal": [
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "n_configs": 8,
+          "n_finite_subsets_F_of_s": 4,
+          "partial_damage_repair_exists": true,
+          "partial_damage_repairs": [
+            [
+              1,
+              2
+            ]
+          ],
+          "singleton_cover_amalgamates": true,
+          "total_damage_repair_exists": true
+        },
+        {
+          "N": 5,
+          "all_finite_F_subset_s_repairable": true,
+          "boundary_artifact": "the finite window includes N; the survivor N\\{0} is itself a window configuration and repairs it, while globally the only infinite configuration is N and N intersects the damage",
+          "maximal": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          "n_configs": 32,
+          "n_finite_subsets_F_of_s": 16,
+          "partial_damage_repair_exists": true,
+          "partial_damage_repairs": [
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          "singleton_cover_amalgamates": true,
+          "total_damage_repair_exists": true
+        },
+        {
+          "N": 7,
+          "all_finite_F_subset_s_repairable": true,
+          "boundary_artifact": "the finite window includes N; the survivor N\\{0} is itself a window configuration and repairs it, while globally the only infinite configuration is N and N intersects the damage",
+          "maximal": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "n_configs": 128,
+          "n_finite_subsets_F_of_s": 64,
+          "partial_damage_repair_exists": true,
+          "partial_damage_repairs": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "singleton_cover_amalgamates": true,
+          "total_damage_repair_exists": true
+        }
+      ]
+    }
+  },
+  "primary_sources": [
+    {
+      "checked": "Theorem 3.1 p. 99 (CCT, finitary constraints over finite domains); Theorem 3.4 p. 100 (BPI => CCT); Theorem 3.5 p. 101 (CCT => BPI, binary/3-valued or ternary/2-valued)",
+      "citation": "R. Cowen, A compactness theorem for infinite constraint satisfaction, Reports on Mathematical Logic 32 (1998), 97-107",
+      "label": "[P]",
+      "url": "https://rml.tcs.uj.edu.pl/rml-32/cowen.pdf"
+    },
+    {
+      "checked": "T4 Thm 1-2 finite-witness topology and maximal extensions; T5 finite history-presheaf predicates; R6 finite-window/symbolic separation discipline",
+      "citation": "Wave-3 T4, Wave-3 R6, Wave-4 T5 internal notes (primary source ledgers recorded there; not re-fetched this pass)",
+      "label": "[P->]",
+      "url": "notes/computation_as_spacetime/wave3/T4_infinite_cofinal_obstructions.md; notes/computation_as_spacetime/wave3/R6_infinite_coverings.md; notes/computation_as_spacetime/wave4/T5_dynamic_obstruction.md"
+    }
+  ],
+  "residual_risks": [
+    "Closed in 2^E implies finitary Boolean definability via clopen approximants; for arbitrary E compactness uses BPI/Tychonoff. Countable examples are ZF-safe (2^N compact).",
+    "Infinite claims are symbolic plus finite-window checks; no machine-checked infinite proof or Lean formalization in this pass.",
+    "T5 Max-based branching counts maximal configurations (third-order over E); other branching notions (incompatible finite extensions, unbounded chains) are distinguished here and can differ.",
+    "No novelty claim for compactness, finitary CSP, Tychonoff/Zorn, or event-structure facts; the new package is the infinite/cofinal dynamic predicate boundary, closed-class finite-witness criteria, and exact separation tables.",
+    "T4 non-compact local state escapes (N-valued decrement, open constraints) are referenced, not recomputed; this lab's compactness boundary is closedness of C,T in 2^E."
+  ],
+  "scope": "Exact finite T5 dynamic predicates; infinite/cofinal extensions of continuation, deadlock, branching, non-gluing and partial-damage repair; finite-witness criteria under closed/finitary compactness and explicit non-closed cofinal escapes. Symbolic infinite claims are backed by finite windows and exact algebraic certificates, not finite approximation. No physical/quantum-gravity/dimensional/agency claim.",
+  "theorems": [
+    {
+      "hypotheses": "C, T closed in 2^E (finitary Boolean constraints); s subset E arbitrary (even infinite, even s not in C)",
+      "id": "FW-CONT",
+      "name": "continuation finite witness",
+      "statement": "Live_T(s) iff for every finite F subset s there is k in T with F subset k. Hence sterility obstruction is finitely witnessed by a finite F subset s.",
+      "status": "derived here; standard finite-intersection compactness (Tychonoff/BPI for arbitrary E; 2^N compactness for countable E)"
+    },
+    {
+      "hypotheses": "C, T closed in 2^E; D subset E arbitrary; survivor s = h\\D",
+      "id": "FW-REPAIR",
+      "name": "repair finite witness after arbitrary partial damage",
+      "statement": "Repair exists iff every finite F subset s admits k in T with k disjoint D and F subset k. Equivalently RepObs iff some finite F subset s has no such k. Holds for infinite survivors and infinite D.",
+      "status": "derived here from FW-CONT applied to the closed amputated target T intersect C_{-D}"
+    },
+    {
+      "hypotheses": "C closed in 2^E; arbitrary cover {U_i} of E; compatible sections s_i in F_C(U_i)",
+      "id": "FW-GLUE",
+      "name": "non-gluing finite-coordinate witness",
+      "statement": "If the family is ungluable (union X not in C), then there is a finite W subset E and a finite subfamily I_0 of the cover such that no c in C agrees with X on W, and every amalgamation of the finite subfamily would have to agree with X on W. Thus the finite subfamily is already ungluable. Conversely non-closed C can have all finite subfamilies gluable and global union not in C.",
+      "status": "derived here; openness of complement of closed C in product topology"
+    },
+    {
+      "hypotheses": "C closed finitary in 2^E; E infinite",
+      "id": "BOUND-MAX",
+      "name": "maximality and maximal-branching are not finitary",
+      "statement": "Every configuration has a maximal extension (T4 Thm 2, Zorn/compactness), but Dead_C(h) has no finite constraint-subset witness: C={empty} union singletons is closed finitary, all singletons are maximal, and every finite subset of its defining pair-exclusion clauses admits an extension {n,m}. Likewise two-maximal-extension branching is not finitely certified. In the non-closed P_fin(N), no maximal extensions exist at all, so T5 Max-based B_C(empty) is false despite incompatible finite extensions and unbounded chains.",
+      "status": "derived here; maximal-extension existence cited from T4 Thm 2"
+    },
+    {
+      "hypotheses": "C={empty,{a}} union {{a,b_n,c_n}} is closed finitary non-hereditary",
+      "id": "BOUND-SINGLE",
+      "name": "single-event test fails without heredity (infinite closed finitary family)",
+      "statement": "From h={a}, no single-event addition h union {e} is in C, yet h extends to every triple {a,b_n,c_n}. Thus T5 Prop. 1(2) warning persists in an infinite closed finitary family.",
+      "status": "derived here; exact finite windows and clause equivalence checked"
+    }
+  ],
+  "wave": "wave5"
+}

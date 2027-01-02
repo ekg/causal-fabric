@@ -480,10 +480,13 @@ def exhaustive_small_fabrics():
         for _, rel in unlabeled[n]:
             ukey = canonical_poset_key(n, rel, tuple(["X"] * n))
             uniform[ukey] = True
-            # distinct labels L0..L{n-1} on the canonical representative
-            # (one class per underlying poset: distinct labels kill all Aut)
-            dkey = canonical_poset_key(n, rel, tuple(f"L{i}" for i in range(n)))
-            distinct[dkey] = True
+            # distinct labels L0..L{n-1}: each distinct-label assignment is
+            # its own isomorphism class (n!/|Aut| per underlying poset), so
+            # enumerate all n! label permutations of the representative.
+            for perm in itertools.permutations(range(n)):
+                dkey = canonical_poset_key(
+                    n, rel, tuple(f"L{perm[i]}" for i in range(n)))
+                distinct[dkey] = True
             for lab in itertools.product(("X", "Y"), repeat=n):
                 bkey = canonical_poset_key(n, rel, lab)
                 binary[bkey] = True
@@ -562,6 +565,8 @@ def exhaustive_small_fabrics():
 
 def design_exact_under_masks(states, masks):
     """Exact restoration iff every coordinate-deletion record map is injective."""
+    if not states:
+        return True
     for mask in masks:
         surv = [i for i in range(len(states[0])) if i not in mask]
         records = [tuple(s[i] for i in surv) for s in states]
@@ -599,6 +604,8 @@ def record_bound_audit():
             "bound_2^r_minus_1": (1 << r) - 1,
             "tight": max_size - 1 == (1 << r) - 1,
             "witness_states": ["".join(s) for s in max_witness],
+            "witness_parities": sorted({sum(int(c) for c in s) % 2
+                                        for s in max_witness}),
             "witness_is_even_parity": all(sum(int(c) for c in s) % 2 == 0
                                           for s in max_witness),
         }
@@ -665,7 +672,7 @@ def code_repair(S, mask):
     return {
         "design_set": [list(s) for s in S],
         "deleted_positions": sorted(mask),
-        "records": {str([x[i] for i in surv]): [list(x) for x in xs]
+        "records": {str(list(rec)): [list(x) for x in xs]
                     for rec, xs in sorted(records.items())},
         "injective": injective,
         "exact_restoration_possible": injective,
@@ -856,6 +863,7 @@ def schema_dependence_analysis():
             "generative_step_strict": ev["generative_step_strict"],
             "CG2_strict": ev["CG2_strict"],
             "generative_step_literal": ev["generative_step_literal"],
+            "CG2_literal": ev["CG2_literal"],
             "exact_closed": ev["repair"]["exact_repair_closed_existential"],
             "functional_closed": ev["repair"]["functional_repair_closed_existential"],
             "record_deterministic_closed": ev["repair"]["record_deterministic_exact_repair_closed"],
